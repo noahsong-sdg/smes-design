@@ -163,7 +163,7 @@ for nm, a0 in (("cryostat", 0.22), ("thermal_shield", 0.3)):
 
 for nm in ("coil_cases", "case_flanges", "bucking_cylinder", "shear_panels", "inner_wedges"):
     M[nm].surface_render_method = "BLENDED"
-    for f, v in ((S(17.8), 1.0), (S(18.6), 0.12), (S(27.6), 0.12), (S(28.4), 1.0)):
+    for f, v in ((S(17.8), 1.0), (S(18.6), 0.12), (S(31.5), 0.12), (S(32.5), 1.0)):
         kf(bsdf(M[nm], "Alpha"), f, v)
 
 # ---------------------------------------------------------------- explode (13-18 s) and reassemble (by 20 s)
@@ -223,7 +223,7 @@ for f, v in ((S(0), 2.5), (S(3), 2.5), (S(3.5), 0.0), (S(17.5), 0.0), (S(18.5), 
              (S(28), 0.0), (S(28.5), 1.5), (S(33), 1.5), (S(33.5), 0.0)):
     kf(bsdf(M["winding_packs"], "Emission Strength"), f, v)
 for f, v in ((S(0), 2.5), (S(3), 2.5), (S(3.5), 0.0), (S(17.5), 0.0), (S(18.5), 1.2), (S(23), 1.2), (S(23.5), 0.0),
-             (S(28), 0.0), (S(28.5), 1.5), (S(29.5), 1.5), (S(29.7), 12.0), (S(30.2), 0.0)):
+             (S(28), 0.0), (S(28.5), 1.5), (S(29.5), 1.5), (S(29.7), 12.0), (S(31.0), 6.0), (S(32.2), 0.0)):
     kf(bsdf(M_q, "Emission Strength"), f, v)
 kf(bsdf(M_q, "Emission Color"), S(29.5), (1.0, 0.45, 0.1, 1)); kf(bsdf(M_q, "Emission Color"), S(29.7), (1.0, 0.05, 0.02, 1))
 # MuJoCo cold-mass motion from t = 11.5 s (sim) mapped to 29.0 s (reel), amplified x20
@@ -233,6 +233,11 @@ for k, tt in enumerate(MJ["t"]):
         x, y, z = (v * 1e-3 * AMP for v in MJ["cold_xyz_mm"][k])
         key(cold, "location", S(t0_reel + tt - t0_sim), (x, y, z))
 key(cold, "location", S(28.9), (0, 0, 0)); key(cold, "location", S(34), (0, 0, 0))
+
+for nm in ("service_turret", "current_leads", "cryocoolers"):
+    for o in objs[nm]:
+        for f, v in ((S(0), False), (S(17.9), False), (S(18), True), (S(32.9), True), (S(33), False)):
+            o.hide_render = v; o.keyframe_insert("hide_render", frame=f)
 
 # ---------------------------------------------------------------- lights
 for loc, e, col in (((4, -4, 5), 900, (1, 0.95, 0.9)), ((-5, 3, 2), 400, (0.7, 0.8, 1.0)), ((0, 5, -2), 250, (1, 0.8, 0.6))):
@@ -257,7 +262,7 @@ focus0 = bpy.data.objects.new("focus0", None); sc.collection.objects.link(focus0
 tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, 0.1)
 D = 4.3 * (R + a) + 1.5
 
-c_title = camera("c_title", 55); c_title.location = (R + a + 1.9, -0.9, 0.55); look(c_title, focus0)
+c_title = camera("c_title", 50); c_title.location = (0.75 * D, -0.55 * D, 0.32 * D); look(c_title, tgt)
 c_macro = camera("c_macro", 45); look(c_macro, focus0)
 for f, loc in ((S(3), (R + a + 1.0, -0.8, 0.25)), (S(8), (R + a + 0.9, 0.8, 0.45))):
     key(c_macro, "location", f, loc)
@@ -266,7 +271,7 @@ c_wide = camera("c_wide", 38); c_wide.parent = piv; c_wide.location = (D, 0, 0.5
 for f, deg in ((S(8), -120), (S(28), 60), (S(36), 110)):
     piv.rotation_euler = (0, 0, math.radians(deg)); piv.keyframe_insert("rotation_euler", frame=f)
 c_quench = camera("c_quench", 45); look(c_quench, tgt)
-for f, loc in ((S(18), (3.2, -1.6, 1.5)), (S(28), (2.2, 2.4, 1.3)), (S(33), (2.6, -2.0, 1.4))):
+for f, loc in ((S(18), (4.8, -2.4, 2.2)), (S(28), (3.3, 3.6, 1.9)), (S(29.5), (4.6, -1.4, 1.7)), (S(33), (4.4, -2.2, 1.8))):
     key(c_quench, "location", f, loc)
 
 for t_, c in ((0, c_title), (3, c_macro), (8, c_wide), (18, c_quench), (33, c_wide)):
@@ -282,26 +287,36 @@ for ob in (piv, c_macro, cold, *groups):
 m_txt = mat("txt", (1, 1, 1), emit=(1, 1, 1), es=4.0)
 
 
-def caption(text, cam, t_in, t_out, size=0.04, y=-0.25, z=-0.25):
-    k = 38.0 / cam.data.lens * (-z / 1.2)          # keep the same on-screen size for every lens
-    size, y = size * k, y * k
-    cu = bpy.data.curves.new("t", "FONT"); cu.body = text; cu.align_x = "CENTER"; cu.size = size
+m_plate = mat("plate", (0, 0, 0), alpha=0.6)
+m_plate.surface_render_method = "DITHERED"
+
+
+def caption(text, cam, t_in, t_out, h=0.032, y=-0.38, z=-0.25):
+    """h: letter height as a fraction of frame width; y: offset as a fraction of frame height."""
+    W = -z * cam.data.sensor_width / cam.data.lens; H = W * 9 / 16
+    h = min(h, 0.86 / (0.56 * len(text)))          # never wider than 86 % of the frame
+    size = h * W
+    cu = bpy.data.curves.new("t", "FONT"); cu.body = text; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.size = size
     ob = bpy.data.objects.new("cap", cu); sc.collection.objects.link(ob); cu.materials.append(m_txt)
-    ob.parent = cam; ob.location = (0, y, z)
+    ob.parent = cam; ob.location = (0, y * H, z)
+    pm = bpy.data.meshes.new("plate"); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
+    bm.to_mesh(pm); bm.free(); pm.materials.append(m_plate)
+    pl = bpy.data.objects.new("plate", pm); sc.collection.objects.link(pl); pl.parent = ob
+    pl.location = (0, 0, -0.002); pl.scale = (0.5 * len(text) * size + 2.2 * size, 2.0 * size, 1)
     for f, s_ in ((S(t_in) - 1, 0.0), (S(t_in) + 4, 1.0), (S(t_out) - 4, 1.0), (S(t_out), 0.0)):
         key(ob, "scale", f, (s_, s_, s_))
     return ob
 
 
-caption("SUPERCONDUCTING MAGNETIC ENERGY STORAGE", c_title, 0.3, 3.0, 0.034, y=0.03)
-caption("10 MJ  |  18 REBCO coils  |  20 K  |  8 T peak", c_title, 0.8, 3.0, 0.022, y=-0.04)
+caption("SUPERCONDUCTING MAGNETIC ENERGY STORAGE", c_title, 0.3, 3.0, 0.042, y=0.06)
+caption("10 MJ  |  18 REBCO coils  |  20 K  |  8 T peak", c_title, 0.8, 3.0, 0.022, y=-0.06)
 caption("6 double-pancakes per coil, bolted stainless cases", c_macro, 3.4, 8.0)
-caption("vacuum cryostat + 80 K shield, 4 cryocoolers, no liquid helium", c_wide, 9.0, 13.0)
-caption("exploded: coils, cases, wedges, bucking cylinder", c_wide, 13.4, 18.0)
-caption("magpylib field lines: 6.4 T toroidal field, 18-coil ripple", c_quench, 18.4, 23.0)
-caption("100 MeV protons: field deflects ~half from the equator (shield.py)", c_quench, 23.4, 28.0)
-caption("coil 0 quenches: 0.48 MN imbalance, cold mass moves 16 mm (MuJoCo, x20)", c_quench, 28.5, 33.0, 0.032)
-caption("SMES  |  ms response  |  unlimited cycles  |  >95 % efficient", c_wide, 33.3, 36.0, 0.045, y=0.0)
+caption("Vacuum cryostat + 80 K shield, 4 cryocoolers, no liquid helium", c_wide, 9.0, 13.0)
+caption("Exploded: coils, cases, wedges, bucking cylinder", c_wide, 13.4, 18.0)
+caption("Field lines (magpylib): 6.4 T toroidal field, 18-coil ripple", c_quench, 18.4, 23.0)
+caption("100 MeV protons: the field deflects about half from the equator", c_quench, 23.4, 28.0)
+caption("Coil 0 quenches: 0.48 MN imbalance, cold mass moves 16 mm (MuJoCo, x20)", c_quench, 28.5, 33.0)
+caption("SMES  |  ms response  |  unlimited cycles  |  >95 % efficient", c_wide, 33.3, 36.0, 0.036, y=-0.36)
 
 # ---------------------------------------------------------------- render
 FR.mkdir(parents=True, exist_ok=True)

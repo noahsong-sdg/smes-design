@@ -1,0 +1,50 @@
+[
+ {
+  "case": "a_ins_3p2",
+  "label": "insulated, Cu 3.2 mm\u00b2/turn",
+  "t_end": 5.509405522498319,
+  "quenched": true,
+  "T_final": 45.04819362881248,
+  "t_detect": null,
+  "Vmax": 2.859816477165242e-05,
+  "Tpeak": 45.04819362881248,
+  "I_end": 1999.999999990963,
+  "MIITs_sim": 0,
+  "MIITs_tail": 0.0,
+  "T_adiab_same_MIITs": 20.0,
+  "T_adiab_B3": 156.5220483146044,
+  "wall_s": "running"
+ },
+ {
+  "case": "b_ins_1p0",
+  "label": "insulated, tapes-only Cu ~1 mm\u00b2",
+  "t_end": 5.530398481917906,
+  "quenched": true,
+  "T_final": 57.56353961728919,
+  "t_detect": null,
+  "Vmax": 2.916926911006472e-05,
+  "Tpeak": 57.56353961728919,
+  "I_end": 1999.999999988256,
+  "MIITs_sim": 0,
+  "MIITs_tail": 0.0,
+  "T_adiab_same_MIITs": 20.0,
+  "T_adiab_B3": Infinity,
+  "wall_s": "running"
+ },
+ {
+  "case": "c_NI_3p2",
+  "label": "metal-insulated (1e-3 \u03a9\u00b7m SS), Cu 3.2 mm\u00b2",
+  "t_end": 7.5,
+  "quenched": false,
+  "T_final": 20.313535783306,
+  "t_detect": null,
+  "Vmax": 2.853721687621264e-05,
+  "Tpeak": 48.97225484483969,
+  "I_end": 1999.999999995548,
+  "MIITs_sim": 0,
+  "MIITs_tail": 0.0,
+  "T_adiab_same_MIITs": 20.0,
+  "T_adiab_B3": 156.5220483146044,
+  "wall_s": "2100"
+ }
+]

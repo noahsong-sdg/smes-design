@@ -21,3 +21,54 @@
 - **Radiation shield tracing (`shield.py`):**
   - The only built-in check is that with the field off, every particle reaches the protected volume.
   - It has no material interactions, no secondary particles and no real space spectra. The results are transmission fractions, not dose.
+
+---
+
+# Update: 3D stress (Code_Aster, phase B2) and quench (FiQuS, phase C) now give results
+
+## V9: 3D contact stress, `sim/phaseB2_aster/RESULTS.md`
+
+**Setup.**
+- Code_Aster 17.4 runs in a Rosetta-patched Docker image.
+- The Lamé thick-cylinder benchmark matches the analytic answer to within 0.02 %.
+- The model is a quarter of one coil plus a 10° sector of the bucking cylinder: 60k TETRA10 elements.
+- Frictionless penalty contact converged. The Lagrange method failed on zero pivots.
+
+**Combined load (cool-down plus Lorentz):**
+
+| | Contact | Bonded |
+|---|---|---|
+| Case von Mises p99 / max (MPa) | 181 / 224 | 176 / 210 |
+| Bucking cylinder max (MPa) | 141 | 219 |
+| Winding pack max (MPa) | 82 | 82 |
+| Displacement (mm) | 3.8 | 3.76 |
+
+The 711 MPa raw case maximum is at the artificial anchor spring and is excluded.
+
+**The ~1 GPa hotspot was not real.** In the bonded model it was a singularity at the bearing edge: it grows from 634 to 868 MPa as the mesh is refined, while the p99 falls. The design needs a conforming, sliding inner-leg bearing. A 10 mm "nose" was added, which sets the bucking-cylinder outer radius to 0.5133 m.
+
+**New risk: transverse tension in the winding pack.**
+- Tension normal to the tape face reaches about 40 MPa, inside REBCO's 10–50 MPa delamination band.
+- It comes mostly from cool-down, with a differential contraction (assumed) of 4e-3 against 2.9e-3.
+- Possible fixes are a non-bonded pack with a release layer, lower-contraction insulation, or radial pre-compression.
+
+## V10: quench, `sim/phaseC_quench/RESULTS.md`
+
+**Setup.** This is a reduced FiQuS Pancake3D model: one pancake, 6 turns, 8 T, 2 kA. A 200 W heater starts the quench. FiQuS quench detection didn't fire, so detection and the dump are applied after each run from the terminal voltage (0.1 V for 10 ms).
+
+| Case | Detected (ms) | Hot spot with dump | B3 estimate |
+|---|---|---|---|
+| Insulated, 3.2 mm² Cu | 88 | **239 K** | 156 K |
+| Insulated, tapes only | 19 | burnout | burnout |
+| Metal-insulated, 3.2 mm² | no quench, recovers | – | – |
+
+**The B3 MIITs budget holds, but its uniform-adiabatic hot-spot assumption is optimistic.** In the insulated case:
+- B3 allows 400k A²s before detection, and only 312k A²s accumulate.
+- But the local spot is already at 96 K when detection fires.
+
+To stay at 150 K the insulated design needs 4–5 mm² of Cu per turn or faster detection. Alternatively, metal-insulated winding avoids the problem entirely for this disturbance.
+
+**Limitations.**
+- The model is coarse and has only 6 turns.
+- The heater energy adds to the joule heating, so the result is pessimistic.
+- Normal-zone propagation velocity was not extracted.

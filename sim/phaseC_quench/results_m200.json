@@ -1,0 +1,49 @@
+[
+ {
+  "case": "a_ins_3p2",
+  "label": "insulated, Cu 3.2 mm\u00b2/turn",
+  "Tpeak_fiqus_noDump": 433.9847731752666,
+  "V_baseline": 0.004342510475678758,
+  "wall_s": 5762.0,
+  "MIITs_B3": 956000.0000000001,
+  "T_B3_adiabatic": 156.5220483146044,
+  "quenched": true,
+  "t_cross_after_heater": 0.07794365862755104,
+  "t_detect_after_heater": 0.08794365862755082,
+  "T_at_detection": 95.89210227175882,
+  "MIITs_heater_to_detect": 311774.6344893139,
+  "MIITs_dump": 556000.0,
+  "MIITs_total": 867774.6344893139,
+  "Thot_hybrid": 238.62853798914034,
+  "T_adiab_total_MIITs": 135.25534337344763
+ },
+ {
+  "case": "b_ins_1p0",
+  "label": "insulated, tapes-only Cu ~1 mm\u00b2",
+  "Tpeak_fiqus_noDump": 413.0233776737423,
+  "V_baseline": 0.005056085739179513,
+  "wall_s": 5754.0,
+  "MIITs_B3": 956000.0000000001,
+  "T_B3_adiabatic": Infinity,
+  "quenched": true,
+  "t_cross_after_heater": 0.00897189170720658,
+  "t_detect_after_heater": 0.018971891707206368,
+  "T_at_detection": 104.04348014058863,
+  "MIITs_heater_to_detect": 57440.936969463364,
+  "MIITs_dump": 556000.0,
+  "MIITs_total": 613440.9369694634,
+  "Thot_hybrid": Infinity,
+  "T_adiab_total_MIITs": Infinity
+ },
+ {
+  "case": "c_NI_3p2",
+  "label": "metal-insulated (1e-3 \u03a9\u00b7m SS), Cu 3.2 mm\u00b2",
+  "Tpeak_fiqus_noDump": 56.43668219026656,
+  "V_baseline": 0.005004250934630645,
+  "wall_s": 4701.0,
+  "MIITs_B3": 956000.0000000001,
+  "T_B3_adiabatic": 156.5220483146044,
+  "quenched": false,
+  "T_final": 20.3380471404017
+ }
+]

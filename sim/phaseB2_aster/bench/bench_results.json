@@ -1,0 +1,12 @@
+{
+ "sigma_theta_inner_FE_MPa": 166.6964792280517,
+ "sigma_theta_inner_analytic_MPa": 166.66666666666654,
+ "ur_inner_FE_um": 95.333127102033,
+ "ur_inner_analytic_um": 95.33333333333334,
+ "sigma_theta_outer_FE_MPa": 66.6684219642832,
+ "sigma_theta_outer_analytic_MPa": 66.66666666666664,
+ "max_abs_rel_err_sigma_theta_all_nodes_pct": 0.36714196899581536,
+ "max_rel_err_ur_all_nodes_pct": 0.004713005841580575,
+ "err_sigma_theta_inner_pct": 0.017887536831096007,
+ "err_ur_inner_pct": 0.00021632653881553665
+}

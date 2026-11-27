@@ -24,7 +24,7 @@ def run(fn):
         r["vm_" + g] = stats(d["vm_" + g][m])
         where = x[m][np.argmax(d["vm_" + g][m])]; r["vm_" + g]["argmax_xyz"] = where.round(4).tolist()
     m = (d["m_CASE"].astype(bool) | d["m_NOSE"].astype(bool)) & (np.linalg.norm(x - SPRING, axis=1) > 0.03)
-    vm_cn = np.where(d["m_CASE"].astype(bool), d["vm_CASE"], d["vm_NOSE"])[m]  # interface nodes: case value; r["vm_CASE+NOSE"] = stats(vm_cn)
+    vm_cn = np.where(d["m_CASE"].astype(bool), d["vm_CASE"], d["vm_NOSE"])[m]; r["vm_CASE+NOSE"] = stats(vm_cn)  # interface nodes: case value
     m = d["m_PACK"].astype(bool); L = pack_local(x[m], d["s_PACK"][m])
     for k in ("s_rho", "s_hoop", "s_y", "t_rho_hoop", "t_rho_y"): r["pack_" + k] = stats(L[k])
     i = np.argmax(L["s_rho"]); r["pack_s_rho"]["argmax_psi_deg"] = float(L["psi_deg"][i]); r["pack_s_rho"]["argmax_xyz"] = x[m][i].round(4).tolist()

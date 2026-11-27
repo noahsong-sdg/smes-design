@@ -5,6 +5,9 @@ NT = int(os.environ.get("NT", 6))            # turns in reduced pancake
 T_RAMP, T_HOLD = 5.0, 5.5                    # ramp 0->2 kA in 5 s; heater fires at 5.5 s
 T_END = float(os.environ.get("T_END", 7.5))
 I_OP = 2000.0
+import math
+# heater mid-winding (start of turn 3): arc length ~ 3 turns * 2*pi*r_mean; away from the Cu terminals
+HEAT_S0 = float(os.environ.get("HEAT_S0", round(3 * 2 * math.pi * 0.2635, 3)))
 CU_LAYER = {"a_ins_3p2": 0.80e-3, "b_ins_1p0": 0.24e-3, "c_NI_3p2": 0.80e-3}   # Cu thickness (m) over 4 mm height
 HAST, AG, HTS = 6*50e-6, 6*3e-6, 6*1.5e-6
 
@@ -15,7 +18,7 @@ def case(name, cu, contact):
     ri = 0.283 - 0.0225                        # inner radius of the coil pack (minor radius a minus half pack)
     d = {
      "general": {"magnet_name": name},
-     "run": {"type": os.environ.get("RUNTYPE", "start_from_yaml"), "geometry": 1, "mesh": 1, "solution": 1, "overwrite": True,
+     "run": {"type": os.environ.get("RUNTYPE", "start_from_yaml"), "geometry": 1, "mesh": 1, "solution": os.environ.get("SOL", "1"), "overwrite": True,
              "launch_gui": False, "verbosity_Gmsh": 1, "verbosity_GetDP": 3, "verbosity_FiQuS": False},
      "power_supply": {"I_initial": 0.0, "t_control_LUT": [0.0, T_RAMP, T_END], "I_control_LUT": [0.0, I_OP, I_OP],
                       "R_crowbar": 1.0e-6},
@@ -66,7 +69,7 @@ def case(name, cu, contact):
         "initialConditions": {"temperature": 20.0},
         "boundaryConditions": {"imposedAxialField": 8.0},
         "imposedPowerDensity": {"power": float(os.environ.get("PHEAT", 30.0)), "startTime": T_HOLD, "endTime": T_HOLD + 0.05,
-                                "startArcLength": 0.0, "endArcLength": 0.06},
+                                "startArcLength": HEAT_S0, "endArcLength": HEAT_S0 + 0.06},
         "voltageTapPositions": [{"turnNumber": 0.0, "whichPancakeCoil": 1}, {"turnNumber": float(NT), "whichPancakeCoil": 1}],
         "EECircuit": {"enable": True, "inductanceInSeriesWithPancakeCoil": 0.278,
                       "stopSimulationAtCurrent": 20.0, "stopSimulationWaitingTime": 0.05},

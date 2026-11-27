@@ -1,10 +1,10 @@
 general:
   magnet_name: c_NI_3p2
 run:
-  type: start_from_yaml
+  type: solve_only
   geometry: 1
   mesh: 1
-  solution: 1
+  solution: m200
   overwrite: true
   launch_gui: false
   verbosity_Gmsh: 1
@@ -153,11 +153,11 @@ magnet:
     boundaryConditions:
       imposedAxialField: 8.0
     imposedPowerDensity:
-      power: 30.0
+      power: 200.0
       startTime: 5.5
       endTime: 5.55
-      startArcLength: 0.0
-      endArcLength: 0.06
+      startArcLength: 4.967
+      endArcLength: 5.026999999999999
     voltageTapPositions:
     - turnNumber: 0.0
       whichPancakeCoil: 1
