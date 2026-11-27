@@ -210,7 +210,12 @@ Tape learning curves narrow the gap only slowly: P(SMES cheapest) reaches about 
   - **A true 3 T design needs a flat pack of about 20 × 400 mm** (J ≈ 158 A/mm²). That pack fits the 0.66 m inner-leg chord.
   - The tape count and the AC loss stay valid for that geometry. The case and structure volume grows (not yet re-costed).
 - **V12: MuJoCo stiffness against Code_Aster.** MuJoCo's K_RADIAL assumes 0.5 mm of displacement under the centering load. Code_Aster B2 gives 0.46 mm for the Lorentz load alone, which agrees within 8 %.
-- **Still running:**
-  - FiQuS benchmark against a published quench, plus a defect-started 3D quench
-  - stress and fatigue for the power design on the flat pack (B3)
-  - the metal-insulated charge-lag case
+- **V13: FiQuS metal-insulated charge lag at 0.5 Hz** (`sim/phaseC_quench/RESULTS_NI_lag.md`).
+  - Reduced pancake: 13.6° lag and 0.84 J per cycle at ρ_ct = 1e-3 Ω·m. FiQuS's own pancake inductance is about 12× below analytic (a small air domain), so the true lag is larger.
+  - Scaled to the full power coil (τ 17–168 s, so ωτ ≫ 1): contact loss is 6–63 kW at 5 M cycles per year, against a 109 W AC loss. **A metal-insulated winding is ruled out for the power design. It must be insulated.** This reverses the earlier "dry-wound, metal-insulated" design action.
+- **V14: FiQuS defect-started quench** (Jc at 30 % over 2 cm, insulated, 3.2 mm² Cu; `RESULTS_defect.md`).
+  - Detection takes **473 ms**, not the 88–100 ms assumed (slow current-sharing phase under 60 mV, with 50 mV noise). The hot spot reaches **229 K, over the 150 K limit.**
+  - Fix: about 3.6 mm² Cu per turn, lower-noise co-wound voltage taps, or a faster dump.
+  - FiQuS propagation velocity is 0.24–0.42 m/s, 4–6× the adiabatic Wilson estimate.
+- **Not achieved: no published benchmark at 20–30 K.** The usable data (van Nugteren 2015) is paywalled, so FiQuS's propagation velocity remains unvalidated against measurement.
+- **Still running:** B3 power-design stress and fatigue on the flat pack.

@@ -1,0 +1,124 @@
+{
+ "c_NI_lag1": {
+  "rho_contact": 0.001,
+  "t_end": 9.000000999999978,
+  "cycles_simulated": 3.000000499999989,
+  "L_pancake_analytic_H": 5.702950049936526e-05,
+  "R_radial_analytic_ohm": 7.539418787002216e-05,
+  "tau_analytic_s": 0.7564177307365232,
+  "az_ripple_amp_ratio_analytic": 0.38786883391496585,
+  "phase_lag_deg_analytic": 67.17804314063125,
+  "I_src_mean": 1499.9999999999977,
+  "I_src_ripple_amp": 500.0,
+  "I_az_mean": 1500.0971494855542,
+  "I_az_ripple_amp": 500.57517170964104,
+  "az_ripple_amp_ratio": 1.0011503434192819,
+  "phase_lag_deg": -0.011023350602008557,
+  "tau_fit_phase_s": -6.124083743344253e-05,
+  "tau_fit_amp_s": 0.0,
+  "R_joint_terminal_ohm": 2.7922181743579576e-06,
+  "bypass_peak_A": 1.023586083623968,
+  "bypass_frac_of_ripple": 0.0020471721672479363,
+  "bypass_frac_of_I0": 0.0005117930418119841,
+  "E_cycle_terminal_J": 5.553399951835957,
+  "E_cycle_joint_J": 12.984672609130795,
+  "E_contact_per_cycle_J": -7.431272657294838,
+  "E_contact_lumped_J": 3.613098243984422e-05
+ },
+ "c_NI_lag10": {
+  "rho_contact": 0.01,
+  "t_end": 9.000000999999978,
+  "cycles_simulated": 3.000000499999989,
+  "L_pancake_analytic_H": 5.702950049936526e-05,
+  "R_radial_analytic_ohm": 0.0007539418787002217,
+  "tau_analytic_s": 0.0756417730736523,
+  "az_ripple_amp_ratio_analytic": 0.9729068747734918,
+  "phase_lag_deg_analytic": 13.367574783180082,
+  "I_src_mean": 1499.9999999999977,
+  "I_src_ripple_amp": 500.0,
+  "I_az_mean": 1500.0971494856526,
+  "I_az_ripple_amp": 500.5751717111825,
+  "az_ripple_amp_ratio": 1.0011503434223652,
+  "phase_lag_deg": -0.0110233507365568,
+  "tau_fit_phase_s": -6.124083818093281e-05,
+  "tau_fit_amp_s": 0.0,
+  "R_joint_terminal_ohm": 2.2366895302243753e-06,
+  "bypass_peak_A": 1.023586084913859,
+  "bypass_frac_of_ripple": 0.0020471721698277177,
+  "bypass_frac_of_I0": 0.0005117930424569294,
+  "E_cycle_terminal_J": 4.569334616024212,
+  "E_cycle_joint_J": 10.40129369006494,
+  "E_contact_per_cycle_J": -5.831959074040728,
+  "E_contact_lumped_J": 0.00036130982591657155
+ },
+ "full_power_coil_scaling": {
+  "assumptions": "L||R_ct lumped; single winding, 1141 turns, perimeter 2*pi*0.95 m, cable height 12 mm (assumed), contact 0.1 mm, ripple 1.0<->0.5 x 20 kA at 0.5 Hz",
+  "cases": {
+   "rho_0.001": {
+    "R_radial_ohm": 0.0015929455269109876,
+    "tau_s": 167.6140178614656,
+    "wtau": 526.5749671522487,
+    "bypass_amp_A": 4999.990983906324,
+    "E_per_cycle_J": 39823.49455144326,
+    "P_avg_W_at_continuous_0p5Hz": 19911.74727572163,
+    "E_per_year_J_5Mcyc": 199117472757.2163,
+    "P_avg_W_5Mcyc_per_yr": 6309.172140596207,
+    "ratio_to_109W_ACloss": 182.67658051120762
+   },
+   "rho_0.01": {
+    "R_radial_ohm": 0.015929455269109875,
+    "tau_s": 16.76140178614656,
+    "wtau": 52.65749671522487,
+    "bypass_amp_A": 4999.09863199161,
+    "E_per_cycle_J": 398092.8116561539,
+    "P_avg_W_at_continuous_0p5Hz": 199046.40582807694,
+    "E_per_year_J_5Mcyc": 1990464058280.7693,
+    "P_avg_W_5Mcyc_per_yr": 63069.203367578244,
+    "ratio_to_109W_ACloss": 1826.1138149364856
+   }
+  }
+ },
+ "impedance_analysis": {
+  "note": "FiQuS currentThroughCoil == terminal current (no spiral/radial split exposed); split from V/I phasors over t=5-9 s",
+  "c_NI_lag1": {
+   "Z_terminal_ohm": [
+    7.150412368050878e-06,
+    1.394915566365176e-05
+   ],
+   "R_other_ohm": 3.778677523570929e-06,
+   "L_eff_fiqus_H": 4.699577484652449e-06,
+   "R_ct_fit_ohm": 6.108058583771382e-05,
+   "R_ct_analytic_ohm": 7.539418787002216e-05,
+   "tau_fit_s": 0.07694060920009586,
+   "tau_analytic_s": 0.7564177307365232,
+   "tau_analytic_with_fiqus_L_s": 0.062333418761064345,
+   "az_ripple_amp_ratio": 0.9720075018928329,
+   "phase_lag_deg": 13.588664646746388,
+   "bypass_amp_A": 117.47490824007319,
+   "bypass_frac_of_ripple": 0.23494981648014637,
+   "bypass_frac_of_I0": 0.05873745412003659,
+   "E_contact_per_cycle_J": 0.8429337111199877,
+   "P_contact_W": 0.42146685555999386
+  },
+  "c_NI_lag10": {
+   "Z_terminal_ohm": [
+    4.067687607399336e-06,
+    1.630074498867911e-05
+   ],
+   "R_other_ohm": 3.778677523570929e-06,
+   "L_eff_fiqus_H": 5.1903193372827695e-06,
+   "R_ct_fit_ohm": 0.0009196835297010358,
+   "R_ct_analytic_ohm": 0.0007539418787002217,
+   "tau_fit_s": 0.005643592789978529,
+   "tau_analytic_s": 0.0756417730736523,
+   "tau_analytic_with_fiqus_L_s": 0.00688424331359701,
+   "az_ripple_amp_ratio": 0.999842862906978,
+   "phase_lag_deg": 1.0157402790473382,
+   "bypass_amp_A": 8.863541814336296,
+   "bypass_frac_of_ripple": 0.01772708362867259,
+   "bypass_frac_of_I0": 0.004431770907168148,
+   "E_contact_per_cycle_J": 0.07225252095710179,
+   "P_contact_W": 0.036126260478550894
+  }
+ }
+}
