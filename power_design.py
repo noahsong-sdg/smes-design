@@ -1,0 +1,109 @@
+"""Re-optimize the coil for power (AI-load smoothing / pulsed duty) instead of energy.
+
+Why the energy design is wrong for power:
+- P = V * I. At the 2 kV terminal limit, the 2 kA coil only reaches 4 MW. For 20 MW we need >= 10 kA,
+  i.e. a cable (stacked/Roebel/CORC tapes), not 2-kA turns.
+- Fast cycling makes AC (hysteresis) loss in the REBCO the dominant heat load at 20 K, not radiation.
+  Each cycle with perpendicular field amplitude Bm (>> the penetration field ~0.04 T) dissipates
+      Q / length ~= Ic * w_f * Bm        (thin strip, full penetration; w_f = filament width)
+  so loss scales with field swing, tape length and filament width. Striating the tape into n
+  filaments divides w_f by n.
+- Lower peak field means a bigger coil but less tape per kA (Ic rises), smaller swings, lower stress.
+
+Sweep: I_op x B_peak x striation, at fixed usable energy and power. Score by 20-yr cost of ownership.
+Writes out/power_design.json and out/power_design.png.
+"""
+import json
+import math
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+import econ
+import sizing
+
+OUT = Path(__file__).with_name("out")
+band = json.loads((OUT / "tape_band.json").read_text())
+FFJ = band["fits"][next(k for k in band["fits"] if k.startswith("Faraday"))]["20"]
+IC_TAPE_WORST_8T = next(r for r in band["tapes"] if r["tape"].startswith("Faraday"))["worst_point_Ic_per_tape_A"]
+BPERP_OVER_BPEAK = band["field_map"]["B_perp_max_T"] / band["field_map"]["B_max_T"]  # ~0.63, geometry fixed
+
+APP = dict(P_MW=20, E_usable_MJ=40, swing_frac=0.5, cycles_per_yr=5e6, years=20)  # AI smoothing case
+V_MAX = 2e3
+W_TAPE = 4e-3
+TAPE_USD_PER_M = 24.0
+CRYO_USD_PER_W, CRYO_W_PER_W, ELEC = 3_000, 40, 0.10
+BPERP_MEAN_OVER_MAX = 0.4  # winding-averaged |B_perp| / max (from the B1 field map, rounded)
+
+
+def kim(B, f):
+    return f["Ic0"] / (1 + B / f["B0"]) ** f["alpha"]
+
+
+def ic_tape(B_peak):
+    """Worst-point Ic per 4 mm tape, scaled from the measured FFJ point at 8 T along the Kim fit."""
+    return IC_TAPE_WORST_8T * kim(BPERP_OVER_BPEAK * B_peak, FFJ) / kim(BPERP_OVER_BPEAK * 8.0, FFJ)
+
+
+def design(I_op, B_peak, n_filaments):
+    E_inst = APP["E_usable_MJ"] / 0.75  # discharge to 50 % current
+    t = {**sizing.TARGET, "energy_MJ": E_inst, "I_op_A": I_op, "B_peak_T": B_peak}
+    p = sizing.size(t)
+    tapes = math.ceil(I_op / (0.7 * ic_tape(B_peak)))
+    tape_m = tapes * p["total_turns"] * 2 * math.pi * p["minor_radius_m"]
+    P_max = V_MAX * I_op * 0.5  # at the bottom of the swing (I = 50 %), the binding case
+    # AC loss per full swing: current goes 100 % -> 50 % -> 100 %, field amplitude = 25 % of peak
+    Bm = 0.25 * BPERP_OVER_BPEAK * B_peak * BPERP_MEAN_OVER_MAX
+    q_per_m = ic_tape(B_peak) * (W_TAPE / n_filaments) * Bm
+    f_cyc = APP["cycles_per_yr"] / 3.156e7
+    ac_W = q_per_m * tape_m * f_cyc
+    # costs: tape priced directly; rest of the coil from econ.cost with this TARGET
+    old = dict(econ.TARGET); econ.TARGET.update(t)
+    try:
+        c = econ.cost(E_inst, "REBCO_20K")
+    finally:
+        econ.TARGET.clear(); econ.TARGET.update(old)
+    k = 1 + econ.COSTS["epc_contingency_frac"]
+    it = c["items"]
+    striation_premium = 1 + 0.15 * (n_filaments > 1)  # laser striation + Cu re-plating, assumed +15 %
+    capex = k * (tape_m * TAPE_USD_PER_M * striation_premium * 1.35  # +35 % winding fabrication
+                 + it["structure"] + it["cryostat"] + it["cryocoolers"] + it["controls_protection"]
+                 + econ.COSTS["pcs_usd_per_kW"] * APP["P_MW"] * 1e3
+                 + ac_W * CRYO_USD_PER_W)
+    opex = (c["cryo_wallplug_kW"] * 1e3 + ac_W * CRYO_W_PER_W) * 8760 / 1e3 * ELEC + 0.02 * capex
+    return {"I_op_kA": I_op / 1e3, "B_peak_T": B_peak, "filaments": n_filaments,
+            "R_m": p["major_radius_m"], "a_m": p["minor_radius_m"], "turns": p["total_turns"],
+            "L_H": p["inductance_H"], "tapes_per_turn": tapes, "tape_km": tape_m / 1e3,
+            "P_max_MW": P_max / 1e6, "meets_power": P_max >= APP["P_MW"] * 1e6,
+            "ac_loss_cold_kW": ac_W / 1e3, "ac_loss_wallplug_MW": ac_W * CRYO_W_PER_W / 1e6,
+            "capex_musd": capex / 1e6, "opex_musd_yr": opex / 1e6,
+            "tco20_musd": (capex + APP["years"] * opex) / 1e6}
+
+
+rows = [design(I, B, n) for I in (2e3, 5e3, 10e3, 20e3, 40e3) for B in (1, 1.5, 2, 3, 4, 6, 8) for n in (1, 10, 40)]
+ok = [r for r in rows if r["meets_power"]]
+best = min(ok, key=lambda r: r["tco20_musd"])
+energy_design = design(2e3, 8, 1)
+(OUT / "power_design.json").write_text(json.dumps({"app": APP, "best": best, "energy_design_in_this_duty": energy_design,
+                                                    "rows": rows}, indent=2))
+
+fig, ax = plt.subplots(figsize=(7.5, 4.3))
+for n, m in ((1, "o"), (10, "s"), (40, "^")):
+    for I in (10e3, 20e3, 40e3):
+        rr = [r for r in ok if r["filaments"] == n and r["I_op_kA"] == I / 1e3]
+        if rr:
+            ax.plot([r["B_peak_T"] for r in rr], [r["tco20_musd"] for r in rr], m + "-",
+                    label=f"{I/1e3:.0f} kA, {n} filament{'s' if n > 1 else ''}")
+ax.set_yscale("log"); ax.set_xlabel("peak field (T)"); ax.set_ylabel("20-yr cost of ownership ($M)")
+ax.set_title("Power-optimized SMES, 20 MW / 40 MJ usable, 5 M cycles/yr")
+ax.legend(fontsize=7, ncol=2); fig.tight_layout(); fig.savefig(OUT / "power_design.png", dpi=140); plt.close(fig)
+
+print("energy design (2 kA, 8 T, plain tape) in this duty:")
+print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in energy_design.items()})
+print("best power design:")
+print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in best.items()})
+for r in sorted(ok, key=lambda r: r["tco20_musd"])[:8]:
+    print(f"{r['I_op_kA']:5.0f} kA {r['B_peak_T']:3.0f} T {r['filaments']:3d} fil  R={r['R_m']:.2f} m  "
+          f"tape {r['tape_km']:6.0f} km  AC {r['ac_loss_cold_kW']:7.2f} kW cold  TCO ${r['tco20_musd']:.1f}M")

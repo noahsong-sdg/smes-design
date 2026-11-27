@@ -1,0 +1,121 @@
+"""Narrow the estimates: Monte Carlo over every uncertain price/life input, for the two SMES niches.
+
+Each input is drawn from a triangular (low, mode, high) distribution with the band stated below.
+Competitors use compare.tco(); the SMES uses the power-optimized coil from power_design.design()
+(20 kA, 3 T, 40-filament striated tape), so the SMES now carries its AC loss.
+Shallow cycling: the AI-smoothing swings are partial, so competitor cycle life gets a 1-4x multiplier.
+Outputs P10/P50/P90 20-yr cost and the probability that each technology is cheapest, plus a
+tornado (rank correlation) of what drives the SMES-vs-best-alternative gap.
+Writes out/uncertainty.json, out/uncertainty.png.
+"""
+import contextlib
+import io
+import json
+import random
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import spearmanr
+
+with contextlib.redirect_stdout(io.StringIO()):
+    import compare
+    import power_design as pdz
+
+OUT = Path(__file__).with_name("out")
+N = 2000
+random.seed(1)
+
+BANDS = {  # name: (low, mode, high)
+    "supercap_usd_per_kWh": (5_000, 10_000, 15_000),
+    "supercap_life_Mcyc": (0.5, 1.0, 2.0),
+    "flywheel_usd_per_kWh": (3_000, 6_000, 10_000),
+    "flywheel_standby_pct_h": (1, 3, 5),
+    "shallow_cycle_life_mult": (1, 2, 4),
+    "pcs_usd_per_kW": (150, 250, 350),
+    "tape_usd_per_m": (15, 24, 35),
+    "ac_loss_model_mult": (0.5, 1, 3),       # hysteresis formula + field average
+    "cryo_usd_per_W": (1_500, 3_000, 5_000),
+    "cryo_W_per_W": (25, 40, 60),
+    "smes_structure_mult": (0.7, 1, 1.5),
+}
+APP_NAMES = ["AI training load smoothing", "Pulsed power (fusion/accelerator)"]
+COMP = ["Supercapacitor", "Flywheel (steel, high speed)", "Li-ion LTO (high power)"]
+base_tech = {k: dict(v) for k, v in compare.TECH.items()}
+
+
+def draw():
+    return {k: random.triangular(lo, hi, mode) for k, (lo, mode, hi) in BANDS.items()}
+
+
+def smes_tco(app, s):
+    pdz.TAPE_USD_PER_M, pdz.CRYO_USD_PER_W, pdz.CRYO_W_PER_W = s["tape_usd_per_m"], s["cryo_usd_per_W"], s["cryo_W_per_W"]
+    pdz.APP.update(P_MW=app["P_MW"], E_usable_MJ=app["P_MW"] * app["t_s"], cycles_per_yr=app["cycles_yr"])
+    compare.econ.COSTS["pcs_usd_per_kW"] = s["pcs_usd_per_kW"]
+    old = compare.econ.COSTS["structure_mass_factor"]
+    compare.econ.COSTS["structure_mass_factor"] = old * s["smes_structure_mult"]
+    try:
+        I = max(20e3, 2 * app["P_MW"] * 1e6 / pdz.V_MAX)  # P at half current must meet the target
+        r = pdz.design(I, 3.0, 40)
+    finally:
+        compare.econ.COSTS["structure_mass_factor"] = old
+    # scale the AC loss term by the model multiplier (its capex + opex share)
+    ac_cost = r["ac_loss_cold_kW"] * 1e3 * (s["cryo_usd_per_W"] * 1.3 + 20 * s["cryo_W_per_W"] * 8.76 * 0.10) / 1e6
+    return r["tco20_musd"] + (s["ac_loss_model_mult"] - 1) * ac_cost
+
+
+def comp_tco(app, name, s):
+    t = compare.TECH[name]
+    t.update(base_tech[name])
+    t["c_kW"] = s["pcs_usd_per_kW"] * (base_tech[name]["c_kW"] / 250)
+    if name == "Supercapacitor":
+        t["c_kWh"], t["cycles"] = s["supercap_usd_per_kWh"], s["supercap_life_Mcyc"] * 1e6
+    if name.startswith("Flywheel"):
+        t["c_kWh"], t["standby_frac_per_h"] = s["flywheel_usd_per_kWh"], s["flywheel_standby_pct_h"] / 100
+    if app is compare.APPS["AI training load smoothing"]:
+        t["cycles"] *= s["shallow_cycle_life_mult"]
+    return compare.tco(app, name)["tco20_musd"]
+
+
+res = {}
+for a in APP_NAMES:
+    app = compare.APPS[a]
+    samples, rows = [], []
+    for _ in range(N):
+        s = draw()
+        row = {"SMES (power design)": smes_tco(app, s), **{n: comp_tco(app, n, s) for n in COMP}}
+        samples.append(s); rows.append(row)
+    names = list(rows[0])
+    arr = {n: np.array([r[n] for r in rows]) for n in names}
+    winner = [min(r, key=r.get) for r in rows]
+    best_alt = np.array([min(r[n] for n in COMP) for r in rows])
+    gap = arr["SMES (power design)"] - best_alt
+    drivers = {k: float(spearmanr([s[k] for s in samples], gap)[0]) for k in BANDS}
+    res[a] = {"pct": {n: [float(np.percentile(arr[n], q)) for q in (10, 50, 90)] for n in names},
+              "p_cheapest": {n: winner.count(n) / N for n in names},
+              "gap_smes_minus_best_alt_p10_p50_p90": [float(np.percentile(gap, q)) for q in (10, 50, 90)],
+              "drivers_spearman": dict(sorted(drivers.items(), key=lambda kv: -abs(kv[1])))}
+for n in COMP:
+    compare.TECH[n].update(base_tech[n])
+(OUT / "uncertainty.json").write_text(json.dumps({"bands": BANDS, "N": N, "results": res}, indent=2))
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 7))
+for col, a in enumerate(APP_NAMES):
+    r = res[a]
+    ax = axes[0, col]
+    names = list(r["pct"])
+    for i, n in enumerate(names):
+        lo, mid, hi = r["pct"][n]
+        ax.plot([lo, hi], [i, i], color="#c0392b" if "SMES" in n else "#4a7bb7", lw=6, alpha=0.5)
+        ax.plot(mid, i, "k|", ms=14)
+        ax.text(hi, i, f"  P50 ${mid:.0f}M, cheapest {100*r['p_cheapest'][n]:.0f} %", va="center", fontsize=8)
+    ax.set_yticks(range(len(names)), [n.replace(" (", "\n(") for n in names], fontsize=8)
+    ax.set_xscale("log"); ax.set_title(f"{a}: 20-yr cost, P10-P90", fontsize=10)
+    ax = axes[1, col]
+    d = list(r["drivers_spearman"].items())[:7][::-1]
+    ax.barh([k for k, _ in d], [v for _, v in d], color=["#c0392b" if v > 0 else "#2e8b57" for _, v in d])
+    ax.set_title("drivers of (SMES - best alternative): + hurts SMES", fontsize=10); ax.tick_params(labelsize=8)
+fig.tight_layout(); fig.savefig(OUT / "uncertainty.png", dpi=140); plt.close(fig)
+print(json.dumps(res, indent=1))

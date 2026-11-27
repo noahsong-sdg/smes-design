@@ -49,3 +49,61 @@ Both depend on tape price, and the coil design here would need re-optimization f
 - Fab sag cost and SEMI F47 ride-through curve: EPRI; SEMI F47
 - AI training power swings: arXiv 2508.14318; storage layering review arXiv 2603.00415
 - Pulsed HTS SMES: CERN Indico 2025 HTS SMES talks; 10 MJ hybrid HTS module (Beijing Jiaotong Univ. with Guangdong Power Grid, 2024)
+
+---
+
+# Update: power-optimized coil (`power_design.py`) and narrowed estimates (`uncertainty.py`)
+
+## Why the energy design fails in power duty
+- **Power is capped by the current.** P = V·I, so the 2 kA coil reaches only 4 MW at the 2 kV terminal limit (2 MW at half current).
+- **AC loss dominates.** Every swing dissipates hysteresis loss in the REBCO: Q/length ≈ I_c · w_filament · B_m.
+- **Applied to the energy design:** run on the AI-smoothing duty (40 MJ usable, 5 M cycles/yr), the 2 kA, 8 T coil dissipates **55 kW at 20 K, about 2.2 MW wall-plug**.
+  - That is 2,000× the radiation heat load.
+  - So the earlier comparison, which ignored AC loss, flattered SMES.
+
+## Power design (sweep over I_op 2–40 kA × B_peak 1–8 T × 1/10/40 filaments)
+
+| | Energy design | **Power design (chosen)** |
+|---|---|---|
+| Operating current | 2 kA, 3 tapes/turn | **20 kA cable**, ~14 tapes (stacked or Roebel) |
+| Peak field | 8 T | **3 T** |
+| Tape | plain 4 mm | **striated into 40 filaments** (laser scribe, ~+15 % cost) |
+| Major radius | 1.48 m (this duty) | 2.85 m (footprint ≈ 7 m) |
+| Inductance | 27 H | 0.27 H |
+| AC loss at 20 K | 55 kW | **0.6 kW** |
+| 20-yr TCO | $361 M | **≈ $22 M** |
+
+- **Cost versus field:** the cost is nearly flat from 1 to 4 T ($19–23 M). Below 3 T the coil grows past 9 m, so 3 T is the practical choice.
+- **What drives the result:** striation is worth about 40× on AC loss, more than any other lever.
+- **Tape quantity:** about 100 km of tape in every case, because energy and field set the ampere-metres.
+
+## Narrowed estimates (Monte Carlo, 2,000 draws, triangular bands in `uncertainty.py`)
+
+| Application | SMES P10/P50/P90 ($M) | Best alternative P10/P50/P90 ($M) | P(SMES cheapest) |
+|---|---|---|---|
+| AI training smoothing (20 MW, 40 MJ) | 21 / 24 / 28 | Supercap 15 / 20 / 29 | **26 %** (supercap 73 %) |
+| Pulsed power (100 MW, 100 MJ) | 52 / 62 / 72 | Supercap 20 / 25 / 29 | **0 %** |
+
+What drives the AI result (Spearman rank correlation with the SMES-minus-best-alternative gap):
+1. supercap life under shallow cycling, +0.54
+2. supercap rated cycle life, +0.53
+3. supercap $/kWh, −0.43
+4. AC-loss model, +0.31
+5. tape price, +0.26
+6. cryocooler $/W, +0.24
+
+**Verdict.** The earlier SMES "win" in AI smoothing does not hold up. It is roughly a 1-in-4 bet, and it hinges on supercap aging, which test data can resolve. To make it a real product:
+- Measure supercap fade under 10⁷ shallow cycles. If life is ≤ 1 M equivalent cycles, SMES wins.
+- Measure AC loss on striated stacked-tape cable at 20 K. A lab test will pin the ±3× band.
+- Tape needs to stay ≤ $20/m.
+
+Pulsed power is out on cost. It stays only where volume or no-wear matters more than dollars.
+
+## NASA and superconducting storage
+- I found no NASA document that *requires* SMES. The closest items:
+  - **Space Station, about 1990:** NASA-related studies looked at HTS SMES to cover the 35.7-minute eclipse and recharge in the 58.7-minute sunlit phase. Batteries won on mass.
+  - **Lunar surface power:** an Air Force Institute of Technology thesis (DTIC AD1213225) chose SMES over batteries, fuel cells, supercaps and flywheels for MW-scale storage at lunar mining and processing sites. The permanently shadowed craters (~40 K) give free cooling, and the vacuum gives free insulation.
+  - **Electric aircraft:** NASA's superconducting programmes (CHEETA, 5 MW, ≥ 20 kW/kg motors) target motors and cables. SMES-plus-fault-current-limiter studies for aircraft are academic (IEEE).
+- **The lunar case is the strongest "real" SMES niche we found.** Cryogenics and vacuum cost nothing there, which removes the two largest SMES cost items, and cycle life is unlimited. Analysing it means changing the cost model: cryostat ≈ 0, cryo ≈ radiator, and mass as the figure of merit.
+
+Sources: [NASA NTRS 2024 HTS review](https://ntrs.nasa.gov/api/citations/20240008976/downloads/2024%20Navy%20HTS%20Review%20-%20Scheidler.pdf) · [NASA NTRS 2025 superconducting machines](https://ntrs.nasa.gov/api/citations/20260002357/downloads/2025%20Navy%20Review%20-%20Superconducting%20Machines%202.pdf) · [Space Power 1990, HTS SMES for the space station](https://ssi.org/wp-content/fbs/ssisp_v09n02n03_1990/93) · [Lunar SMES thesis (DTIC)](https://apps.dtic.mil/sti/html/trecms/AD1213225/index.html) · [SMES-FCL in electric aircraft (IEEE)](https://ieeexplore.ieee.org/abstract/document/8668791)
