@@ -1,0 +1,7 @@
+P time_limit 7200
+P memory_limit 6000
+P ncpus 4
+P mpi_nbcpu 1
+F comm /work/b2/lorentz_bonded.comm D 1
+F msh /work/b2/b2.msh D 19
+F mess /work/b2/lorentz_bonded.mess R 6

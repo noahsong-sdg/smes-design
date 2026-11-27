@@ -1,0 +1,4 @@
+# Workaround: spack numpy in simvia/code_aster is built -march=zen2 and SIGILLs under Rosetta.
+# Overlay the generic manylinux numpy 1.26.4 wheel (unzipped on host) ahead of it on PYTHONPATH.
+FROM --platform=linux/amd64 simvia/code_aster:stable
+COPY wheels/npfix /opt/npfix

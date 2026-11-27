@@ -1,0 +1,177 @@
+general:
+  magnet_name: a_ins_3p2
+run:
+  type: start_from_yaml
+  geometry: 1
+  mesh: 1
+  solution: 1
+  overwrite: true
+  launch_gui: false
+  verbosity_Gmsh: 1
+  verbosity_GetDP: 3
+  verbosity_FiQuS: false
+power_supply:
+  I_initial: 0.0
+  t_control_LUT:
+  - 0.0
+  - 5.0
+  - 7.5
+  I_control_LUT:
+  - 0.0
+  - 2000.0
+  - 2000.0
+  R_crowbar: 1.0e-06
+quench_detection:
+  voltage_thresholds:
+  - 0.1
+  discrimination_times:
+  - 0.01
+  voltage_tap_pairs:
+  - - 0
+    - 1
+quench_protection:
+  energy_extraction:
+    R_EE: 1.0
+magnet:
+  type: Pancake3D
+  geometry:
+    numberOfPancakes: 1
+    gapBetweenPancakes: 0.01
+    winding:
+      innerRadius: 0.26049999999999995
+      thickness: 0.001127
+      numberOfTurns: 6
+      height: 0.004
+      numberOfVolumesPerTurn: 2
+    contactLayer:
+      thinShellApproximation: true
+      thickness: 0.0001
+    terminals:
+      inner:
+        thickness: 0.002
+      outer:
+        thickness: 0.002
+    air:
+      type: cylinder
+      radius: 0.4318
+      axialMargin: 0.1
+  mesh:
+    winding:
+      axialNumberOfElements: 2
+      azimuthalNumberOfElementsPerTurn: 60
+      radialNumberOfElementsPerTurn: 1
+      elementType: hexahedron
+    contactLayer:
+      radialNumberOfElementsPerTurn:
+      - 1
+    terminals:
+      structured: false
+      radialElementSize: 1
+    air:
+      structured: false
+      radialElementSize: 1
+    minimumElementSize: 1
+    maximumElementSize: 3
+  solve:
+    type: weaklyCoupled
+    time:
+      start: 0.0
+      end: 7.5
+      extrapolationOrder: 1
+      timeSteppingType: adaptive
+      adaptiveSteppingSettings:
+        initialStep: 0.05
+        minimumStep: 1.0e-06
+        maximumStep: 0.5
+        integrationMethod: Euler
+        breakPoints_input:
+        - 5.0
+        - 5.5
+        - 5.55
+        tolerances:
+        - quantity: maximumTemperature
+          relative: 0.02
+          absolute: 0.5
+          normType: LinfNorm
+        - quantity: currentThroughCoil
+          relative: 0.02
+          absolute: 5
+          normType: LinfNorm
+    nonlinearSolver:
+      maximumNumberOfIterations: 50
+      relaxationFactor: 0.7
+      tolerances:
+      - quantity: maximumTemperature
+        relative: 0.001
+        absolute: 0.05
+        normType: LinfNorm
+      - quantity: currentThroughCoil
+        relative: 0.001
+        absolute: 0.5
+        normType: LinfNorm
+    winding:
+      material:
+      - name: Copper
+        RRR: 100
+        RRRRefTemp: 295
+        relativeThickness: 0.7098491570541261
+      - name: Hastelloy
+        relativeThickness: 0.26619343389529726
+      - name: Silver
+        RRR: 20
+        relativeThickness: 0.015971606033717837
+      - name: HTSFujikura
+        relativeThickness: 0.007985803016858806
+        nValue: 30
+        IcAtTAndBref: 2996.0
+        IcReferenceTemperature: 20.0
+        IcReferenceBmagnitude: 8.0
+        IcReferenceBangle: 90.0
+        electricFieldCriterion: 0.0001
+    contactLayer:
+      resistivity: perfectlyInsulating
+      material:
+        name: Kapton
+    terminals:
+      material:
+        name: Copper
+        RRR: 100
+      cooling: fixedTemperature
+      transitionNotch:
+        material:
+          name: Copper
+          RRR: 100
+      terminalContactLayer:
+        resistivity: 1.0e-09
+        material:
+          name: Copper
+          RRR: 100
+    air:
+      permeability: 1.2566e-06
+    initialConditions:
+      temperature: 20.0
+    boundaryConditions:
+      imposedAxialField: 8.0
+    imposedPowerDensity:
+      power: 30.0
+      startTime: 5.5
+      endTime: 5.55
+      startArcLength: 0.0
+      endArcLength: 0.06
+    voltageTapPositions:
+    - turnNumber: 0.0
+      whichPancakeCoil: 1
+    - turnNumber: 6.0
+      whichPancakeCoil: 1
+    EECircuit:
+      enable: true
+      inductanceInSeriesWithPancakeCoil: 0.278
+      stopSimulationAtCurrent: 20.0
+      stopSimulationWaitingTime: 0.05
+    stopWhenTemperatureReaches: 400.0
+    quantitiesToBeSaved:
+    - quantity: currentThroughCoil
+    - quantity: voltageBetweenTerminals
+    - quantity: maximumTemperature
+    - quantity: totalResistiveHeating
+    - quantity: temperature
