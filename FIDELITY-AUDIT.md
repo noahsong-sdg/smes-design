@@ -125,3 +125,92 @@ The two-week cell test proposed earlier is still the most valuable measurement. 
 - The radiation-shield model uses a single energy (100 MeV), with no particle spectrum and no secondary particles.
 - Normal-zone propagation velocity (phase C) was not extracted.
 - Charge/discharge lag of a metal-insulated pack at 0.5 Hz: the next FiQuS run.
+
+---
+
+# Round 2: higher fidelity in all six domains
+
+## Domain 3: thermal network (`thermal_network.py`, `out/thermal_network.png`)
+
+**What replaced the lumped heat load.** Each heat path is now computed from the cryostat geometry (150 m² vessel):
+- MLI radiation
+- G10 strut conduction (from NIST conductivity integrals)
+- radiation from the shield to the cold mass
+- current leads, split into the 60 K intercept and the 20 K end
+- 36–90 cable joints at 1–6 nΩ
+- AC loss
+
+| | P10 / P50 / P90 |
+|---|---|
+| 20 K load | 173 / 214 / 260 W (nominal 182 W; the previous estimate was 341 W) |
+| 60 K load | 1.88 / 2.00 / 2.15 kW (current leads 1.68 kW, MLI 150 W, struts 114 W) |
+| Wall-plug power | 50 / 54 / 58 kW |
+
+**Cryocooler trip.** If every cryocooler trips, the 30 t cold mass warms from 20 K to about 26 K (current sharing) in **about 3.7 h**. That leaves ample time for a controlled dump. **A single cryocooler failure needs no action** because of the N+1 spare.
+
+`power_design.py` now takes its static loads from this network, scaled by cryostat area.
+
+## Domain 4: real load spectrum and closed-loop control (`load_profile.py`, `out/load_profile.png`)
+
+**The load.** A 20-minute, 1 kHz synthetic trace of a training cluster:
+- an iteration period of about 1.2 s, alternating compute and communication phases
+- stragglers
+- a checkpoint every 5 min
+- one 60 s job restart
+
+**The controller.** The grid follows a 0.2 Hz low-pass of the load, with a state-of-charge correction and a **10 MW/s ramp limit**. The converter current loop has a 1 ms time constant.
+
+**First version: found a failure, now fixed.** With a plain low-pass grid controller, the 60 s restart drained the SMES. The converter saturated, and the grid saw steps of up to 8 GW/s. The ramp-limited controller has **zero saturation**.
+
+| | Raw load | Grid after SMES |
+|---|---|---|
+| Ripple above 0.1 Hz (MW rms) | 6.0 | 2.1 |
+| Max ramp (MW/s) | 1015 | **10.0** |
+
+**What changed:**
+- **Store size.** Only **20 MJ of the 40 MJ usable store is used**, and the current stays between 0.60 and 0.86 I0. Storage sized for the 0.5 Hz sine was 2× too big. AI smoothing now needs 1 s of full power, not 2 s.
+- **SMES cycling.** The real trace gives **1.2 % of the sine's AC loss** and **34 k fatigue-equivalent full swings per year, not 5 M**. Most cycles are small iteration-level wiggles.
+- **Supercap life.** On the same trace it is 0.8× to 2.5× what the sine predicted, depending on the depth exponent k.
+
+## Domain 5: reliability and learning curves (`reliability.py`, `uncertainty.py`)
+
+**Downtime** (N+1 cryocoolers and converter modules, false trips, real quenches with local warm-up):
+
+| | Downtime, P10 / P50 / P90 (h/yr) |
+|---|---|
+| SMES | 10 / 21 / 43 |
+| Supercap | 8 / 17 / 33 |
+
+Downtime is priced at $5–50 k/h, the cost of throttling a 20 MW GPU cluster.
+
+**Learning curves:**
+- REBCO tape: 12–25 % cheaper per doubling of cumulative output, with output doubling every 1.5–4 yr
+- supercaps: 5–15 % cheaper per doubling, every 3–6 yr
+
+| AI smoothing, 20-yr cost ($M) | SMES, P10 / P50 / P90 | Supercap, P10 / P50 / P90 | P(SMES cheapest) |
+|---|---|---|---|
+| Round 1 (sine, 2 s) | 25.2 / 28.6 / 32.3 | 17.5 / 23.2 / 33.3 | 18 % |
+| Real trace, 1 s store | 19.3 / 22.3 / 25.2 | 9.6 / 12.3 / 17.8 | 3 % |
+| + downtime, built 2026 | 27.2 / 33.9 / 43.1 | 16.2 / 21.8 / 30.6 | **0.3 %** (seeds 1 and 7 agree) |
+| Built 2030 | 25.7 / 32.4 / 41.5 | 15.8 / 21.5 / 30.6 | 0.9 % |
+| Built 2035 | 24.4 / 30.9 / 39.9 | 15.3 / 20.9 / 29.5 | 1.2 % |
+
+**Verdict: supercaps (and flywheels, at about $25 M) beat SMES for AI smoothing on every axis we can now model.**
+
+The real load spectrum hurts SMES twice:
+- The real trace halves the required storage. Supercaps scale down with energy, but SMES keeps its fixed costs: current leads, cryogenics and the power converter.
+- The real trace is far gentler than the sine. That is what extended supercap life, the main weakness the earlier analysis relied on.
+
+Tape learning curves narrow the gap only slowly: P(SMES cheapest) reaches about 1 % by 2035. **The supercap cell test no longer decides the question.** Even with k = 1.0–1.33, SMES wins only 1–4 % of draws.
+
+## Domain 6: validation (so far)
+
+- **V11: magpylib peak field against `sizing.py` for the power design. This check caught a real error.**
+  - `sizing.py` reuses the peak factor of 1.25 calibrated on the 8 T energy design. At 1.27 MA per coil, the pack's own field dominates, and a compact pack reaches 7–8 T.
+  - **A true 3 T design needs a flat pack of about 20 × 400 mm** (J ≈ 158 A/mm²). That pack fits the 0.66 m inner-leg chord.
+  - The tape count and the AC loss stay valid for that geometry. The case and structure volume grows (not yet re-costed).
+- **V12: MuJoCo stiffness against Code_Aster.** MuJoCo's K_RADIAL assumes 0.5 mm of displacement under the centering load. Code_Aster B2 gives 0.46 mm for the Lorentz load alone, which agrees within 8 %.
+- **Still running:**
+  - FiQuS benchmark against a published quench, plus a defect-started 3D quench
+  - stress and fatigue for the power design on the flat pack (B3)
+  - the metal-insulated charge-lag case

@@ -1,0 +1,29 @@
+{
+  "load": {
+    "swing_MW": 20.0,
+    "raw_ripple_above_0.1Hz_MW_rms": 5.982126830419179,
+    "max_ramp_MW_per_s": 1015.0090239161327
+  },
+  "grid_after_smes": {
+    "ripple_above_0.1Hz_MW_rms": 2.070975062110489,
+    "max_ramp_MW_per_s": 10.000000000001863,
+    "limit_hits_pct": 0.0,
+    "ramp_limit_MW_per_s": 10.0,
+    "p99.9_ramp_MW_per_s": 10.0
+  },
+  "smes": {
+    "I_min_over_I0": 0.6012785254193426,
+    "I_max_over_I0": 0.86012869831042,
+    "energy_used_MJ": 20.18075676236619,
+    "E_stored_max_MJ": 53.347950408064136,
+    "rainflow_cycles_per_yr": 23551650.0,
+    "ac_loss_multiplier_vs_sine": 0.011964689193473795,
+    "fatigue_equivalent_full_swings_per_yr": 33845.822308185954,
+    "fatigue_equiv_vs_sine_5M": 0.0067691644616371905
+  },
+  "supercap_life_multiplier_vs_sine": {
+    "k=1.0": 0.7919682892054999,
+    "k=1.5": 1.445866059847233,
+    "k=2.0": 2.4869350316942866
+  }
+}

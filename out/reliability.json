@@ -1,0 +1,18 @@
+{
+  "smes_downtime_h_yr": [
+    10.336494354045945,
+    21.060514053679427,
+    42.72539259726581
+  ],
+  "supercap_downtime_h_yr": [
+    8.319840922844746,
+    16.663831791652434,
+    32.56886335645741
+  ],
+  "downtime_cost_usd_per_h": [
+    5000,
+    20000,
+    50000
+  ],
+  "note": "20 MW of GPUs ~ 15k accelerators; throttling costs roughly their hourly rental"
+}

@@ -30,6 +30,12 @@ import sys
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
 
+LP = json.loads((OUT / "load_profile.json").read_text())   # domain 4: real AI-training trace + controller
+SC_LIFE_K = sorted((float(k.split("=")[1]), v) for k, v in LP["supercap_life_multiplier_vs_sine"].items())
+E_TRACE_S = LP["smes"]["energy_used_MJ"] / 20.0 / 0.75 * 0.75  # seconds of full power actually needed (20 MJ / 20 MW)
+REL = json.loads((OUT / "reliability.json").read_text())   # domain 5a
+import os
+YEAR = int(os.environ.get("BUILD_YEAR", "2026"))           # domain 5b: learning curves
 BANDS = {  # name: (low, mode, high)
     "supercap_usd_per_kWh": (7_000, 12_000, 25_000),   # TSE ~10k system; 10-30k quoted; retail modules 50k+
     "supercap_Nfull_Mcyc": (0.5, 1.0, 1.5),   # rated full-depth cycle life
@@ -46,6 +52,14 @@ BANDS = {  # name: (low, mode, high)
     "cryo_usd_per_W": (1_500, 3_000, 5_000),
     "cryo_W_per_W": (25, 40, 60),
     "smes_structure_mult": (0.7, 1, 1.5),
+    "smes_downtime_h_yr": tuple(REL["smes_downtime_h_yr"]),
+    "supercap_downtime_h_yr": tuple(REL["supercap_downtime_h_yr"]),
+    "downtime_usd_per_h": tuple(REL["downtime_cost_usd_per_h"]),
+    "tape_learning_rate": (0.12, 0.18, 0.25),  # price drop per doubling of cumulative REBCO output
+    "tape_doubling_yr": (1.5, 2.5, 4.0),       # fusion-driven capacity growth
+    "sc_learning_rate": (0.05, 0.10, 0.15),
+    "sc_doubling_yr": (3.0, 4.0, 6.0),
+    "trace_ac_mult": (0.5, 1.0, 3.0),          # x load_profile AC-loss multiplier (trace realism)
     "ic_derate": (0.75, 0.88, 0.95),          # strain/bending, Ic scatter, joints (audit #3)
     "lead_W_per_kA_60K": (38, 42, 50),        # optimum Cu lead to the intercept, per lead (audit #4)
     "smes_bop_frac": (0.12, 0.20, 0.35),      # building, install, commissioning (audit #5)
@@ -57,12 +71,17 @@ base_tech = {k: dict(v) for k, v in compare.TECH.items()}
 
 
 def draw():
-    return {k: random.triangular(lo, hi, mode) for k, (lo, mode, hi) in BANDS.items()}
+    s = {k: random.triangular(lo, hi, mode) for k, (lo, mode, hi) in BANDS.items()}
+    yrs = YEAR - 2026
+    s["tape_usd_per_m"] *= (1 - s["tape_learning_rate"]) ** (yrs / s["tape_doubling_yr"])
+    s["supercap_usd_per_kWh"] *= (1 - s["sc_learning_rate"]) ** (yrs / s["sc_doubling_yr"])
+    return s
 
 
 def smes_tco(app, s):
     pdz.TAPE_USD_PER_M, pdz.CRYO_USD_PER_W, pdz.CRYO_W_PER_W = s["tape_usd_per_m"], s["cryo_usd_per_W"], s["cryo_W_per_W"]
     pdz.HYST_MULT, pdz.TAU_COUPLING_S = s["hyst_field_mult"], s["tau_coupling_ms"] / 1e3
+    pdz.AC_DUTY_MULT = LP["smes"]["ac_loss_multiplier_vs_sine"] * s["trace_ac_mult"]
     pdz.IC_DERATE, pdz.LEAD_W_PER_KA_60K, pdz.BOP_FRAC = s["ic_derate"], s["lead_W_per_kA_60K"], s["smes_bop_frac"]
     pdz.APP.update(P_MW=app["P_MW"], E_usable_MJ=app["P_MW"] * app["t_s"], cycles_per_yr=app["cycles_yr"])
     compare.econ.COSTS["pcs_usd_per_kW"] = s["pcs_usd_per_kW"]
@@ -73,7 +92,7 @@ def smes_tco(app, s):
         r = pdz.design(I, 3.0, 40)
     finally:
         compare.econ.COSTS["structure_mass_factor"] = old
-    return r["tco20_musd"]
+    return r["tco20_musd"] + 20 * s["smes_downtime_h_yr"] * s["downtime_usd_per_h"] / 1e6
 
 
 def comp_tco(app, name, s):
@@ -87,14 +106,16 @@ def comp_tco(app, name, s):
         best = None
         for D in (1.0, 0.7, 0.5, 0.35, 0.25, 0.15, 0.1):
             t["dod"] = base_tech[name]["dod"] * D
+            mult = float(np.interp(s["supercap_k_depth"], [k_ for k_, _ in SC_LIFE_K], [v for _, v in SC_LIFE_K])) \
+                if app is compare.APPS["AI training load smoothing"] else 1.0   # real trace vs 0.5 Hz sine
             L = aging.life_yr(app["cycles_yr"], D, T_C=s["supercap_T_C"], V_cell=s["supercap_V_cell"],
-                              k=s["supercap_k_depth"], N_full=s["supercap_Nfull_Mcyc"] * 1e6)
+                              k=s["supercap_k_depth"], N_full=s["supercap_Nfull_Mcyc"] * 1e6 * mult)
             t["cycles"], t["cal_years"] = app["cycles_yr"] * L, min(L, 20)
             v = compare.tco(app, name)["tco20_musd"]
             if best is None or v < best[0]:
                 best = (v, D, L)
         SC_CHOICE.append(best[1:])
-        return best[0]
+        return best[0] + 20 * s["supercap_downtime_h_yr"] * s["downtime_usd_per_h"] / 1e6
     if name.startswith("Flywheel"):
         t["c_kWh"], t["standby_frac_per_h"] = s["flywheel_usd_per_kWh"], s["flywheel_standby_pct_h"] / 100
     if app is compare.APPS["AI training load smoothing"] and name != "Supercapacitor":
@@ -104,6 +125,7 @@ def comp_tco(app, name, s):
 
 res = {}
 SC_CHOICE = []
+compare.APPS["AI training load smoothing"]["t_s"] = round(E_TRACE_S, 2)   # was 2.0 s (sized for the sine)
 for a in APP_NAMES:
     app = compare.APPS[a]
     samples, rows = [], []
@@ -126,6 +148,8 @@ for a in APP_NAMES:
               "drivers_spearman": dict(sorted(drivers.items(), key=lambda kv: -abs(kv[1])))}
 for n in COMP:
     compare.TECH[n].update(base_tech[n])
+if YEAR != 2026:
+    (OUT / f"uncertainty_{YEAR}.json").write_text(json.dumps({"N": N, "results": res}, indent=2)); raise SystemExit
 (OUT / "uncertainty.json").write_text(json.dumps({"bands": BANDS, "N": N, "results": res}, indent=2))
 
 fig, axes = plt.subplots(2, 2, figsize=(12, 7))

@@ -10,6 +10,11 @@ Why the energy design is wrong for power:
   filaments divides w_f by n.
 - Lower peak field means a bigger coil but less tape per kA (Ic rises), smaller swings, lower stress.
 
+CAUTION (B3 magpylib check, sim/phaseB3_power/peak_check.json): sizing.py reuses the 8 T energy design's
+peak_factor, which does not hold here. At 1.27 MA per coil the pack's own field dominates: a compact
+64x68 mm pack reaches 8.0 T. The "3 T" design needs a flat ~20 x 400 mm pack (J ~ 158 A/mm^2) to really be 3 T.
+That pack fits the ~0.66 m inner-leg chord. Tape count is unchanged (Ic-limited); case/structure volume grows.
+
 Sweep: I_op x B_peak x striation, at fixed usable energy and power. Score by 20-yr cost of ownership.
 Writes out/power_design.json and out/power_design.png.
 """
@@ -36,6 +41,7 @@ W_TAPE = 4e-3
 TAPE_USD_PER_M = 24.0
 CRYO_USD_PER_W, CRYO_W_PER_W, ELEC = 3_000, 40, 0.10
 BPERP_MEAN_OVER_MAX = 0.4  # winding-averaged |B_perp| / max (from the B1 field map, rounded)
+AC_DUTY_MULT = 1.0        # load_profile.py: real-trace AC loss / sine assumption (uncertainty.py sets it)
 HYST_MULT = 1.0            # uncertainty on the winding-averaged field swing (uncertainty.py varies it)
 TAU_COUPLING_S = 3e-3      # inter-filament coupling time constant of a twisted/transposed striated cable
 F_SWING_HZ = 0.5           # characteristic frequency of the power swings (dB/dt for coupling loss)
@@ -96,7 +102,7 @@ def design(I_op, B_peak, n_filaments):
     wt = 2 * math.pi * F_SWING_HZ * (TAU_COUPLING_S if n_filaments > 1 else 0.0)
     q_coup = (Bm**2 / MU0) * 2 * math.pi * 2 * wt / (1 + wt**2) * (W_TAPE * 95e-6)
     f_cyc = APP["cycles_per_yr"] / 3.156e7
-    ac_W = (q_hyst + q_coup) * tape_m * f_cyc
+    ac_W = (q_hyst + q_coup) * tape_m * f_cyc * AC_DUTY_MULT
     # costs: tape priced directly; rest of the coil from econ.cost with this TARGET
     # econ.cost() re-applies the conductor preset (8 T), so patch the preset too
     old, oldB = dict(econ.TARGET), econ.CONDUCTORS["REBCO_20K"]["B_peak_T"]
@@ -109,9 +115,11 @@ def design(I_op, B_peak, n_filaments):
     it = c["items"]
     striation_premium = 1 + 0.15 * (n_filaments > 1)  # laser striation + Cu re-plating, assumed +15 %
     # cryogenic loads: static (radiation + supports, from econ) + current leads + AC loss
-    Q_static = c["cryo_wallplug_kW"] * 1e3 / econ.COSTS["REBCO_20K"]["cryo_W_per_W"]
+    # static paths from thermal_network.py at the 3 T design (radiation, struts, joints), scaled by cryostat area
+    area = (p["major_radius_m"] / 2.85) * (p["minor_radius_m"] / 0.95)
+    Q_static = 14.5 * area + 34.6 * (I_op / 20e3) ** 2
     Q20 = Q_static + 2 * LEAD_W_PER_KA_20K * I_op / 1e3 + ac_W
-    Q60 = 2 * LEAD_W_PER_KA_60K * I_op / 1e3
+    Q60 = 2 * LEAD_W_PER_KA_60K * I_op / 1e3 + 265.0 * area
     cryo_capex = REDUNDANCY * (cryo_usd(Q20, CRYO_USD_PER_W) + cryo_usd(Q60, CRYO_USD_PER_W) * 0.25)
     wallplug_W = Q20 * cryo_wpw(Q20, 20) * CRYO_W_PER_W / 40 + Q60 * cryo_wpw(Q60, 60) * CRYO_W_PER_W / 40
     capex = k * (1 + BOP_FRAC) * (tape_m * TAPE_USD_PER_M * striation_premium * 1.35  # +35 % winding fabrication
