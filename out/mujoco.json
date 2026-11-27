@@ -16,10 +16,9 @@
     "coil_radial_static_mm": -0.36094498153776566,
     "coil_radial_peak_mm": 0.5009014799837245,
     "cold_mass_lateral_peak_mm_quake": 0.7399246392142454,
-    "cold_mass_lateral_peak_mm_quench": 16.158863294663796,
-    "strut_set_lateral_force_peak_kN": 484.7658988399138,
-    "quasi_static_quench_offset_mm": 15.9203757021118,
-    "quench_net_force_MN": 0.47761127106335405,
+    "cold_mass_lateral_peak_mm_quench": 4.399935217158085,
+    "strut_set_lateral_force_peak_kN": 131.99805651474256,
+    "quench_scenario": "R0_failed_low_0.1x",
     "strut_buckling_kN_each": 1378.0567413466583,
     "strut_compressive_kN_each": 2010.6192982974674
   }

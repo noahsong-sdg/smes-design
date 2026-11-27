@@ -96,8 +96,22 @@ def current(tt):
     if tt < 4:
         return tt / 4
     return 0.85 + 0.15 * math.cos(2 * math.pi * 0.5 * (tt - 4))
+# per-coil currents after detection at 12 s from the coupled circuit (quench_circuit.py); the design case is the
+# worst credible fault (coil-0 dump switch failed low). Set SMES_QUENCH_SCENARIO=nominal for the normal dump.
+import os
+QC = json.loads((OUT / "quench_circuit_currents.json").read_text())[os.environ.get("SMES_QUENCH_SCENARIO", "R0_failed_low_0.1x")]
+QC_T, QC_S = np.array(QC["t"]), np.array(QC["scale"])
+
+
+def coil_scales(tt):
+    if tt < 12:
+        return np.ones(n)
+    k = min(int(np.searchsorted(QC_T, tt - 12)), len(QC_T) - 1)
+    return QC_S[k]
+
+
 def quench_scale(tt):
-    return 1.0 if tt < 12 else math.exp(-(tt - 12) / 0.28)
+    return float(coil_scales(tt)[0])
 
 coil_ids = [m.body(f"coil{i}").id for i in range(n)]
 cold_id = m.body("cold").id
@@ -108,10 +122,10 @@ fps_every = int(round(1 / 24 / DT))
 for k, tt in enumerate(t):
     s = current(tt)
     d.xfrc_applied[:] = 0
+    cs = coil_scales(tt); sbar = s * cs.mean()
     for i, bid in enumerate(coil_ids):
-        si = s * (quench_scale(tt) if i == 0 else 1.0)
-        # a coil's centering force scales with its own current times the toroidal field (all coils)
-        d.xfrc_applied[bid, :3] = -F0 * si * s * dirs[i]
+        # a coil's centering force scales with its own current times the toroidal field (~ mean current)
+        d.xfrc_applied[bid, :3] = -F0 * s * cs[i] * sbar * dirs[i]
     for bid in range(1, m.nbody):
         d.xfrc_applied[bid, :3] += -masses[bid] * ag[k]
     mujoco.mj_step(m, d)
@@ -135,8 +149,7 @@ peaks = {
     "cold_mass_lateral_peak_mm_quake": float(lat[(tt > 6) & (tt < 12)].max()),
     "cold_mass_lateral_peak_mm_quench": float(lat[tt > 12].max()),
     "strut_set_lateral_force_peak_kN": float(K_LAT * lat.max() * 1e-6),  # lat is in mm
-    "quasi_static_quench_offset_mm": F0 / K_LAT * 1e3,
-    "quench_net_force_MN": F0 / 1e6,
+    "quench_scenario": os.environ.get("SMES_QUENCH_SCENARIO", "R0_failed_low_0.1x"),
     # one G10 strut, d 80 mm, L 0.6 m: Euler buckling pi^2 E I / L^2 (pinned), E = 25 GPa
     "strut_buckling_kN_each": math.pi**2 * 25e9 * (math.pi * 0.04**4 / 4) / 0.6**2 / 1e3,
     "strut_compressive_kN_each": 400e6 * math.pi * 0.04**2 / 1e3,
@@ -146,7 +159,7 @@ peaks = {
 (OUT / "mujoco_track.json").write_text(json.dumps(rec))
 
 fig, ax = plt.subplots(3, 1, figsize=(8, 7), sharex=True)
-ax[0].plot(tt, rec["I"], label="I / I0"); ax[0].plot(tt, [quench_scale(x) for x in tt], label="coil 0 current (quench at 12 s)")
+ax[0].plot(tt, rec["I"], label="I / I0"); ax[0].plot(tt, [quench_scale(x) for x in tt], label="coil 0 current (fault dump at 12 s, quench_circuit.py)")
 ax[0].legend(fontsize=8); ax[0].set_ylabel("current")
 ax[1].plot(tt, dr[:, 0], label="coil 0"); ax[1].plot(tt, dr[:, 9], label="coil 9 (opposite)"); ax[1].set_ylabel("coil radial (mm)"); ax[1].legend(fontsize=8)
 ax[2].plot(tt, xyz[:, 0], label="x"); ax[2].plot(tt, xyz[:, 1], label="y"); ax[2].plot(tt, xyz[:, 2], label="z")

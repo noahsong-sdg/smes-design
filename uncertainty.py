@@ -46,6 +46,10 @@ BANDS = {  # name: (low, mode, high)
     "cryo_usd_per_W": (1_500, 3_000, 5_000),
     "cryo_W_per_W": (25, 40, 60),
     "smes_structure_mult": (0.7, 1, 1.5),
+    "ic_derate": (0.75, 0.88, 0.95),          # strain/bending, Ic scatter, joints (audit #3)
+    "lead_W_per_kA_60K": (38, 42, 50),        # optimum Cu lead to the intercept, per lead (audit #4)
+    "smes_bop_frac": (0.12, 0.20, 0.35),      # building, install, commissioning (audit #5)
+    "supercap_bop_frac": (0.08, 0.15, 0.25),  # containers, HVAC, fire suppression, install (audit #5)
 }
 APP_NAMES = ["AI training load smoothing", "Pulsed power (fusion/accelerator)"]
 COMP = ["Supercapacitor", "Flywheel (steel, high speed)", "Li-ion LTO (high power)"]
@@ -59,6 +63,7 @@ def draw():
 def smes_tco(app, s):
     pdz.TAPE_USD_PER_M, pdz.CRYO_USD_PER_W, pdz.CRYO_W_PER_W = s["tape_usd_per_m"], s["cryo_usd_per_W"], s["cryo_W_per_W"]
     pdz.HYST_MULT, pdz.TAU_COUPLING_S = s["hyst_field_mult"], s["tau_coupling_ms"] / 1e3
+    pdz.IC_DERATE, pdz.LEAD_W_PER_KA_60K, pdz.BOP_FRAC = s["ic_derate"], s["lead_W_per_kA_60K"], s["smes_bop_frac"]
     pdz.APP.update(P_MW=app["P_MW"], E_usable_MJ=app["P_MW"] * app["t_s"], cycles_per_yr=app["cycles_yr"])
     compare.econ.COSTS["pcs_usd_per_kW"] = s["pcs_usd_per_kW"]
     old = compare.econ.COSTS["structure_mass_factor"]
@@ -74,10 +79,11 @@ def smes_tco(app, s):
 def comp_tco(app, name, s):
     t = compare.TECH[name]
     t.update(base_tech[name])
-    t["c_kW"] = s["pcs_usd_per_kW"] * (base_tech[name]["c_kW"] / 250)
+    bop = 1 + s["supercap_bop_frac"] if name == "Supercapacitor" else 1.15
+    t["c_kW"] = s["pcs_usd_per_kW"] * (base_tech[name]["c_kW"] / 250) * bop
     if name == "Supercapacitor":
         # physics-based aging; the designer picks the oversizing (swing depth D) that minimizes TCO
-        t["c_kWh"] = s["supercap_usd_per_kWh"]
+        t["c_kWh"] = s["supercap_usd_per_kWh"] * bop
         best = None
         for D in (1.0, 0.7, 0.5, 0.35, 0.25, 0.15, 0.1):
             t["dod"] = base_tech[name]["dod"] * D
@@ -115,6 +121,8 @@ for a in APP_NAMES:
               "p_cheapest": {n: winner.count(n) / N for n in names},
               "gap_smes_minus_best_alt_p10_p50_p90": [float(np.percentile(gap, q)) for q in (10, 50, 90)],
               "supercap_chosen_depth_and_life_yr_median": [float(np.median([c[0] for c in SC_CHOICE[-N:]])), float(np.median([c[1] for c in SC_CHOICE[-N:]]))],
+              "p_smes_cheapest_by_k": {f"k {lo:.2f}-{hi:.2f}": float(np.mean([w == "SMES (power design)" for w, s_ in zip(winner, samples) if lo <= s_["supercap_k_depth"] < hi]))
+                                       for lo, hi in ((1.0, 1.33), (1.33, 1.67), (1.67, 2.01))},
               "drivers_spearman": dict(sorted(drivers.items(), key=lambda kv: -abs(kv[1])))}
 for n in COMP:
     compare.TECH[n].update(base_tech[n])

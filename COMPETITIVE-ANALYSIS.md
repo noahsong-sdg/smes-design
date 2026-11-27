@@ -250,3 +250,6 @@ Sources:
 - [PLD REBCO cost and production](https://www.energy-daily.com/reports/Compact_fusion_boom_propels_PLD_REBCO_tape_production_while_spotlighting_cost_and_stability_hurdles_999.html)
 - [Supercapacitor aging review (PMC10343366)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10343366/)
 - [Skeleton: supercapacitor lifespan](https://www.skeletontech.com/skeleton-blog/supercapacitors-101-maintenance-and-lifespan-of-supercapacitors)
+
+
+> **Superseded (fidelity audit):** once current-lead heat, cryocooler scaling, tape degradation and balance of plant are included, the AI-smoothing median rises to $28.6M and P(SMES cheapest) falls to about 18%, conditional on the supercap depth exponent k. See FIDELITY-AUDIT.md.

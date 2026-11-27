@@ -40,6 +40,27 @@ HYST_MULT = 1.0            # uncertainty on the winding-averaged field swing (un
 TAU_COUPLING_S = 3e-3      # inter-filament coupling time constant of a twisted/transposed striated cable
 F_SWING_HZ = 0.5           # characteristic frequency of the power swings (dB/dt for coupling loss)
 MU0 = 4e-7 * math.pi
+# ---- audit fixes (FIDELITY-AUDIT.md) ----
+# Ic degradation: winding strain/bending, tape-to-tape Ic scatter (min-of-length spec), joints, handling.
+IC_DERATE = 0.88
+# Current leads, per lead, conduction + Joule optimum (Wilson / McFee): ~42 W/kA for Cu 300 K -> ~60 K intercept;
+# HTS section 60 K -> 20 K: ~0.3-1 W/kA at the cold end (CERN LHC HTS leads, conduction-cooled designs).
+LEAD_W_PER_KA_60K = 42.0
+LEAD_W_PER_KA_20K = 0.6
+CRYO_MAINT_FRAC = 0.05      # cryocooler service / spares, per year of cryo capex (GM: ~10-20 kh service interval)
+BOP_FRAC = 0.20             # building, installation, commissioning, grid tie for the SMES plant
+REDUNDANCY = 1.25           # N+1 cryocooler capacity so one unit can be serviced without warm-up
+
+
+def cryo_wpw(Q_W, T_K):
+    """Wall-plug W per cold W: Carnot / Strobridge-type efficiency that rises with capacity."""
+    eta = min(0.35, 0.045 * max(Q_W, 1.0) ** 0.22)
+    return (300 - T_K) / T_K / eta
+
+
+def cryo_usd(Q_W, usd_per_W_at_25W):
+    """Capital cost scaling ~ Q^0.7 (Strobridge / ter Brake), anchored at a 25 W, 20 K GM unit."""
+    return usd_per_W_at_25W * 25 * (max(Q_W, 1.0) / 25) ** 0.7
 
 
 def brandt_q(Ic, w, Bm):
@@ -56,8 +77,8 @@ def kim(B, f):
 
 
 def ic_tape(B_peak):
-    """Worst-point Ic per 4 mm tape, scaled from the measured FFJ point at 8 T along the Kim fit."""
-    return IC_TAPE_WORST_8T * kim(BPERP_OVER_BPEAK * B_peak, FFJ) / kim(BPERP_OVER_BPEAK * 8.0, FFJ)
+    """Worst-point Ic per 4 mm tape, scaled from the measured FFJ point at 8 T along the Kim fit, after degradation."""
+    return IC_DERATE * IC_TAPE_WORST_8T * kim(BPERP_OVER_BPEAK * B_peak, FFJ) / kim(BPERP_OVER_BPEAK * 8.0, FFJ)
 
 
 def design(I_op, B_peak, n_filaments):
@@ -87,16 +108,23 @@ def design(I_op, B_peak, n_filaments):
     k = 1 + econ.COSTS["epc_contingency_frac"]
     it = c["items"]
     striation_premium = 1 + 0.15 * (n_filaments > 1)  # laser striation + Cu re-plating, assumed +15 %
-    capex = k * (tape_m * TAPE_USD_PER_M * striation_premium * 1.35  # +35 % winding fabrication
-                 + it["structure"] + it["cryostat"] + it["cryocoolers"] + it["controls_protection"]
+    # cryogenic loads: static (radiation + supports, from econ) + current leads + AC loss
+    Q_static = c["cryo_wallplug_kW"] * 1e3 / econ.COSTS["REBCO_20K"]["cryo_W_per_W"]
+    Q20 = Q_static + 2 * LEAD_W_PER_KA_20K * I_op / 1e3 + ac_W
+    Q60 = 2 * LEAD_W_PER_KA_60K * I_op / 1e3
+    cryo_capex = REDUNDANCY * (cryo_usd(Q20, CRYO_USD_PER_W) + cryo_usd(Q60, CRYO_USD_PER_W) * 0.25)
+    wallplug_W = Q20 * cryo_wpw(Q20, 20) * CRYO_W_PER_W / 40 + Q60 * cryo_wpw(Q60, 60) * CRYO_W_PER_W / 40
+    capex = k * (1 + BOP_FRAC) * (tape_m * TAPE_USD_PER_M * striation_premium * 1.35  # +35 % winding fabrication
+                 + it["structure"] + it["cryostat"] + it["controls_protection"]
                  + econ.COSTS["pcs_usd_per_kW"] * APP["P_MW"] * 1e3
-                 + ac_W * CRYO_USD_PER_W)
-    opex = (c["cryo_wallplug_kW"] * 1e3 + ac_W * CRYO_W_PER_W) * 8760 / 1e3 * ELEC + 0.02 * capex
+                 + cryo_capex)
+    opex = wallplug_W * 8760 / 1e3 * ELEC + 0.02 * capex + CRYO_MAINT_FRAC * cryo_capex
     return {"I_op_kA": I_op / 1e3, "B_peak_T": B_peak, "filaments": n_filaments,
             "R_m": p["major_radius_m"], "a_m": p["minor_radius_m"], "turns": p["total_turns"],
             "L_H": p["inductance_H"], "tapes_per_turn": tapes, "tape_km": tape_m / 1e3,
             "P_max_MW": P_max / 1e6, "meets_power": P_max >= APP["P_MW"] * 1e6,
-            "ac_loss_cold_kW": ac_W / 1e3, "ac_coupling_share": q_coup / (q_hyst + q_coup), "ac_loss_wallplug_MW": ac_W * CRYO_W_PER_W / 1e6,
+            "ac_loss_cold_kW": ac_W / 1e3, "ac_coupling_share": q_coup / (q_hyst + q_coup), "ac_loss_wallplug_MW": ac_W * cryo_wpw(Q20, 20) / 1e6,
+            "Q20_W": Q20, "Q60_W": Q60, "lead_share_20K": 2 * LEAD_W_PER_KA_20K * I_op / 1e3 / Q20, "cryo_wallplug_kW": wallplug_W / 1e3, "cryo_capex_musd": cryo_capex / 1e6,
             "capex_musd": capex / 1e6, "opex_musd_yr": opex / 1e6,
             "tco20_musd": (capex + APP["years"] * opex) / 1e6}
 

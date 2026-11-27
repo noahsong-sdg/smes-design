@@ -1,0 +1,127 @@
+# Real-world fidelity audit: the five gaps and what fixing them changed
+
+Each item gives the gap, what was done about it and the result. **Bold** marks a change to an earlier conclusion.
+
+## 1. Quench protection: coupled 18-coil circuit (`quench_circuit.py`, `out/quench_circuit.png`)
+
+**The gap.** Quench protection had been checked on two stand-ins:
+- phase C was one 6-turn pancake
+- MuJoCo assumed coil 0 dumps alone while the other 17 keep their current
+
+**What was done.**
+- Built the full 18×18 mutual-inductance matrix (Neumann integral on ring filaments, calibrated to L = 5 H).
+- Gave every section its own 1 Ω dump resistor and a growing normal zone in coil 0.
+- Ran three cases: the nominal dump and two failure cases.
+- Fed the per-coil currents into `mujoco_sim.py`.
+
+**Coupling.** Neighbouring coils couple at k = 0.16 and opposite coils at k = 0.002.
+
+| Scenario | Peak net force on cold mass | Cold-mass motion | Peak section voltage | Coil 0 hot spot (3.2 mm² Cu, adiabatic) |
+|---|---|---|---|---|
+| Old MuJoCo assumption | 0.48 MN | 16 mm | – | – |
+| **Nominal dump, all 18 sections** | **≈ 1 N** | **0.5 mm** (mostly earthquake) | 2.0 kV | 145 K (MIITs 0.91 M) |
+| Coil-0 dump switch fails low (0.1 R_d) | 0.13 MN | 4.4 mm (132 kN on struts) | 2.0 kV | **burnout** (MIITs 7.0 M) |
+| Coil-0 backup varistor only (3 R_d) | 0.11 MN | – | **6.0 kV** | 75 K |
+
+**Conclusions.**
+- **The asymmetric-quench load was overstated about 4× in the worst case, and about 10⁵× in a normal dump.** The protection system dumps all 18 sections together, and the coupling keeps the currents balanced. The supports and lead flexibility (±20 mm) can be relaxed to about ±5 mm.
+- **The new design-critical failure is a dump switch that fails to open in the quenching section.**
+  - Coil 0 then keeps its current while the others discharge. Coupling pushes it to 2.33 kA, 16 % above operating current.
+  - It burns out.
+  - Each section therefore needs two independent dump paths, for example a switch plus a cold diode or varistor bypass.
+  - The section insulation must withstand 6 kV if the varistor backup is the one that fires.
+- **No quench-back.**
+  - The dump drives eddy currents in the stainless case, which warm it by only 0.06 K.
+  - REBCO at 20 K has tens of K of temperature margin, so the other coils stay superconducting and the 18 sections dump through their resistors as intended.
+- **Combined with phase C, the hot spot is still over 150 K.** The adiabatic estimate here is 145 K, but phase C showed the local spot is already at 96 K when detection fires, which gives about 240 K. The fix stays the same: 4–5 mm² of Cu per turn, faster detection, or metal-insulated winding, which recovered from the same disturbance without quenching.
+
+## 2. Winding-pack properties and screening currents
+
+**The gap.** Code_Aster's ~40 MPa of tension across the tape face depends on one assumed number: how much more the pack shrinks across its layers than the steel case during cool-down (Δε = 1.1e-3). Screening currents were not modelled at all.
+
+**Property band.** The model is linear elastic, so the cool-down stress scales directly with Δε. The Lorentz load alone gives 21 MPa, at the inner leg.
+
+| Winding pack | Δε vs 316LN (293 → 20 K) | Tension normal to the tape face |
+|---|---|---|
+| Dry-wound / no-insulation, co-wound steel | 0 to 0.3e-3 | 21 MPa (Lorentz) to about 25 MPa; unbonded layers cannot carry tension and simply separate |
+| Assumed (B2 run) | 1.1e-3 | 39 MPa |
+| Epoxy-impregnated with polyimide | 1.5–3e-3 | **55–105 MPa, above the REBCO c-axis strength of 10–50 MPa** |
+
+**Design decision.** Use a **dry-wound, non-impregnated, metal-insulated pack** for the power design. Three results point the same way:
+- the delamination exposure drops to the Lorentz-only ~20 MPa
+- phase C showed this winding recovers from the test disturbance without quenching
+- the hot-spot issue in item 1 goes away
+
+Cost: a charge/discharge time constant, which must be checked against the 0.5 Hz swing. That run is the next one to do in FiQuS.
+
+**Screening currents.**
+- Nothing new to add for loss or field: the AC loss is already the screening-current (Brandt) loss, and field-quality errors don't matter for storage.
+- For stress, recent REBCO insert-coil studies report peak edge stress 2–3× the uniform hoop stress.
+  - Applied to B2's maximum pack hoop stress of 75 MPa, that gives 150–225 MPa.
+  - Hastelloy-substrate tape tolerates about 600 MPa, irreversible near 0.45 % strain, so there is a margin of about 2.7×.
+- This is a literature bound, not a calculation. A T–A formulation FEM of one pancake would confirm it.
+
+## 3. Conductor Ic(B, θ) and degradation
+
+**The gap, corrected.** The audit was partly wrong here. `b1_tape_band.py` already handles field angle: Blatter scaling with an anisotropy factor ε fitted to the Robinson min/max-angle data, evaluated over the full 3D field map. `power_design.py` reuses that worst-point Ic. What was really missing is **degradation**.
+
+**What was done.**
+- Added `IC_DERATE` (band 0.75 / 0.88 / 0.95) for:
+  - strain and bending in winding
+  - tape-to-tape Ic scatter (vendors specify the minimum over the length)
+  - joints and handling
+- Result: 18 tapes per cable instead of about 16, and 123 km of tape.
+
+## 4. Cryogenic budget (`power_design.py`)
+
+**The gap.** A fixed 25 W heat load and a fixed 40 W/W cryocooler efficiency, whatever the current or size.
+
+**What was done.**
+- Current leads now scale with current: a 42 W/kA copper section to a 60 K intercept and a 0.6 W/kA HTS section to 20 K, for each lead.
+- Cryocooler efficiency now rises with capacity (Strobridge-type curve), and capital cost scales as Q^0.7.
+- Added N+1 redundancy (×1.25) and maintenance at 5 % of cryo capex per year.
+- Added SMES balance of plant at 20 %.
+
+**Result for 20 kA, 3 T, 40 filaments.**
+- At 20 K: 341 W, made up of the static load, the HTS leads at 7 % and AC loss of 109 W.
+- At 60 K, from the current leads: **1.68 kW**. This was the largest missing term.
+- Cryo wall-plug power 59 kW; cryo capex $1.0 M.
+
+## 5. Economics (`uncertainty.py`, N = 3000, seeds 1 and 7 agree)
+
+**What was done.**
+- New bands: tape Ic derate, lead W/kA, SMES balance of plant 12–35 %, supercap balance of plant 8–25 % (containers, HVAC, fire suppression).
+- The supercap balance of plant applies to both its $/kW and its $/kWh.
+
+| AI smoothing, 20 MW | Before audit | After audit |
+|---|---|---|
+| SMES 20-yr cost, P10 / P50 / P90 | 18.3 / 20.7 / 23.2 $M | **25.2 / 28.6 / 32.3 $M** |
+| Supercap 20-yr cost, P10 / P50 / P90 | 15.8 / 20.8 / 29.4 $M | 17.5 / 23.2 / 33.3 $M |
+| P(SMES cheapest) | ≈ 50 % | **18 %** (17 % with seed 7) |
+
+**The answer now depends on the supercap depth exponent k**, which can't be calibrated without cell test data.
+
+| Supercap depth exponent k | P(SMES cheapest) |
+|---|---|
+| 1.0–1.33 (cycle life only weakly depth-dependent) | 39–43 % |
+| 1.33–1.67 | 14–15 % |
+| 1.67–2.0 (shallow cycling strongly extends life) | 3 % |
+
+**Pulsed power.** SMES costs $74–101 M against $23–35 M for supercaps, so supercaps still win every draw. The main sensitivity is power-conversion $/kW.
+
+**Verdict changed.** AI smoothing went from a coin flip to **supercaps favoured about 4:1**.
+
+SMES wins only if two conditions hold together:
+1. Supercap cycle life barely improves at shallow depth (k ≲ 1.3).
+2. Supercap system prices stay above about $15 k/kWh.
+
+The two-week cell test proposed earlier is still the most valuable measurement. It now decides the question.
+
+## Still open (next tier)
+
+**Open items:**
+- MuJoCo spring stiffnesses come from hand calculations, damping (ζ = 0.02) is assumed, and the struts start with no cool-down preload.
+- The B2 stress model leaves out the shear panels.
+- The radiation-shield model uses a single energy (100 MeV), with no particle spectrum and no secondary particles.
+- Normal-zone propagation velocity (phase C) was not extracted.
+- Charge/discharge lag of a metal-insulated pack at 0.5 Hz: the next FiQuS run.

@@ -1,0 +1,37 @@
+{
+  "M_self_H": 0.18635368123139956,
+  "M_neighbour_H": 0.02994834025963215,
+  "coupling_k_neighbour": 0.16070699576062908,
+  "coupling_k_opposite": 0.0016196967808770062,
+  "filament_model_scale": 0.8615696873048342,
+  "R_d_ohm": 1.0,
+  "scenarios": {
+    "nominal": {
+      "F_peak_MN": 1.0118914753656164e-06,
+      "V_peak_kV": 2.0000000000000004,
+      "I_peak_A": 2000.0000000000002,
+      "tau_eff_s": 0.278,
+      "coil0_I_over_mean_max": 1.0
+    },
+    "R0_failed_low_0.1x": {
+      "F_peak_MN": 0.13296503279753932,
+      "V_peak_kV": 2.0000000000000004,
+      "I_peak_A": 2325.7990939683796,
+      "tau_eff_s": 0.23800000000000002,
+      "coil0_I_over_mean_max": 16.72365637188382
+    },
+    "R0_varistor_3x": {
+      "F_peak_MN": 0.10916128931740669,
+      "V_peak_kV": 6.0,
+      "I_peak_A": 2000.0000000000002,
+      "tau_eff_s": 0.281,
+      "coil0_I_over_mean_max": 1.0
+    }
+  },
+  "quench_back": {
+    "case_eddy_energy_J_per_m3": 4915.5006894575,
+    "case_dT_K": 0.06144375861821875,
+    "verdict": "no quench-back: REBCO at 20 K has tens of K of temperature margin; the case warms by 0.06 K, so the other 17 coils stay superconducting and dump through their resistors"
+  },
+  "mujoco_old_assumption_F_MN": 0.47761127106335405
+}
