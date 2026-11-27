@@ -23,17 +23,22 @@ from scipy.stats import spearmanr
 with contextlib.redirect_stdout(io.StringIO()):
     import compare
     import power_design as pdz
+import aging
 
 OUT = Path(__file__).with_name("out")
-N = 2000
-random.seed(1)
+import sys
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
+random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
 
 BANDS = {  # name: (low, mode, high)
     "supercap_usd_per_kWh": (5_000, 10_000, 15_000),
-    "supercap_life_Mcyc": (0.5, 1.0, 2.0),
+    "supercap_Nfull_Mcyc": (0.5, 1.0, 1.5),   # rated full-depth cycle life
+    "supercap_k_depth": (1.0, 1.5, 2.0),      # cycle-life depth exponent N = N_full * D^-k (aging.py)
+    "supercap_T_C": (25, 35, 45),             # cell temperature in the cabinet
+    "supercap_V_cell": (2.3, 2.5, 2.7),       # operating cell voltage (derating)
     "flywheel_usd_per_kWh": (3_000, 6_000, 10_000),
     "flywheel_standby_pct_h": (1, 3, 5),
-    "shallow_cycle_life_mult": (1, 2, 4),
+    "shallow_cycle_life_mult": (1, 2, 4),     # flywheel/Li-ion only now
     "pcs_usd_per_kW": (150, 250, 350),
     "tape_usd_per_m": (15, 24, 35),
     "ac_loss_model_mult": (0.5, 1, 3),       # hysteresis formula + field average
@@ -71,15 +76,28 @@ def comp_tco(app, name, s):
     t.update(base_tech[name])
     t["c_kW"] = s["pcs_usd_per_kW"] * (base_tech[name]["c_kW"] / 250)
     if name == "Supercapacitor":
-        t["c_kWh"], t["cycles"] = s["supercap_usd_per_kWh"], s["supercap_life_Mcyc"] * 1e6
+        # physics-based aging; the designer picks the oversizing (swing depth D) that minimizes TCO
+        t["c_kWh"] = s["supercap_usd_per_kWh"]
+        best = None
+        for D in (1.0, 0.7, 0.5, 0.35, 0.25, 0.15, 0.1):
+            t["dod"] = base_tech[name]["dod"] * D
+            L = aging.life_yr(app["cycles_yr"], D, T_C=s["supercap_T_C"], V_cell=s["supercap_V_cell"],
+                              k=s["supercap_k_depth"], N_full=s["supercap_Nfull_Mcyc"] * 1e6)
+            t["cycles"], t["cal_years"] = app["cycles_yr"] * L, min(L, 20)
+            v = compare.tco(app, name)["tco20_musd"]
+            if best is None or v < best[0]:
+                best = (v, D, L)
+        SC_CHOICE.append(best[1:])
+        return best[0]
     if name.startswith("Flywheel"):
         t["c_kWh"], t["standby_frac_per_h"] = s["flywheel_usd_per_kWh"], s["flywheel_standby_pct_h"] / 100
-    if app is compare.APPS["AI training load smoothing"]:
+    if app is compare.APPS["AI training load smoothing"] and name != "Supercapacitor":
         t["cycles"] *= s["shallow_cycle_life_mult"]
     return compare.tco(app, name)["tco20_musd"]
 
 
 res = {}
+SC_CHOICE = []
 for a in APP_NAMES:
     app = compare.APPS[a]
     samples, rows = [], []
@@ -96,6 +114,7 @@ for a in APP_NAMES:
     res[a] = {"pct": {n: [float(np.percentile(arr[n], q)) for q in (10, 50, 90)] for n in names},
               "p_cheapest": {n: winner.count(n) / N for n in names},
               "gap_smes_minus_best_alt_p10_p50_p90": [float(np.percentile(gap, q)) for q in (10, 50, 90)],
+              "supercap_chosen_depth_and_life_yr_median": [float(np.median([c[0] for c in SC_CHOICE[-N:]])), float(np.median([c[1] for c in SC_CHOICE[-N:]]))],
               "drivers_spearman": dict(sorted(drivers.items(), key=lambda kv: -abs(kv[1])))}
 for n in COMP:
     compare.TECH[n].update(base_tech[n])

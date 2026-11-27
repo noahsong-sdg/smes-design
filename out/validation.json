@@ -1,0 +1,90 @@
+{
+  "V1_energy": {
+    "E_field_integral_MJ": 13.116527065609068,
+    "E_analytic_MJ": 10.000260082351302,
+    "rel_diff": 0.31161859367612155
+  },
+  "V2_kim_holdout_5to8T": {
+    "13708690": {
+      "max_abs_pct": 2.7299724833227845,
+      "mean_pct": 2.0712413191375956
+    },
+    "23536374": {
+      "max_abs_pct": 3.5648985626707708,
+      "mean_pct": 2.471083894833237
+    },
+    "25893079": {
+      "max_abs_pct": 7.036319347494047,
+      "mean_pct": 6.027677647227881
+    },
+    "30184966": {
+      "max_abs_pct": 18.473015683190752,
+      "mean_pct": 15.008188791995769
+    },
+    "3759321": {
+      "max_abs_pct": 2.2342286205579542,
+      "mean_pct": 1.7552371273094836
+    },
+    "4256624": {
+      "max_abs_pct": 2.257957848265524,
+      "mean_pct": 1.9115993373818863
+    },
+    "5331145": {
+      "max_abs_pct": 4.362096814600069,
+      "mean_pct": 3.1896383832425768
+    }
+  },
+  "V3_compare_hand": {
+    "hand_usd": 1053998.6111111112,
+    "model_usd": 1053998.6111111112,
+    "rel_diff": 0.0
+  },
+  "V4_hotspot": {
+    "closed_form_T_K": 150.0,
+    "time_stepped_T_K": 150.01734151532708,
+    "A_cu_mm2": 3.2431867975016364
+  },
+  "V5_stress": {
+    "magnetic_pressure_MPa": 16.311501947599577,
+    "hoop_estimate_MPa": 51.376508836883644,
+    "aster_pack_vm_max_MPa": 81.82060240545474,
+    "aster_case_vm_max_MPa": 209.9146737560222,
+    "aster_case_vm_raw_singular_MPa": 704.11094674736
+  },
+  "V6_ac_loss": {
+    "Bm_T": 0.1883566690921221,
+    "Bd_T": 0.18976520915364634,
+    "slab_J_per_m_per_filament": 0.0008935885676437676,
+    "brandt_J_per_m_per_filament": 9.313251529934198e-05,
+    "slab_over_brandt": 9.594807621931384,
+    "note": "x=Bm/Bd near 1-2: slab form is an upper bound"
+  },
+  "V7_mc_convergence": {
+    "AI training load smoothing": {
+      "p_smes_cheapest": [
+        0.041,
+        0.041
+      ],
+      "smes_p50": [
+        25.705501800456616,
+        25.651599096538288
+      ]
+    },
+    "Pulsed power (fusion/accelerator)": {
+      "p_smes_cheapest": [
+        0.0,
+        0.0
+      ],
+      "smes_p50": [
+        65.29535913764103,
+        65.45145072179909
+      ]
+    }
+  },
+  "V8_power_geometry": {
+    "R_3T_m": 2.8508818275299888,
+    "R_8T_m": 1.4825182927194447,
+    "capex_3T": 16.684733248683827,
+    "capex_8T": 18.233123868937753
+  }
+}

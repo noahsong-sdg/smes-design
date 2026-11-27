@@ -60,11 +60,13 @@ def design(I_op, B_peak, n_filaments):
     f_cyc = APP["cycles_per_yr"] / 3.156e7
     ac_W = q_per_m * tape_m * f_cyc
     # costs: tape priced directly; rest of the coil from econ.cost with this TARGET
-    old = dict(econ.TARGET); econ.TARGET.update(t)
+    # econ.cost() re-applies the conductor preset (8 T), so patch the preset too
+    old, oldB = dict(econ.TARGET), econ.CONDUCTORS["REBCO_20K"]["B_peak_T"]
+    econ.TARGET.update(t); econ.CONDUCTORS["REBCO_20K"]["B_peak_T"] = B_peak
     try:
         c = econ.cost(E_inst, "REBCO_20K")
     finally:
-        econ.TARGET.clear(); econ.TARGET.update(old)
+        econ.TARGET.clear(); econ.TARGET.update(old); econ.CONDUCTORS["REBCO_20K"]["B_peak_T"] = oldB
     k = 1 + econ.COSTS["epc_contingency_frac"]
     it = c["items"]
     striation_premium = 1 + 0.15 * (n_filaments > 1)  # laser striation + Cu re-plating, assumed +15 %
@@ -105,5 +107,5 @@ print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in energy_design
 print("best power design:")
 print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in best.items()})
 for r in sorted(ok, key=lambda r: r["tco20_musd"])[:8]:
-    print(f"{r['I_op_kA']:5.0f} kA {r['B_peak_T']:3.0f} T {r['filaments']:3d} fil  R={r['R_m']:.2f} m  "
+    print(f"{r['I_op_kA']:5.0f} kA {r['B_peak_T']:3.1f} T {r['filaments']:3d} fil  R={r['R_m']:.2f} m  "
           f"tape {r['tape_km']:6.0f} km  AC {r['ac_loss_cold_kW']:7.2f} kW cold  TCO ${r['tco20_musd']:.1f}M")

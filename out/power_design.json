@@ -7,22 +7,22 @@
     "years": 20
   },
   "best": {
-    "I_op_kA": 20.0,
-    "B_peak_T": 1,
+    "I_op_kA": 40.0,
+    "B_peak_T": 3,
     "filaments": 40,
-    "R_m": 5.930073170877778,
-    "a_m": 1.9766910569592593,
-    "turns": 792,
-    "L_H": 0.2673299726409213,
-    "tapes_per_turn": 10,
-    "tape_km": 98.36573635088406,
-    "P_max_MW": 20.0,
+    "R_m": 2.8508818275299888,
+    "a_m": 0.9502939425099962,
+    "turns": 571,
+    "L_H": 0.06680187781754109,
+    "tapes_per_turn": 31,
+    "tape_km": 105.69042185926318,
+    "P_max_MW": 40.0,
     "meets_power": true,
-    "ac_loss_cold_kW": 0.2871450060631185,
-    "ac_loss_wallplug_MW": 0.011485800242524739,
-    "capex_musd": 13.659524700463994,
-    "opex_musd_yr": 0.2863160112549395,
-    "tco20_musd": 19.385844925562782
+    "ac_loss_cold_kW": 0.5985028687128298,
+    "ac_loss_wallplug_MW": 0.02394011474851319,
+    "capex_musd": 16.451416379942224,
+    "opex_musd_yr": 0.35728875776625346,
+    "tco20_musd": 23.597191535267292
   },
   "energy_design_in_this_duty": {
     "I_op_kA": 2.0,
@@ -57,9 +57,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 11.4727481967946,
       "ac_loss_wallplug_MW": 0.458909927871784,
-      "capex_musd": 56.65691990532096,
-      "opex_musd_yr": 1.538207364715062,
-      "tco20_musd": 87.42106719962221
+      "capex_musd": 62.904024454988,
+      "opex_musd_yr": 1.6847369875449054,
+      "tco20_musd": 96.5987642058861
     },
     {
       "I_op_kA": 2.0,
@@ -75,9 +75,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.1472748196794598,
       "ac_loss_wallplug_MW": 0.0458909927871784,
-      "capex_musd": 17.008342235561496,
-      "opex_musd_yr": 0.38343122418575826,
-      "tco20_musd": 24.676966719276663
+      "capex_musd": 23.25544678522853,
+      "opex_musd_yr": 0.5299608470156016,
+      "tco20_musd": 33.85466372554056
     },
     {
       "I_op_kA": 2.0,
@@ -93,9 +93,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.28681870491986494,
       "ac_loss_wallplug_MW": 0.0114727481967946,
-      "capex_musd": 13.652563387999077,
-      "opex_musd_yr": 0.28616526497333356,
-      "tco20_musd": 19.37586868746575
+      "capex_musd": 19.89966793766611,
+      "opex_musd_yr": 0.43269488780317716,
+      "tco20_musd": 28.553565693729652
     },
     {
       "I_op_kA": 2.0,
@@ -111,9 +111,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 25.99688120237566,
       "ac_loss_wallplug_MW": 1.0398752480950264,
-      "capex_musd": 116.39246556414803,
-      "opex_musd_yr": 3.241843898407164,
-      "tco20_musd": 181.2293435322913
+      "capex_musd": 119.95635012156501,
+      "opex_musd_yr": 3.3254370687660937,
+      "tco20_musd": 186.4650914968869
     },
     {
       "I_op_kA": 2.0,
@@ -129,9 +129,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 2.5996881202375657,
       "ac_loss_wallplug_MW": 0.10398752480950263,
-      "capex_musd": 26.22789508535816,
-      "opex_musd_yr": 0.6187148432332475,
-      "tco20_musd": 38.60219195002311
+      "capex_musd": 29.791779642775165,
+      "opex_musd_yr": 0.7023080135921775,
+      "tco20_musd": 43.837939914618715
     },
     {
       "I_op_kA": 2.0,
@@ -147,9 +147,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.6499220300593914,
       "ac_loss_wallplug_MW": 0.025996881202375657,
-      "capex_musd": 18.623807333663283,
-      "opex_musd_yr": 0.3983132843995068,
-      "tco20_musd": 26.59007302165342
+      "capex_musd": 22.187691891080284,
+      "opex_musd_yr": 0.4819064547584367,
+      "tco20_musd": 31.825820986249013
     },
     {
       "I_op_kA": 2.0,
@@ -165,9 +165,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 28.078735868795846,
       "ac_loss_wallplug_MW": 1.1231494347518338,
-      "capex_musd": 123.85105046077484,
-      "opex_musd_yr": 3.4639637838510637,
-      "tco20_musd": 193.13032613779612
+      "capex_musd": 126.19445690483604,
+      "opex_musd_yr": 3.518929778011974,
+      "tco20_musd": 196.57305246507553
     },
     {
       "I_op_kA": 2.0,
@@ -183,9 +183,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 2.8078735868795848,
       "ac_loss_wallplug_MW": 0.11231494347518339,
-      "capex_musd": 26.280072857488356,
-      "opex_musd_yr": 0.6270532174269877,
-      "tco20_musd": 38.82113720602811
+      "capex_musd": 28.62347930154956,
+      "opex_musd_yr": 0.6820192115878988,
+      "tco20_musd": 42.263863533307536
     },
     {
       "I_op_kA": 2.0,
@@ -201,9 +201,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.7019683967198962,
       "ac_loss_wallplug_MW": 0.028078735868795848,
-      "capex_musd": 18.06704261586557,
-      "opex_musd_yr": 0.38900169473133656,
-      "tco20_musd": 25.847076510492304
+      "capex_musd": 20.41044905992677,
+      "opex_musd_yr": 0.4439676888922476,
+      "tco20_musd": 29.28980283777172
     },
     {
       "I_op_kA": 2.0,
@@ -219,9 +219,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 30.86071624945336,
       "ac_loss_wallplug_MW": 1.2344286499781345,
-      "capex_musd": 133.87010974735642,
-      "opex_musd_yr": 3.761825562120934,
-      "tco20_musd": 209.10662098977508
+      "capex_musd": 135.09242516448379,
+      "opex_musd_yr": 3.7904957184040753,
+      "tco20_musd": 210.9023395325653
     },
     {
       "I_op_kA": 2.0,
@@ -237,9 +237,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 3.086071624945337,
       "ac_loss_wallplug_MW": 0.12344286499781347,
-      "capex_musd": 26.409781378264647,
-      "opex_musd_yr": 0.6393954470963376,
-      "tco20_musd": 39.1976903201914
+      "capex_musd": 27.63209679539202,
+      "opex_musd_yr": 0.668065603379478,
+      "tco20_musd": 40.993408862981575
     },
     {
       "I_op_kA": 2.0,
@@ -255,9 +255,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.7715179062363342,
       "ac_loss_wallplug_MW": 0.030860716249453368,
-      "capex_musd": 17.383021875299537,
-      "opex_musd_yr": 0.3777582947334719,
-      "tco20_musd": 24.938187769968973
+      "capex_musd": 18.605337292426903,
+      "opex_musd_yr": 0.4064284510166123,
+      "tco20_musd": 26.73390631275915
     },
     {
       "I_op_kA": 2.0,
@@ -273,9 +273,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 32.730235129902326,
       "ac_loss_wallplug_MW": 1.309209405196093,
-      "capex_musd": 140.6364049216303,
-      "opex_musd_yr": 3.9626594071773438,
-      "tco20_musd": 219.88959306517717
+      "capex_musd": 141.34252864021272,
+      "opex_musd_yr": 3.979221994116118,
+      "tco20_musd": 220.92696852253508
     },
     {
       "I_op_kA": 2.0,
@@ -291,9 +291,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 3.273023512990233,
       "ac_loss_wallplug_MW": 0.1309209405196093,
-      "capex_musd": 26.535341013241094,
-      "opex_musd_yr": 0.6484574339529597,
-      "tco20_musd": 39.50448969230029
+      "capex_musd": 27.241464731823505,
+      "opex_musd_yr": 0.6650200208917343,
+      "tco20_musd": 40.541865149658186
     },
     {
       "I_op_kA": 2.0,
@@ -309,9 +309,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.8182558782475583,
       "ac_loss_wallplug_MW": 0.03273023512990233,
-      "capex_musd": 16.96174723774466,
-      "opex_musd_yr": 0.37097050052164765,
-      "tco20_musd": 24.38115724817761
+      "capex_musd": 17.667870956327075,
+      "opex_musd_yr": 0.3875330874604224,
+      "tco20_musd": 25.418532705535522
     },
     {
       "I_op_kA": 2.0,
@@ -327,9 +327,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 52.85941942186632,
       "ac_loss_wallplug_MW": 2.1143767768746526,
-      "capex_musd": 220.75833259629363,
-      "opex_musd_yr": 6.270424578261029,
-      "tco20_musd": 346.1668241615142
+      "capex_musd": 220.98358130468932,
+      "opex_musd_yr": 6.275707961686992,
+      "tco20_musd": 346.4977405384291
     },
     {
       "I_op_kA": 2.0,
@@ -345,9 +345,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 5.285941942186631,
       "ac_loss_wallplug_MW": 0.21143767768746527,
-      "capex_musd": 36.24654816351138,
-      "opex_musd_yr": 0.9132142387174073,
-      "tco20_musd": 54.51083293785952
+      "capex_musd": 36.47179687190709,
+      "opex_musd_yr": 0.918497622143371,
+      "tco20_musd": 54.8417493147745
     },
     {
       "I_op_kA": 2.0,
@@ -363,9 +363,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.3214854855466578,
       "ac_loss_wallplug_MW": 0.05285941942186632,
-      "capex_musd": 20.785167982615487,
-      "opex_musd_yr": 0.4650720808588247,
-      "tco20_musd": 30.08660959979198
+      "capex_musd": 21.01041669101119,
+      "opex_musd_yr": 0.47035546428478847,
+      "tco20_musd": 30.41752597670696
     },
     {
       "I_op_kA": 2.0,
@@ -435,9 +435,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 13.769908245299545,
       "ac_loss_wallplug_MW": 0.5507963298119818,
-      "capex_musd": 66.44454362213365,
-      "opex_musd_yr": 1.814452413591177,
-      "tco20_musd": 102.7335918939572
+      "capex_musd": 72.69166471684213,
+      "opex_musd_yr": 1.9609822808816015,
+      "tco20_musd": 111.91131033447417
     },
     {
       "I_op_kA": 5.0,
@@ -453,9 +453,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.3769908245299545,
       "ac_loss_wallplug_MW": 0.05507963298119818,
-      "capex_musd": 18.857229126574804,
-      "opex_musd_yr": 0.4284582972562336,
-      "tco20_musd": 27.426395071699474
+      "capex_musd": 25.104350221283294,
+      "opex_musd_yr": 0.5749881645466584,
+      "tco20_musd": 36.604113512216465
     },
     {
       "I_op_kA": 5.0,
@@ -471,9 +471,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.3442477061324886,
       "ac_loss_wallplug_MW": 0.013769908245299545,
-      "capex_musd": 14.829530964824688,
-      "opex_musd_yr": 0.31171701515258404,
-      "tco20_musd": 21.06387126787637
+      "capex_musd": 21.076652059533174,
+      "opex_musd_yr": 0.4582468824430088,
+      "tco20_musd": 30.24158970839335
     },
     {
       "I_op_kA": 5.0,
@@ -489,9 +489,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 15.598128721425397,
       "ac_loss_wallplug_MW": 0.6239251488570159,
-      "capex_musd": 72.94544400893561,
-      "opex_musd_yr": 2.0085312668106665,
-      "tco20_musd": 113.11606934514896
+      "capex_musd": 76.50936282088384,
+      "opex_musd_yr": 2.0921253842127916,
+      "tco20_musd": 118.35187050513967
     },
     {
       "I_op_kA": 5.0,
@@ -507,9 +507,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.5598128721425395,
       "ac_loss_wallplug_MW": 0.06239251488570157,
-      "capex_musd": 18.8467017216617,
-      "opex_musd_yr": 0.43465383370631644,
-      "tco20_musd": 27.53977839578803
+      "capex_musd": 22.410620533609926,
+      "opex_musd_yr": 0.5182479511084419,
+      "tco20_musd": 32.77557955577876
     },
     {
       "I_op_kA": 5.0,
@@ -525,9 +525,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.3899532180356349,
       "ac_loss_wallplug_MW": 0.015598128721425393,
-      "capex_musd": 14.28424907064477,
-      "opex_musd_yr": 0.302412898406072,
-      "tco20_musd": 20.33250703876621
+      "capex_musd": 17.848167882592996,
+      "opex_musd_yr": 0.38600701580819735,
+      "tco20_musd": 25.56830819875694
     },
     {
       "I_op_kA": 5.0,
@@ -543,9 +543,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 22.464115563136158,
       "ac_loss_wallplug_MW": 0.8985646225254463,
-      "capex_musd": 100.64051441116544,
-      "opex_musd_yr": 2.803016853788808,
-      "tco20_musd": 156.70085148694162
+      "capex_musd": 102.98395566013424,
+      "opex_musd_yr": 2.857983731927012,
+      "tco20_musd": 160.14363029867445
     },
     {
       "I_op_kA": 5.0,
@@ -561,9 +561,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 2.246411556313616,
       "ac_loss_wallplug_MW": 0.08985646225254465,
-      "capex_musd": 22.57981656742043,
-      "opex_musd_yr": 0.5333745485148457,
-      "tco20_musd": 33.24730753771734
+      "capex_musd": 24.923257816389224,
+      "opex_musd_yr": 0.5883414266530494,
+      "tco20_musd": 36.69008634945022
     },
     {
       "I_op_kA": 5.0,
@@ -579,9 +579,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.561602889078404,
       "ac_loss_wallplug_MW": 0.022464115563136162,
-      "capex_musd": 16.0090627652031,
-      "opex_musd_yr": 0.34292377677057717,
-      "tco20_musd": 22.867538300614644
+      "capex_musd": 18.3525040141719,
+      "opex_musd_yr": 0.39789065490878106,
+      "tco20_musd": 26.31031711234752
     },
     {
       "I_op_kA": 5.0,
@@ -597,9 +597,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 24.69073695547465,
       "ac_loss_wallplug_MW": 0.9876294782189861,
-      "capex_musd": 108.65994523254594,
-      "opex_musd_yr": 3.0414262838039585,
-      "tco20_musd": 169.48847090862512
+      "capex_musd": 109.88228913083623,
+      "opex_musd_yr": 3.0700971189730195,
+      "tco20_musd": 171.28423151029665
     },
     {
       "I_op_kA": 5.0,
@@ -615,9 +615,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 2.4690736955474653,
       "ac_loss_wallplug_MW": 0.09876294782189862,
-      "capex_musd": 22.68414741038188,
-      "opex_musd_yr": 0.5432632467328287,
-      "tco20_musd": 33.54941234503845
+      "capex_musd": 23.906491308672173,
+      "opex_musd_yr": 0.5719340819018898,
+      "tco20_musd": 35.345172946709965
     },
     {
       "I_op_kA": 5.0,
@@ -633,9 +633,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.6172684238868663,
       "ac_loss_wallplug_MW": 0.024690736955474656,
-      "capex_musd": 15.462106850905544,
-      "opex_musd_yr": 0.3339351788243146,
-      "tco20_musd": 22.140810427391834
+      "capex_musd": 16.68445074919584,
+      "opex_musd_yr": 0.3626060139933757,
+      "tco20_musd": 23.936571029063355
     },
     {
       "I_op_kA": 5.0,
@@ -651,9 +651,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 32.73153839641224,
       "ac_loss_wallplug_MW": 1.3092615358564896,
-      "capex_musd": 140.6417618286787,
-      "opex_musd_yr": 3.9628122982170666,
-      "tco20_musd": 219.89800779302
+      "capex_musd": 141.34792551315206,
+      "opex_musd_yr": 3.979375905864227,
+      "tco20_musd": 220.9354436304366
     },
     {
       "I_op_kA": 5.0,
@@ -669,9 +669,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 3.273153839641224,
       "ac_loss_wallplug_MW": 0.13092615358564896,
-      "capex_musd": 26.53615459529511,
-      "opex_musd_yr": 0.6484783586801386,
-      "tco20_musd": 39.50572176889788
+      "capex_musd": 27.242318279768465,
+      "opex_musd_yr": 0.6650419663272983,
+      "tco20_musd": 40.54315760631444
     },
     {
       "I_op_kA": 5.0,
@@ -687,9 +687,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.818288459910306,
       "ac_loss_wallplug_MW": 0.03273153839641224,
-      "capex_musd": 16.96217961434452,
-      "opex_musd_yr": 0.3709803761553555,
-      "tco20_musd": 24.381787137451635
+      "capex_musd": 17.668343298817884,
+      "opex_musd_yr": 0.3875439838025153,
+      "tco20_musd": 25.41922297486819
     },
     {
       "I_op_kA": 5.0,
@@ -705,9 +705,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 42.290477483752795,
       "ac_loss_wallplug_MW": 1.691619099350112,
-      "capex_musd": 178.17353551882678,
-      "opex_musd_yr": 5.048392997640441,
-      "tco20_musd": 279.1413954716356
+      "capex_musd": 178.3987799321964,
+      "opex_musd_yr": 5.053676318554675,
+      "tco20_musd": 279.4723063032899
     },
     {
       "I_op_kA": 5.0,
@@ -723,9 +723,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 4.2290477483752795,
       "ac_loss_wallplug_MW": 0.16916190993501118,
-      "capex_musd": 30.55383877630582,
-      "opex_musd_yr": 0.7623265648623943,
-      "tco20_musd": 45.8003700735537
+      "capex_musd": 30.779083189675436,
+      "opex_musd_yr": 0.767609885776628,
+      "tco20_musd": 46.131280905207994
     },
     {
       "I_op_kA": 5.0,
@@ -741,9 +741,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.0572619370938199,
       "ac_loss_wallplug_MW": 0.042290477483752795,
-      "capex_musd": 18.18387411230813,
-      "opex_musd_yr": 0.40378789675513793,
-      "tco20_musd": 26.25963204741089
+      "capex_musd": 18.409118525677744,
+      "opex_musd_yr": 0.4090712176693718,
+      "tco20_musd": 26.59054287906518
     },
     {
       "I_op_kA": 5.0,
@@ -813,9 +813,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 11.478549106007993,
       "ac_loss_wallplug_MW": 0.4591419642403197,
-      "capex_musd": 56.68177178250752,
-      "opex_musd_yr": 1.5389077525578785,
-      "tco20_musd": 87.4599268336651
+      "capex_musd": 62.928962169191244,
+      "opex_musd_yr": 1.6854390056878077,
+      "tco20_musd": 96.63774228294739
     },
     {
       "I_op_kA": 10.0,
@@ -831,9 +831,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.1478549106007996,
       "ac_loss_wallplug_MW": 0.04591419642403198,
-      "capex_musd": 17.013146797531405,
-      "opex_musd_yr": 0.383547728251288,
-      "tco20_musd": 24.684101362557165
+      "capex_musd": 23.26033718421513,
+      "opex_musd_yr": 0.5300789813812175,
+      "tco20_musd": 33.86191681183948
     },
     {
       "I_op_kA": 10.0,
@@ -849,9 +849,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.2869637276501999,
       "ac_loss_wallplug_MW": 0.011478549106007995,
-      "capex_musd": 13.655671184024062,
-      "opex_musd_yr": 0.2862325889305522,
-      "tco20_musd": 19.38032296263511
+      "capex_musd": 19.90286157070779,
+      "opex_musd_yr": 0.4327638420604817,
+      "tco20_musd": 28.55813841191742
     },
     {
       "I_op_kA": 10.0,
@@ -867,9 +867,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 15.598128721425397,
       "ac_loss_wallplug_MW": 0.6239251488570159,
-      "capex_musd": 72.94551326808401,
-      "opex_musd_yr": 2.0085326519936344,
-      "tco20_musd": 113.11616630795669
+      "capex_musd": 76.50936282088384,
+      "opex_musd_yr": 2.0921253842127916,
+      "tco20_musd": 118.35187050513967
     },
     {
       "I_op_kA": 10.0,
@@ -885,9 +885,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.5598128721425395,
       "ac_loss_wallplug_MW": 0.06239251488570157,
-      "capex_musd": 18.8467709808101,
-      "opex_musd_yr": 0.43465521888928443,
-      "tco20_musd": 27.53987535859579
+      "capex_musd": 22.410620533609926,
+      "opex_musd_yr": 0.5182479511084419,
+      "tco20_musd": 32.77557955577876
     },
     {
       "I_op_kA": 10.0,
@@ -903,9 +903,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.3899532180356349,
       "ac_loss_wallplug_MW": 0.015598128721425393,
-      "capex_musd": 14.28431832979317,
-      "opex_musd_yr": 0.30241428358904,
-      "tco20_musd": 20.33260400157397
+      "capex_musd": 17.848167882592996,
+      "opex_musd_yr": 0.38600701580819735,
+      "tco20_musd": 25.56830819875694
     },
     {
       "I_op_kA": 10.0,
@@ -921,9 +921,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 19.661031165679365,
       "ac_loss_wallplug_MW": 0.7864412466271745,
-      "capex_musd": 89.0527514569863,
-      "opex_musd_yr": 2.473041517418339,
-      "tco20_musd": 138.51358180535308
+      "capex_musd": 91.39623339339728,
+      "opex_musd_yr": 2.5280092093053863,
+      "tco20_musd": 141.95641757950503
     },
     {
       "I_op_kA": 10.0,
@@ -939,9 +939,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 1.966103116567937,
       "ac_loss_wallplug_MW": 0.07864412466271749,
-      "capex_musd": 20.732509388827726,
-      "opex_musd_yr": 0.486606397214303,
-      "tco20_musd": 30.464637333113785
+      "capex_musd": 23.075991325238736,
+      "opex_musd_yr": 0.541574089101351,
+      "tco20_musd": 33.90747310726576
     },
     {
       "I_op_kA": 10.0,
@@ -957,9 +957,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.49152577914198425,
       "ac_loss_wallplug_MW": 0.019661031165679372,
-      "capex_musd": 14.981657772866512,
-      "opex_musd_yr": 0.31992017499167325,
-      "tco20_musd": 21.38006127269998
+      "capex_musd": 17.32513970927752,
+      "opex_musd_yr": 0.3748878668787213,
+      "tco20_musd": 24.822897046851946
     },
     {
       "I_op_kA": 10.0,
@@ -975,9 +975,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 24.69073695547465,
       "ac_loss_wallplug_MW": 0.9876294782189861,
-      "capex_musd": 108.66001449169433,
-      "opex_musd_yr": 3.0414276689869264,
-      "tco20_musd": 169.48856787143285
+      "capex_musd": 109.88228913083623,
+      "opex_musd_yr": 3.0700971189730195,
+      "tco20_musd": 171.28423151029665
     },
     {
       "I_op_kA": 10.0,
@@ -993,9 +993,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 2.4690736955474653,
       "ac_loss_wallplug_MW": 0.09876294782189862,
-      "capex_musd": 22.68421666953028,
-      "opex_musd_yr": 0.5432646319157968,
-      "tco20_musd": 33.549509307846215
+      "capex_musd": 23.906491308672173,
+      "opex_musd_yr": 0.5719340819018898,
+      "tco20_musd": 35.345172946709965
     },
     {
       "I_op_kA": 10.0,
@@ -1011,9 +1011,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.6172684238868663,
       "ac_loss_wallplug_MW": 0.024690736955474656,
-      "capex_musd": 15.462176110053946,
-      "opex_musd_yr": 0.3339365640072826,
-      "tco20_musd": 22.140907390199597
+      "capex_musd": 16.68445074919584,
+      "opex_musd_yr": 0.3626060139933757,
+      "tco20_musd": 23.936571029063355
     },
     {
       "I_op_kA": 10.0,
@@ -1029,9 +1029,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 29.464249256065614,
       "ac_loss_wallplug_MW": 1.1785699702426247,
-      "capex_musd": 127.37894262878908,
-      "opex_musd_yr": 3.583070102741529,
-      "tco20_musd": 199.04034468361968
+      "capex_musd": 128.08512431122176,
+      "opex_musd_yr": 3.5996340703478746,
+      "tco20_musd": 200.07780571817923
     },
     {
       "I_op_kA": 10.0,
@@ -1047,9 +1047,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 2.9464249256065616,
       "ac_loss_wallplug_MW": 0.11785699702426246,
-      "capex_musd": 24.663451156269254,
-      "opex_musd_yr": 0.599575708751847,
-      "tco20_musd": 36.65496533130619
+      "capex_musd": 25.369632838701914,
+      "opex_musd_yr": 0.6161396763581927,
+      "tco20_musd": 37.692426365865764
     },
     {
       "I_op_kA": 10.0,
@@ -1065,9 +1065,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.7366062314016404,
       "ac_loss_wallplug_MW": 0.029464249256065615,
-      "capex_musd": 16.045158248870063,
-      "opex_musd_yr": 0.3497778035589227,
-      "tco20_musd": 23.040714320048515
+      "capex_musd": 16.751339931302724,
+      "opex_musd_yr": 0.36634177116526845,
+      "tco20_musd": 24.078175354608092
     },
     {
       "I_op_kA": 10.0,
@@ -1083,9 +1083,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 38.76627102677339,
       "ac_loss_wallplug_MW": 1.5506508410709354,
-      "capex_musd": 163.97371113717136,
-      "opex_musd_yr": 4.640908315754775,
-      "tco20_musd": 256.7918774522669
+      "capex_musd": 164.19888629139257,
+      "opex_musd_yr": 4.646190251486041,
+      "tco20_musd": 257.1226913211134
     },
     {
       "I_op_kA": 10.0,
@@ -1101,9 +1101,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 3.8766271026773387,
       "ac_loss_wallplug_MW": 0.15506508410709355,
-      "capex_musd": 28.655655789860543,
-      "opex_musd_yr": 0.7120140857082327,
-      "tco20_musd": 42.8959375040252
+      "capex_musd": 28.880830944081758,
+      "opex_musd_yr": 0.7172960214394986,
+      "tco20_musd": 43.226751372871725
     },
     {
       "I_op_kA": 10.0,
@@ -1119,9 +1119,9 @@
       "meets_power": false,
       "ac_loss_cold_kW": 0.9691567756693347,
       "ac_loss_wallplug_MW": 0.03876627102677339,
-      "capex_musd": 17.31652151452932,
-      "opex_musd_yr": 0.38335363994324784,
-      "tco20_musd": 24.983594313394278
+      "capex_musd": 17.541696668750536,
+      "opex_musd_yr": 0.3886355756745137,
+      "tco20_musd": 25.31440818224081
     },
     {
       "I_op_kA": 10.0,
@@ -1191,9 +1191,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 11.485800242524741,
       "ac_loss_wallplug_MW": 0.45943200970098963,
-      "capex_musd": 56.71280540039944,
-      "opex_musd_yr": 1.5397825047392637,
-      "tco20_musd": 87.50845549518472
+      "capex_musd": 62.96013446951413,
+      "opex_musd_yr": 1.6863165315178126,
+      "tco20_musd": 96.68646509987039
     },
     {
       "I_op_kA": 20.0,
@@ -1209,9 +1209,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 1.148580024252474,
       "ac_loss_wallplug_MW": 0.045943200970098956,
-      "capex_musd": 17.01912127140248,
-      "opex_musd_yr": 0.3836926257110642,
-      "tco20_musd": 24.692973785623764
+      "capex_musd": 23.266450340517178,
+      "opex_musd_yr": 0.5302266524896132,
+      "tco20_musd": 33.87098339030944
     },
     {
       "I_op_kA": 20.0,
@@ -1227,9 +1227,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.2871450060631185,
       "ac_loss_wallplug_MW": 0.011485800242524739,
-      "capex_musd": 13.659524700463994,
-      "opex_musd_yr": 0.2863160112549395,
-      "tco20_musd": 19.385844925562782
+      "capex_musd": 19.90685376957869,
+      "opex_musd_yr": 0.4328500380334883,
+      "tco20_musd": 28.563854530248456
     },
     {
       "I_op_kA": 20.0,
@@ -1245,9 +1245,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 15.606741713541036,
       "ac_loss_wallplug_MW": 0.6242696685416415,
-      "capex_musd": 72.98163781157635,
-      "opex_musd_yr": 2.0095569421072126,
-      "tco20_musd": 113.1727766537206
+      "capex_musd": 76.54609344984208,
+      "opex_musd_yr": 2.093163532848544,
+      "tco20_musd": 118.40936410681296
     },
     {
       "I_op_kA": 20.0,
@@ -1263,9 +1263,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 1.5606741713541035,
       "ac_loss_wallplug_MW": 0.062426966854164136,
-      "capex_musd": 18.853023220444214,
-      "opex_musd_yr": 0.43481044360633997,
-      "tco20_musd": 27.549232092571014
+      "capex_musd": 22.417478858709934,
+      "opex_musd_yr": 0.5184170343476711,
+      "tco20_musd": 32.78581954566336
     },
     {
       "I_op_kA": 20.0,
@@ -1281,9 +1281,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.39016854283852587,
       "ac_loss_wallplug_MW": 0.015606741713541034,
-      "capex_musd": 14.28805126923346,
-      "opex_musd_yr": 0.302496487358939,
-      "tco20_musd": 20.33798101641224
+      "capex_musd": 17.85250690749918,
+      "opex_musd_yr": 0.38610307810027006,
+      "tco20_musd": 25.57456846950458
     },
     {
       "I_op_kA": 20.0,
@@ -1299,9 +1299,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 18.256671796702268,
       "ac_loss_wallplug_MW": 0.7302668718680907,
-      "capex_musd": 83.24732783892019,
-      "opex_musd_yr": 2.3077242927680595,
-      "tco20_musd": 129.40181369428137
+      "capex_musd": 85.59106707339083,
+      "opex_musd_yr": 2.3626984985211696,
+      "tco20_musd": 132.84503704381422
     },
     {
       "I_op_kA": 20.0,
@@ -1317,9 +1317,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 1.8256671796702268,
       "ac_loss_wallplug_MW": 0.07302668718680909,
-      "capex_musd": 19.80710306134439,
-      "opex_musd_yr": 0.4631773954357405,
-      "tco20_musd": 29.070650970059198
+      "capex_musd": 22.15084229581502,
+      "opex_musd_yr": 0.518151601188851,
+      "tco20_musd": 32.51387431959204
     },
     {
       "I_op_kA": 20.0,
@@ -1335,9 +1335,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.4564167949175567,
       "ac_loss_wallplug_MW": 0.018256671796702272,
-      "capex_musd": 14.467026560808973,
-      "opex_musd_yr": 0.30839733194329855,
-      "tco20_musd": 20.634973199674945
+      "capex_musd": 16.810765795279607,
+      "opex_musd_yr": 0.3633715376964092,
+      "tco20_musd": 24.078196549207792
     },
     {
       "I_op_kA": 20.0,
@@ -1353,9 +1353,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 24.69073695547465,
       "ac_loss_wallplug_MW": 0.9876294782189861,
-      "capex_musd": 108.66015304281797,
-      "opex_musd_yr": 3.041430440009399,
-      "tco20_musd": 169.48876184300596
+      "capex_musd": 109.88257163032422,
+      "opex_musd_yr": 3.0701037451740274,
+      "tco20_musd": 171.28464653380476
     },
     {
       "I_op_kA": 20.0,
@@ -1371,9 +1371,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 2.4690736955474653,
       "ac_loss_wallplug_MW": 0.09876294782189862,
-      "capex_musd": 22.684355220653913,
-      "opex_musd_yr": 0.5432674029382694,
-      "tco20_musd": 33.5497032794193
+      "capex_musd": 23.906773808160164,
+      "opex_musd_yr": 0.571940708102898,
+      "tco20_musd": 35.34558797021812
     },
     {
       "I_op_kA": 20.0,
@@ -1389,9 +1389,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.6172684238868663,
       "ac_loss_wallplug_MW": 0.024690736955474656,
-      "capex_musd": 15.46231466117758,
-      "opex_musd_yr": 0.3339393350297553,
-      "tco20_musd": 22.141101361772687
+      "capex_musd": 16.684733248683827,
+      "opex_musd_yr": 0.3626126401943838,
+      "tco20_musd": 23.936986052571505
     },
     {
       "I_op_kA": 20.0,
@@ -1407,9 +1407,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 29.464249256065614,
       "ac_loss_wallplug_MW": 1.1785699702426247,
-      "capex_musd": 127.37908117991273,
-      "opex_musd_yr": 3.5830728737640016,
-      "tco20_musd": 199.04053865519276
+      "capex_musd": 128.08512431122176,
+      "opex_musd_yr": 3.5996340703478746,
+      "tco20_musd": 200.07780571817923
     },
     {
       "I_op_kA": 20.0,
@@ -1425,9 +1425,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 2.9464249256065616,
       "ac_loss_wallplug_MW": 0.11785699702426246,
-      "capex_musd": 24.66358970739289,
-      "opex_musd_yr": 0.5995784797743197,
-      "tco20_musd": 36.655159302879284
+      "capex_musd": 25.369632838701914,
+      "opex_musd_yr": 0.6161396763581927,
+      "tco20_musd": 37.692426365865764
     },
     {
       "I_op_kA": 20.0,
@@ -1443,9 +1443,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.7366062314016404,
       "ac_loss_wallplug_MW": 0.029464249256065615,
-      "capex_musd": 16.045296799993697,
-      "opex_musd_yr": 0.3497805745813954,
-      "tco20_musd": 23.0409082916216
+      "capex_musd": 16.751339931302724,
+      "opex_musd_yr": 0.36634177116526845,
+      "tco20_musd": 24.078175354608092
     },
     {
       "I_op_kA": 20.0,
@@ -1461,9 +1461,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 37.01703881317005,
       "ac_loss_wallplug_MW": 1.480681552526802,
-      "capex_musd": 156.92576334901608,
-      "opex_musd_yr": 4.438656263227008,
-      "tco20_musd": 245.69888861355625
+      "capex_musd": 157.15095241832105,
+      "opex_musd_yr": 4.443938477259949,
+      "tco20_musd": 246.02972196352002
     },
     {
       "I_op_kA": 20.0,
@@ -1479,9 +1479,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 3.7017038813170062,
       "ac_loss_wallplug_MW": 0.14806815525268024,
-      "capex_musd": 27.713600965519074,
-      "opex_musd_yr": 0.6870436795449373,
-      "tco20_musd": 41.45447455641782
+      "capex_musd": 27.93879003482406,
+      "opex_musd_yr": 0.6923258935778784,
+      "tco20_musd": 41.78530790638163
     },
     {
       "I_op_kA": 20.0,
@@ -1497,9 +1497,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.9254259703292516,
       "ac_loss_wallplug_MW": 0.03701703881317006,
-      "capex_musd": 16.886117112666835,
-      "opex_musd_yr": 0.3732132244868816,
-      "tco20_musd": 24.350381602404468
+      "capex_musd": 17.111306181971816,
+      "opex_musd_yr": 0.37849543851982276,
+      "tco20_musd": 24.681214952368272
     },
     {
       "I_op_kA": 20.0,
@@ -1569,9 +1569,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 11.485800242524741,
       "ac_loss_wallplug_MW": 0.45943200970098963,
-      "capex_musd": 56.71308263395404,
-      "opex_musd_yr": 1.5397880494103557,
-      "tco20_musd": 87.50884362216115
+      "capex_musd": 62.96013446951413,
+      "opex_musd_yr": 1.6863165315178126,
+      "tco20_musd": 96.68646509987039
     },
     {
       "I_op_kA": 40.0,
@@ -1587,9 +1587,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 1.148580024252474,
       "ac_loss_wallplug_MW": 0.045943200970098956,
-      "capex_musd": 17.01939850495709,
-      "opex_musd_yr": 0.38369817038215637,
-      "tco20_musd": 24.693361912600217
+      "capex_musd": 23.266450340517178,
+      "opex_musd_yr": 0.5302266524896132,
+      "tco20_musd": 33.87098339030944
     },
     {
       "I_op_kA": 40.0,
@@ -1605,9 +1605,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.2871450060631185,
       "ac_loss_wallplug_MW": 0.011485800242524739,
-      "capex_musd": 13.659801934018601,
-      "opex_musd_yr": 0.2863215559260316,
-      "tco20_musd": 19.386233052539232
+      "capex_musd": 19.90685376957869,
+      "opex_musd_yr": 0.4328500380334883,
+      "tco20_musd": 28.563854530248456
     },
     {
       "I_op_kA": 40.0,
@@ -1623,9 +1623,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 14.956460808810162,
       "ac_loss_wallplug_MW": 0.5982584323524064,
-      "capex_musd": 70.26497262129253,
-      "opex_musd_yr": 1.9324377953997665,
-      "tco20_musd": 108.91372852928787
+      "capex_musd": 73.83014889857864,
+      "opex_musd_yr": 2.016062247191232,
+      "tco20_musd": 114.1513938424033
     },
     {
       "I_op_kA": 40.0,
@@ -1641,9 +1641,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 1.495646080881016,
       "ac_loss_wallplug_MW": 0.059825843235240636,
-      "capex_musd": 18.391716971457548,
-      "opex_musd_yr": 0.4233057343364297,
-      "tco20_musd": 26.857831658186143
+      "capex_musd": 21.95689324874365,
+      "opex_musd_yr": 0.506930186127895,
+      "tco20_musd": 32.09549697130155
     },
     {
       "I_op_kA": 40.0,
@@ -1659,9 +1659,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.373911520220254,
       "ac_loss_wallplug_MW": 0.014956460808810159,
-      "capex_musd": 14.016952184880578,
-      "opex_musd_yr": 0.2965048595993372,
-      "tco20_musd": 19.947049376867323
+      "capex_musd": 17.582128462166683,
+      "opex_musd_yr": 0.38012931139080247,
+      "tco20_musd": 25.18471468998273
     },
     {
       "I_op_kA": 40.0,
@@ -1677,9 +1677,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 18.274983403318817,
       "ac_loss_wallplug_MW": 0.7309993361327527,
-      "capex_musd": 83.32330447889352,
-      "opex_musd_yr": 2.30988546426337,
-      "tco20_musd": 129.52101376416093
+      "capex_musd": 85.66720654190011,
+      "opex_musd_yr": 2.3648629265872,
+      "tco20_musd": 132.9644650736441
     },
     {
       "I_op_kA": 40.0,
@@ -1695,9 +1695,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 1.827498340331882,
       "ac_loss_wallplug_MW": 0.07309993361327528,
-      "capex_musd": 19.819448583185743,
-      "opex_musd_yr": 0.4634884697421519,
-      "tco20_musd": 29.08921797802878
+      "capex_musd": 22.16335064619234,
+      "opex_musd_yr": 0.5184659320659818,
+      "tco20_musd": 32.53266928751198
     },
     {
       "I_op_kA": 40.0,
@@ -1713,9 +1713,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.4568745850829705,
       "ac_loss_wallplug_MW": 0.01827498340331882,
-      "capex_musd": 14.474015937714986,
-      "opex_musd_yr": 0.3085531604488149,
-      "tco20_musd": 20.645079146691284
+      "capex_musd": 16.81791800072159,
+      "opex_musd_yr": 0.3635306227726448,
+      "tco20_musd": 24.088530456174485
     },
     {
       "I_op_kA": 40.0,
@@ -1731,9 +1731,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 23.940114748513192,
       "ac_loss_wallplug_MW": 0.9576045899405277,
-      "capex_musd": 105.59342496092192,
-      "opex_musd_yr": 2.953794076239549,
-      "tco20_musd": 164.66930648571292
+      "capex_musd": 106.81595062585681,
+      "opex_musd_yr": 2.9824695229527505,
+      "tco20_musd": 166.4653410849118
     },
     {
       "I_op_kA": 40.0,
@@ -1749,9 +1749,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 2.394011474851319,
       "ac_loss_wallplug_MW": 0.09576045899405276,
-      "capex_musd": 22.23137427894745,
-      "opex_musd_yr": 0.5315776038909472,
-      "tco20_musd": 32.862926356766394
+      "capex_musd": 23.45389994388233,
+      "opex_musd_yr": 0.5602530506041483,
+      "tco20_musd": 34.6589609559653
     },
     {
       "I_op_kA": 40.0,
@@ -1767,9 +1767,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.5985028687128298,
       "ac_loss_wallplug_MW": 0.02394011474851319,
-      "capex_musd": 15.228890715007342,
-      "opex_musd_yr": 0.3286133110530523,
-      "tco20_musd": 21.801156936068388
+      "capex_musd": 16.451416379942224,
+      "opex_musd_yr": 0.35728875776625346,
+      "tco20_musd": 23.597191535267292
     },
     {
       "I_op_kA": 40.0,
@@ -1785,9 +1785,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 28.645797887841567,
       "ac_loss_wallplug_MW": 1.1458319155136627,
-      "capex_musd": 124.0570233706768,
-      "opex_musd_yr": 3.4879531816367124,
-      "tco20_musd": 193.81608700341104
+      "capex_musd": 124.76278926843122,
+      "opex_musd_yr": 3.5045088335494934,
+      "tco20_musd": 194.8529659394211
     },
     {
       "I_op_kA": 40.0,
@@ -1803,9 +1803,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 2.864579788784156,
       "ac_loss_wallplug_MW": 0.11458319155136626,
-      "capex_musd": 24.194739994615848,
-      "opex_musd_yr": 0.5873336319245218,
-      "tco20_musd": 35.94141263310628
+      "capex_musd": 24.900505892370266,
+      "opex_musd_yr": 0.6038892838373026,
+      "tco20_musd": 36.978291569116315
     },
     {
       "I_op_kA": 40.0,
@@ -1821,9 +1821,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.716144947196039,
       "ac_loss_wallplug_MW": 0.028645797887841565,
-      "capex_musd": 15.815844112422191,
-      "opex_musd_yr": 0.344474557431401,
-      "tco20_musd": 22.70533526105021
+      "capex_musd": 16.52161001017661,
+      "opex_musd_yr": 0.3610302093441819,
+      "tco20_musd": 23.742214197060246
     },
     {
       "I_op_kA": 40.0,
@@ -1839,9 +1839,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 37.01703881317005,
       "ac_loss_wallplug_MW": 1.480681552526802,
-      "capex_musd": 156.9260405825707,
-      "opex_musd_yr": 4.4386618078981,
-      "tco20_musd": 245.6992767405327
+      "capex_musd": 157.15095241832105,
+      "opex_musd_yr": 4.443938477259949,
+      "tco20_musd": 246.02972196352002
     },
     {
       "I_op_kA": 40.0,
@@ -1857,9 +1857,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 3.7017038813170062,
       "ac_loss_wallplug_MW": 0.14806815525268024,
-      "capex_musd": 27.713878199073683,
-      "opex_musd_yr": 0.6870492242160295,
-      "tco20_musd": 41.454862683394275
+      "capex_musd": 27.93879003482406,
+      "opex_musd_yr": 0.6923258935778784,
+      "tco20_musd": 41.78530790638163
     },
     {
       "I_op_kA": 40.0,
@@ -1875,9 +1875,9 @@
       "meets_power": true,
       "ac_loss_cold_kW": 0.9254259703292516,
       "ac_loss_wallplug_MW": 0.03701703881317006,
-      "capex_musd": 16.88639434622144,
-      "opex_musd_yr": 0.3732187691579737,
-      "tco20_musd": 24.350769729380914
+      "capex_musd": 17.111306181971816,
+      "opex_musd_yr": 0.37849543851982276,
+      "tco20_musd": 24.681214952368272
     },
     {
       "I_op_kA": 40.0,

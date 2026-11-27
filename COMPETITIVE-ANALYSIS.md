@@ -143,3 +143,50 @@ Sources: [NASA NTRS 2024 HTS review](https://ntrs.nasa.gov/api/citations/2024000
 3. **No moving parts.** A flywheel's bearings and containment are a reliability risk in dust and on a 10-year unattended mission. Our mass model doesn't score this.
 
 The lunar route is worth pursuing only as an **MW pulsed-power** niche or as a **dual-use magnet**, not as general storage.
+
+---
+
+# Update: supercap aging model (`aging.py`)
+
+The supercap is now modelled with physics-based aging instead of a fixed cycle life.
+- **Calendar aging:** 10 years at 25 °C and 2.7 V. Life doubles for every 10 °C cooler and every 0.15 V lower.
+- **Cycle aging:** N(D) = N_full·D^−k, with N_full = 0.5–1.5 M and k = 1–2.
+- **Combining them:** the two are added with Miner's rule.
+- **Swing depth is optimized per draw:** the designer may oversize the bank so each swing is shallower.
+
+| Application | SMES P10/P50/P90 ($M) | Supercap P10/P50/P90 ($M) | P(SMES cheapest) | Supercap design chosen |
+|---|---|---|---|---|
+| AI smoothing | 22 / 26 / 30 | **14 / 17 / 23** | **4 %** (was 26 %) | 15 % swing depth (≈6.7× oversized); replaced every ~3 yr |
+| Pulsed power | 55 / 65 / 75 | 18 / 23 / 27 | 0 % | 35 % depth; ~7.7 yr life |
+
+**Aging made supercaps *more* competitive, not less.** The cheapest supercap design oversizes the bank so swings are shallow, and replaces it every few years. At $10 k/kWh, a 6.7× oversize of a few-tens-of-kWh bank is still cheap.
+- **What drives the gap now:**
+  1. the depth exponent k, +0.52
+  2. supercap $/kWh, −0.39
+  3. AC-loss model, +0.37
+  4. tape price, +0.29
+- **What it would take for SMES to win AI smoothing:** fast supercap fade under shallow cycling (k near 1) *and* a measured AC loss well below our conservative slab estimate (see VALIDATION.md, V6).
+
+# Update: SMES as a radiation shield (`shield.py`, `out/shield.png`)
+
+We traced protons (50 MeV to 2 GeV) through the real 3D field of the 10 MJ toroid at full and at 50 % current. The protected volume is the central hole (r < 0.35 m).
+
+| Proton energy | Reaching the volume, all directions | Equatorial (through the windings) | Polar (through the open hole) |
+|---|---|---|---|
+| 50–100 MeV (solar particle events) | 60–63 % | 46 % | 90–95 % |
+| 500 MeV | 69 % | 58 % | 93 % |
+| 1–2 GeV (cosmic-ray peak) | 80–88 % | 76–86 % | 93 % |
+| 50–100 MeV at **50 % current** | 58–68 % | 46–56 % | 91 % |
+
+The field-off case gives 100 % by construction. The radial bending power is ∫B·dl = 3.1 T·m, which gives an analytic cutoff of about 110 MeV.
+
+**Yes, in principle the same coil is both a battery and a shield. In practice our 10 MJ coil is a weak shield:**
+- **The volume is tiny:** the protected region is a 0.7 m hole, big enough for electronics, not for people.
+- **The poles are open:** a toroid's top and bottom are open, so particles from above and below pass straight through.
+- **Cosmic rays mostly get through:** it roughly halves equatorial solar-particle protons, but does little against galactic cosmic rays, which need more than 10 T·m.
+- **Storage and shielding conflict:** discharging the battery weakens the shield, and solar storms are exactly when you would want both.
+
+**The version that works runs the other way: a shield that also stores energy.**
+- A habitat-scale toroidal shield (the ESA SR2S study class: metres across, more than 10 T·m) stores GJ of energy anyway.
+- Using only the top 15 % of its current gives **28 % of its stored energy** (1 − 0.85²) while keeping 85 % of its bending power. That is hundreds of MJ of "free" pulsed storage on a lunar or Mars base.
+- This is the most interesting dual-use direction we found. Modelling it would mean a new, much larger coil design.
