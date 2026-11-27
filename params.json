@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "conductor": "REBCO_20K",
+    "energy_MJ": 10.0,
+    "B_peak_T": 8.0,
+    "J_eng_A_per_mm2": 250.0,
+    "T_op_K": 20.0,
+    "I_op_A": 2000.0,
+    "aspect_R_over_a": 3.0,
+    "n_coils": 18,
+    "sigma_allow_MPa": 300.0,
+    "rho_struct_kg_m3": 7900.0,
+    "cryostat_gap_m": 0.15
+  },
+  "peak_factor": 1.24946208219659,
+  "B_nominal_T": 6.402755324864097,
+  "minor_radius_m": 0.28284330075363295,
+  "major_radius_m": 0.8485299022608989,
+  "total_turns": 9055,
+  "turns_per_coil": 504,
+  "ampere_turns_MA": 18.109764500024607,
+  "inductance_H": 5.000130041175651,
+  "energy_MJ_actual": 10.000260082351302,
+  "winding_pack_radial_m": 0.0448998886412873,
+  "winding_pack_axial_m": 0.0897997772825746,
+  "conductor_length_km": 16.092155471698746,
+  "virial_min_structure_kg": 263.34018216858425,
+  "inner_leg_sector_chord_m": 0.19646089496467145,
+  "fits_inner_leg": true,
+  "cryostat_outer_radius_m": 1.476273091655819,
+  "dump_voltage_kV_for_10s": 1.0000260082351302
+}

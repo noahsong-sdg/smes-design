@@ -1,0 +1,57 @@
+general:
+  magnet_name: strip
+run:
+  type: start_from_yaml
+  geometry: 1
+  mesh: 1
+  solution: 108
+  overwrite: true
+  launch_gui: false
+  verbosity_Gmsh: 1
+  verbosity_GetDP: 2
+  verbosity_FiQuS: false
+conductors:
+  tape4mm:
+    cable: {type: Mono}
+    Jc_fit: {type: Constant Jc, Jc_constant: 3.0e10}   # Ic = Jc*w*d = 3e10*4e-3*1e-6 = 120 A
+    strand:
+      type: CC
+      HTS_thickness: 1.0e-6
+      HTS_width: 4.0e-3
+      number_of_filaments: 1
+      substrate_thickness: 50.0e-6
+      silver_thickness: {top: 1.0e-6, bottom: 1.0e-6}
+      copper_thickness: {top: 1.0e-6, bottom: 1.0e-6, left: 1.0e-6, right: 1.0e-6}
+      n_value_superconductor: 30
+      ec_superconductor: 1.0e-4
+      minimum_jc_fraction: 0.001
+      minimum_jc_field: 0.0
+      rho_material_stabilizer: 1.0e-6   # deliberately resistive: isolate HTS loss (Norris has no normal metal)
+      rho_material_silver: 1.0e-6
+      rho_material_substrate: 1.25e-6
+magnet:
+  type: CACCC
+  geometry: {air_radius: 0.02}
+  mesh:
+    HTS_n_elem_width: 200
+    HTS_n_elem_thickness: 1
+    substrate_elem_scale: 0.3
+    substrate_side_progression: 1.0
+    silver_elem_scale: 1.0
+    copper_elem_scale: 1.0
+    air_boundary_mesh_size_ratio: 1.0
+    scaling_global: 1.0
+    bump_coef: 0.3
+  solve:
+    pro_template: CAC_CC_constJc_template.pro
+    conductor_name: tape4mm
+    general_parameters: {temperature: 77.0, noOfMPITasks: false}
+    initial_conditions: {init_type: virgin}
+    source_parameters:
+      source_type: sine
+      sine: {frequency: 50.0, field_amplitude: 0.0, current_amplitude: 108}
+      field_angle_with_respect_to_normal_direction: 0.0
+    numerical_parameters:
+      relative_tolerance: 1.0e-6
+      relaxation_factors: true
+      sine: {timesteps_per_period: 200, number_of_periods_to_simulate: 1.25}

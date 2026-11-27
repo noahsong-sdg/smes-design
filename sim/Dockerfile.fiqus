@@ -1,0 +1,9 @@
+FROM --platform=linux/amd64 almalinux:9
+RUN dnf install -y -q python3.11 python3.11-pip gsl openmpi libgfortran mesa-libGLU libXrender libXcursor libXft libXinerama libgomp \
+ && dnf clean all
+RUN python3.11 -m pip install -q fiqus==2026.11.0
+COPY cerngetdp/cerngetdp.tar.gz /tmp/
+RUN mkdir -p /opt/cerngetdp && tar xzf /tmp/cerngetdp.tar.gz -C /opt/cerngetdp && rm /tmp/cerngetdp.tar.gz \
+ && ln -s /opt/cerngetdp/bin/getdp_* /usr/local/bin/getdp
+ENV LD_LIBRARY_PATH=/usr/lib64/openmpi/lib PATH=/usr/lib64/openmpi/bin:$PATH
+WORKDIR /work

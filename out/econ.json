@@ -1,0 +1,364 @@
+{
+  "assumptions": {
+    "REBCO_20K": {
+      "usd_per_kAm_ref": 73.0,
+      "lift_to_op": 2.0,
+      "cryo_usd_per_W": 3000,
+      "cryo_W_per_W": 40,
+      "heat_load_W": 25
+    },
+    "NbTi_4K": {
+      "usd_per_kAm_ref": 1.0,
+      "lift_to_op": 1.0,
+      "cryo_usd_per_W": 35000,
+      "cryo_W_per_W": 5000,
+      "heat_load_W": 4
+    },
+    "Ic_margin": 0.7,
+    "winding_fab_frac_of_conductor": 0.35,
+    "winding_fab_floor_usd_per_coil": 40000,
+    "structure_mass_factor": 3.0,
+    "structure_usd_per_kg": 40.0,
+    "cryostat_usd_per_m2": 6000,
+    "pcs_usd_per_kW": 250.0,
+    "V_max_kV": 2.0,
+    "controls_quench_protection_usd": 250000,
+    "epc_contingency_frac": 0.3,
+    "electricity_usd_per_kWh": 0.1
+  },
+  "sweep": {
+    "REBCO_20K": [
+      {
+        "energy_MJ": 1,
+        "energy_kWh": 0.2777777777777778,
+        "power_MW": 4.0,
+        "discharge_s": 0.25,
+        "kAm": 6933.809429636113,
+        "items": {
+          "conductor": 361548.6345453116,
+          "winding_fab": 720000,
+          "structure": 3160.144307648989,
+          "cryostat": 43089.59466695648,
+          "cryocoolers": 101930.9966668478,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 743918.8110560294
+        },
+        "capex_usd": 3223648.1812427943,
+        "usd_per_kW": 805.9120453106985,
+        "usd_per_kWh": 11605133.45247406,
+        "cryo_wallplug_kW": 1.3590799555579707,
+        "cryo_opex_usd_per_yr": 1190.5540410687825,
+        "standby_loss_pct_of_energy_per_hr": 489.26878400086946
+      },
+      {
+        "energy_MJ": 3,
+        "energy_kWh": 0.8333333333333333,
+        "power_MW": 4.0,
+        "discharge_s": 0.75,
+        "kAm": 14422.904826710836,
+        "items": {
+          "conductor": 752051.4659642079,
+          "winding_fab": 720000,
+          "structure": 9481.136897581477,
+          "cryostat": 70781.58661281416,
+          "cryocoolers": 119238.49163300885,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 876465.8043322837
+        },
+        "capex_usd": 3798018.485439896,
+        "usd_per_kW": 949.5046213599741,
+        "usd_per_kWh": 4557622.1825278755,
+        "cryo_wallplug_kW": 1.5898465551067849,
+        "cryo_opex_usd_per_yr": 1392.7055822735438,
+        "standby_loss_pct_of_energy_per_hr": 190.78158661281418
+      },
+      {
+        "energy_MJ": 10,
+        "energy_kWh": 2.7777777777777777,
+        "power_MW": 4.0,
+        "discharge_s": 2.5,
+        "kAm": 32183.892422997982,
+        "items": {
+          "conductor": 1678160.1049134664,
+          "winding_fab": 720000,
+          "structure": 31600.821860230106,
+          "cryostat": 126171.17518622622,
+          "cryocoolers": 153856.9844913914,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 1187936.7259353942
+        },
+        "capex_usd": 5147725.812386708,
+        "usd_per_kW": 1286.9314530966772,
+        "usd_per_kWh": 1853181.292459215,
+        "cryo_wallplug_kW": 2.0514264598852185,
+        "cryo_opex_usd_per_yr": 1797.0495788594517,
+        "standby_loss_pct_of_energy_per_hr": 73.85135255586786
+      },
+      {
+        "energy_MJ": 30,
+        "energy_kWh": 8.333333333333334,
+        "power_MW": 4.0,
+        "discharge_s": 7.5,
+        "kAm": 66945.19399192084,
+        "items": {
+          "conductor": 3490713.6867215866,
+          "winding_fab": 1221749.7903525552,
+          "structure": 94808.71066941496,
+          "cryostat": 220836.36331195408,
+          "cryocoolers": 213022.7270699713,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 1947339.3834376445
+        },
+        "capex_usd": 8438470.661563126,
+        "usd_per_kW": 2109.6176653907814,
+        "usd_per_kWh": 1012616.4793875751,
+        "cryo_wallplug_kW": 2.840303027599617,
+        "cryo_opex_usd_per_yr": 2488.1054521772644,
+        "standby_loss_pct_of_energy_per_hr": 34.0836363311954
+      },
+      {
+        "energy_MJ": 100,
+        "energy_kWh": 27.77777777777778,
+        "power_MW": 4.0,
+        "discharge_s": 25.0,
+        "kAm": 149384.39569278236,
+        "items": {
+          "conductor": 7789329.203980795,
+          "winding_fab": 2726265.2213932783,
+          "structure": 316027.4589618554,
+          "cryostat": 422291.3342467182,
+          "cryocoolers": 338932.0839041989,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 3852853.5907460535
+        },
+        "capex_usd": 16695698.8932329,
+        "usd_per_kW": 4173.924723308225,
+        "usd_per_kWh": 601045.1601563845,
+        "cryo_wallplug_kW": 4.519094452055986,
+        "cryo_opex_usd_per_yr": 3958.726740001044,
+        "standby_loss_pct_of_energy_per_hr": 16.26874002740155
+      },
+      {
+        "energy_MJ": 300,
+        "energy_kWh": 83.33333333333333,
+        "power_MW": 4.0,
+        "discharge_s": 75.0,
+        "kAm": 310732.06489694107,
+        "items": {
+          "conductor": 16202457.669626214,
+          "winding_fab": 5670860.184369175,
+          "structure": 948025.3066872039,
+          "cryostat": 785627.9379963998,
+          "cryocoolers": 566017.4612477499,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 7626896.567978022
+        },
+        "capex_usd": 33049885.12790476,
+        "usd_per_kW": 8262.47128197619,
+        "usd_per_kWh": 396598.62153485714,
+        "cryo_wallplug_kW": 7.546899483303332,
+        "cryo_opex_usd_per_yr": 6611.083947373719,
+        "standby_loss_pct_of_energy_per_hr": 9.056279379964
+      },
+      {
+        "energy_MJ": 1000,
+        "energy_kWh": 277.77777777777777,
+        "power_MW": 4.0,
+        "discharge_s": 250.0,
+        "kAm": 693380.9429636111,
+        "items": {
+          "conductor": 36154863.454531156,
+          "winding_fab": 12654202.209085904,
+          "structure": 3160144.3076489912,
+          "cryostat": 1594815.1371507812,
+          "cryocoolers": 1071759.4607192383,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 16765735.37074082
+        },
+        "capex_usd": 72651519.93987688,
+        "usd_per_kW": 18162.879984969222,
+        "usd_per_kWh": 261545.4717835568,
+        "cryo_wallplug_kW": 14.290126142923178,
+        "cryo_opex_usd_per_yr": 12518.150501200704,
+        "standby_loss_pct_of_energy_per_hr": 5.1444454114523435
+      }
+    ],
+    "NbTi_4K": [
+      {
+        "energy_MJ": 1,
+        "energy_kWh": 0.2777777777777778,
+        "power_MW": 4.0,
+        "discharge_s": 0.25,
+        "kAm": 7529.582020327429,
+        "items": {
+          "conductor": 10756.5457433249,
+          "winding_fab": 720000,
+          "structure": 3161.057619154008,
+          "cryostat": 54702.75958224225,
+          "cryocoolers": 203819.88617928265,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 672732.0747372011
+        },
+        "capex_usd": 2915172.3238612046,
+        "usd_per_kW": 728.7930809653011,
+        "usd_per_kWh": 10494620.365900336,
+        "cryo_wallplug_kW": 29.117126597040375,
+        "cryo_opex_usd_per_yr": 25506.60289900737,
+        "standby_loss_pct_of_energy_per_hr": 10482.165574934535
+      },
+      {
+        "energy_MJ": 3,
+        "energy_kWh": 0.8333333333333333,
+        "power_MW": 4.0,
+        "discharge_s": 0.75,
+        "kAm": 15662.161754825554,
+        "items": {
+          "conductor": 22374.516792607934,
+          "winding_fab": 720000,
+          "structure": 9483.349217857365,
+          "cryostat": 91104.11805556437,
+          "cryocoolers": 246288.13773149176,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 701775.0365392565
+        },
+        "capex_usd": 3041025.158336778,
+        "usd_per_kW": 760.2562895841945,
+        "usd_per_kWh": 3649230.190004134,
+        "cryo_wallplug_kW": 35.184019675927395,
+        "cryo_opex_usd_per_yr": 30821.2012361124,
+        "standby_loss_pct_of_energy_per_hr": 4222.082361111287
+      },
+      {
+        "energy_MJ": 10,
+        "energy_kWh": 2.7777777777777777,
+        "power_MW": 4.0,
+        "discharge_s": 2.5,
+        "kAm": 34949.22382732334,
+        "items": {
+          "conductor": 49927.46261046191,
+          "winding_fab": 720000,
+          "structure": 31604.38549839815,
+          "cryostat": 164896.0211321943,
+          "cryocoolers": 332378.69132089335,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 764641.9681685843
+        },
+        "capex_usd": 3313448.5287305317,
+        "usd_per_kW": 828.3621321826329,
+        "usd_per_kWh": 1192841.4703429914,
+        "cryo_wallplug_kW": 47.482670188699046,
+        "cryo_opex_usd_per_yr": 41594.81908530037,
+        "standby_loss_pct_of_energy_per_hr": 1709.376126793166
+      },
+      {
+        "energy_MJ": 30,
+        "energy_kWh": 8.333333333333334,
+        "power_MW": 4.0,
+        "discharge_s": 7.5,
+        "kAm": 72697.31511143541,
+        "items": {
+          "conductor": 103853.30730205058,
+          "winding_fab": 720000,
+          "structure": 94814.4309823856,
+          "cryostat": 292511.36777183955,
+          "cryocoolers": 481263.26240047946,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 882732.7105370265
+        },
+        "capex_usd": 3825175.078993782,
+        "usd_per_kW": 956.2937697484455,
+        "usd_per_kWh": 459021.0094792538,
+        "cryo_wallplug_kW": 68.75189462863993,
+        "cryo_opex_usd_per_yr": 60226.659694688584,
+        "standby_loss_pct_of_energy_per_hr": 825.0227355436792
+      },
+      {
+        "energy_MJ": 100,
+        "energy_kWh": 27.77777777777778,
+        "power_MW": 4.0,
+        "discharge_s": 25.0,
+        "kAm": 162219.92706033762,
+        "items": {
+          "conductor": 231742.75294333947,
+          "winding_fab": 720000,
+          "structure": 316014.622993169,
+          "cryostat": 566713.8626726154,
+          "cryocoolers": 801166.1731180513,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 1165691.2235181525
+        },
+        "capex_usd": 5051328.635245328,
+        "usd_per_kW": 1262.832158811332,
+        "usd_per_kWh": 181847.8308688318,
+        "cryo_wallplug_kW": 114.4523104454359,
+        "cryo_opex_usd_per_yr": 100260.22395020185,
+        "standby_loss_pct_of_energy_per_hr": 412.02831760356923
+      },
+      {
+        "energy_MJ": 300,
+        "energy_kWh": 83.33333333333333,
+        "power_MW": 4.0,
+        "discharge_s": 75.0,
+        "kAm": 337431.04605486826,
+        "items": {
+          "conductor": 482044.35150695464,
+          "winding_fab": 720000,
+          "structure": 948042.8788161476,
+          "cryostat": 1064864.654676114,
+          "cryocoolers": 1382342.0971221328,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 1754188.1946364047
+        },
+        "capex_usd": 7601482.176757754,
+        "usd_per_kW": 1900.3705441894385,
+        "usd_per_kWh": 91217.78612109306,
+        "cryo_wallplug_kW": 197.47744244601898,
+        "cryo_opex_usd_per_yr": 172990.23958271265,
+        "standby_loss_pct_of_energy_per_hr": 236.97293093522276
+      },
+      {
+        "energy_MJ": 1000,
+        "energy_kWh": 277.77777777777777,
+        "power_MW": 4.0,
+        "discharge_s": 250.0,
+        "kAm": 752958.2020327424,
+        "items": {
+          "conductor": 1075654.5743324892,
+          "winding_fab": 720000,
+          "structure": 3160077.775401203,
+          "cryostat": 2180479.0456864904,
+          "cryocoolers": 2683892.2199675725,
+          "power_conversion": 1000000.0,
+          "controls_protection": 250000,
+          "epc_contingency": 3321031.0846163263
+        },
+        "capex_usd": 14391134.70000408,
+        "usd_per_kW": 3597.78367500102,
+        "usd_per_kWh": 51808.08492001469,
+        "cryo_wallplug_kW": 383.41317428108175,
+        "cryo_opex_usd_per_yr": 335869.94067022763,
+        "standby_loss_pct_of_energy_per_hr": 138.02874274118943
+      }
+    ]
+  },
+  "rebco_price_sensitivity_10MJ": {
+    "$20/kAm": 3563818.53528345,
+    "$50/kAm": 4460369.824209822,
+    "$73/kAm": 5147725.812386708,
+    "$150/kAm": 8081838.876252216,
+    "$300/kAm": 14133560.076505229
+  }
+}

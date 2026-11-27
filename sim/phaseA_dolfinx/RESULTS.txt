@@ -1,0 +1,5 @@
+dolfinx 0.11.0.post0
+h=0.008 dofs=    729 rel L2 err=9.828e-02
+h=0.004 dofs=   2566 rel L2 err=2.510e-02  rate 1.97
+h=0.002 dofs=   9663 rel L2 err=6.305e-03  rate 1.99
+h=0.001 dofs=  37130 rel L2 err=1.628e-03  rate 1.95

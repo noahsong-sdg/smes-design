@@ -1,0 +1,23 @@
+{
+  "B_ideal_toroid_T": 6.414859376784072,
+  "B_inner_leg_at_coil_T": 8.086650337649633,
+  "B_inner_leg_between_coils_T": 4.19018192729212,
+  "ripple_inner_leg_pct": 48.18396057285213,
+  "B_peak_on_conductor_T": 8.023772412128142,
+  "B_peak_over_design": 1.0029715515160178,
+  "B_bore_center_T": 4.34681075441543,
+  "stray_5G_radius_midplane_m": 1.726093158931011,
+  "stray_5G_height_axis_m": 0.5,
+  "centering_force_per_coil_MN": 0.47761127106335405,
+  "peak_line_load_kN_per_m": 3266.2994484033275,
+  "coil_ring_von_mises_max_MPa": 1002.2676307281129,
+  "coil_ring_von_mises_p99_MPa": 254.63650296197892,
+  "coil_ring_hoop_max_MPa": 964.2507346595586,
+  "coil_ring_max_displacement_mm": 3.073864880113836,
+  "bucking_cylinder_hoop_compression_MPa": 57.983046731248166,
+  "allowables_MPa": {
+    "REBCO_tape_tensile_hoop": 500,
+    "316LN_at_cryo": 600,
+    "NbTi_cable_pack": 150
+  }
+}

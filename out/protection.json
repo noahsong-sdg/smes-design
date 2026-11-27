@@ -1,0 +1,169 @@
+{
+  "L_H": 5.000130041175651,
+  "I0_A": 2000.0,
+  "E_MJ": 10.000260082351302,
+  "RRR": 50,
+  "T_limit_K": 150.0,
+  "Z_at_150K_A2s_per_m4": 9.08486717146092e+16,
+  "cases": [
+    {
+      "V_max_kV": 2.0,
+      "sections": 1,
+      "t_detect_s": 0.02,
+      "R_total_ohm": 1.0,
+      "tau_s": 5.000130041175651,
+      "MIITs_A2s": 10080260.0823513,
+      "Cu_needed_mm2_for_150K": 10.533594063793968
+    },
+    {
+      "V_max_kV": 2.0,
+      "sections": 1,
+      "t_detect_s": 0.1,
+      "R_total_ohm": 1.0,
+      "tau_s": 5.000130041175651,
+      "MIITs_A2s": 10400260.082351303,
+      "Cu_needed_mm2_for_150K": 10.699483393503257
+    },
+    {
+      "V_max_kV": 2.0,
+      "sections": 1,
+      "t_detect_s": 0.5,
+      "R_total_ohm": 1.0,
+      "tau_s": 5.000130041175651,
+      "MIITs_A2s": 12000260.0823513,
+      "Cu_needed_mm2_for_150K": 11.493069643186452
+    },
+    {
+      "V_max_kV": 2.0,
+      "sections": 18,
+      "t_detect_s": 0.02,
+      "R_total_ohm": 18.0,
+      "tau_s": 0.27778500228753616,
+      "MIITs_A2s": 635570.0045750723,
+      "Cu_needed_mm2_for_150K": 2.6449800786456814
+    },
+    {
+      "V_max_kV": 2.0,
+      "sections": 18,
+      "t_detect_s": 0.1,
+      "R_total_ohm": 18.0,
+      "tau_s": 0.27778500228753616,
+      "MIITs_A2s": 955570.0045750723,
+      "Cu_needed_mm2_for_150K": 3.2431867975016364
+    },
+    {
+      "V_max_kV": 2.0,
+      "sections": 18,
+      "t_detect_s": 0.5,
+      "R_total_ohm": 18.0,
+      "tau_s": 0.27778500228753616,
+      "MIITs_A2s": 2555570.0045750723,
+      "Cu_needed_mm2_for_150K": 5.303768993722384
+    },
+    {
+      "V_max_kV": 5.0,
+      "sections": 1,
+      "t_detect_s": 0.02,
+      "R_total_ohm": 2.5,
+      "tau_s": 2.0000520164702604,
+      "MIITs_A2s": 4080104.032940521,
+      "Cu_needed_mm2_for_150K": 6.701566436914334
+    },
+    {
+      "V_max_kV": 5.0,
+      "sections": 1,
+      "t_detect_s": 0.1,
+      "R_total_ohm": 2.5,
+      "tau_s": 2.0000520164702604,
+      "MIITs_A2s": 4400104.032940521,
+      "Cu_needed_mm2_for_150K": 6.959406130944873
+    },
+    {
+      "V_max_kV": 5.0,
+      "sections": 1,
+      "t_detect_s": 0.5,
+      "R_total_ohm": 2.5,
+      "tau_s": 2.0000520164702604,
+      "MIITs_A2s": 6000104.032940521,
+      "Cu_needed_mm2_for_150K": 8.126809868005719
+    },
+    {
+      "V_max_kV": 5.0,
+      "sections": 18,
+      "t_detect_s": 0.02,
+      "R_total_ohm": 45.0,
+      "tau_s": 0.11111400091501446,
+      "MIITs_A2s": 302228.0018300289,
+      "Cu_needed_mm2_for_150K": 1.8239295476063397
+    },
+    {
+      "V_max_kV": 5.0,
+      "sections": 18,
+      "t_detect_s": 0.1,
+      "R_total_ohm": 45.0,
+      "tau_s": 0.11111400091501446,
+      "MIITs_A2s": 622228.001830029,
+      "Cu_needed_mm2_for_150K": 2.6170708782315915
+    },
+    {
+      "V_max_kV": 5.0,
+      "sections": 18,
+      "t_detect_s": 0.5,
+      "R_total_ohm": 45.0,
+      "tau_s": 0.11111400091501446,
+      "MIITs_A2s": 2222228.001830029,
+      "Cu_needed_mm2_for_150K": 4.945782538382566
+    }
+  ],
+  "tapes": [
+    {
+      "tape": "Faraday Factory Japan YBCO",
+      "tapes_per_turn": 3,
+      "Cu_in_tapes_mm2": 0.48,
+      "T_hot_K_1sec": Infinity,
+      "T_hot_K_18sec": Infinity
+    },
+    {
+      "tape": "SuperPower HM",
+      "tapes_per_turn": 4,
+      "Cu_in_tapes_mm2": 0.64,
+      "T_hot_K_1sec": Infinity,
+      "T_hot_K_18sec": Infinity
+    },
+    {
+      "tape": "THEVA Pro-Line Advanced Pinning",
+      "tapes_per_turn": 5,
+      "Cu_in_tapes_mm2": 0.7999999999999999,
+      "T_hot_K_1sec": Infinity,
+      "T_hot_K_18sec": Infinity
+    },
+    {
+      "tape": "SuperOx YBCO",
+      "tapes_per_turn": 6,
+      "Cu_in_tapes_mm2": 0.96,
+      "T_hot_K_1sec": Infinity,
+      "T_hot_K_18sec": Infinity
+    },
+    {
+      "tape": "Fujikura FYSC",
+      "tapes_per_turn": 6,
+      "Cu_in_tapes_mm2": 0.96,
+      "T_hot_K_1sec": Infinity,
+      "T_hot_K_18sec": Infinity
+    },
+    {
+      "tape": "Shanghai Superconductor High Field Low Temperature",
+      "tapes_per_turn": 6,
+      "Cu_in_tapes_mm2": 0.96,
+      "T_hot_K_1sec": Infinity,
+      "T_hot_K_18sec": Infinity
+    },
+    {
+      "tape": "SuperPower Advanced Pinning",
+      "tapes_per_turn": 7,
+      "Cu_in_tapes_mm2": 1.12,
+      "T_hot_K_1sec": Infinity,
+      "T_hot_K_18sec": Infinity
+    }
+  ]
+}
