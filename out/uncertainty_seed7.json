@@ -1,9 +1,9 @@
 {
   "bands": {
     "supercap_usd_per_kWh": [
-      5000,
-      10000,
-      15000
+      7000,
+      12000,
+      25000
     ],
     "supercap_Nfull_Mcyc": [
       0.5,
@@ -47,13 +47,18 @@
     ],
     "tape_usd_per_m": [
       15,
-      24,
-      35
+      22,
+      30
     ],
-    "ac_loss_model_mult": [
-      0.5,
-      1,
-      3
+    "hyst_field_mult": [
+      0.7,
+      1.0,
+      1.4
+    ],
+    "tau_coupling_ms": [
+      0.3,
+      3.0,
+      30.0
     ],
     "cryo_usd_per_W": [
       1500,
@@ -76,79 +81,80 @@
     "AI training load smoothing": {
       "pct": {
         "SMES (power design)": [
-          22.35823103436676,
-          25.651599096538288,
-          29.491677136900883
+          18.2905394663122,
+          20.68744549380441,
+          23.131701338199825
         ],
         "Supercapacitor": [
-          13.820838935648414,
-          17.19688328047866,
-          22.560189895921763
+          15.748533058184847,
+          20.958389341078977,
+          29.469276644008126
         ],
         "Flywheel (steel, high speed)": [
-          25.178001753057973,
-          28.864550781293534,
-          33.99837800255348
+          25.32459787141815,
+          28.893911320298667,
+          33.821981325167606
         ],
         "Li-ion LTO (high power)": [
-          2188.988708752457,
-          3104.594896682115,
-          4547.84058167344
+          2191.615786981055,
+          3128.6263811825684,
+          4552.672709485372
         ]
       },
       "p_cheapest": {
-        "SMES (power design)": 0.041,
-        "Supercapacitor": 0.9535,
-        "Flywheel (steel, high speed)": 0.0055,
+        "SMES (power design)": 0.5145,
+        "Supercapacitor": 0.4855,
+        "Flywheel (steel, high speed)": 0.0,
         "Li-ion LTO (high power)": 0.0
       },
       "gap_smes_minus_best_alt_p10_p50_p90": [
-        2.470762348227461,
-        8.35043510600498,
-        13.121955842294835
+        -7.140811019656462,
+        -0.199869064880005,
+        5.037026436010202
       ],
       "supercap_chosen_depth_and_life_yr_median": [
         0.15,
-        2.9293089863171424
+        2.902577567640341
       ],
       "drivers_spearman": {
-        "supercap_k_depth": 0.5426299162268697,
-        "supercap_usd_per_kWh": -0.4094230159639385,
-        "ac_loss_model_mult": 0.36696511674781973,
-        "tape_usd_per_m": 0.2949711634356977,
-        "supercap_Nfull_Mcyc": 0.28090890443180644,
-        "cryo_usd_per_W": 0.25518558432409894,
-        "pcs_usd_per_kW": 0.1934589889661868,
-        "supercap_V_cell": -0.16328161714260106,
-        "supercap_T_C": -0.11960540641283791,
-        "cryo_W_per_W": 0.030986815186675946,
-        "flywheel_usd_per_kWh": -0.021630226914389178,
-        "shallow_cycle_life_mult": -0.01757719141107446,
-        "smes_structure_mult": 0.014872039117002444,
-        "flywheel_standby_pct_h": 0.012825906051619127
+        "supercap_k_depth": 0.6023673880854618,
+        "supercap_usd_per_kWh": -0.5817693247355827,
+        "supercap_Nfull_Mcyc": 0.2969390011836875,
+        "tape_usd_per_m": 0.18650669084416815,
+        "supercap_V_cell": -0.17822136513883532,
+        "pcs_usd_per_kW": 0.1738423139901446,
+        "supercap_T_C": -0.15023512088969504,
+        "hyst_field_mult": 0.07207406437962902,
+        "cryo_usd_per_W": 0.06507074900442181,
+        "tau_coupling_ms": 0.06009188438074277,
+        "shallow_cycle_life_mult": 0.027236156827259803,
+        "smes_structure_mult": 0.026289826455614153,
+        "flywheel_usd_per_kWh": -0.01819518319969895,
+        "flywheel_standby_pct_h": 0.017716280607267536,
+        "cryo_W_per_W": 0.004548629159289322
       }
     },
     "Pulsed power (fusion/accelerator)": {
       "pct": {
         "SMES (power design)": [
-          54.867032676436516,
-          65.45145072179909,
-          75.7336758265758
+          53.85862032871615,
+          63.67121832353712,
+          74.06444452879947
         ],
         "Supercapacitor": [
-          18.468334003389607,
-          22.798474847596346,
-          27.29672575031986
+          19.85114059869503,
+          24.646463279332316,
+          30.017631463918363
         ],
         "Flywheel (steel, high speed)": [
-          43.15754053269723,
-          54.05766973816899,
-          64.656430478705
+          43.46839826565986,
+          53.654199503165714,
+          64.55449549784808
         ],
         "Li-ion LTO (high power)": [
-          1425.5137886260798,
-          1431.8088009244993,
-          1437.9677046639692
+          1425.6872482941403,
+          1431.6447638141535,
+          1437.9626062674909
         ]
       },
       "p_cheapest": {
@@ -158,29 +164,30 @@
         "Li-ion LTO (high power)": 0.0
       },
       "gap_smes_minus_best_alt_p10_p50_p90": [
-        35.54450084943403,
-        42.46746893567487,
-        49.36001965751095
+        31.863507199707033,
+        38.962317552525334,
+        45.925432217144085
       ],
       "supercap_chosen_depth_and_life_yr_median": [
         0.35,
-        7.6918604902034104
+        7.650635187450742
       ],
       "drivers_spearman": {
-        "pcs_usd_per_kW": 0.8556602314162643,
-        "tape_usd_per_m": 0.4047643578602723,
-        "supercap_V_cell": -0.16914209388388085,
-        "supercap_usd_per_kWh": -0.13422144857634052,
-        "supercap_T_C": -0.09615149738446857,
-        "cryo_usd_per_W": -0.038611367038210435,
-        "cryo_W_per_W": -0.03286796867924804,
-        "supercap_k_depth": 0.03062605053912815,
-        "flywheel_usd_per_kWh": -0.02552204390762774,
-        "supercap_Nfull_Mcyc": 0.02230826276926642,
-        "smes_structure_mult": 0.017413550400846897,
-        "ac_loss_model_mult": 0.016024648376540523,
-        "shallow_cycle_life_mult": -0.013313981519623843,
-        "flywheel_standby_pct_h": 0.005358973647435852
+        "pcs_usd_per_kW": 0.822957312809832,
+        "tape_usd_per_m": 0.31814855513428464,
+        "supercap_usd_per_kWh": -0.2809727292482955,
+        "supercap_V_cell": -0.21328078539254905,
+        "supercap_T_C": -0.1601714053857128,
+        "supercap_k_depth": 0.06308644125540257,
+        "supercap_Nfull_Mcyc": 0.04743459146466196,
+        "flywheel_usd_per_kWh": -0.024560515535032218,
+        "cryo_usd_per_W": 0.012526122407882648,
+        "tau_coupling_ms": 0.01157568691098043,
+        "hyst_field_mult": 0.00678772448673278,
+        "flywheel_standby_pct_h": 0.006282202142637633,
+        "smes_structure_mult": 0.005765089110318069,
+        "shallow_cycle_life_mult": -0.0038400677400042328,
+        "cryo_W_per_W": -0.0006509494156843385
       }
     }
   }

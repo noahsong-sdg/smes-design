@@ -36,6 +36,19 @@ W_TAPE = 4e-3
 TAPE_USD_PER_M = 24.0
 CRYO_USD_PER_W, CRYO_W_PER_W, ELEC = 3_000, 40, 0.10
 BPERP_MEAN_OVER_MAX = 0.4  # winding-averaged |B_perp| / max (from the B1 field map, rounded)
+HYST_MULT = 1.0            # uncertainty on the winding-averaged field swing (uncertainty.py varies it)
+TAU_COUPLING_S = 3e-3      # inter-filament coupling time constant of a twisted/transposed striated cable
+F_SWING_HZ = 0.5           # characteristic frequency of the power swings (dB/dt for coupling loss)
+MU0 = 4e-7 * math.pi
+
+
+def brandt_q(Ic, w, Bm):
+    """Hysteresis loss per cycle per metre of a thin strip in perpendicular AC field (Brandt-Indenbom 1993)."""
+    Jcd = Ic / w
+    Bd = MU0 * Jcd / math.pi
+    x = Bm / Bd
+    g = 2 * math.log(math.cosh(x)) - x * math.tanh(x) if x < 300 else x - 2 * math.log(2)
+    return (w / 2) ** 2 * 4 * Jcd * Bd * g
 
 
 def kim(B, f):
@@ -56,9 +69,13 @@ def design(I_op, B_peak, n_filaments):
     P_max = V_MAX * I_op * 0.5  # at the bottom of the swing (I = 50 %), the binding case
     # AC loss per full swing: current goes 100 % -> 50 % -> 100 %, field amplitude = 25 % of peak
     Bm = 0.25 * BPERP_OVER_BPEAK * B_peak * BPERP_MEAN_OVER_MAX
-    q_per_m = ic_tape(B_peak) * (W_TAPE / n_filaments) * Bm
+    Bm *= HYST_MULT
+    q_hyst = n_filaments * brandt_q(ic_tape(B_peak) / n_filaments, W_TAPE / n_filaments, Bm)  # J/m/cycle
+    # coupling loss through the stabilizer between filaments (n ~ 2 shape factor), per cycle per m of tape:
+    wt = 2 * math.pi * F_SWING_HZ * (TAU_COUPLING_S if n_filaments > 1 else 0.0)
+    q_coup = (Bm**2 / MU0) * 2 * math.pi * 2 * wt / (1 + wt**2) * (W_TAPE * 95e-6)
     f_cyc = APP["cycles_per_yr"] / 3.156e7
-    ac_W = q_per_m * tape_m * f_cyc
+    ac_W = (q_hyst + q_coup) * tape_m * f_cyc
     # costs: tape priced directly; rest of the coil from econ.cost with this TARGET
     # econ.cost() re-applies the conductor preset (8 T), so patch the preset too
     old, oldB = dict(econ.TARGET), econ.CONDUCTORS["REBCO_20K"]["B_peak_T"]
@@ -79,7 +96,7 @@ def design(I_op, B_peak, n_filaments):
             "R_m": p["major_radius_m"], "a_m": p["minor_radius_m"], "turns": p["total_turns"],
             "L_H": p["inductance_H"], "tapes_per_turn": tapes, "tape_km": tape_m / 1e3,
             "P_max_MW": P_max / 1e6, "meets_power": P_max >= APP["P_MW"] * 1e6,
-            "ac_loss_cold_kW": ac_W / 1e3, "ac_loss_wallplug_MW": ac_W * CRYO_W_PER_W / 1e6,
+            "ac_loss_cold_kW": ac_W / 1e3, "ac_coupling_share": q_coup / (q_hyst + q_coup), "ac_loss_wallplug_MW": ac_W * CRYO_W_PER_W / 1e6,
             "capex_musd": capex / 1e6, "opex_musd_yr": opex / 1e6,
             "tco20_musd": (capex + APP["years"] * opex) / 1e6}
 

@@ -190,3 +190,63 @@ The field-off case gives 100 % by construction. The radial bending power is ∫B
 - A habitat-scale toroidal shield (the ESA SR2S study class: metres across, more than 10 T·m) stores GJ of energy anyway.
 - Using only the top 15 % of its current gives **28 % of its stored energy** (1 − 0.85²) while keeping 85 % of its bending power. That is hundreds of MJ of "free" pulsed storage on a lunar or Mars base.
 - This is the most interesting dual-use direction we found. Modelling it would mean a new, much larger coil design.
+
+---
+
+# Update: narrowed confidence bands
+
+Three changes since the last run:
+1. **AC loss is computed from physics instead of a ×0.5–3 fudge band.**
+   - Hysteresis now uses the Brandt–Indenbom thin-strip formula (validated in V6). The old slab form overstated it about 10×.
+   - Inter-filament coupling loss is added explicitly, with a coupling time constant τ of 0.3–30 ms for a twisted or transposed striated cable.
+   - The coupling share is about 25 % at τ = 3 ms.
+2. **Supercap price is re-sourced.**
+   - Thunder Said Energy gives about $10 k/kWh at system level, and other estimates run $10–30 k/kWh.
+   - Distributor module prices work out to $54–75 k/kWh, from Eaton XVM list prices.
+   - New band: $7 k / 12 k / 25 k per kWh.
+3. **Tape price is re-sourced.** The 2025–26 street price for mass-produced PLD REBCO is $15–30/m, so the band is now $15 / 22 / 30 per metre.
+
+| AI smoothing, 20 MW | Before (P10 / P50 / P90, $M) | Now (P10 / P50 / P90, $M) |
+|---|---|---|
+| SMES (20 kA, 3 T, 40 filaments) | 22.4 / 25.7 / 29.6 (width 7.2) | **18.3 / 20.7 / 23.2 (width 4.9, −32 %)** |
+| Supercap (aged, optimally oversized) | 13.8 / 17.2 / 22.6 | 15.8 / 20.8 / 29.4 |
+| P(SMES cheapest) | 4 % | **≈ 50 %** (50.3 % with N = 4000, seed 1; 51.4 % with seed 7) |
+
+**The SMES side is now well constrained.** Almost all of the remaining spread is on the supercap side:
+- depth exponent k: +0.60
+- supercap $/kWh: −0.58
+- rated cycle life: +0.29
+- tape price: +0.19
+
+The AI-smoothing case is a genuine coin flip. It turns on three numbers:
+1. **The supercap depth exponent k.** A two-week test of a few cells at 15 % and 100 % depth would settle it.
+2. **A real quote for a multi-MW supercap system.**
+3. **Measured coupling τ on a striated cable sample.**
+
+These three measurements would narrow the result more than any further modelling.
+
+Pulsed power is unchanged. SMES costs $54–74 M against $20–30 M for supercaps, and the result is insensitive to everything modelled.
+
+# MuJoCo: support dynamics (`mujoco_sim.py`, `out/mujoco_response.png`)
+
+**The model.** It has a cold mass on 12 G10 bipod struts, with 18 coils on radial and vertical spring keys whose stiffness comes from the Code_Aster displacement. Three load cases run in one 20 s simulation:
+- Lorentz load cycling, with the current swinging between 0.7 and 1.0 × I₀ at 0.5 Hz
+- an earthquake with 0.3 g horizontal and 0.2 g vertical ground acceleration
+- a quench of coil 0 alone
+
+| Result | Value |
+|---|---|
+| Natural frequencies | cold mass 13 Hz lateral and 34 Hz vertical; coil on its keys 350 Hz |
+| Earthquake | 0.74 mm cold-mass motion. The 13 Hz mode sits far above the 2.5 Hz ground spectrum, so this is benign. |
+| **Single-coil quench** | the centering forces stop cancelling, leaving **0.48 MN net lateral load**. The cold mass moves **16 mm**, and the strut set carries 485 kN. |
+| Strut capacity | buckling 1.38 MN and compression 2.0 MN per strut, so this is OK |
+
+**Design consequence.** Asymmetric quench, not the earthquake, sets the size of the cold-mass supports. The cryostat gaps (75 mm to the shield) absorb 16 mm. The current leads and cryocooler links, however, must be flexible to about ±20 mm, or the dump sequence must keep coil currents balanced, for example by dumping all 18 sections together.
+
+Sources:
+- [Thunder Said Energy: supercapacitor costs](https://thundersaidenergy.com/?p=71119)
+- [DOE Technology Strategy Assessment: Supercapacitors](https://www.energy.gov/sites/default/files/2024-02/10_Technology%20Strategy%20Assessment%20-%20%2310%20Supercapacitors_508_rev.pdf)
+- [Eaton XVM modules (DigiKey)](https://www.digikey.com/en/product-highlight/e/eaton/high-power-supercapacitor-modules-xvm-series)
+- [PLD REBCO cost and production](https://www.energy-daily.com/reports/Compact_fusion_boom_propels_PLD_REBCO_tape_production_while_spotlighting_cost_and_stability_hurdles_999.html)
+- [Supercapacitor aging review (PMC10343366)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10343366/)
+- [Skeleton: supercapacitor lifespan](https://www.skeletontech.com/skeleton-blog/supercapacitors-101-maintenance-and-lifespan-of-supercapacitors)

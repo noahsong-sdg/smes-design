@@ -31,7 +31,7 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
 
 BANDS = {  # name: (low, mode, high)
-    "supercap_usd_per_kWh": (5_000, 10_000, 15_000),
+    "supercap_usd_per_kWh": (7_000, 12_000, 25_000),   # TSE ~10k system; 10-30k quoted; retail modules 50k+
     "supercap_Nfull_Mcyc": (0.5, 1.0, 1.5),   # rated full-depth cycle life
     "supercap_k_depth": (1.0, 1.5, 2.0),      # cycle-life depth exponent N = N_full * D^-k (aging.py)
     "supercap_T_C": (25, 35, 45),             # cell temperature in the cabinet
@@ -40,8 +40,9 @@ BANDS = {  # name: (low, mode, high)
     "flywheel_standby_pct_h": (1, 3, 5),
     "shallow_cycle_life_mult": (1, 2, 4),     # flywheel/Li-ion only now
     "pcs_usd_per_kW": (150, 250, 350),
-    "tape_usd_per_m": (15, 24, 35),
-    "ac_loss_model_mult": (0.5, 1, 3),       # hysteresis formula + field average
+    "tape_usd_per_m": (15, 22, 30),            # 2025-26 street price for mass-produced PLD REBCO
+    "hyst_field_mult": (0.7, 1.0, 1.4),       # winding-averaged field swing (Brandt hysteresis, validated V6)
+    "tau_coupling_ms": (0.3, 3.0, 30.0),      # striated-cable coupling time constant (literature 0.1-10s of ms)
     "cryo_usd_per_W": (1_500, 3_000, 5_000),
     "cryo_W_per_W": (25, 40, 60),
     "smes_structure_mult": (0.7, 1, 1.5),
@@ -57,6 +58,7 @@ def draw():
 
 def smes_tco(app, s):
     pdz.TAPE_USD_PER_M, pdz.CRYO_USD_PER_W, pdz.CRYO_W_PER_W = s["tape_usd_per_m"], s["cryo_usd_per_W"], s["cryo_W_per_W"]
+    pdz.HYST_MULT, pdz.TAU_COUPLING_S = s["hyst_field_mult"], s["tau_coupling_ms"] / 1e3
     pdz.APP.update(P_MW=app["P_MW"], E_usable_MJ=app["P_MW"] * app["t_s"], cycles_per_yr=app["cycles_yr"])
     compare.econ.COSTS["pcs_usd_per_kW"] = s["pcs_usd_per_kW"]
     old = compare.econ.COSTS["structure_mass_factor"]
@@ -66,9 +68,7 @@ def smes_tco(app, s):
         r = pdz.design(I, 3.0, 40)
     finally:
         compare.econ.COSTS["structure_mass_factor"] = old
-    # scale the AC loss term by the model multiplier (its capex + opex share)
-    ac_cost = r["ac_loss_cold_kW"] * 1e3 * (s["cryo_usd_per_W"] * 1.3 + 20 * s["cryo_W_per_W"] * 8.76 * 0.10) / 1e6
-    return r["tco20_musd"] + (s["ac_loss_model_mult"] - 1) * ac_cost
+    return r["tco20_musd"]
 
 
 def comp_tco(app, name, s):

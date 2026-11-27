@@ -11,3 +11,10 @@ sim/**/*.msh
 *.log
 sim/build.err
 .DS_Store
+sim/phaseC_quench/runs/
+render/frames/
+render/*.mp4
+render/render.log
+render/reel_frames/
+render/still_*.png
+render/r?.png
