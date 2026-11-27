@@ -107,3 +107,39 @@ Pulsed power is out on cost. It stays only where volume or no-wear matters more 
 - **The lunar case is the strongest "real" SMES niche we found.** Cryogenics and vacuum cost nothing there, which removes the two largest SMES cost items, and cycle life is unlimited. Analysing it means changing the cost model: cryostat ≈ 0, cryo ≈ radiator, and mass as the figure of merit.
 
 Sources: [NASA NTRS 2024 HTS review](https://ntrs.nasa.gov/api/citations/20240008976/downloads/2024%20Navy%20HTS%20Review%20-%20Scheidler.pdf) · [NASA NTRS 2025 superconducting machines](https://ntrs.nasa.gov/api/citations/20260002357/downloads/2025%20Navy%20Review%20-%20Superconducting%20Machines%202.pdf) · [Space Power 1990, HTS SMES for the space station](https://ssi.org/wp-content/fbs/ssisp_v09n02n03_1990/93) · [Lunar SMES thesis (DTIC)](https://apps.dtic.mil/sti/html/trecms/AD1213225/index.html) · [SMES-FCL in electric aircraft (IEEE)](https://ieeexplore.ieee.org/abstract/document/8668791)
+
+---
+
+# Lunar case (`lunar.py` → `out/lunar.json`, `out/lunar_map.png`)
+
+**Setup.**
+- A polar ISRU microgrid with 20 load-levelling cycles per day for 10 years, sized from 10 kW to 1 MW and from 1 s to 6 h.
+- **Score:** delivered mass, at about $1 M/kg landed.
+- **SMES:** REBCO at 45 K in a permanently shadowed region (PSR) at a 3 T peak field.
+  - It needs no vacuum vessel: only MLI and a sun shade, plus one 30 kg cryocooler for margin.
+  - The structure is carbon composite (500 MPa, virial bound ×2).
+- **Everything else:** must be heated in the PSR. The heater power is charged as fission-plant mass at 150 kg/kWe.
+
+**Result: the Moon helps SMES, but not enough. A composite flywheel is lighter almost everywhere.**
+
+| Regime | Lightest | SMES compared with the lightest |
+|---|---|---|
+| ≤ 300 kW, ~1 s | Supercapacitor | SMES 1.2–6× heavier |
+| 1 MW, 1 s | **SMES** (752 kg) | supercap 758 kg (a tie) |
+| 10 s – 1 h, any power | Composite flywheel | SMES 1.1–3× heavier |
+| ≥ 6 h (lunar-night scale) | Regenerative fuel cell | SMES 1.4–2× heavier |
+
+**Why.**
+- **Mass bound:** both a flywheel and an SMES are limited by the virial theorem, E/M ≲ σ/ρ of the structure.
+  - The flywheel's rotor *is* its structure.
+  - The SMES carries its structure and also about 100 km of conductor and the MLI.
+- **What the Moon removes:** the vacuum vessel and most of the cryogenics. Those were the main SMES cost items on Earth, but they don't change this mass bound.
+- **Lunar SMES thesis:** it ranked SMES first, but it compared SMES with batteries and fuel cells mainly on cycle life. It did not compare with composite flywheels on delivered mass.
+- **Our model agrees on batteries:** Li-ion loses badly here (heating plus 15 replacements).
+
+**Where lunar SMES could still win (not modelled):**
+1. **MW-class pulses of seconds or less.** Examples: mass drivers, electromagnetic regolith launchers, radar or laser pulses. Here SMES draws level with supercaps at 1 MW, and it pulls ahead as the power rises.
+2. **Dual use.** A coil that is already present for something else stores the energy for almost no extra mass. Examples: a magnetic radiation shield for a habitat (a NASA NIAC topic), or a superconducting motor or cable already in the PSR.
+3. **No moving parts.** A flywheel's bearings and containment are a reliability risk in dust and on a 10-year unattended mission. Our mass model doesn't score this.
+
+The lunar route is worth pursuing only as an **MW pulsed-power** niche or as a **dual-use magnet**, not as general storage.

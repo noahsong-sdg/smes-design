@@ -1,0 +1,377 @@
+{
+  "assumptions": {
+    "TECH": {
+      "Li-ion (space grade)": {
+        "wh_kg": 150,
+        "w_kg": 450,
+        "dod": 0.8,
+        "cycles": 5000,
+        "heater_w_kg": 1.0,
+        "overhead": 0.3
+      },
+      "Supercapacitor": {
+        "wh_kg": 5,
+        "w_kg": 5000,
+        "dod": 0.75,
+        "cycles": 1000000,
+        "heater_w_kg": 0.5,
+        "overhead": 0.2
+      },
+      "Flywheel (composite)": {
+        "wh_kg": 25,
+        "w_kg": 2000,
+        "dod": 0.75,
+        "cycles": 1000000,
+        "heater_w_kg": 0.3,
+        "overhead": 0.3
+      },
+      "Regen. fuel cell": {
+        "wh_kg": 600,
+        "w_kg": 50,
+        "dod": 1.0,
+        "cycles": 10000,
+        "heater_w_kg": 2.0,
+        "overhead": 0.5
+      }
+    },
+    "T_op_K": 45.0,
+    "B_peak_T": 3.0,
+    "sigma_MPa": 500.0,
+    "mission_yr": 10,
+    "cycles_per_day": 20,
+    "fsp_kg_per_kWe": 150,
+    "usd_per_kg": 1000000.0
+  },
+  "table": [
+    {
+      "P_kW": 10.0,
+      "t_s": 1,
+      "Li-ion (space grade)": 442.66666666666663,
+      "Supercapacitor": 7.58,
+      "Flywheel (composite)": 11.7925,
+      "Regen. fuel cell": 2495.0,
+      "SMES (REBCO 45 K, PSR)": 45.84121920602233,
+      "smes_tape_km": 1.4018112038457367,
+      "winner": "Supercapacitor"
+    },
+    {
+      "P_kW": 10.0,
+      "t_s": 10,
+      "Li-ion (space grade)": 442.66666666666663,
+      "Supercapacitor": 14.555555555555555,
+      "Flywheel (composite)": 11.7925,
+      "Regen. fuel cell": 2495.0,
+      "SMES (REBCO 45 K, PSR)": 83.13260779510523,
+      "smes_tape_km": 6.506631230603663,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 10.0,
+      "t_s": 60,
+      "Li-ion (space grade)": 442.66666666666663,
+      "Supercapacitor": 62.33333333333333,
+      "Flywheel (composite)": 17.075555555555553,
+      "Regen. fuel cell": 2495.0,
+      "SMES (REBCO 45 K, PSR)": 192.83062691122336,
+      "smes_tape_km": 21.484422958839,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 10.0,
+      "t_s": 600,
+      "Li-ion (space grade)": 442.66666666666663,
+      "Supercapacitor": 578.3333333333334,
+      "Flywheel (composite)": 125.75555555555557,
+      "Regen. fuel cell": 2495.0,
+      "SMES (REBCO 45 K, PSR)": 784.6646251993192,
+      "smes_tape_km": 99.72185770236113,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 10.0,
+      "t_s": 3600,
+      "Li-ion (space grade)": 1646.25,
+      "Supercapacitor": 3444.9999999999995,
+      "Flywheel (composite)": 729.5333333333334,
+      "Regen. fuel cell": 2495.0,
+      "SMES (REBCO 45 K, PSR)": 2635.160615972084,
+      "smes_tape_km": 329.27431925781866,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 10.0,
+      "t_s": 21600,
+      "Li-ion (space grade)": 9852.5,
+      "Supercapacitor": 20645.0,
+      "Flywheel (composite)": 4352.2,
+      "Regen. fuel cell": 2495.0,
+      "SMES (REBCO 45 K, PSR)": 9425.18734116046,
+      "smes_tape_km": 1087.2398471186198,
+      "winner": "Regen. fuel cell"
+    },
+    {
+      "P_kW": 30.0,
+      "t_s": 1,
+      "Li-ion (space grade)": 1328.0,
+      "Supercapacitor": 22.74,
+      "Flywheel (composite)": 35.3775,
+      "Regen. fuel cell": 7485.0,
+      "SMES (REBCO 45 K, PSR)": 66.95079802351817,
+      "smes_tape_km": 2.915884808092433,
+      "winner": "Supercapacitor"
+    },
+    {
+      "P_kW": 30.0,
+      "t_s": 10,
+      "Li-ion (space grade)": 1328.0,
+      "Supercapacitor": 43.666666666666664,
+      "Flywheel (composite)": 35.3775,
+      "Regen. fuel cell": 7485.0,
+      "SMES (REBCO 45 K, PSR)": 144.44340142536979,
+      "smes_tape_km": 13.534338365342975,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 30.0,
+      "t_s": 60,
+      "Li-ion (space grade)": 1328.0,
+      "Supercapacitor": 187.0,
+      "Flywheel (composite)": 51.226666666666674,
+      "Regen. fuel cell": 7485.0,
+      "SMES (REBCO 45 K, PSR)": 375.35526912538216,
+      "smes_tape_km": 44.68940064428593,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 30.0,
+      "t_s": 600,
+      "Li-ion (space grade)": 1328.0,
+      "Supercapacitor": 1734.9999999999998,
+      "Flywheel (composite)": 377.2666666666667,
+      "Regen. fuel cell": 7485.0,
+      "SMES (REBCO 45 K, PSR)": 1645.7435745610906,
+      "smes_tape_km": 207.4298230113653,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 30.0,
+      "t_s": 3600,
+      "Li-ion (space grade)": 4938.75,
+      "Supercapacitor": 10335.0,
+      "Flywheel (composite)": 2188.6,
+      "Regen. fuel cell": 7485.0,
+      "SMES (REBCO 45 K, PSR)": 5725.753822611668,
+      "smes_tape_km": 684.9181848346167,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 30.0,
+      "t_s": 21600,
+      "Li-ion (space grade)": 29557.5,
+      "Supercapacitor": 61935.0,
+      "Flywheel (composite)": 13056.6,
+      "Regen. fuel cell": 7485.0,
+      "SMES (REBCO 45 K, PSR)": 21254.074656719404,
+      "smes_tape_km": 2261.5500177688677,
+      "winner": "Regen. fuel cell"
+    },
+    {
+      "P_kW": 100.0,
+      "t_s": 1,
+      "Li-ion (space grade)": 4426.666666666667,
+      "Supercapacitor": 75.8,
+      "Flywheel (composite)": 117.925,
+      "Regen. fuel cell": 24950.0,
+      "SMES (REBCO 45 K, PSR)": 128.13260779510523,
+      "smes_tape_km": 6.506631230603663,
+      "winner": "Supercapacitor"
+    },
+    {
+      "P_kW": 100.0,
+      "t_s": 10,
+      "Li-ion (space grade)": 4426.666666666667,
+      "Supercapacitor": 145.55555555555554,
+      "Flywheel (composite)": 117.925,
+      "Regen. fuel cell": 24950.0,
+      "SMES (REBCO 45 K, PSR)": 302.28553602949745,
+      "smes_tape_km": 30.20110686440612,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 100.0,
+      "t_s": 60,
+      "Li-ion (space grade)": 4426.666666666667,
+      "Supercapacitor": 623.3333333333334,
+      "Flywheel (composite)": 170.7555555555556,
+      "Regen. fuel cell": 24950.0,
+      "SMES (REBCO 45 K, PSR)": 829.6646251993192,
+      "smes_tape_km": 99.72185770236113,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 100.0,
+      "t_s": 600,
+      "Li-ion (space grade)": 4426.666666666667,
+      "Supercapacitor": 5783.333333333333,
+      "Flywheel (composite)": 1257.5555555555557,
+      "Regen. fuel cell": 24950.0,
+      "SMES (REBCO 45 K, PSR)": 3811.6757541759907,
+      "smes_tape_km": 462.8678611784018,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 100.0,
+      "t_s": 3600,
+      "Li-ion (space grade)": 16462.500000000004,
+      "Supercapacitor": 34450.0,
+      "Flywheel (composite)": 7295.333333333333,
+      "Regen. fuel cell": 24950.0,
+      "SMES (REBCO 45 K, PSR)": 13754.440701656957,
+      "smes_tape_km": 1528.35600346254,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 100.0,
+      "t_s": 21600,
+      "Li-ion (space grade)": 98525.0,
+      "Supercapacitor": 206450.0,
+      "Flywheel (composite)": 43522.0,
+      "Regen. fuel cell": 24950.0,
+      "SMES (REBCO 45 K, PSR)": 53468.346665797115,
+      "smes_tape_km": 5046.52033384465,
+      "winner": "Regen. fuel cell"
+    },
+    {
+      "P_kW": 300.0,
+      "t_s": 1,
+      "Li-ion (space grade)": 13280.0,
+      "Supercapacitor": 227.4,
+      "Flywheel (composite)": 353.775,
+      "Regen. fuel cell": 74850.0,
+      "SMES (REBCO 45 K, PSR)": 279.44340142536976,
+      "smes_tape_km": 13.534338365342975,
+      "winner": "Supercapacitor"
+    },
+    {
+      "P_kW": 300.0,
+      "t_s": 10,
+      "Li-ion (space grade)": 13280.0,
+      "Supercapacitor": 436.6666666666667,
+      "Flywheel (composite)": 353.775,
+      "Regen. fuel cell": 74850.0,
+      "SMES (REBCO 45 K, PSR)": 647.0738949023403,
+      "smes_tape_km": 62.82083382691299,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 300.0,
+      "t_s": 60,
+      "Li-ion (space grade)": 13280.0,
+      "Supercapacitor": 1869.9999999999998,
+      "Flywheel (composite)": 512.2666666666667,
+      "Regen. fuel cell": 74850.0,
+      "SMES (REBCO 45 K, PSR)": 1780.7435745610906,
+      "smes_tape_km": 207.4298230113653,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 300.0,
+      "t_s": 600,
+      "Li-ion (space grade)": 13280.0,
+      "Supercapacitor": 17350.0,
+      "Flywheel (composite)": 3772.6666666666665,
+      "Regen. fuel cell": 74850.0,
+      "SMES (REBCO 45 K, PSR)": 8400.869083554577,
+      "smes_tape_km": 962.8039502478285,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 300.0,
+      "t_s": 3600,
+      "Li-ion (space grade)": 49387.5,
+      "Supercapacitor": 103350.0,
+      "Flywheel (composite)": 21886.0,
+      "Regen. fuel cell": 74850.0,
+      "SMES (REBCO 45 K, PSR)": 31427.566890930197,
+      "smes_tape_km": 3179.108598666689,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 300.0,
+      "t_s": 21600,
+      "Li-ion (space grade)": 295575.0,
+      "Supercapacitor": 619350.0,
+      "Flywheel (composite)": 130566.0,
+      "Regen. fuel cell": 74850.0,
+      "SMES (REBCO 45 K, PSR)": 128147.4304415477,
+      "smes_tape_km": 10497.185309132754,
+      "winner": "Regen. fuel cell"
+    },
+    {
+      "P_kW": 1000.0,
+      "t_s": 1,
+      "Li-ion (space grade)": 44266.66666666667,
+      "Supercapacitor": 758.0,
+      "Flywheel (composite)": 1179.25,
+      "Regen. fuel cell": 249500.0,
+      "SMES (REBCO 45 K, PSR)": 752.2855360294975,
+      "smes_tape_km": 30.20110686440612,
+      "winner": "SMES (REBCO 45 K, PSR)"
+    },
+    {
+      "P_kW": 1000.0,
+      "t_s": 10,
+      "Li-ion (space grade)": 44266.66666666667,
+      "Supercapacitor": 1455.5555555555557,
+      "Flywheel (composite)": 1179.25,
+      "Regen. fuel cell": 249500.0,
+      "SMES (REBCO 45 K, PSR)": 1595.205586469608,
+      "smes_tape_km": 140.18112038457372,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 1000.0,
+      "t_s": 60,
+      "Li-ion (space grade)": 44266.66666666667,
+      "Supercapacitor": 6233.333333333333,
+      "Flywheel (composite)": 1707.5555555555557,
+      "Regen. fuel cell": 249500.0,
+      "SMES (REBCO 45 K, PSR)": 4261.675754175991,
+      "smes_tape_km": 462.8678611784018,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 1000.0,
+      "t_s": 600,
+      "Li-ion (space grade)": 44266.66666666667,
+      "Supercapacitor": 57833.333333333336,
+      "Flywheel (composite)": 12575.555555555557,
+      "Regen. fuel cell": 249500.0,
+      "SMES (REBCO 45 K, PSR)": 20546.345911895212,
+      "smes_tape_km": 2148.4422958838995,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 1000.0,
+      "t_s": 3600,
+      "Li-ion (space grade)": 164625.0,
+      "Supercapacitor": 344500.0,
+      "Flywheel (composite)": 72953.33333333334,
+      "Regen. fuel cell": 249500.0,
+      "SMES (REBCO 45 K, PSR)": 80374.83025678746,
+      "smes_tape_km": 7094.000159456778,
+      "winner": "Flywheel (composite)"
+    },
+    {
+      "P_kW": 1000.0,
+      "t_s": 21600,
+      "Li-ion (space grade)": 985250.0,
+      "Supercapacitor": 2064500.0,
+      "Flywheel (composite)": 435220.0,
+      "Regen. fuel cell": 249500.0,
+      "SMES (REBCO 45 K, PSR)": 346944.28082983027,
+      "smes_tape_km": 23423.872430173164,
+      "winner": "Regen. fuel cell"
+    }
+  ]
+}
