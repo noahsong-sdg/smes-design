@@ -218,4 +218,11 @@ Tape learning curves narrow the gap only slowly: P(SMES cheapest) reaches about 
   - Fix: about 3.6 mm² Cu per turn, lower-noise co-wound voltage taps, or a faster dump.
   - FiQuS propagation velocity is 0.24–0.42 m/s, 4–6× the adiabatic Wilson estimate.
 - **Not achieved: no published benchmark at 20–30 K.** The usable data (van Nugteren 2015) is paywalled, so FiQuS's propagation velocity remains unvalidated against measurement.
-- **Still running:** B3 power-design stress and fatigue on the flat pack.
+- **V15: Code_Aster B3, power design on the flat 20 × 400 mm pack** (`sim/phaseB3_power/RESULTS.md`).
+  - Only the frictionless run converged (μ = 0.25 failed), so slip values are an upper bound.
+  - Field: B_peak 3.25 T; B⊥ peaks at 2.81 T at the axial pack edge. The tape current capacity must be re-derived at that B⊥ (open).
+  - Stress at full current: case 293 MPa away from the singular nose corner (410 MPa at it). Displacement swing is 8.8 mm per cycle.
+  - **Fatigue: the base metal passes (SF 2.2 at 1e8 cycles), but welds fail at 1e8 cycles (SF 0.26–0.33) and are marginal at 6.8e5 (0.71–0.90).** Welds need a stress range of 37–47 MPa or less, so they must go in low-range regions, or the nose transition must be redesigned. The 316LN S-N data is assumed, not sourced.
+  - Slip is 50–106 µm per cycle (gross slip). Fretting of REBCO at 1e8 cycles is an open risk with no published threshold.
+  - The turn interface opens by up to 94 µm under load (lift-off, no delamination). Pre-load is needed.
+- **Open:** re-cost the flat pack's case and structure; re-derive Ic at B⊥ 2.81 T; find a sourced 316LN weld S-N curve; get a friction-contact run to converge.

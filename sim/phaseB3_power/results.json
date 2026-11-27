@@ -1,0 +1,514 @@
+{
+ "tag": "mu0",
+ "mu": 0.0,
+ "vm_CASE": {
+  "I0_first": {
+   "max": 410.4823108541254,
+   "p99": 204.16314777745072
+  },
+  "0.5I0": {
+   "max": 78.82631301024014,
+   "p99": 39.55890109017483
+  },
+  "I0": {
+   "max": 410.47735422224605,
+   "p99": 204.16501164570664
+  },
+  "0.5I0_2nd": {
+   "max": 78.8263130102092,
+   "p99": 39.55890109080184
+  }
+ },
+ "vm_NOSE": {
+  "I0_first": {
+   "max": 491.4406465153613,
+   "p99": 206.31881789202095
+  },
+  "0.5I0": {
+   "max": 80.55218039348524,
+   "p99": 34.53996980847491
+  },
+  "I0": {
+   "max": 491.4304550698345,
+   "p99": 206.3163614869768
+  },
+  "0.5I0_2nd": {
+   "max": 80.55218039384728,
+   "p99": 34.539969807964404
+  }
+ },
+ "vm_BUCK": {
+  "I0_first": {
+   "max": 131.32157818629224,
+   "p99": 119.35442221497728
+  },
+  "0.5I0": {
+   "max": 27.627400181212955,
+   "p99": 25.147885968962086
+  },
+  "I0": {
+   "max": 131.3216230960447,
+   "p99": 119.35455933107185
+  },
+  "0.5I0_2nd": {
+   "max": 27.627400181222132,
+   "p99": 25.14788596898542
+  }
+ },
+ "vm_B0": {
+  "I0_first": {
+   "max": 74.90368124455094,
+   "p99": 32.046018057710285
+  },
+  "0.5I0": {
+   "max": 15.185300924083379,
+   "p99": 7.786209653505708
+  },
+  "I0": {
+   "max": 74.90395638016797,
+   "p99": 32.04609214328257
+  },
+  "0.5I0_2nd": {
+   "max": 15.185300924071274,
+   "p99": 7.786209653492683
+  }
+ },
+ "vm_B1": {
+  "I0_first": {
+   "max": 51.7966594596471,
+   "p99": 27.041738608843836
+  },
+  "0.5I0": {
+   "max": 8.838961279005058,
+   "p99": 6.726919034282221
+  },
+  "I0": {
+   "max": 51.79599979804199,
+   "p99": 27.041510260115086
+  },
+  "0.5I0_2nd": {
+   "max": 8.83896127869442,
+   "p99": 6.726919034050235
+  }
+ },
+ "max_disp_mm": {
+  "I0": 20.62163857053157,
+  "0.5I0": 11.899522085046003
+ },
+ "swing_disp_mm": 8.75673951921015,
+ "cycling_0.5I0_to_I0": {
+  "CASE": {
+   "sigma_a_max_MPa": 169.39576979065617,
+   "at_max_sigma_a": {
+    "sigma_m_MPa": 240.99212157745194,
+    "xyz": [
+     2.022,
+     0.22,
+     0.399
+    ]
+   },
+   "goodman_eq_amp_max_MPa": 209.85436959060755,
+   "at_goodman_max": {
+    "sigma_a_MPa": 169.39576979065617,
+    "sigma_m_MPa": 240.99212157745194,
+    "xyz": [
+     2.022,
+     0.22,
+     0.399
+    ]
+   },
+   "principal_stress_range_max_MPa": 349.1259514389207,
+   "principal_range_xyz": [
+    1.967,
+    0.199,
+    0.423
+   ],
+   "sigma_a_p99_MPa": 82.94649905838514,
+   "base_metal_stress_SF_1e8": 1.4295627991223256,
+   "base_metal_life_cycles": 5302496913.080982
+  },
+  "NOSE": {
+   "sigma_a_max_MPa": 205.501672793499,
+   "at_max_sigma_a": {
+    "sigma_m_MPa": -285.9463856166877,
+    "xyz": [
+     1.962,
+     0.208,
+     0.414
+    ]
+   },
+   "goodman_eq_amp_max_MPa": 205.501672793499,
+   "at_goodman_max": {
+    "sigma_a_MPa": 205.501672793499,
+    "sigma_m_MPa": -285.9463856166877,
+    "xyz": [
+     1.962,
+     0.208,
+     0.414
+    ]
+   },
+   "principal_stress_range_max_MPa": 481.72682819335654,
+   "principal_range_xyz": [
+    1.962,
+    0.208,
+    0.414
+   ],
+   "sigma_a_p99_MPa": 86.0616566456385,
+   "base_metal_stress_SF_1e8": 1.4598421313166576,
+   "base_metal_life_cycles": 6693003264.590544
+  },
+  "BUCK": {
+   "sigma_a_max_MPa": 51.78706143687127,
+   "at_max_sigma_a": {
+    "sigma_m_MPa": 79.3822132585636,
+    "xyz": [
+     1.81,
+     0.139,
+     0.411
+    ]
+   },
+   "goodman_eq_amp_max_MPa": 55.29885802972799,
+   "at_goodman_max": {
+    "sigma_a_MPa": 51.78706143687127,
+    "sigma_m_MPa": 79.3822132585636,
+    "xyz": [
+     1.81,
+     0.139,
+     0.411
+    ]
+   },
+   "principal_stress_range_max_MPa": 103.36208672423199,
+   "principal_range_xyz": [
+    1.851,
+    0.134,
+    0.406
+   ],
+   "sigma_a_p99_MPa": 47.01312065274531,
+   "base_metal_stress_SF_1e8": 5.425066822152524,
+   "base_metal_life_cycles": 1.4456280837157708e+16
+  }
+ },
+ "fatigue": {
+  "case_weld_principal_range_MPa": 349.1259514389207,
+  "note": "IIW: Delta-sigma at 2e6 = FAT, m=3 to 1e7, m=22 beyond (no mean-stress credit; residual stress assumed high)",
+  "5M_per_yr": {
+   "N_required": 100000000.0,
+   "FAT71": {
+    "allow_range_MPa": 37.395022754136264,
+    "stress_SF": 0.1071104070035839,
+    "life_cycles": 16821.264704768208,
+    "life_SF": 0.00016821264704768208
+   },
+   "FAT90": {
+    "allow_range_MPa": 47.40214151932766,
+    "stress_SF": 0.13577375535665565,
+    "life_cycles": 34261.87507446271,
+    "life_SF": 0.0003426187507446271
+   },
+   "base_metal_case": {
+    "stress_SF": 1.4295627991223256,
+    "life_SF": 53.02496913080982
+   }
+  },
+  "34k_per_yr": {
+   "N_required": 680000.0,
+   "FAT71": {
+    "allow_range_MPa": 101.72601762240588,
+    "stress_SF": 0.29137340608208195,
+    "life_cycles": 16821.264704768208,
+    "life_SF": 0.024737153977600304
+   },
+   "FAT90": {
+    "allow_range_MPa": 128.9484730424863,
+    "stress_SF": 0.36934657108996305,
+    "life_cycles": 34261.87507446271,
+    "life_SF": 0.05038511040362163
+   },
+   "base_metal_case": {
+    "stress_SF": 2.2401517355506986,
+    "life_SF": 7797.789578060268
+   }
+  }
+ },
+ "slip": {
+  "I0": {
+   "slip_range_per_cycle_max_um": 105.63836265510473,
+   "slip_range_p95_um": 90.29587153782757,
+   "slip_amplitude_max_um": 52.819181327552364,
+   "at_psi_deg": 143.0823861020373,
+   "normal_opening_max_um": {
+    "I0": 94.00435869787893,
+    "0.5I0": 4.73185957089839
+   }
+  },
+  "IO": {
+   "slip_range_per_cycle_max_um": 81.18092747306704,
+   "slip_range_p95_um": 74.28988993420488,
+   "slip_amplitude_max_um": 40.59046373653352,
+   "at_psi_deg": 54.15927671131226,
+   "normal_opening_max_um": {
+    "I0": 0.42343116466618463,
+    "0.5I0": 0.057719794353054035
+   }
+  },
+  "SD": {
+   "slip_range_per_cycle_max_um": 52.54568102508307,
+   "slip_range_p95_um": 50.29211176294339,
+   "slip_amplitude_max_um": 26.272840512541535,
+   "at_psi_deg": 60.47408977416141,
+   "normal_opening_max_um": {
+    "I0": -70.8979514999228,
+    "0.5I0": -19.069794654530035
+   }
+  }
+ },
+ "pack_transverse": {
+  "B0": {
+   "I0": {
+    "sigma_rho_max_MPa": 40.63926136149529,
+    "sigma_rho_min_MPa": -35.049723740695015,
+    "sigma_rho_tension_p99_MPa": 5.699552256358801,
+    "sigma_hoop_max_MPa": 26.265664462632362,
+    "sigma_y_max_MPa": 32.44940307150047
+   },
+   "0.5I0": {
+    "sigma_rho_max_MPa": 10.872081498899142,
+    "sigma_rho_min_MPa": -5.719691966170962,
+    "sigma_rho_tension_p99_MPa": 7.020051794948633,
+    "sigma_hoop_max_MPa": 8.428333154402583,
+    "sigma_y_max_MPa": 3.466088087658099
+   }
+  },
+  "B1": {
+   "I0": {
+    "sigma_rho_max_MPa": 2.9883842118174817,
+    "sigma_rho_min_MPa": -35.422781990817136,
+    "sigma_rho_tension_p99_MPa": 0.3293508068696298,
+    "sigma_hoop_max_MPa": 26.641963789417293,
+    "sigma_y_max_MPa": 3.551456754452343
+   },
+   "0.5I0": {
+    "sigma_rho_max_MPa": 1.8267180853122367,
+    "sigma_rho_min_MPa": -5.454937528648723,
+    "sigma_rho_tension_p99_MPa": 0.08523993187383025,
+    "sigma_hoop_max_MPa": 5.359883845731624,
+    "sigma_y_max_MPa": 0.6456862260446455
+   }
+  }
+ },
+ "case_fatigue_summary": {
+  "all_nodes": {
+   "vm_I0_max_MPa": 410.47735422224605,
+   "vm_I0_p99_MPa": 204.16501164570664,
+   "sigma_a_max_MPa": 169.39576979065617,
+   "sigma_m_at_hottest_MPa": 240.99212157745194,
+   "goodman_eq_amp_max_MPa": 209.85436959060755,
+   "goodman_eq_amp_p99_MPa": 91.09452035716514,
+   "hottest_xyz": [
+    2.022,
+    0.22,
+    0.399
+   ],
+   "principal_range_max_MPa": 349.1259514389207,
+   "principal_range_p99_MPa": 162.0949753587008,
+   "1e8_cycles_5M_per_yr": {
+    "base_metal_goodman": {
+     "stress_SF_max": 1.4295627991223256,
+     "stress_SF_p99": 3.293282612650621,
+     "life_SF_max": 53.02496913080982
+    },
+    "weld_FAT71_max": {
+     "range_MPa": 349.1259514389207,
+     "allow_MPa": 37.395022754136264,
+     "stress_SF": 0.1071104070035839,
+     "life_SF": 0.00016821264704768208
+    },
+    "weld_FAT71_p99": {
+     "range_MPa": 162.0949753587008,
+     "allow_MPa": 37.395022754136264,
+     "stress_SF": 0.23069822288682687,
+     "life_SF": 0.0016807239301529456
+    },
+    "weld_FAT90_max": {
+     "range_MPa": 349.1259514389207,
+     "allow_MPa": 47.40214151932766,
+     "stress_SF": 0.13577375535665565,
+     "life_SF": 0.0003426187507446271
+    },
+    "weld_FAT90_p99": {
+     "range_MPa": 162.0949753587008,
+     "allow_MPa": 47.40214151932766,
+     "stress_SF": 0.29243436703963965,
+     "life_SF": 0.0034233307863728623
+    }
+   },
+   "6.8e5_cycles_34k_per_yr": {
+    "base_metal_goodman": {
+     "stress_SF_max": 2.2401517355506986,
+     "stress_SF_p99": 5.160635660719197,
+     "life_SF_max": 7797.789578060268
+    },
+    "weld_FAT71_max": {
+     "range_MPa": 349.1259514389207,
+     "allow_MPa": 101.72601762240588,
+     "stress_SF": 0.29137340608208195,
+     "life_SF": 0.024737153977600304
+    },
+    "weld_FAT71_p99": {
+     "range_MPa": 162.0949753587008,
+     "allow_MPa": 101.72601762240588,
+     "stress_SF": 0.6275704561310174,
+     "life_SF": 0.24716528384602143
+    },
+    "weld_FAT90_max": {
+     "range_MPa": 349.1259514389207,
+     "allow_MPa": 128.9484730424863,
+     "stress_SF": 0.36934657108996305,
+     "life_SF": 0.05038511040362163
+    },
+    "weld_FAT90_p99": {
+     "range_MPa": 162.0949753587008,
+     "allow_MPa": 128.9484730424863,
+     "stress_SF": 0.7955118457998811,
+     "life_SF": 0.5034309979960091
+    }
+   }
+  },
+  "excluding_nose_end_corner_50mm": {
+   "vm_I0_max_MPa": 293.3009573276787,
+   "vm_I0_p99_MPa": 175.01775452428947,
+   "sigma_a_max_MPa": 119.56369632573089,
+   "sigma_m_at_hottest_MPa": 173.7406177564774,
+   "goodman_eq_amp_max_MPa": 138.86487112021,
+   "goodman_eq_amp_p99_MPa": 77.94376739590977,
+   "hottest_xyz": [
+    2.003,
+    0.22,
+    0.359
+   ],
+   "principal_range_max_MPa": 234.8546223231673,
+   "principal_range_p99_MPa": 142.77874637156836,
+   "1e8_cycles_5M_per_yr": {
+    "base_metal_goodman": {
+     "stress_SF_max": 2.160373588942458,
+     "stress_SF_p99": 3.8489286574534116,
+     "life_SF_max": 5211.795006938489
+    },
+    "weld_FAT71_max": {
+     "range_MPa": 234.8546223231673,
+     "allow_MPa": 37.395022754136264,
+     "stress_SF": 0.1592262582879018,
+     "life_SF": 0.0005525959595488894
+    },
+    "weld_FAT71_p99": {
+     "range_MPa": 142.77874637156836,
+     "allow_MPa": 37.395022754136264,
+     "stress_SF": 0.26190888843371135,
+     "life_SF": 0.0024593160749856965
+    },
+    "weld_FAT90_max": {
+     "range_MPa": 234.8546223231673,
+     "allow_MPa": 47.40214151932766,
+     "stress_SF": 0.20183610205508679,
+     "life_SF": 0.0011255380653602165
+    },
+    "weld_FAT90_p99": {
+     "range_MPa": 142.77874637156836,
+     "allow_MPa": 47.40214151932766,
+     "stress_SF": 0.33199718252160587,
+     "life_SF": 0.0050091822231352855
+    }
+   },
+   "6.8e5_cycles_34k_per_yr": {
+    "base_metal_goodman": {
+     "stress_SF_max": 3.385345958693504,
+     "stress_SF_p99": 6.031343441014719,
+     "life_SF_max": 766440.4421968366
+    },
+    "weld_FAT71_max": {
+     "range_MPa": 234.8546223231673,
+     "allow_MPa": 101.72601762240588,
+     "stress_SF": 0.4331446263060035,
+     "life_SF": 0.08126411169836609
+    },
+    "weld_FAT71_p99": {
+     "range_MPa": 142.77874637156836,
+     "allow_MPa": 101.72601762240588,
+     "stress_SF": 0.7124731110726621,
+     "life_SF": 0.36166412867436715
+    },
+    "weld_FAT90_max": {
+     "range_MPa": 234.8546223231673,
+     "allow_MPa": 128.9484730424863,
+     "stress_SF": 0.5490565685569058,
+     "life_SF": 0.1655203037294436
+    },
+    "weld_FAT90_p99": {
+     "range_MPa": 142.77874637156836,
+     "allow_MPa": 128.9484730424863,
+     "stress_SF": 0.9031349295287265,
+     "life_SF": 0.7366444445787185
+    }
+   }
+  }
+ },
+ "model_notes": {
+  "contact": "mu=0.25 Coulomb run (mu025) did not converge (zero-pivot / contact chatter in the first increment, subdivided 5 levels); results are the frictionless mu=0 run -> slip is an UPPER bound",
+  "load_path": "cool-down and I0 ramped together over t=0..1 (cool-down alone left zero-gap layers unconstrained); then 0.5 I0, I0, 0.5 I0. Cycle evaluated between t=3 (I0) and t=4 (0.5 I0). Lorentz force ~ I^2, so 0.5 I0 = 25 % force: the swing cycles 75 % of the full magnetic load",
+  "fatigue_assumptions": "ASSUMED, not from a sourced S-N curve: 316LN fully reversed fatigue strength at 1e8 cycles = 300 MPa amplitude (77 K value used; ~350 MPa assumed at 4 K), UTS = 1250 MPa (77 K), Basquin b = -0.09. Welds: IIW FAT71/FAT90, m=3 to 1e7 then m=22, no mean-stress credit",
+  "peak_field": "flat 20 x 400 mm pack, J_eng 158 A/mm2: B_peak 3.25 T (magpylib); see lorentz_info.json for B_perp/B_par"
+ },
+ "lorentz": {
+  "J0_A_per_mm2": 158.4722222222222,
+  "NI_MA": 1.2677777777777777,
+  "inward_force_per_coil_MN": 0.7919890132389059,
+  "quarter_force_N_xyz": [
+   -197997.25330972648,
+   -1404187.9921570434,
+   1086616.8022998178
+  ],
+  "B_max_in_pack_T": 3.2524159390622764,
+  "f_max_MN_per_m3": 515.4175814541746,
+  "tape_normal": "coil radial (rho)",
+  "B_perp_max_T": 2.8065565996831503,
+  "B_par_max_T": 3.1069277862345257,
+  "B_perp_max_at_edge_T": 2.8065565996831503,
+  "B_par_at_edge_where_Bperp_max_T": 0.6786681044807797,
+  "B_at_Bmax": {
+   "Bperp": 1.7244586319632986,
+   "Bpar": 2.75761706321121,
+   "psi_deg": 180.0,
+   "y_m": 0.1875
+  },
+  "field_angle_from_tape_plane_at_Bperp_max_deg": 76.40596719455158
+ },
+ "mesh": {
+  "h": 0.03,
+  "tet10": 44361,
+  "nodes": 83697
+ },
+ "design": {
+  "I_op_kA": 20.0,
+  "B_peak_T": 3.0,
+  "filaments": 40,
+  "R_m": 2.8508818275299888,
+  "a_m": 0.9502939425099962,
+  "turns": 1141,
+  "L_H": 0.2667397520403207,
+  "tapes_per_turn": 18,
+  "tape_km": 122.62978838176076,
+  "P_max_MW": 20.0,
+  "meets_power": true,
+  "ac_loss_cold_kW": 0.10860137682787527,
+  "ac_coupling_share": 0.22728554169296733,
+  "ac_loss_wallplug_MW": 0.01075690482743439,
+  "Q20_W": 181.71035119793873,
+  "Q60_W": 1945.164014349436,
+  "lead_share_20K": 0.13207833148622658,
+  "cryo_wallplug_kW": 50.67464188407211,
+  "cryo_capex_musd": 0.8697006265098532,
+  "capex_musd": 18.308072794185442,
+  "opex_musd_yr": 0.4540374734996487,
+  "tco20_musd": 27.388822264178415
+ }
+}
