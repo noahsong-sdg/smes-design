@@ -315,7 +315,7 @@ caption("Vacuum cryostat + 80 K shield, 4 cryocoolers, no liquid helium", c_wide
 caption("Exploded: coils, cases, wedges, bucking cylinder", c_wide, 13.4, 18.0)
 caption("Field lines (magpylib): 6.4 T toroidal field, 18-coil ripple", c_quench, 18.4, 23.0)
 caption("100 MeV protons: the field deflects about half from the equator", c_quench, 23.4, 28.0)
-caption("Coil 0 quenches: 0.48 MN imbalance, cold mass moves 16 mm (MuJoCo, x20)", c_quench, 28.5, 33.0)
+caption("Coil 0 quench + failed dump switch: 0.13 MN, cold mass moves 4 mm (MuJoCo, x20)", c_quench, 28.5, 33.0)
 caption("SMES  |  ms response  |  unlimited cycles  |  >95 % efficient", c_wide, 33.3, 36.0, 0.036, y=-0.36)
 
 # ---------------------------------------------------------------- render
@@ -326,4 +326,6 @@ if still is not None:
 else:
     if preview:
         sc.frame_step = 8
+    if "--range" in sys.argv:
+        i = sys.argv.index("--range"); sc.frame_start, sc.frame_end = int(sys.argv[i + 1]), int(sys.argv[i + 2])
     bpy.ops.render.render(animation=True)
