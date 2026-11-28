@@ -89,7 +89,7 @@ per_yr = 3.156e7 / T_END
 cyc = list(rainflow.extract_cycles(I_tr[::10]))        # (range, mean, count, i_start, i_end) at 100 Hz
 rng_I = np.array([c[0] for c in cyc]); cnt = np.array([c[2] for c in cyc])
 per_dur = np.array([(c[4] - c[3]) / 100 * 2 for c in cyc])  # full-cycle period (s)
-Bm_full = 0.25 * pdz.BPERP_OVER_BPEAK * 3.0 * pdz.BPERP_MEAN_OVER_MAX   # field amplitude for the 1.0 -> 0.5 swing
+Bm_full = 0.25 * pdz.bperp_ratio(3.0) * 3.0 * pdz.BPERP_MEAN_OVER_MAX   # field amplitude for the 1.0 -> 0.5 swing
 
 
 def q_cycle(dI, period):

@@ -82,9 +82,21 @@ def kim(B, f):
     return f["Ic0"] / (1 + B / f["B0"]) ** f["alpha"]
 
 
+# Flat-pack power design (B3, Code_Aster/magpylib): B_perp max = 2.81 T at a nominal 3 T (pack edge, 76 deg off-plane),
+# not 0.63 x 3 = 1.88 T as the compact 8 T pack's ratio would give. Used for B_peak <= FLAT_PACK_MAX_T.
+FLAT_PACK_MAX_T = 4.0
+BPERP_FLAT_PER_T = 2.81 / 3.0
+# B3 steel: 20 mm 316LN case around the 20 x 400 mm pack (0.0184 m^2) x 2 for nose + bucking cylinder, 7900 kg/m^3
+FLAT_STRUCT_M2_PER_COIL_SECTION = 2 * 0.0184
+
+
+def bperp_ratio(B_peak):
+    return BPERP_FLAT_PER_T if B_peak <= FLAT_PACK_MAX_T else BPERP_OVER_BPEAK
+
+
 def ic_tape(B_peak):
     """Worst-point Ic per 4 mm tape, scaled from the measured FFJ point at 8 T along the Kim fit, after degradation."""
-    return IC_DERATE * IC_TAPE_WORST_8T * kim(BPERP_OVER_BPEAK * B_peak, FFJ) / kim(BPERP_OVER_BPEAK * 8.0, FFJ)
+    return IC_DERATE * IC_TAPE_WORST_8T * kim(bperp_ratio(B_peak) * B_peak, FFJ) / kim(BPERP_OVER_BPEAK * 8.0, FFJ)
 
 
 def design(I_op, B_peak, n_filaments):
@@ -95,7 +107,7 @@ def design(I_op, B_peak, n_filaments):
     tape_m = tapes * p["total_turns"] * 2 * math.pi * p["minor_radius_m"]
     P_max = V_MAX * I_op * 0.5  # at the bottom of the swing (I = 50 %), the binding case
     # AC loss per full swing: current goes 100 % -> 50 % -> 100 %, field amplitude = 25 % of peak
-    Bm = 0.25 * BPERP_OVER_BPEAK * B_peak * BPERP_MEAN_OVER_MAX
+    Bm = 0.25 * bperp_ratio(B_peak) * B_peak * BPERP_MEAN_OVER_MAX
     Bm *= HYST_MULT
     q_hyst = n_filaments * brandt_q(ic_tape(B_peak) / n_filaments, W_TAPE / n_filaments, Bm)  # J/m/cycle
     # coupling loss through the stabilizer between filaments (n ~ 2 shape factor), per cycle per m of tape:
@@ -122,8 +134,13 @@ def design(I_op, B_peak, n_filaments):
     Q60 = 2 * LEAD_W_PER_KA_60K * I_op / 1e3 + 265.0 * area
     cryo_capex = REDUNDANCY * (cryo_usd(Q20, CRYO_USD_PER_W) + cryo_usd(Q60, CRYO_USD_PER_W) * 0.25)
     wallplug_W = Q20 * cryo_wpw(Q20, 20) * CRYO_W_PER_W / 40 + Q60 * cryo_wpw(Q60, 60) * CRYO_W_PER_W / 40
+    structure = it["structure"]
+    if B_peak <= FLAT_PACK_MAX_T:   # B3 flat pack: steel from the as-modelled case, not the virial minimum x 3
+        n_coils = t.get("n_coils", 18)
+        m_flat = FLAT_STRUCT_M2_PER_COIL_SECTION * 2 * math.pi * p["minor_radius_m"] * n_coils * 7900
+        structure = max(structure, m_flat * econ.COSTS["structure_usd_per_kg"])
     capex = k * (1 + BOP_FRAC) * (tape_m * TAPE_USD_PER_M * striation_premium * 1.35  # +35 % winding fabrication
-                 + it["structure"] + it["cryostat"] + it["controls_protection"]
+                 + structure + it["cryostat"] + it["controls_protection"]
                  + econ.COSTS["pcs_usd_per_kW"] * APP["P_MW"] * 1e3
                  + cryo_capex)
     opex = wallplug_W * 8760 / 1e3 * ELEC + 0.02 * capex + CRYO_MAINT_FRAC * cryo_capex

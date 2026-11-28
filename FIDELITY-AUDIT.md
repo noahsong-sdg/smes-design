@@ -225,4 +225,15 @@ Tape learning curves narrow the gap only slowly: P(SMES cheapest) reaches about 
   - **Fatigue: the base metal passes (SF 2.2 at 1e8 cycles), but welds fail at 1e8 cycles (SF 0.26–0.33) and are marginal at 6.8e5 (0.71–0.90).** Welds need a stress range of 37–47 MPa or less, so they must go in low-range regions, or the nose transition must be redesigned. The 316LN S-N data is assumed, not sourced.
   - Slip is 50–106 µm per cycle (gross slip). Fretting of REBCO at 1e8 cycles is an open risk with no published threshold.
   - The turn interface opens by up to 94 µm under load (lift-off, no delamination). Pre-load is needed.
-- **Open:** re-cost the flat pack's case and structure; re-derive Ic at B⊥ 2.81 T; find a sourced 316LN weld S-N curve; get a friction-contact run to converge.
+- **V16: Ic re-derived at the real B⊥.** `power_design.py` scaled B⊥ as 0.63 × B_peak, which is the compact 8 T pack's ratio, giving 1.88 T at 3 T. The flat pack's actual B⊥ is 2.81 T.
+  - Ic per tape drops from 1,670 A to 1,386 A (−17 %), so tapes per turn rise from 18 to 21.
+  - The hysteresis field amplitude rises 1.5×, which takes the cold AC loss from 0.11 to 0.39 kW.
+  - Thermal network: the 20 K load P50 goes from 214 to 522 W, wall-plug from 54 to 75 kW, and cryocooler-trip ride-through falls from 3.7 h to 1.45 h.
+  - `power_design.py` now uses `bperp_ratio()` (2.81/3 for B_peak ≤ 4 T), and `load_profile.py` uses it too.
+- **V17: structure re-costed from the B3 geometry.** The 20 mm case around the 20 × 400 mm pack, doubled for nose and bucking cylinder, is about 31 t of 316LN. The virial-minimum × 3 rule priced only 4.2 t (7× too low). The flat-pack design now costs from the larger of the two.
+  - **Combined effect (V16 + V17):** power-design TCO goes from $27.4M to $32.9M. That makes the 3 T design no longer the cheapest point: the 8 T compact variant is $31.1M (still on the compact-pack ratio, which is valid there).
+  - AI smoothing, P50 TCO: SMES $37.2M (was $33.9M), supercap $21.4M, flywheel $24.8M. **P(SMES cheapest): 0.05 % (2026), 0.05 % (2030), 0.25 % (2035)**, down from 0.3 / 0.9 / 1.2 %.
+- **V18: weld fatigue data — sourced, but not at our cycle count.**
+  - Published 4.2 K data for 316LN-class welds stops at 3 × 10⁴ cycles, the ITER TF design life. JJ1 base metal is 1,032 MPa and the welded joint 848 MPa there (ratio 0.82). The design curve with safety factors is 516 / 424 MPa. The ITER authors also recommend putting welds in low-cyclic-stress regions.
+  - Modified 316LN conduit welds have 4 K S-N tests (Toplosky et al., NHMFL), but none reaches 10⁸ cycles.
+  - **No cryogenic weld data exists at 10⁶–10⁸ cycles.** The room-temperature IIW FAT71/90 classes used in B3 remain the best sourced basis. They are conservative, since fatigue strength rises at 4–20 K. The weld failure at 1e8 cycles (SF 0.26–0.33) stands. A 20 K weld S-N test campaign to 10⁸ cycles is a required programme item, not something simulation can close.
