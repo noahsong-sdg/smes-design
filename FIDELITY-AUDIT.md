@@ -237,3 +237,26 @@ Tape learning curves narrow the gap only slowly: P(SMES cheapest) reaches about 
   - Published 4.2 K data for 316LN-class welds stops at 3 × 10⁴ cycles, the ITER TF design life. JJ1 base metal is 1,032 MPa and the welded joint 848 MPa there (ratio 0.82). The design curve with safety factors is 516 / 424 MPa. The ITER authors also recommend putting welds in low-cyclic-stress regions.
   - Modified 316LN conduit welds have 4 K S-N tests (Toplosky et al., NHMFL), but none reaches 10⁸ cycles.
   - **No cryogenic weld data exists at 10⁶–10⁸ cycles.** The room-temperature IIW FAT71/90 classes used in B3 remain the best sourced basis. They are conservative, since fatigue strength rises at 4–20 K. The weld failure at 1e8 cycles (SF 0.26–0.33) stands. A 20 K weld S-N test campaign to 10⁸ cycles is a required programme item, not something simulation can close.
+
+## Integrated model and whole-design optimisation (2026-11-27)
+
+`integrated/` couples every domain model into one `evaluate(x, app)`: magpylib field surrogate (Richardson NF 18/36), Kim Ic at B_perp, Brandt + coupling AC loss, thermal/cryo, case stress fitted to Code_Aster B2/B3 (C 0.0904, beta 1.589), IIW weld fatigue, adiabatic Cu hot spot, dump voltage, cost/TCO, mass, volume.
+
+**Cross-check (`check.py`): 16/16 within tolerance** of the point designs. Two references were corrected rather than the model:
+- Power Q20: thermal_network's 388 W AC term is sine-duty Brandt at B_peak; only static 20 K terms are comparable (70.9 vs 73.1 W).
+- Energy B_peak: calibration.json (1.249 x B_nom, 4 filaments/side) under-resolves the pack edge. Direct NF 18/36 gives 1.338 x B_nom = 8.57 T. **The energy design actually peaks ~8.6 T, not 8.0 T.**
+
+**Optimisation (`optimize.py`, differential evolution, 11 variables, penalty constraints), all feasible:**
+
+| app | detect | objective | E MJ | a m | B_peak T | mass t | vol m3 |
+|---|---|---|---|---|---|---|---|
+| ai_smoothing | cowound | TCO $27.0M (point design 31.8) | 53.4 | 0.56 | 5.8 | 65 | 34 |
+| navy_pulse | cowound | 8.9 t + vol | 13.4 | 0.23 | 10.3 | 8.9 | 4.7 |
+| energy_10MJ | cowound | TCO $5.7M | 10.0 | 0.34 | 5.1 | 9.1 | 7.9 |
+
+Plain (no co-wound fibre) detection costs 0.5–3 %, so it is not a design driver at these sizes.
+
+Findings:
+- AI smoothing: going compact and higher field (5.8 T, a 0.56 m) cuts TCO ~15 % vs the 3.3 T flat-pack point design.
+- Navy / mass-driven uses (incl. orbital data centres): optimum is ~1.1 kJ/kg system. Supercapacitor packs are ~7–10 kJ/kg, so 10 MJ is ~1–1.5 t vs 8.9 t. **SMES loses on mass by ~6x**; its case would have to rest on cycle life, power density or radiation tolerance, not mass.
+- Caveat: navy optimum (10.3 T, k 3.97) sits at the edge of the stress fit (two anchors at 3–8 T) and the k grid; needs a Code_Aster run before it is trusted.
