@@ -1,7 +1,8 @@
 {
  "stress_fit": {
-  "C": 0.09040723935690573,
-  "beta": 1.589291420707675
+  "C": 0.22006056996688117,
+  "beta": 1.47196768191191,
+  "gamma": 0.5045412511148679
  },
  "checks": [
   {
@@ -78,9 +79,9 @@
   },
   {
    "check": "power: case sigma p99 (MPa)",
-   "model": 179.98,
+   "model": 179.1995,
    "reference": 175,
-   "err_pct": 2.8,
+   "err_pct": 2.4,
    "tol_pct": 10.0,
    "pass": true,
    "source": "Code_Aster B3 (anchor)"
@@ -96,9 +97,9 @@
   },
   {
    "check": "power: weld SF at 1e8",
-   "model": 0.3512,
+   "model": 0.3527,
    "reference": 0.33,
-   "err_pct": 6.4,
+   "err_pct": 6.9,
    "tol_pct": 25.0,
    "pass": true,
    "source": "Code_Aster B3 FAT90 p99"
@@ -140,10 +141,19 @@
    "source": "direct magpylib NF18/36 Richardson (supersedes calibration.json)"
   },
   {
+   "check": "navy: case sigma p99 (MPa)",
+   "model": 87.1605,
+   "reference": 139.5,
+   "err_pct": -37.5,
+   "tol_pct": 10.0,
+   "pass": false,
+   "source": "Code_Aster B4 (anchor)"
+  },
+  {
    "check": "energy: case sigma p99 (MPa)",
-   "model": 184.7251,
+   "model": 182.7854,
    "reference": 180,
-   "err_pct": 2.6,
+   "err_pct": 1.5,
    "tol_pct": 15.0,
    "pass": true,
    "source": "Code_Aster B2 (anchor)"
@@ -171,9 +181,9 @@
   "Q20_W": 72.84655235263997,
   "Q60_W": 1904.1174163977914,
   "wallplug_kW": 40.959798980719384,
-  "case_sigma_MPa": 179.98001455601332,
-  "case_dsigma_MPa": 134.98501091701,
-  "weld_sf": 0.3511659642600683,
+  "case_sigma_MPa": 179.1995150528932,
+  "case_dsigma_MPa": 134.3996362896699,
+  "weld_sf": 0.3526954598088524,
   "struct_t": 31.01933943981508,
   "T_hot_K": 400.0,
   "tau_dump_s": 0.15110315370891853,
@@ -195,8 +205,10 @@
    "power": 0.0,
    "fits_inner_leg": 0.26508978507107184,
    "hot_spot": -1.6666666666666665,
-   "case_static": 0.6400399708879734,
-   "weld_fatigue": -0.6488340357399317,
+   "case_static": 0.6416009698942136,
+   "weld_fatigue": -0.6473045401911476,
+   "stress_fit_pa": 0.39112262626386807,
+   "stress_fit_at": 0.0494333303350577,
    "surrogate_pr": 0.04334196969790094,
    "surrogate_pa": 0.40380458874405656,
    "dump_voltage": 0.6
@@ -235,9 +247,9 @@
   "Q20_W": 27.314705646541995,
   "Q60_W": 196.00990206100533,
   "wallplug_kW": 9.56029252473023,
-  "case_sigma_MPa": 184.72509769747126,
-  "case_dsigma_MPa": 138.54382327310344,
-  "weld_sf": 1.3995508245838386,
+  "case_sigma_MPa": 182.7853861666838,
+  "case_dsigma_MPa": 137.08903962501284,
+  "weld_sf": 1.414402804434639,
   "struct_t": 3.475987093481558,
   "T_hot_K": 400.0,
   "tau_dump_s": 0.2788277202844247,
@@ -259,8 +271,10 @@
    "power": 0.0,
    "fits_inner_leg": 0.27631963593994924,
    "hot_spot": -1.6666666666666665,
-   "case_static": 0.6305498046050575,
-   "weld_fatigue": 0.3995508245838386,
+   "case_static": 0.6344292276666323,
+   "weld_fatigue": 0.41440280443463906,
+   "stress_fit_pa": 0.0365835840551767,
+   "stress_fit_at": 0.7171580149288388,
    "surrogate_pr": 0.22256231195861753,
    "surrogate_pa": 0.5557498925477814,
    "dump_voltage": 0.6

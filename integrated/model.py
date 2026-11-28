@@ -46,7 +46,9 @@ SIGMA_ALLOW = 500.0                                    # MPa, 316LN at 20 K (~2/
 FAT_WELD = 90.0                                        # IIW detail class (full-pen butt weld, ground)
 # Code_Aster anchors: case von Mises p99 at I0 (Lorentz + cool-down), 20 mm case, excluding singular nose corner
 ANCHORS = {"B2": dict(a=0.2828, pr=0.0449, pa=0.0898, k=3.0, n=18, NI=504 * 2000, t=0.02, sigma=180.0),
-           "B3": dict(a=0.9503, pr=0.020, pa=0.400, k=3.0, n=18, NI=1141 * 20000 / 18, t=0.02, sigma=175.0)}
+           "B3": dict(a=0.9503, pr=0.020, pa=0.400, k=3.0, n=18, NI=1141 * 20000 / 18, t=0.02, sigma=175.0),
+           # B4: navy_pulse optimum (sim/phaseB4_navy), p99 case von Mises at I0 excluding the nose corner
+           "B4": dict(a=0.22827, pr=0.022569, pa=0.153185, k=0.90655 / 0.22827, n=17, NI=5797 * 4655.7 / 17, t=0.031647, sigma=139.5)}
 
 # ---------------------------------------------------------------- protection (b3_protection.py)
 RRR, T_HOT_MAX = 50, 150.0
@@ -142,13 +144,15 @@ def _stress_fit():
         r = field_ratios(an["n"], an["k"], an["pr"] / an["a"], an["pa"] / an["a"])
         R = an["k"] * an["a"]
         Bpk = r[0] * MU0 * an["n"] * an["NI"] / (2 * math.pi * (R - an["a"]))
-        p.append((Bpk**2 / (2 * MU0) / 1e6, an["a"] / an["t"], an["sigma"]))
-    (p1, x1, s1), (p2, x2, s2) = p
-    beta = math.log((s2 / p2) / (s1 / p1)) / math.log(x2 / x1)
-    return s1 / (p1 * x1**beta), beta
+        p.append((Bpk**2 / (2 * MU0) / 1e6, an["a"] / an["t"], an["pa"] / an["a"], an["sigma"]))
+    # sigma = C p (a/t)^beta (pa/a)^gamma; three Code_Aster anchors, three parameters -> exact fit, NO residual check.
+    # A fourth anchor is needed to validate the form.
+    X = np.array([[1.0, math.log(x), math.log(w)] for _, x, w, _ in p]); y = np.array([math.log(s / pp) for pp, _, _, s in p])
+    lc, beta, gamma = np.linalg.lstsq(X, y, rcond=None)[0]
+    return math.exp(lc), float(beta), float(gamma)
 
 
-STRESS_C, STRESS_BETA = _stress_fit() if _I else (None, None)
+STRESS_C, STRESS_BETA, STRESS_GAMMA = _stress_fit() if _I else (None, None, None)
 
 
 def iiw_allow(N, fat=FAT_WELD):
@@ -205,7 +209,7 @@ def evaluate(x, app="ai_smoothing"):
     cryo_capex = REDUNDANCY * (cryo_usd(Q20) + 0.25 * cryo_usd(Q60))
     # ---- structure (Code_Aster-calibrated case stress, IIW weld fatigue)
     p_mag = Bpk**2 / (2 * MU0) / 1e6
-    sigma = STRESS_C * p_mag * (a / t) ** STRESS_BETA
+    sigma = STRESS_C * p_mag * (a / t) ** STRESS_BETA * (pa / a) ** STRESS_GAMMA
     d_sigma = sigma * (1 - s**2)
     N_life = A["cycles_per_yr"] * A["years"]
     weld_sf = iiw_allow(N_life) / d_sigma
@@ -245,6 +249,9 @@ def evaluate(x, app="ai_smoothing"):
            "hot_spot": 1 - T_hot / T_HOT_MAX,
            "case_static": 1 - sigma / SIGMA_ALLOW,
            "weld_fatigue": weld_sf - 1,
+           # stay inside the Code_Aster anchor envelope of the stress fit (B4 a/t 7.2 .. B3 47.5; pa/a 0.32 .. 0.67)
+           "stress_fit_pa": min(pa_a / 0.30 - 1, 1 - pa_a / 0.70),
+           "stress_fit_at": min((a / t) / 6.5 - 1, 1 - (a / t) / 50.0),
            "surrogate_pr": min(pr_a / PR_RANGE[0] - 1, 1 - pr_a / PR_RANGE[1]),
            "surrogate_pa": min(pa_a / PA_RANGE[0] - 1, 1 - pa_a / PA_RANGE[1]),
            "dump_voltage": 1 - (I * (V / I)) / 5e3}

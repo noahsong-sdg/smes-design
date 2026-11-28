@@ -41,11 +41,13 @@ cmp("energy: L (H)", en["L_H"], 5.0, 0.03, "sizing.py")
 # calibration.json (1.249 x B_nom = 8.0 T) used 4 filaments/side and under-resolves the pack edge; a direct
 # NF 18/36 Richardson run at this geometry gives 1.338 x B_nom = 8.57 T. The energy design really peaks ~8.6 T.
 cmp("energy: B_peak (T)", en["B_peak_T"], 8.567, 0.05, "direct magpylib NF18/36 Richardson (supersedes calibration.json)")
+nv = M.evaluate(json.loads((Path(__file__).parent / "optimize.json").read_text())["navy_pulse/cowound"]["x"], "navy_pulse")
+cmp("navy: case sigma p99 (MPa)", nv["case_sigma_MPa"], 139.5, 0.10, "Code_Aster B4 (anchor)")
 cmp("energy: case sigma p99 (MPa)", en["case_sigma_MPa"], 180, 0.15, "Code_Aster B2 (anchor)")
 
-out = {"stress_fit": {"C": M.STRESS_C, "beta": M.STRESS_BETA}, "checks": rows,
+out = {"stress_fit": {"C": M.STRESS_C, "beta": M.STRESS_BETA, "gamma": M.STRESS_GAMMA}, "checks": rows,
        "power_point": {k: v for k, v in pw.items() if k != "x"}, "energy_point": {k: v for k, v in en.items() if k != "x"}}
 (Path(__file__).parent / "check.json").write_text(json.dumps(out, indent=1, default=float))
 for r in rows:
     print(f"{'PASS' if r['pass'] else 'FAIL'}  {r['check']:32s} model {r['model']:>10}  ref {r['reference']:>8}  {r['err_pct']:+6.1f} %")
-print("stress fit C=%.3g beta=%.3f" % (M.STRESS_C, M.STRESS_BETA))
+print("stress fit C=%.3g beta=%.3f gamma=%.3f" % (M.STRESS_C, M.STRESS_BETA, M.STRESS_GAMMA))

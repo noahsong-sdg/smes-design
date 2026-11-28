@@ -25,3 +25,11 @@ Each lever was run by a separate agent against the integrated model, with a kill
    - Every navy point, the baseline included, sits outside the stress-fit anchors; a conservative continuation takes navy from 8.9 to 12.9 t (L04). The B4 Code_Aster run is the check.
    - There is no converter-loss term (L05).
 6. **Agents disagree on supercap TCO** ($8.1M L09, $20.4M L07, $23M L05), mainly over rainflow vs full-swing aging and downtime. Reconcile before quoting a number.
+
+## Update after Code_Aster B4 (navy optimum)
+The 2-anchor stress fit that all levers used under-predicted the navy case by 1.58x (139.5 vs 88 MPa). With B4 as a third anchor, the weld-limited baselines get heavier:
+- navy 8.9 -> 11.8 t
+- orbital 44.8 -> 57.6 t
+- ai_smoothing TCO +1 %
+
+The levers that remove weld fatigue (L01, L10 CFRP) gain relative to this heavier baseline. The absolute kJ/kg they report for steel-case variants is optimistic by a similar factor. See sim/phaseB4_navy/RESULTS.md.

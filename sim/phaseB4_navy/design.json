@@ -1,0 +1,2 @@
+{"R_m": 0.9065508818172971, "a_m": 0.22827414119234038, "I_op_kA": 4.655735658226845, "turns": 5797, "tapes_per_turn": 8,
+ "n": 17, "pr_m": 0.022569, "pa_m": 0.153185, "t_case_m": 0.031647, "source": "integrated/optimize.json navy_pulse/cowound"}
