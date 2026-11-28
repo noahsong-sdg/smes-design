@@ -85,6 +85,16 @@ for name, m in M.items():
     o.scale = (0.001,) * 3; bpy.ops.object.transform_apply(scale=True)
     o.data.materials.clear(); o.data.materials.append(m)
     bpy.ops.object.shade_auto_smooth(angle=math.radians(30))
+    if name in ("winding_packs", "coil_cases", "case_flanges", "bolts", "cooling_plates", "inner_wedges"):
+        # per-part origins so ring textures centre on each coil; macro shot cuts the case off the hero coil
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.separate(type="LOOSE"); bpy.ops.object.mode_set(mode="OBJECT")
+        bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+        if SHOT == "macro" and name in ("coil_cases", "case_flanges", "bolts", "cooling_plates"):
+            hero = Vector((R * math.cos(math.radians(-20)), R * math.sin(math.radians(-20)), 0))
+            for x in list(bpy.context.selected_objects):
+                ang = math.degrees(math.atan2(x.location.y, x.location.x))
+                if abs(((ang + 20) + 180) % 360 - 180) < 10 and (x.location - hero).length < a + 0.4:
+                    bpy.data.objects.remove(x, do_unlink=True)
 
 # ---------------------------------------------------------------- field-line sparkle (magpylib lines -> emissive dust)
 glow = bpy.data.materials.new("dust"); glow.use_nodes = True
@@ -115,21 +125,24 @@ def area(loc, target, energy, size, col):
 
 th0 = math.radians(-20)
 c0 = Vector((R * math.cos(th0), R * math.sin(th0), 0))
+er0, ez0, et0 = Vector((math.cos(th0), math.sin(th0), 0)), Vector((0, 0, 1)), Vector((-math.sin(th0), math.cos(th0), 0))
 SHOTS = {
     "arc": dict(cam=c0 + Vector((2.3, -1.7, 0.35)), look=c0 + Vector((-0.55, 0.55, 0.02)), lens=55, f=2.0,
                 rim=c0 + Vector((-1.4, 1.6, 1.4)), key=c0 + Vector((0.6, -1.4, -0.9))),
     "coil": dict(cam=c0 + Vector((0.55, -0.62, 0.22)), look=c0 + Vector((0.0, 0.0, 0.05)), lens=85, f=1.6,
                  rim=c0 + Vector((-0.8, 0.9, 1.2)), key=c0 + Vector((0.5, -0.8, -0.6))),
+    "macro": dict(cam=c0 + 0.42 * er0 + (a + 0.30) * ez0 - 0.16 * et0, look=c0 + (a + 0.01) * ez0 + 0.02 * er0, lens=70, f=2.2,
+                  rim=c0 - 0.6 * er0 + (a + 0.5) * ez0 + 0.35 * et0, key=c0 + 0.6 * er0 + 0.1 * ez0 - 0.4 * et0),
     "top": dict(cam=Vector((2.6, -2.9, 1.9)), look=Vector((0, 0, -0.05)), lens=45, f=4.0,
                 rim=Vector((-2.5, 3.0, 2.2)), key=Vector((2.0, -2.0, -1.2))),
 }
 S = SHOTS[SHOT]
-area(S["rim"], S["look"], 250 if SHOT != "coil" else 90, 0.4, (0.92, 0.96, 1.0))
+area(S["rim"], S["look"], 250 if SHOT not in ("coil", "macro") else 60, 0.4, (0.92, 0.96, 1.0))
 area(S["key"], S["look"], 18, 2.0, (1.0, 0.55, 0.25))
 
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
 cam.location = S["cam"]; cam.data.lens = S["lens"]
 tgt = bpy.data.objects.new("look", None); tgt.location = S["look"]; sc.collection.objects.link(tgt)
 cc = cam.constraints.new("TRACK_TO"); cc.target = tgt
-cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = S["f"]
+sc.view_settings.exposure = -2.2 if SHOT == "macro" else 0.0; cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = S["f"]
 bpy.ops.render.render(write_still=True)

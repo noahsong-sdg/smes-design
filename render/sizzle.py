@@ -49,14 +49,18 @@ sc.render.resolution_x, sc.render.resolution_y = (960, 540) if preview else (192
 sc.render.image_settings.file_format = "PNG"
 sc.render.filepath = str(FR / "f_")
 sc.view_settings.view_transform = "AgX"
-sc.view_settings.look = "AgX - Punchy"
+sc.view_settings.look = "AgX - High Contrast"
+try:
+    sc.eevee.use_raytracing = True; sc.eevee.use_shadows = True
+except AttributeError:
+    pass
 try:
     sc.eevee.use_bloom = True
 except AttributeError:
     pass
 w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes["Background"]
-bg.inputs[0].default_value = (0.012, 0.016, 0.028, 1); bg.inputs[1].default_value = 1.0
+bg.inputs[0].default_value = (0, 0, 0, 1); bg.inputs[1].default_value = 1.0
 
 
 def mat(name, col, metal=0.0, rough=0.4, alpha=1.0, emit=None, es=0.0):
@@ -70,6 +74,25 @@ def mat(name, col, metal=0.0, rough=0.4, alpha=1.0, emit=None, es=0.0):
         b.inputs["Emission Strength"].default_value = es
     if alpha < 1:
         m.surface_render_method = "BLENDED"
+    if metal >= 0.5 or name in ("g11", "rebco", "rebco_q"):
+        nt = m.node_tree; N, Lk = nt.nodes, nt.links
+        tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = 1100; nz.inputs["Detail"].default_value = 10
+        Lk.new(tc.outputs["Object"], nz.inputs["Vector"])
+        mr = N.new("ShaderNodeMapRange"); mr.inputs[3].default_value = rough * 0.6; mr.inputs[4].default_value = rough * 1.5
+        Lk.new(nz.outputs["Fac"], mr.inputs[0]); Lk.new(mr.outputs[0], b.inputs["Roughness"])
+        h = nz.outputs["Fac"]
+        if name.startswith("rebco") or name == "g11":
+            wv = N.new("ShaderNodeTexWave"); wv.wave_type = "RINGS"; wv.inputs["Scale"].default_value = 260
+            wv.inputs["Distortion"].default_value = 2.0; Lk.new(tc.outputs["Object"], wv.inputs["Vector"])
+            mx = N.new("ShaderNodeMath"); mx.operation = "MULTIPLY"
+            Lk.new(wv.outputs["Fac"], mx.inputs[0]); Lk.new(nz.outputs["Fac"], mx.inputs[1]); h = mx.outputs[0]
+            mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"
+            mix.inputs[6].default_value = (*[c * 0.35 for c in col], 1); mix.inputs[7].default_value = (*col, 1)
+            Lk.new(wv.outputs["Fac"], mix.inputs[0]); Lk.new(mix.outputs[2], b.inputs["Base Color"])
+            b.inputs["Anisotropic"].default_value = 0.6
+        bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.4; bp.inputs["Distance"].default_value = 0.002
+        Lk.new(h, bp.inputs["Height"]); Lk.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
@@ -86,9 +109,9 @@ def key(ob, path, frame, v):
 
 
 M = {
-    "winding_packs": mat("rebco", (0.78, 0.42, 0.16), 0.85, 0.28, emit=(1.0, 0.45, 0.1)),
+    "winding_packs": mat("rebco", (0.72, 0.36, 0.12), 0.9, 0.35, emit=(1.0, 0.45, 0.1)),
     "cooling_plates": mat("cu", (0.85, 0.55, 0.35), 0.9, 0.2),
-    "coil_cases": mat("ss", (0.62, 0.64, 0.68), 0.9, 0.3),
+    "coil_cases": mat("ss", (0.5, 0.51, 0.53), 0.95, 0.38),
     "case_flanges": mat("ss2", (0.55, 0.57, 0.61), 0.9, 0.35),
     "bolts": mat("bolt", (0.35, 0.36, 0.38), 0.95, 0.25),
     "inner_wedges": mat("g11", (0.82, 0.74, 0.45), 0.0, 0.55),
@@ -99,11 +122,11 @@ M = {
     "ports": mat("ports", (0.7, 0.72, 0.76), 0.9, 0.25),
     "service_turret": mat("turret", (0.72, 0.74, 0.78), 0.9, 0.25),
     "current_leads": mat("leads", (0.85, 0.5, 0.25), 0.9, 0.2),
-    "cryocoolers": mat("gm", (0.25, 0.42, 0.7), 0.4, 0.35),
-    "support_legs": mat("g10", (0.3, 0.55, 0.32), 0.0, 0.5),
-    "base": mat("base", (0.12, 0.12, 0.14), 0.3, 0.6),
+    "cryocoolers": mat("gm", (0.22, 0.24, 0.27), 0.9, 0.35),
+    "support_legs": mat("g10", (0.12, 0.16, 0.12), 0.0, 0.5),
+    "base": mat("base", (0.02, 0.02, 0.02), 0.3, 0.6),
 }
-M_q = mat("rebco_q", (0.78, 0.42, 0.16), 0.85, 0.28, emit=(1.0, 0.45, 0.1))  # coil 0 (quenches)
+M_q = mat("rebco_q", (0.72, 0.36, 0.12), 0.9, 0.35, emit=(1.0, 0.45, 0.1))  # coil 0 (quenches)
 
 cold = bpy.data.objects.new("cold", None); sc.collection.objects.link(cold)
 groups = []
@@ -146,6 +169,8 @@ for name, m in M.items():
         objs[name] = [o]
     for x in bpy.context.selected_objects:
         x.select_set(False)
+
+objs["base"][0].hide_render = True   # black void: no floor disc
 
 # ---------------------------------------------------------------- cutaway cutter on vessel + shield
 cut = bpy.data.objects.new("cutter", bpy.data.meshes.new("cutter")); sc.collection.objects.link(cut)
@@ -193,21 +218,21 @@ def poly(name, pts, radius, m, cyclic=False):
     return ob, cu
 
 
-m_field = mat("field", (0.9, 0.15, 0.9), emit=(1.0, 0.2, 1.0), es=0.0)
+m_field = mat("field", (0.7, 0.8, 1.0), emit=(0.7, 0.82, 1.0), es=0.0)
 m_prot = mat("proton", (0.2, 0.8, 1.0), emit=(0.3, 0.9, 1.0), es=0.0)
 m_hit = mat("proton_hit", (1.0, 0.3, 0.2), emit=(1.0, 0.25, 0.15), es=0.0)
 for k, pts in enumerate(RD["field_lines"]):
-    ob, cu = poly(f"fl{k}", pts, 0.018, m_field)
+    ob, cu = poly(f"fl{k}", pts, 0.0035, m_field)
     ob.parent = cold
     st = S(18) + k % 6
     cu.bevel_factor_end = 0.0; cu.keyframe_insert("bevel_factor_end", frame=st)
     cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=st + FPS * 2)
     cu.bevel_factor_start = 0.0; cu.keyframe_insert("bevel_factor_start", frame=S(22))
     cu.bevel_factor_start = 1.0; cu.keyframe_insert("bevel_factor_start", frame=S(23.5))
-for f, v in ((S(17.9), 0), (S(18), 25), (S(23.5), 25), (S(23.6), 0)):
+for f, v in ((S(17.9), 0), (S(18), 40), (S(23.5), 40), (S(23.6), 0)):
     kf(bsdf(m_field, "Emission Strength"), f, v)
 for k, pts in enumerate(RD["tracks"]):
-    ob, cu = poly(f"p{k}", pts, 0.012, m_hit if RD["hit"][k] else m_prot)
+    ob, cu = poly(f"p{k}", pts, 0.003, m_hit if RD["hit"][k] else m_prot)
     st = S(23.2) + (k * 3) % 40
     cu.bevel_factor_start = 0.0; cu.bevel_factor_end = 0.0
     cu.keyframe_insert("bevel_factor_end", frame=st); cu.keyframe_insert("bevel_factor_start", frame=st)
@@ -215,7 +240,7 @@ for k, pts in enumerate(RD["tracks"]):
     cu.bevel_factor_start = 0.75; cu.keyframe_insert("bevel_factor_start", frame=st + 36)
     cu.bevel_factor_start = 1.0; cu.keyframe_insert("bevel_factor_start", frame=S(28.2))
 for m_ in (m_prot, m_hit):
-    for f, v in ((S(23.1), 0), (S(23.2), 10), (S(28), 10), (S(28.3), 0)):
+    for f, v in ((S(23.1), 0), (S(23.2), 30), (S(28), 30), (S(28.3), 0)):
         kf(bsdf(m_, "Emission Strength"), f, v)
 
 # ---------------------------------------------------------------- coil glow + quench (28-33 s)
@@ -240,8 +265,8 @@ for nm in ("service_turret", "current_leads", "cryocoolers"):
             o.hide_render = v; o.keyframe_insert("hide_render", frame=f)
 
 # ---------------------------------------------------------------- lights
-for loc, e, col in (((4, -4, 5), 900, (1, 0.95, 0.9)), ((-5, 3, 2), 400, (0.7, 0.8, 1.0)), ((0, 5, -2), 250, (1, 0.8, 0.6))):
-    L = bpy.data.objects.new("L", bpy.data.lights.new("L", "AREA")); L.data.energy, L.data.size, L.data.color = e, 4, col
+for loc, e, size, col in (((-4.5, 4.5, 4.0), 2200, 0.6, (0.92, 0.96, 1.0)), ((3.5, -3.0, -1.6), 90, 3.0, (1.0, 0.55, 0.25))):
+    L = bpy.data.objects.new("L", bpy.data.lights.new("L", "AREA")); L.data.energy, L.data.size, L.data.color = e, size, col
     L.location = loc; sc.collection.objects.link(L)
     tl = L.constraints.new("TRACK_TO"); tl.target = cold
 
@@ -287,7 +312,7 @@ for ob in (piv, c_macro, cold, *groups):
 m_txt = mat("txt", (1, 1, 1), emit=(1, 1, 1), es=4.0)
 
 
-m_plate = mat("plate", (0, 0, 0), alpha=0.6)
+m_plate = mat("plate", (0, 0, 0), alpha=0.8)
 m_plate.surface_render_method = "DITHERED"
 
 
