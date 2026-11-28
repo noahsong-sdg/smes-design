@@ -1,0 +1,26 @@
+# Steelman levers: summary (L01 pending)
+
+Each lever was run by a separate agent against the integrated model, with a kill criterion stated before any computation. Details are in each folder's RESULTS.md.
+
+| # | Lever | Verdict | Headline |
+|---|---|---|---|
+| 1 | Weld-free structure | pending | — |
+| 2 | Force-balanced / virial-limit coils | narrow survivor, inconclusive as engineering | navy 1.1 → 2.2–3.0 kJ/kg at weld-limited stress; non-structure mass floor caps it near 4.1 kJ/kg; helical dipole ~15x Earth field at 10 m; VLC reported unstable |
+| 3 | Tape as structure | killed | +0–5 %; tape sits at 0.02–0.04 % strain, but the case is bending-dominated and loose tape only carries tension |
+| 4 | High field 15–20 T | killed | best 3.6 kJ/L vs supercap module 5.4 kJ/L; inner leg runs out of room |
+| 5 | Cost curves | inconclusive (killed on central forecasts) | SMES ties at $3–5/m tape (4 mm) vs forecast $9–18/m; tape is only 14–21 % of TCO, PCS is the largest line |
+| 6 | Warmer / free cooling | killed | cryo is 5.5 % of TCO, 13 % of orbital mass; 20 K stays best; passive cooling infeasible in LEO |
+| 7 | Cycle life vs competitors | mostly killed; orbital narrow win | life-sized supercap falls to 0.6–0.9 kJ/kg system; SMES wins orbital lifetime mass in 89 % of Monte Carlo runs, loses ai_smoothing and navy |
+| 8 | Multi-use magnet | killed in orbit, inconclusive on the ground | radiation shielding credit only ~0.5 t; ground value hinges on sag ride-through above ~$7/kW-yr |
+| 9 | Hybrid SMES + supercap | killed | pure supercap beats the best hybrid ($8.1M vs $20.9M; 32.9 vs 36.4 t); hybrid is only a hedge if supercap shallow-cycle fade is bad |
+| 10 | New topologies | material is the lever | CFRP structure gives ~2.9–3.2 kJ/kg in every topology (3.4x); ~12 t non-structure floor remains |
+
+## Cross-cutting findings
+1. **The fair comparison is life-sized competitors, not fresh modules.** L07 and L09 both find that a supercap sized for 20 years of 5e6 swings a year falls to ~0.6–1.2 kJ/kg at system level, against the 7–10 kJ/kg module figure. Earlier claims of "SMES 5–8x heavier" were against fresh modules and overstate the gap.
+2. **The biggest unknown on the competitor side** is supercap shallow-cycle fade (the depth exponent k). It flips the orbital verdict (L09: 123 t vs 42.5 t at k=1). Cycling cells at 0.8 V_R and 1–15 % depth for ~1e7 cycles, about two months at 2 Hz, is the cheapest experiment that settles both apps.
+3. **The real SMES lever is the structure material and topology** (L10, L02), not cost, cooling or field. The next combination to run is a CFRP force-balanced coil with the tape sharing load.
+4. **Model corrections found by the levers (to apply):**
+   - The Kim Ic fit is about 2x production tape, so tape cost roughly doubles (L04).
+   - Every navy point, the baseline included, sits outside the stress-fit anchors; a conservative continuation takes navy from 8.9 to 12.9 t (L04). The B4 Code_Aster run is the check.
+   - There is no converter-loss term (L05).
+5. **Agents disagree on supercap TCO** ($8.1M L09, $20.4M L07, $23M L05), mainly over rainflow vs full-swing aging and downtime. Reconcile before quoting a number.
