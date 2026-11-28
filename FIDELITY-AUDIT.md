@@ -260,3 +260,8 @@ Findings:
 - AI smoothing: going compact and higher field (5.8 T, a 0.56 m) cuts TCO ~15 % vs the 3.3 T flat-pack point design.
 - Navy / mass-driven uses (incl. orbital data centres): optimum is ~1.1 kJ/kg system. Supercapacitor packs are ~7–10 kJ/kg, so 10 MJ is ~1–1.5 t vs 8.9 t. **SMES loses on mass by ~6x**; its case would have to rest on cycle life, power density or radiation tolerance, not mass.
 - Caveat: navy optimum (10.3 T, k 3.97) sits at the edge of the stress fit (two anchors at 3–8 T) and the k grid; needs a Code_Aster run before it is trusted.
+
+### Orbital data centre case (`orbital_dc`)
+40 MJ usable / 20 MW AI-training smoothing, mass-priced, sunshielded. The space constants are ASSUMED (`model.py`): static heat x0.25, no vacuum vessel, 25 kg/W flight cryocooler, 15 kg/kW solar + radiator.
+Optimum (plain detection): **~45 t**, a 0.37 m, B_peak 9.8 T, 54 MJ total. Structure is 31 t (69 %), and **weld fatigue binds** (SF 1.02). k=4 sits at the edge of the surrogate grid.
+That is ~0.9 kJ/kg vs ~7–10 kJ/kg for supercapacitor packs, so ~5–8x heavier. As in the navy case, the lever is the fatigue-limited welded structure, not the superconductor.

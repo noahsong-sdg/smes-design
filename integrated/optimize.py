@@ -36,7 +36,7 @@ def f(v, app, detect):
 
 
 out = {}
-for app in M.APPS:
+for app in (sys.argv[1:] or M.APPS):
     for detect in ("cowound", "plain"):
         res = differential_evolution(f, BOUNDS, args=(app, detect), seed=1, maxiter=150, popsize=20, tol=1e-7, polish=False)
         x = {name: float(val) for (name, _, _), val in zip(VARS, res.x)}; x["detect"] = detect
@@ -47,4 +47,6 @@ for app in M.APPS:
                                   "constraints": r["constraints"], **{k: r[k] for k in keep if k in r}}
         print(f"{app:13s} {detect:8s} obj {objective(r, app):9.3f} feas {r['feasible']}  "
               + " ".join(f"{k}={x[k]:.3g}" for k in ("I_kA", "B_nom_T", "k", "n", "aspect")), flush=True)
-(Path(__file__).parent / "optimize.json").write_text(json.dumps(out, indent=1, default=float))
+P = Path(__file__).parent / "optimize.json"
+prev = json.loads(P.read_text()) if P.exists() else {}
+P.write_text(json.dumps({**prev, **out}, indent=1, default=float))

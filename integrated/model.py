@@ -59,6 +59,10 @@ CONTINGENCY, BOP = 0.30, 0.20
 # ---------------------------------------------------------------- mass / volume (ship case)
 CRYOSTAT_KG_PER_M2 = 80.0                              # 10 mm SS vessel + shield + MLI
 CRYO_KG_PER_W20 = 6.0                                  # GM cold heads + compressors per W at 20 K (vendor sheets ~120 kg/20 W)
+SPACE_STATIC = 0.25                                    # ASSUMED: sunshield + V-groove (JWST-like) cuts 20/60 K static load 4x
+SPACE_CRYOSTAT_KG_PER_M2 = 15.0                        # ASSUMED: MLI + thin shield, no vacuum vessel
+SPACE_CRYO_KG_PER_W20 = 25.0                           # ASSUMED: flight 20 K cryocooler + its radiator
+SPACE_POWER_KG_PER_KW = 15.0                           # ASSUMED: solar array + waste-heat radiator per kW of wall-plug
 PCS_KW_PER_KG = 5.0                                    # SiC MVDC converter, naval power-dense target band 2-10
 
 APPS = {
@@ -66,6 +70,11 @@ APPS = {
                          duty_mult=0.012 * 5e6 / 5e6, elec_usd_kwh=0.10, objective="tco"),
     "navy_pulse": dict(E_usable_MJ=10, P_MW=4, s_min=0.5, cycles_per_yr=2e5, f_hz=1.0, years=25,
                        duty_mult=1.0, elec_usd_kwh=0.30, objective="mass"),
+    # orbital AI data centre: same 40 MJ / 20 MW training-load smoothing as ai_smoothing, but mass-priced (launch) and in shade.
+    # space=True: sunshielded (static radiative heat x SPACE_STATIC), no vacuum vessel, flight cryocoolers, and wall-plug
+    # power charged as solar-array + radiator mass. ASSUMED constants below, not sourced to flight hardware.
+    "orbital_dc": dict(E_usable_MJ=40, P_MW=20, s_min=0.5, cycles_per_yr=5e6, f_hz=0.5, years=10,
+                       duty_mult=0.012, elec_usd_kwh=0.0, objective="mass", space=True),
     "energy_10MJ": dict(E_usable_MJ=7.5, P_MW=2, s_min=0.5, cycles_per_yr=1e4, f_hz=0.1, years=20,
                         duty_mult=1.0, elec_usd_kwh=0.10, objective="tco"),
 }
@@ -189,8 +198,9 @@ def evaluate(x, app="ai_smoothing"):
     r_c = a + pr / 2 + t + 0.15
     A_cryo = 4 * math.pi**2 * R * r_c
     area = A_cryo / (4 * math.pi**2 * 2.85 * (0.95 * 1.25 + 0.15))
-    Q20 = 14.5 * area + 34.6 * (I / 20e3) ** 2 + 2 * LEAD_20 * I / 1e3 + ac_W
-    Q60 = 2 * LEAD_60 * I / 1e3 + 265.0 * area
+    sp = SPACE_STATIC if A.get("space") else 1.0
+    Q20 = sp * 14.5 * area + 34.6 * (I / 20e3) ** 2 + 2 * LEAD_20 * I / 1e3 + ac_W
+    Q60 = 2 * LEAD_60 * I / 1e3 + sp * 265.0 * area
     wallplug = Q20 * cryo_wpw(Q20, 20) + Q60 * cryo_wpw(Q60, 60)
     cryo_capex = REDUNDANCY * (cryo_usd(Q20) + 0.25 * cryo_usd(Q60))
     # ---- structure (Code_Aster-calibrated case stress, IIW weld fatigue)
@@ -221,10 +231,12 @@ def evaluate(x, app="ai_smoothing"):
     opex = wallplug * 8760 / 1e3 * A["elec_usd_kwh"] + 0.02 * capex + CRYO_MAINT * cryo_capex
     tco = capex + A["years"] * opex
     # ---- mass / volume
-    m_cryostat = A_cryo * CRYOSTAT_KG_PER_M2
-    m_cryo = CRYO_KG_PER_W20 * (Q20 + Q60 / 8)
+    space = A.get("space", False)
+    m_cryostat = A_cryo * (SPACE_CRYOSTAT_KG_PER_M2 if space else CRYOSTAT_KG_PER_M2)
+    m_cryo = (SPACE_CRYO_KG_PER_W20 if space else CRYO_KG_PER_W20) * (Q20 + Q60 / 8)
     m_pcs = A["P_MW"] * 1e3 / PCS_KW_PER_KG
-    mass = m_struct + m_wind + m_cryostat + m_cryo + m_pcs
+    m_power = SPACE_POWER_KG_PER_KW * wallplug / 1e3 if space else 0.0
+    mass = m_struct + m_wind + m_cryostat + m_cryo + m_pcs + m_power
     volume = math.pi * (R + r_c) ** 2 * 2 * r_c
     # ---- constraints (>= 0 satisfied), normalised
     pr_a, pa_a = pr / a, pa / a
