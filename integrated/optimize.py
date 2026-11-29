@@ -47,6 +47,6 @@ for app in (sys.argv[1:] or M.APPS):
                                   "constraints": r["constraints"], **{k: r[k] for k in keep if k in r}}
         print(f"{app:13s} {detect:8s} obj {objective(r, app):9.3f} feas {r['feasible']}  "
               + " ".join(f"{k}={x[k]:.3g}" for k in ("I_kA", "B_nom_T", "k", "n", "aspect")), flush=True)
-P = Path(__file__).parent / "optimize.json"
+P = Path(__file__).parent / __import__("os").environ.get("SMES_OPT_OUT", "optimize.json")
 prev = json.loads(P.read_text()) if P.exists() else {}
 P.write_text(json.dumps({**prev, **out}, indent=1, default=float))

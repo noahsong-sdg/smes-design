@@ -46,3 +46,21 @@ Re-optimised inside the anchor envelope (now including 17–24 coils):
 - energy_10MJ TCO $5.56M
 
 The B4-era conclusions above hold. See sim/phaseB5_orbital/RESULTS.md and integrated/stress_fit_cv.py.
+
+## Update after Code_Aster B6 (deep pack, fifth anchor)
+The four-anchor (pr/a) fit predicted 111 MPa at pr/a 0.30; Code_Aster gave 132.6 (16 % low). That is the third blind under-prediction in a row (x1.58, x1.14, x1.19).
+
+The model now uses:
+- the (pr/pa) form, best of nine by leave-one-out (rms 9 %, worst 17 %)
+- a 1.15 stress margin
+
+Design basis (integrated/optimize.json):
+
+| App | Result |
+|---|---|
+| navy | 13.2 t |
+| orbital | 66.3 t |
+| ai_smoothing TCO | $26.7M |
+| energy_10MJ TCO | $5.21M |
+
+Relative to the mass the levers were run against (navy 8.9 t, orbital 44.8 t), steel-case navy is about 1.5x heavier and orbital about 1.5x heavier. That strengthens the relative case for the weld-free and CFRP levers (L01, L10) and weakens every steel-case kJ/kg figure above. See sim/phaseB6_deeppack/RESULTS.md.

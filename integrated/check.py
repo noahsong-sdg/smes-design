@@ -4,6 +4,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import os
+os.environ["SMES_STRESS_MARGIN"] = "1.0"   # checks compare the bare fit with the anchors
 import model as M
 
 rows = []
@@ -48,9 +50,11 @@ cmp("navy B4: case sigma p99 (MPa)", nv["case_sigma_MPa"], 139.5, 0.10, "Code_As
 ob_x = {**json.loads((HERE.parent / "sim" / "phaseB5_orbital" / "x_orbital_3anchor.json").read_text()), "n": 24}
 ob = M.evaluate(ob_x, "orbital_dc")
 cmp("orbital B5: case sigma p99 (MPa)", ob["case_sigma_MPa"], 74.3, 0.10, "Code_Aster B5 (anchor)")
+b6 = json.loads((HERE.parent / "sim" / "phaseB6_deeppack" / "design.json").read_text())["x"]
+cmp("deep-pack B6: case sigma p99 (MPa)", M.evaluate(b6, "orbital_dc")["case_sigma_MPa"], 132.6, 0.10, "Code_Aster B6 (anchor)")
 cmp("energy: case sigma p99 (MPa)", en["case_sigma_MPa"], 180, 0.15, "Code_Aster B2 (anchor)")
 
-out = {"stress_fit": {"C": M.STRESS_C, "beta": M.STRESS_BETA, "gamma": M.STRESS_GAMMA}, "checks": rows,
+out = {"stress_fit": {"form": "C p (a/t)^beta (pr/pa)^gamma", "C": M.STRESS_C, "beta": M.STRESS_BETA, "gamma": M.STRESS_GAMMA, "design_margin": 1.15}, "checks": rows,
        "power_point": {k: v for k, v in pw.items() if k != "x"}, "energy_point": {k: v for k, v in en.items() if k != "x"}}
 (Path(__file__).parent / "check.json").write_text(json.dumps(out, indent=1, default=float))
 for r in rows:
