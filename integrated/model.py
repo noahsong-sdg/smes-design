@@ -48,7 +48,9 @@ FAT_WELD = 90.0                                        # IIW detail class (full-
 ANCHORS = {"B2": dict(a=0.2828, pr=0.0449, pa=0.0898, k=3.0, n=18, NI=504 * 2000, t=0.02, sigma=180.0),
            "B3": dict(a=0.9503, pr=0.020, pa=0.400, k=3.0, n=18, NI=1141 * 20000 / 18, t=0.02, sigma=175.0),
            # B4: navy_pulse optimum (sim/phaseB4_navy), p99 case von Mises at I0 excluding the nose corner
-           "B4": dict(a=0.22827, pr=0.022569, pa=0.153185, k=0.90655 / 0.22827, n=17, NI=5797 * 4655.7 / 17, t=0.031647, sigma=139.5)}
+           "B4": dict(a=0.22827, pr=0.022569, pa=0.153185, k=0.90655 / 0.22827, n=17, NI=5797 * 4655.7 / 17, t=0.031647, sigma=139.5),
+           # B5: orbital_dc optimum, n rounded to 24 (sim/phaseB5_orbital); same post-processing as B4
+           "B5": dict(a=0.441684, pr=0.086341, pa=0.145954, k=1.567022 / 0.441684, n=24, NI=3792 * 9661.13 / 24, t=0.059087, sigma=74.3)}
 
 # ---------------------------------------------------------------- protection (b3_protection.py)
 RRR, T_HOT_MAX = 50, 150.0
@@ -137,16 +139,17 @@ def t_hot(miits, A_cu):
     return float(np.interp(miits / A_cu**2, _Zg, _Tg))
 
 
-# stress fit sigma = C * (B_pk^2 / 2 mu0) * (a / t)^beta, through the two Code_Aster anchors (computed once)
+# stress fit from the Code_Aster anchors (computed once)
 def _stress_fit():
     p = []
     for an in ANCHORS.values():
         r = field_ratios(an["n"], an["k"], an["pr"] / an["a"], an["pa"] / an["a"])
         R = an["k"] * an["a"]
         Bpk = r[0] * MU0 * an["n"] * an["NI"] / (2 * math.pi * (R - an["a"]))
-        p.append((Bpk**2 / (2 * MU0) / 1e6, an["a"] / an["t"], an["pa"] / an["a"], an["sigma"]))
-    # sigma = C p (a/t)^beta (pa/a)^gamma; three Code_Aster anchors, three parameters -> exact fit, NO residual check.
-    # A fourth anchor is needed to validate the form.
+        p.append((Bpk**2 / (2 * MU0) / 1e6, an["a"] / an["t"], an["pr"] / an["a"], an["sigma"]))
+    # sigma = C p (a/t)^beta (pr/a)^gamma, least squares over four Code_Aster anchors (B2-B5).
+    # stress_fit_cv.py: residuals within 1 %, leave-one-out within 7 %. The (pa/a) form it replaces fitted within 6 % but
+    # missed B4 by 90 % leave-one-out, so pack radial depth, not axial width, is the term that carries the trend.
     X = np.array([[1.0, math.log(x), math.log(w)] for _, x, w, _ in p]); y = np.array([math.log(s / pp) for pp, _, _, s in p])
     lc, beta, gamma = np.linalg.lstsq(X, y, rcond=None)[0]
     return math.exp(lc), float(beta), float(gamma)
@@ -209,7 +212,7 @@ def evaluate(x, app="ai_smoothing"):
     cryo_capex = REDUNDANCY * (cryo_usd(Q20) + 0.25 * cryo_usd(Q60))
     # ---- structure (Code_Aster-calibrated case stress, IIW weld fatigue)
     p_mag = Bpk**2 / (2 * MU0) / 1e6
-    sigma = STRESS_C * p_mag * (a / t) ** STRESS_BETA * (pa / a) ** STRESS_GAMMA
+    sigma = STRESS_C * p_mag * (a / t) ** STRESS_BETA * (pr / a) ** STRESS_GAMMA
     d_sigma = sigma * (1 - s**2)
     N_life = A["cycles_per_yr"] * A["years"]
     weld_sf = iiw_allow(N_life) / d_sigma
@@ -252,6 +255,8 @@ def evaluate(x, app="ai_smoothing"):
            # stay inside the Code_Aster anchor envelope of the stress fit (B4 a/t 7.2 .. B3 47.5; pa/a 0.32 .. 0.67)
            "stress_fit_pa": min(pa_a / 0.30 - 1, 1 - pa_a / 0.70),
            "stress_fit_at": min((a / t) / 6.5 - 1, 1 - (a / t) / 50.0),
+           "stress_fit_pr": min(pr_a / 0.02 - 1, 1 - pr_a / 0.20),        # anchors span pr/a 0.021-0.195
+           "stress_fit_n": min(n / 17 - 1, 1 - n / 24),                     # anchors span 17-24 coils
            "surrogate_pr": min(pr_a / PR_RANGE[0] - 1, 1 - pr_a / PR_RANGE[1]),
            "surrogate_pa": min(pa_a / PA_RANGE[0] - 1, 1 - pa_a / PA_RANGE[1]),
            "dump_voltage": 1 - (I * (V / I)) / 5e3}

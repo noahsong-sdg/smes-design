@@ -1,0 +1,37 @@
+"""Stress-fit validation with four Code_Aster anchors (B2, B3, B4, B5).
+Leave-one-out: fit on three, predict the fourth. Also full 4-anchor least squares and residuals, for several forms.
+  python integrated/stress_fit_cv.py -> integrated/stress_fit_cv.json
+"""
+import itertools, json, math, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).parent))
+import model as M
+
+AN = dict(M.ANCHORS)
+AN.setdefault("B5", dict(a=0.441684, pr=0.086341, pa=0.145954, k=1.567022 / 0.441684, n=24, NI=3792 * 9661.13 / 24, t=0.059087, sigma=74.3))
+rows = {}
+for name, an in AN.items():
+    r = M.field_ratios(an["n"], an["k"], an["pr"] / an["a"], an["pa"] / an["a"])
+    Bpk = r[0] * M.MU0 * an["n"] * an["NI"] / (2 * math.pi * (an["k"] * an["a"] - an["a"]))
+    rows[name] = dict(p=Bpk**2 / (2 * M.MU0) / 1e6, at=an["a"] / an["t"], pa=an["pa"] / an["a"], pr=an["pr"] / an["a"], k=an["k"], sigma=an["sigma"], Bpk=Bpk)
+FORMS = {"C p (a/t)^b": ["at"], "C p (a/t)^b (pa/a)^g": ["at", "pa"], "C p (a/t)^b (pr/a)^g": ["at", "pr"], "C p (a/t)^b ((pa+pr)/a)^g": ["at", "pp"]}
+for r in rows.values(): r["pp"] = r["pa"] + r["pr"]
+X = lambda names, terms: np.array([[1.0] + [math.log(rows[n][t]) for t in terms] for n in names])
+y = lambda names: np.array([math.log(rows[n]["sigma"] / rows[n]["p"]) for n in names])
+out = {"anchors": rows, "forms": {}}
+for fname, terms in FORMS.items():
+    names = list(rows); coef = np.linalg.lstsq(X(names, terms), y(names), rcond=None)[0]
+    fit_err = {n: float(math.exp((X([n], terms) @ coef)[0] - y([n])[0]) - 1) for n in names}
+    loo = {}
+    for n in names:
+        tr = [m for m in names if m != n]
+        if len(tr) < len(terms) + 1: continue
+        c = np.linalg.lstsq(X(tr, terms), y(tr), rcond=None)[0]
+        loo[n] = float(math.exp((X([n], terms) @ c)[0] - y([n])[0]) - 1)
+    out["forms"][fname] = dict(coef=[math.exp(coef[0])] + list(map(float, coef[1:])), fit_err=fit_err, loo_err=loo,
+                               rms_fit=float(np.sqrt(np.mean(np.square(list(fit_err.values()))))),
+                               rms_loo=float(np.sqrt(np.mean(np.square(list(loo.values()))))))
+    print(f"{fname:28s} coef {np.round(out['forms'][fname]['coef'],3)}  fit {[round(100*v) for v in fit_err.values()]} %  LOO {[round(100*v) for v in loo.values()]} %")
+for n, r in rows.items(): print(n, {k: round(v, 3) for k, v in r.items()})
+(Path(__file__).parent / "stress_fit_cv.json").write_text(json.dumps(out, indent=1))

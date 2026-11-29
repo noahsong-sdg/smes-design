@@ -33,3 +33,16 @@ The 2-anchor stress fit that all levers used under-predicted the navy case by 1.
 - ai_smoothing TCO +1 %
 
 The levers that remove weld fatigue (L01, L10 CFRP) gain relative to this heavier baseline. The absolute kJ/kg they report for steel-case variants is optimistic by a similar factor. See sim/phaseB4_navy/RESULTS.md.
+
+## Update after Code_Aster B5 (orbital optimum, fourth anchor)
+The three-anchor fit predicted 65.0 MPa at the orbital optimum; Code_Aster gave 74.3 (fit 12.5 % low; weld SF 0.95 p99 at 5e7 cycles).
+
+Leave-one-out over four anchors showed the pa/a term was carried by B4 alone. A (pr/a) form replaces it: residuals within 1 %, leave-one-out within 7 %.
+
+Re-optimised inside the anchor envelope (now including 17–24 coils):
+- navy 11.6 t
+- orbital 56.1 t
+- ai_smoothing TCO $26.1M
+- energy_10MJ TCO $5.56M
+
+The B4-era conclusions above hold. See sim/phaseB5_orbital/RESULTS.md and integrated/stress_fit_cv.py.

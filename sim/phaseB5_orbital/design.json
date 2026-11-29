@@ -1,0 +1,21 @@
+{
+ "R_m": 1.5670222638218083,
+ "a_m": 0.4416841926091484,
+ "I_op_kA": 9.661132579277815,
+ "turns": 3792,
+ "tapes_per_turn": 13,
+ "n": 24,
+ "pr_m": 0.08634075916709022,
+ "pa_m": 0.14595407071976507,
+ "t_case_m": 0.05908688498088739,
+ "source": "integrated/optimize.json orbital_dc/cowound, n rounded to 24",
+ "fit_prediction": {
+  "case_sigma_MPa": 65.00442296402947,
+  "a_over_t": 7.475164628360731,
+  "pa_over_a": 0.3304489342432084,
+  "pr_over_a": 0.19548075437577225,
+  "k": 3.5478341540026204,
+  "B_peak_T": 8.197196541379116,
+  "feasible": true
+ }
+}

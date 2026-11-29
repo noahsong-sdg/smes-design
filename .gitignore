@@ -18,3 +18,5 @@ render/render.log
 render/reel_frames/
 render/still_*.png
 render/r?.png
+# Code_Aster raw nodal results (100-200 MB each)
+sim/**/out_*.npz
