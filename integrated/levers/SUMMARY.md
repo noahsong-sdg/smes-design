@@ -64,3 +64,22 @@ Design basis (integrated/optimize.json):
 | energy_10MJ TCO | $5.21M |
 
 Relative to the mass the levers were run against (navy 8.9 t, orbital 44.8 t), steel-case navy is about 1.5x heavier and orbital about 1.5x heavier. That strengthens the relative case for the weld-free and CFRP levers (L01, L10) and weakens every steel-case kJ/kg figure above. See sim/phaseB6_deeppack/RESULTS.md.
+
+## L11 combined orbital case (one mass basis, five-anchor model)
+Supercap (L07 engine, plus the heat loop it left out in orbit): 52.3 t lifetime.
+
+| SMES variant | Mass | Supercap / SMES | P(SMES wins) |
+|---|---|---|---|
+| welded | 66.4 t | 0.79x | 6 % |
+| weld-free forged ring, RT S-N (no credits) | **35.9 t** | **1.46x** | 100 % |
+| 4 K credit | 22.0 t | 2.4x | |
+| CFRP | 24.0 t | 2.2x | |
+
+- The ring stays ahead under production Ic, Kf 2.0 and margin 1.30 individually (1.20–1.47x). With all three at once it is 1.09x.
+- It wins on 10-yr cost too when launch is above about $680/kg.
+- The welded result reverses L07's orbital win: the win belongs to the weld-free architecture.
+- The open risks are:
+  - the ring's own FE (Kf, seam, fretting)
+  - the supercap aging basis (L09's rainflow basis gives 32.9 t)
+
+See L11_combined_orbital/RESULTS.md.
