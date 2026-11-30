@@ -21,3 +21,5 @@ render/r?.png
 # Code_Aster raw nodal results (100-200 MB each)
 sim/**/out_*.npz
 node_modules/
+# the same page as site/index.html, without the document skeleton (for the artifact host)
+site/artifact.html

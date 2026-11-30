@@ -44,7 +44,7 @@ SC_LR, SC_TD = dict(lo=0.15, mid=0.10, hi=0.05), dict(lo=3.0, mid=4.0, hi=6.0)  
 SC_NFULL = dict(lo=1.5e6, mid=1.0e6, hi=0.5e6)     # full-depth cycles [S1, S4]
 SC_K = dict(lo=2.0, mid=1.5, hi=1.0)               # N = N_full D^-k (aging.py; unmeasured at shallow depth)
 LFP0 = dict(lo=110.0, mid=180.0, hi=260.0)         # $/kWh installed energy part, 2026 [B1, B2]
-LTO0 = dict(lo=400.0, mid=650.0, hi=1000.0)        # $/kWh installed [B3: ~3x LFP]; compare.py 700
+LTO0 = dict(lo=400.0, mid=650.0, hi=1000.0)        # $/kWh installed [B3: ~3x LFP]
 LI_DECL = dict(lo=0.08, mid=0.05, hi=0.02)         # %/yr [B4: NREL 2023 2030 band; BNEF -8 % 2024->25]
 LFP = dict(Nfull=dict(lo=10000, mid=6000, hi=4000), C=1.0, cal=dict(lo=20, mid=15, hi=12), loss=0.04)   # [B5]
 LTO = dict(Nfull=dict(lo=30000, mid=20000, hi=15000), C=10.0, cal=dict(lo=25, mid=20, hi=15), loss=0.03)  # [B3]

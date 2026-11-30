@@ -11,13 +11,18 @@ The physics in this project is at graduate level. Some topics touch research lev
 - **Research:** partial. The project asks research questions (shallow-cycle aging, no-insulation coil power limits, coupling loss in striated tape). It does not answer them with new data.
 - **Cutting edge:** no. A cutting-edge result needs a measurement or a model that experts do not have. This project has neither.
 
-The decision that the work can support: "Does SMES smooth AI-cluster power at lower 20-year cost than supercapacitors?" The answer is no on present prices. Physical validation and design authority are not available for that answer.
+The decision that the work can support: "Does SMES smooth AI-cluster power at lower 20-year cost than supercapacitors?" The answers:
+- **REBCO toroid:** no. It costs more on each controller case and on each synthetic trace.
+- **NbTi solenoid:** the project cannot decide. With its bottom-up magnet cost, it is near the supercapacitor. With the median cost of built magnets, it costs more. The converter basis also changes the difference. The economics page gives the values.
+
+Physical validation and design authority are not available for these answers.
 
 ## Four separate levels of trust
 
 | Level | Status | Evidence |
 |---|---|---|
-| Learning coverage | Good | 8 course lessons. Each lesson has a derivation, a prediction and a calculation. |
+| Learning coverage | Good | 8 course lessons. Each lesson has a derivation, a prediction, a calculation, an observation and an error to find. |
+| Benchmarks | Two, field only | A published 1 GWh coil (not blind) and a published 5 MJ coil (blind: field ratio 0.86 against 0.872). No benchmark of stress, loss or cost with a measured magnet. |
 | Numerical fidelity | Good for some models | FiQuS 2D AC loss agrees with the Norris equation. Inductance agrees within approximately 1 %. The filament-loop field engine agrees within 0.1 %. |
 | Physical validation | None | The project has no measurement of its own. It compares with vendor data and published papers only. |
 | Design authority | None | No engineer reviewed the designs. No vendor gave a quote. No code (ASME, IIW) approval exists. |
@@ -33,8 +38,11 @@ A numerical check shows that the code solves the equations correctly. It does no
 | Hysteresis loss (Norris, Brandt–Indenbom) | Graduate | derive, verify with FiQuS | Single-strip loss per tape. No stack shielding. |
 | Coupling loss in striated tape | Graduate to research | calculate | The time constant τ is not measured. The project uses a range. |
 | Cryogenic load and wall power | Undergraduate | calculate | A fixed Carnot fraction. No transient thermal network. |
+| Stress in the solenoid winding | Graduate | derive, verify | An axisymmetric finite-element code of this project, with an analytic check (5e-5). The moduli are assumed. No cool-down stress. Three of the predictions missed. |
+| Converter rating | Engineering | derive, challenge | The price split of inverter and storage stage is assumed. No quote. |
+| Magnet cost | Engineering | fit, challenge | A fit to 34 built solenoids, with intervals. No quote. |
 | Case stress and weld fatigue | Graduate | calculate, challenge | Code_Aster 3D contact stress. No cryogenic fatigue data past 10⁴ cycles. |
-| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). It gives a normal-zone speed of 0.24–0.42 m/s. This is 4–6 times the adiabatic estimate, and no measurement confirms it. |
+| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). It gives a normal-zone speed of 0.24–0.42 m/s. This is 4–6 times the adiabatic estimate, and no measurement confirms it. The terminal contact layer of the model makes closed turns. Thus, its inductance is 12 times too low, and its hot-spot temperatures are not valid. |
 | No-insulation coil power limit | Graduate to research | derive the closed form | Contact resistance comes from model runs, not from a coil test. |
 | Supercapacitor and LFP aging | Research question | calculate the sensitivity scenarios | The shallow-cycle exponent k is not known. No cell test. |
 | Load trace and grid rule | Engineering | calculate | The trace is synthetic. No measured trace from a training job. |
@@ -50,14 +58,16 @@ A numerical check shows that the code solves the equations correctly. It does no
 
 ## Gaps with the highest value
 
-1. **No measured load trace.** The 20-year cost depends on the load trace more than on the magnet. A trace from a real training job would replace the synthetic envelope.
-2. **No vendor quotes.** The supercapacitor price and the NbTi magnet price set the verdict. Two quotes cost little and remove the largest cost uncertainty.
+1. **No quotes.** The magnet, converter and supercapacitor prices decide the result. `integrated/SOURCES.md` shows the constants that have no source. `integrated/economics/GLOBAL-SENSITIVITY.md` shows which of them are important.
+2. **No measured load trace.** `integrated/economics/measured.py` is ready to calculate the duty from a measured trace. A public dataset exists. Its licence does not permit redistribution, and the project did not download it.
 3. **The shallow-cycle aging exponent k.** A two-month cell test measures it. It decides the supercapacitor and LFP costs.
 4. **The coupling time constant τ.** A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.
-5. **A full-size quench model.** The FiQuS model has 6 turns. A full coil model would give the real hot spot.
+5. **A full-size quench model.** The FiQuS model has 6 turns and a defect at its terminals. A full coil model would give the real hot spot.
 6. **Transverse tension in REBCO.** Code_Aster calculates approximately 40 MPa, which is in the delamination range. A test or a better winding model must resolve this.
 7. **Radiation dose.** The shield result is transmission only. A Geant4 run with materials would give dose.
 
 ## Software status
+
+`./rebuild.sh` builds the results. `requirements.lock` holds the exact package versions. `tests/` has 18 tests, and `tests/mutate.py` examines whether they find 13 deliberate defects. `hooks/pre-commit` runs the tests before each local commit. The CAD file `model.py` in the root does not import in this environment, because two CAD packages conflict. No study result uses it.
 
 The scripts in `sim/` and `integrated/` calculate the results. Some old runs have no complete record: their manual edits or large output files are not in the repository. The FiQuS runs need the `smes/fiqus` Docker image. Each FiQuS quench run takes approximately 1.5 hours.

@@ -32,7 +32,6 @@
 | orbital_dc, t | **42.5 vs 123** | 36.4 vs 32.9 | 27.8 vs 20.0 |
 
   At k = 1, only the orbital hybrid wins, and it wins big. Fast shallow-cycle fade makes the pure supercap oversize hugely. The hybrid moves the cycle count onto the SMES, which does not wear out.
-- **Cross-check.** The repo's Monte Carlo puts the supercap at $21.4M (P50, with a sine-equivalent aging approach and downtime). Even at that price the best hybrid ($20.9M) is only 2 % better, below the 5 % bar, and its own supercap share would rise under that method too.
 
 ## Verdict: KILLED
 The hybrid does not beat the best single technology at central assumptions in either application, so it fails the kill criterion.

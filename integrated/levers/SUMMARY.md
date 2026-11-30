@@ -1,5 +1,7 @@
 # Steelman levers: summary
 
+The AI-smoothing costs in the lever files use an earlier cost model. They are not the present result. `integrated/economics` and `integrated/architectures/RESULTS.md` give the present costs.
+
 Each lever was run by a separate agent against the integrated model, with a kill criterion stated before any computation. Details are in each folder's RESULTS.md.
 
 | # | Lever | Verdict | Headline |

@@ -170,8 +170,6 @@ Cost: a charge/discharge time constant, which must be checked against the 0.5 Hz
   - Thermal network: the 20 K load P50 goes from 214 to 522 W, wall-plug from 54 to 75 kW, and cryocooler-trip ride-through falls from 3.7 h to 1.45 h.
   - `power_design.py` now uses `bperp_ratio()` (2.81/3 for B_peak ≤ 4 T), and `load_profile.py` uses it too.
 - **V17: structure re-costed from the B3 geometry.** The 20 mm case around the 20 × 400 mm pack, doubled for nose and bucking cylinder, is about 31 t of 316LN. The virial-minimum × 3 rule priced only 4.2 t (7× too low). The flat-pack design now costs from the larger of the two.
-  - **Combined effect (V16 + V17):** power-design TCO goes from $27.4M to $32.9M. That makes the 3 T design no longer the cheapest point: the 8 T compact variant is $31.1M (still on the compact-pack ratio, which is valid there).
-  - AI smoothing, P50 TCO: SMES $37.2M (was $33.9M), supercap $21.4M, flywheel $24.8M. **P(SMES cheapest): 0.05 % (2026), 0.05 % (2030), 0.25 % (2035)**, down from 0.3 / 0.9 / 1.2 %.
 - **V18: weld fatigue data — sourced, but not at our cycle count.**
   - Published 4.2 K data for 316LN-class welds stops at 3 × 10⁴ cycles, the ITER TF design life. JJ1 base metal is 1,032 MPa and the welded joint 848 MPa there (ratio 0.82). The design curve with safety factors is 516 / 424 MPa. The ITER authors also recommend putting welds in low-cyclic-stress regions.
   - Modified 316LN conduit welds have 4 K S-N tests (Toplosky et al., NHMFL), but none reaches 10⁸ cycles.

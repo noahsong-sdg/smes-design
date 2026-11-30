@@ -6,6 +6,8 @@ The integrated model (`integrated/model.py`) optimises one architecture: an insu
 
 **Duties.** Central (0.2 Hz controller, ~20 MJ swing, 17 MW peak) and ERCOT-compliant (0.05 Hz, ~51 MJ). The rack caps are on.
 
+The costs in this file are the values at the time of the predictions. They use an earlier converter model. `RESULTS.md` gives the present values.
+
 **Reference to beat.** Substation supercap: $15.5M (central) and $16.1M (compliant). Supercap on the 800 V DC bus: ~$9.6M.
 
 | # | Architecture | Prediction (20-yr TCO, central duty) | Why |

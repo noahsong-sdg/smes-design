@@ -10,7 +10,7 @@ if [ "$1" = fe ]; then
   (cd sim/phaseC_quench && ./run_all.sh); exit 0
 fi
 $P -m unittest discover -s tests
-$P integrated/check.py; $P integrated/stress_fit_cv.py; $P sim/phaseD_solenoid/fe.py --verify
+$P integrated/check.py; $P sim/benchmarks/published_coils.py; $P integrated/stress_fit_cv.py; $P sim/phaseD_solenoid/fe.py --verify
 $P integrated/magnet_cost/fit.py > /dev/null
 if [ "$1" != quick ]; then
   (cd integrated/economics && $P ai_smoothing.py && $P sensitivity.py)
@@ -18,4 +18,4 @@ if [ "$1" != quick ]; then
   $P sim/phaseD_solenoid/fe.py; $P validate.py > /dev/null
 fi
 $P integrated/magnet_cost/apply.py
-(cd integrated/economics && $P build_page.py); (cd site && node build.cjs)
+$P integrated/economics/build_page.py integrated/economics/smes_economics.html; (cd site && node build.cjs)
