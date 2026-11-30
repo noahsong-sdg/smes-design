@@ -44,6 +44,7 @@ REDUNDANCY, CRYO_MAINT = 1.25, 0.05
 RHO_SS = 7900.0
 SIGMA_ALLOW = 500.0                                    # MPa, 316LN at 20 K (~2/3 of yield), static p99
 FAT_WELD = 90.0                                        # IIW detail class (full-pen butt weld, ground)
+WELD_SF_MIN = 1.0                                      # required weld fatigue SF (bracketed in economics/sensitivity.py)
 # Code_Aster anchors: case von Mises p99 at I0 (Lorentz + cool-down), 20 mm case, excluding singular nose corner
 ANCHORS = {"B2": dict(a=0.2828, pr=0.0449, pa=0.0898, k=3.0, n=18, NI=504 * 2000, t=0.02, sigma=180.0),
            "B3": dict(a=0.9503, pr=0.020, pa=0.400, k=3.0, n=18, NI=1141 * 20000 / 18, t=0.02, sigma=175.0),
@@ -256,7 +257,7 @@ def evaluate(x, app="ai_smoothing"):
            "fits_inner_leg": 1 - (pa + 2 * t) / (0.9 * chord),
            "hot_spot": 1 - T_hot / T_HOT_MAX,
            "case_static": 1 - sigma / SIGMA_ALLOW,
-           "weld_fatigue": weld_sf - 1,
+           "weld_fatigue": weld_sf / WELD_SF_MIN - 1,
            # stay inside the Code_Aster anchor envelope of the stress fit (B4 a/t 7.2 .. B3 47.5; pa/a 0.32 .. 0.67)
            "stress_fit_pa": min(pa_a / 0.30 - 1, 1 - pa_a / 0.70),
            "stress_fit_at": min((a / t) / 6.5 - 1, 1 - (a / t) / 50.0),

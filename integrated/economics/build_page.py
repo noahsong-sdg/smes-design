@@ -1,4 +1,4 @@
-"""Render the economics explainer page from ai_smoothing.json and ac_scaling.json.
+"""Render the economics explainer page from ai_smoothing.json, sensitivity.json and ac_scaling.json.
   .venv/bin/python integrated/economics/build_page.py <out.html>
 Every number on the page is read from those two files or from the repo documents cited on the page."""
 import json
@@ -9,6 +9,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 O = json.loads((HERE / "ai_smoothing.json").read_text())
 ACS = json.loads((HERE / "ac_scaling.json").read_text())
+SEN = json.loads((HERE / "sensitivity.json").read_text())
+CTL = {(c["fc_hz"], round(c["ramp_MW_s"])): c for c in SEN["controller"]}
 A = O["assumptions"]; MULT = A["MULT"]
 DU = {(d["floor"], d["rack"]): d for d in O["duties"]}
 R = DU[(0.0, True)]; R0 = DU[(0.0, False)]
@@ -168,8 +170,9 @@ def ac_table():
 
 
 def ni_table():
-    return "".join(f"<tr><td>{n['tau_c_s']:g} s</td><td>{100*n['loss_frac_of_throughput']:.1f} %</td><td>{n['loss_MW_avg']:.2f} MW</td></tr>"
-                   for n in ACS["ni_contact"])
+    return "".join(f"<tr><td>{n['tau_c_s']:g} s</td><td>{n['x_peak']:.3g}{'' if n['deliverable'] else ' (over 1/4)'}</td>"
+                   f"<td>{100*n['loss_over_delivered_plus_loss']:.1f} %</td><td>{100*n['shortfall_energy_frac']:.0f} %</td>"
+                   f"<td>{n['E_needed_for_peak_MJ']:,.0f} MJ</td></tr>" for n in ACS["ni_contact"])
 
 
 def floor_table():
@@ -184,10 +187,62 @@ def floor_table():
 
 def tau_table():
     rows = []
-    for tau in ("0.3", "3", "30", "300", "1000"):
+    for tau, fz in zip(("0.3", "3", "30", "300", "1000"), SEN["tau_fixed_design"]):
         v = BR[f"tau{tau}ms_tape24"]
-        rows.append(f"<tr><td>{tau} ms</td><td>{v['ac_loss_W']:.0f} W</td><td>{v['tco_musd']:.2f}</td></tr>")
+        rows.append(f"<tr><td>{tau} ms</td><td>{v['ac_loss_W']:.0f} W</td><td>{v['tco_musd']:.2f}</td>"
+                    f"<td>{fz['ac_loss_W']:.0f} W</td><td>{fz['tco_musd']:.2f}</td></tr>")
     return "".join(rows)
+
+
+def ctl_table():
+    rows = []
+    for fc in (0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0):
+        c = CTL[(fc, 10)]; ok = c["grid_pp5_MW"] <= SEN["grid_limit"]["pp_MW"]
+        rows.append(f"<tr{' class=hl' if fc == C_BEST['fc_hz'] else ''}><td>{fc:g} Hz</td><td>{c['E_range_MJ']:.0f} MJ</td><td>{c['P_peak_MW']:.1f} MW</td>"
+                    f"<td>{c['grid_pp5_MW']:.1f} MW {'✓' if ok else '✗'}</td><td>{c['max_compliant_peak_MW']:.0f} MW</td>"
+                    f"<td>{c['smes']['tco_musd']:.1f}</td><td>{c['supercap_k1_5']:.1f}</td><td>{c['lfp_shared_k1_13']:.1f}</td></tr>")
+    return "".join(rows)
+
+
+def ens_table():
+    rows = []
+    for tag, lab in (("central_fc", "0.2 Hz (central)"), ("tied_fc", "corner scaled to period")):
+        w = SEN["workload"][tag]; t3 = lambda k, f="{:.0f}": " / ".join(f.format(v) for v in w[k])
+        rows.append(f"<tr><td>{lab}</td><td>{t3('E_range_MJ')} MJ</td><td>{t3('grid_pp5_MW', '{:.1f}')} MW</td>"
+                    f"<td>{w['compliant_at_20MW']} of {SEN['workload']['n']}</td><td>{t3('smes', '{:.1f}')}</td><td>{t3('supercap_k1_5', '{:.1f}')}</td>"
+                    f"<td>{w['smes_wins_vs_supercap']} of {SEN['workload']['n']}</td></tr>")
+    return "".join(rows)
+
+
+def chart_ens():
+    W, H, L, B_, T_ = 760, 320, 56, 40, 16
+    cs = SEN["workload"]["cases"]
+    xs = lambda T: L + (W - L - 20) * (math.log(T) - math.log(0.5)) / (math.log(35) - math.log(0.5))
+    ymax = 80.0
+    ys = lambda v: T_ + (H - B_ - T_) * (1 - v / ymax)
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="20-year cost of SMES and supercap on each synthetic workload versus its iteration period">']
+    for v in range(0, 81, 20):
+        g.append(f'<line x1="{L}" y1="{ys(v):.1f}" x2="{W-20}" y2="{ys(v):.1f}" class="grid"/><text x="{L-6}" y="{ys(v)+4:.1f}" class="tick" text-anchor="end">{v}</text>')
+    for T in (0.5, 1, 2, 5, 10, 20, 30):
+        g.append(f'<line x1="{xs(T):.1f}" y1="{T_}" x2="{xs(T):.1f}" y2="{H-B_}" class="grid"/><text x="{xs(T):.1f}" y="{H-B_+16}" class="tick" text-anchor="middle">{T:g} s</text>')
+    g.append(f'<text x="{(L+W)/2:.0f}" y="{H-4}" class="tick" text-anchor="middle">training iteration period</text>')
+    g.append(f'<text x="{L}" y="{T_-4}" class="tick">20-year cost, $M</text>')
+    for c in cs:
+        x = xs(c["params"]["period_s"])
+        for key, cls in (("smes", "smes"), ("supercap_k1_5", "sc")):
+            g.append(f'<circle cx="{x:.1f}" cy="{ys(c["tied_fc"][key]):.1f}" r="4" class="pt {cls}"/>')
+            if c["fc_tied_hz"] < 0.2:
+                g.append(f'<circle cx="{x:.1f}" cy="{ys(c["central_fc"][key]):.1f}" r="4" class="pt off {cls}"/>')
+    g.append("</svg>")
+    leg = ('<div class="legend"><span class="key"><i style="background:var(--smes)"></i>SMES</span>'
+           '<span class="key"><i style="background:var(--sc)"></i>Supercap (k 1.5, $12k/kWh)</span>'
+           '<span class="key">filled: corner scaled to the period; open: central 0.2 Hz controller</span></div>')
+    return "".join(g) + leg
+
+
+def weld_table():
+    return "".join(f"<tr><td>{w['weld_sf_min']:g}</td><td>{w['B_peak_T']:.1f} T</td><td>{w['tape_km']:.0f} km</td><td>{w['struct_t']:.0f} t</td>"
+                   f"<td>{w['tco_musd']:.1f}</td></tr>" for w in SEN["weld"])
 
 
 def sc_table():
@@ -222,7 +277,15 @@ smes_free_tape = BR["tau3ms_tape5"]["tco_musd"] - 5 * tape_fit_slope
 cross_central = (sc_c["tco_musd"] - smes_free_tape) / tape_fit_slope
 cross_worst = (SC["k1@25000"]["tco_musd"] - smes_free_tape) / tape_fit_slope
 J_GPU = 1.5 * R["E_range_MJ"] * 1e6 / A["N_GPU"]
+C_BEST = min((c for c in SEN["controller"] if c["grid_pp5_MW"] <= SEN["grid_limit"]["pp_MW"] and c["smes"]["feasible"]),
+             key=lambda c: c["supercap_k1_5"])
+C0 = CTL[(0.2, 10)]; R2 = CTL[(0.2, 2)]; WELD = {w["weld_sf_min"]: w["tco_musd"] for w in SEN["weld"]}
 p4_3 = ACS["plain_4mm"][0]; p4_25 = ACS["plain_4mm"][-1]; s_25 = ACS["striated_40x0.1mm_tau3ms"][-1]
+HS = ACS["hysteresis_sensitivity"]; NI0 = ACS["ni_contact"][0]
+
+
+def span(d):
+    v = list(d.values()); return f"{min(v):.0f}–{max(v):.0f}×"
 
 
 # ------------------------------------------------------------------ chart 5: would a better magnet fix it?
@@ -292,6 +355,21 @@ V = dict(
     struct=f1(STRUCT), cryo=f1(CRYO), smes_dc=f1(smes_c["tco_musd"] - RACK_ADJ),
     burn_h=f"{A['burn_usd_per_h']:.0f}", n_cc=R["downtime"]["smes"]["n_cryocoolers"],
     dt_gap=f1(R["downtime"]["smes"]["curtail_musd"]["20k"] - R["downtime"]["supercap"]["curtail_musd"]["20k"]),
+    hs_n=HS["factorial"]["n"], hs_min=f"{HS['factorial']['min']:.0f}", hs_max=f"{HS['factorial']['max']:,.0f}",
+    hs_p10=f"{HS['factorial']['p10']:.0f}", hs_p90=f"{HS['factorial']['p90']:,.0f}", sub3=f"{100*HS['central']['sub_penetration_loss_share_3T']:.0f}",
+    hs_sw=span(HS["one_at_a_time"]["sw"]), hs_bp=span(HS["one_at_a_time"]["bp"]), hs_law=span(HS["one_at_a_time"]["law"]),
+    ni_E=f"{NI0['E_set_MJ']:.0f}", ni_Ppk=f"{NI0['x_peak'] * 2 * NI0['E_set_MJ'] / NI0['tau_c_s']:.0f}", ni_tau=f"{ACS['ni_tau_c_max_s']:.2f}",
+    ni_E17=f"{2 * 17 * NI0['x_peak'] * 2 * NI0['E_set_MJ'] / NI0['tau_c_s'] / 1e3:.1f}",
+    ni_E168=f"{2 * 168 * NI0['x_peak'] * 2 * NI0['E_set_MJ'] / NI0['tau_c_s'] / 1e3:.1f}",
+    ni_m17=f"{2 * 17 * NI0['x_peak'] * 2 / NI0['tau_c_s']:.0f}", ni_m168=f"{2 * 168 * NI0['x_peak'] * 2 / NI0['tau_c_s']:.0f}",
+    g_pp=f1(C0["grid_pp5_MW"]), g_load=f1(C0["load_pp5_MW"]), g_max=f"{C0['max_compliant_peak_MW']:.0f}",
+    g_f70=f1(DU[(0.7, True)]["load_pp5_MW"]), g_f90=f1(DU[(0.9, True)]["load_pp5_MW"]),
+    c_fc=f"{C_BEST['fc_hz']:g}", c_smes=f1(C_BEST["smes"]["tco_musd"]), c_sc=f1(C_BEST["supercap_k1_5"]),
+    c_gap=f1(C_BEST["smes"]["tco_musd"] - C_BEST["supercap_k1_5"]), c_ex=f"{C_BEST['E_range_MJ'] / C0['E_range_MJ']:.1f}",
+    r2_E=f"{R2['E_range_MJ']:.0f}", r2_smes=f1(R2["smes"]["tco_musd"]), r2_sc=f1(R2["supercap_k1_5"]), n_ctl=len(SEN["controller"]),
+    ens_n=SEN["workload"]["n"],
+    tf_lo=f"{min(t['tco_musd'] for t in SEN['tau_fixed_design']):.2f}", tf_hi=f"{max(t['tco_musd'] for t in SEN['tau_fixed_design']):.2f}",
+    w15=f1(WELD[1.5] - WELD[1.0]), w20=f1(WELD[2.0] - WELD[1.0]),
     dt_gap_burn=f"{R['downtime']['smes']['burn_musd'] - R['downtime']['supercap']['burn_musd']:.2f}",
 )
 
@@ -302,7 +380,9 @@ for k, v in V.items():
 html = (html.replace("{{chart_options}}", chart_options()).replace("{{chart_stacks}}", chart2).replace("{{legend_stacks}}", legend2)
         .replace("{{winner_grid}}", winner_grid()).replace("{{chart_field}}", chart_field()).replace("{{ac_table}}", ac_table())
         .replace("{{ni_table}}", ni_table()).replace("{{floor_table}}", floor_table()).replace("{{tau_table}}", tau_table())
-        .replace("{{sc_table}}", sc_table()).replace("{{chart_magnet}}", chart_magnet()).replace("{{downtime_table}}", downtime_table()))
+        .replace("{{sc_table}}", sc_table()).replace("{{chart_magnet}}", chart_magnet()).replace("{{downtime_table}}", downtime_table())
+        .replace("{{ctl_table}}", ctl_table()).replace("{{ens_table}}", ens_table()).replace("{{chart_ens}}", chart_ens())
+        .replace("{{weld_table}}", weld_table()))
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 Path(sys.argv[1]).write_text(html)
 print("wrote", sys.argv[1], len(html), "bytes")

@@ -34,7 +34,8 @@ from pathlib import Path
 import numpy as np
 import rainflow
 from scipy.optimize import differential_evolution
-from scipy.signal import lfilter
+from scipy.ndimage import maximum_filter1d, minimum_filter1d
+from scipy.signal import butter, lfilter, sosfiltfilt
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
@@ -56,6 +57,19 @@ RACK_USABLE = 0.5                   # ASSUMED usable fraction of the PSU capacit
 CRYO_UNIT_KW = 11.0                 # ASSUMED wall-plug kW per 20 K cryocooler unit (AL600 class); N+1 redundancy
 CURTAIL_USD_H = (5_000.0, 20_000.0, 50_000.0)
 BURN_FLOOR = 0.9                    # ASSUMED GPU power floor of the firmware fallback
+FC_HZ, RAMP_W_S = 0.2, 10e6          # central grid controller: low-pass corner, ramp limit (bracketed in sensitivity.py)
+SOC_GAIN_PER_HZ = 0.4 / 0.2         # SoC feedback gain scales with the corner (0.4 /s at 0.2 Hz); effective corner ~1.3 fc
+# ERCOT LLWG proposed LCL limit (19 Jun 2026): active power filtered to keep 0.1-55 Hz, <= 10 MW peak-to-peak over any
+# rolling 5 s window. Absolute MW, independent of facility size.
+GRID_PP_LIMIT_MW, GRID_WIN_S = 10.0, 5.0
+_SOS_BAND = butter(2, [0.05, 55.0], btype="bandpass", fs=FS, output="sos")   # passes 0.1-55 Hz with <6 % attenuation
+
+
+def pp_window(x, band=True):
+    """Max peak-to-peak of x (W) over any rolling 5 s window, optionally after the ERCOT 0.1-55 Hz band filter."""
+    y = (sosfiltfilt(_SOS_BAND, x) if band else x)[10 * FS:-10 * FS]     # drop filter / convolution edge transients
+    w = int(GRID_WIN_S * FS)
+    return float((maximum_filter1d(y, w) - minimum_filter1d(y, w)).max())
 
 
 # ------------------------------------------------------------------ load trace (verbatim generator of load_profile.py)
@@ -89,37 +103,41 @@ def lp(x, fc):
     return lfilter([b], [1, -(1 - b)], x, zi=[(1 - b) * x[0]])[0]
 
 
-def make_duty(floor=0.0, rack=False):
-    """Facility-level storage duty after (optional) GPU power floor and rack PSU capacitors."""
-    P = np.maximum(P0, floor)
-    waste_W = 20e6 * float(np.mean(P - P0))
+def make_duty(floor=0.0, rack=False, fc=FC_HZ, ramp=RAMP_W_S, trace=None):
+    """Facility-level storage duty after (optional) GPU power floor and rack PSU capacitors, then the grid controller."""
+    Pr = P0 if trace is None else trace
+    P = np.maximum(Pr, floor)
+    waste_W = 20e6 * float(np.mean(P - Pr))
     P = np.convolve(P, np.ones(20) / 20, mode="same")
     Pl = 0.5e6 + 20e6 * P
     rack_fc = None
     if rack:
         E_r = RACK_J_PER_GPU * N_GPU * RACK_USABLE
-        for fc in np.geomspace(0.05, 200, 80):        # lowest corner the rack caps can hold
-            y = lp(Pl, fc); e = np.cumsum(Pl - y) * dt
+        for fr in np.geomspace(0.05, 200, 80):        # lowest corner the rack caps can hold
+            y = lp(Pl, fr); e = np.cumsum(Pl - y) * dt
             if e.max() - e.min() <= E_r:
-                rack_fc = float(fc); Pl = y; break
+                rack_fc = float(fr); Pl = y; break
     # grid controller on an ideal store (hybrid.py / load_profile.py)
-    a_lp = dt / (dt + 1 / (2 * math.pi * 0.2)); RAMP = 10e6
+    a_lp = dt / (dt + 1 / (2 * math.pi * fc)); k_soc = SOC_GAIN_PER_HZ * fc; dP = ramp * dt
     Pf = Pg = Pl[0]; E = 0.0; Ps = np.empty_like(Pl)
     for n in range(Pl.size):
         Pf += a_lp * (Pl[n] - Pf)
-        Pg += max(-RAMP * dt, min(RAMP * dt, Pf - 0.4 * E - Pg))
+        Pg += max(-dP, min(dP, Pf - k_soc * E - Pg))
         Ps[n] = Pl[n] - Pg
         E -= Ps[n] * dt
     Pg_tr = Pl - Ps
     e = -np.cumsum(Ps) * dt
     cyc = np.array([(r, c) for r, _, c, *_ in rainflow.extract_cycles(e[::10])])
-    return dict(floor=floor, rack=rack, rack_fc_hz=rack_fc, waste_MW=waste_W / 1e6,
+    return dict(floor=floor, rack=rack, fc_hz=fc, ramp_MW_s=ramp / 1e6, rack_fc_hz=rack_fc, waste_MW=waste_W / 1e6,
                 waste_musd_20yr=waste_W * PUE_WASTE * 8760 * YEARS * ELEC / 1e9,
                 E_range_MJ=float(e.max() - e.min()) / 1e6, P_peak_MW=float(np.abs(Ps).max()) / 1e6,
                 thru_GWh_yr=float(np.sum(np.abs(Ps)) * dt * PER_YR / 2 / 3.6e12),
                 grid_max_ramp_MW_s=float(np.abs(np.diff(Pg_tr)).max() * FS / 1e6),
                 load_max_ramp_MW_s=float(np.abs(np.diff(Pl)).max() * FS / 1e6),
                 Ps_rms_MW=float(np.sqrt(np.mean(Ps**2))) / 1e6,
+                load_pp5_MW=pp_window(Pl) / 1e6, grid_pp5_MW=pp_window(Pg_tr) / 1e6,
+                grid_pp5_unfiltered_MW=pp_window(Pg_tr, band=False) / 1e6,
+                max_compliant_peak_MW=float(Pl.max()) / 1e6 * GRID_PP_LIMIT_MW / max(pp_window(Pg_tr) / 1e6, 1e-9),
                 _e=e, _cyc=cyc, _Ps=Ps)
 
 
@@ -152,12 +170,17 @@ def smes_duty(e, E_u, tau):
     return q * PER_YR / (5e6 * q_cycle(0.5, 2.0, tau)), max(neq * PER_YR, 1e3)
 
 
-def smes_opt(args):
-    E_u_MJ, P_MW, e, tau, tape, seed = args
-    M.TAU_COUPLING, M.TAPE_USD_PER_M = tau, tape
+def smes_app(E_u_MJ, P_MW, e, tau):
     mult, neq = smes_duty(e, E_u_MJ * 1e6, tau)
-    A = {**M.APPS["ai_smoothing"], "E_usable_MJ": E_u_MJ, "P_MW": P_MW, "cycles_per_yr": neq,
-         "duty_mult": mult * 5e6 / neq, "years": YEARS}
+    return {**M.APPS["ai_smoothing"], "E_usable_MJ": E_u_MJ, "P_MW": P_MW, "cycles_per_yr": neq,
+            "duty_mult": mult * 5e6 / neq, "years": YEARS}, mult, neq
+
+
+def smes_opt(args):
+    E_u_MJ, P_MW, e, tau, tape, seed, *rest = args
+    M.TAU_COUPLING, M.TAPE_USD_PER_M = tau, tape
+    M.WELD_SF_MIN = rest[0] if rest else 1.0
+    A, mult, neq = smes_app(E_u_MJ, P_MW, e, tau)
 
     def f(v):
         x = {nm: val for (nm, _, _), val in zip(VARS, v)}; x["detect"] = "cowound"
@@ -173,7 +196,8 @@ def smes_opt(args):
     return dict(tco_musd=r["tco_musd"], feasible=r["feasible"], E_MJ=r["E_MJ"], B_peak_T=r["B_peak_T"], I_kA=x["I_kA"],
                 n_fil=x["n_fil"], tape_km=r["tape_km"], ac_loss_W=r["ac_loss_W"], wallplug_kW=r["wallplug_kW"],
                 capex_musd=r["capex_musd"], cost_musd=r["cost_musd"], weld_sf=r["weld_sf"], struct_t=r["struct_t"],
-                ac_mult=mult, fatigue_eq_swings_yr=neq, tau_ms=tau * 1e3, tape_usd_m=tape)
+                ac_mult=mult, fatigue_eq_swings_yr=neq, tau_ms=tau * 1e3, tape_usd_m=tape, weld_sf_min=M.WELD_SF_MIN,
+                x={k: v for k, v in x.items() if k != "detect"})
 
 
 # ------------------------------------------------------------------ supercap: Skeleton SkelMod 51V188F (L07 constants)

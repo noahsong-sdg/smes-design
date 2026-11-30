@@ -69,6 +69,7 @@ svg .rng{opacity:.35}
 svg .mid{stroke-width:3.5}
 svg .rng.smes{fill:var(--smes)} svg .mid.smes{stroke:var(--smes)}
 svg .rng.sc{fill:var(--sc)} svg .mid.sc{stroke:var(--sc)}
+svg .pt.smes{fill:var(--smes)} svg .pt.sc{fill:var(--sc)} svg .pt.off{fill:none;stroke-width:1.6} svg .pt.off.smes{stroke:var(--smes)} svg .pt.off.sc{stroke:var(--sc)}
 svg .rng.rack{fill:var(--rack)} svg .mid.rack{stroke:var(--rack)}
 svg .rng.lfp{fill:var(--lfp)} svg .mid.lfp{stroke:var(--lfp)}
 svg .rng.lfp2{fill:var(--lfp2)} svg .mid.lfp2{stroke:var(--lfp2)}
@@ -110,6 +111,7 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <li><a href="#bottom">Bottom line</a></li>
 <li><a href="#sims">What we simulate, and how</a></li>
 <li><a href="#duty">The duty, rack storage and power floors</a></li>
+<li><a href="#grid">Grid limit, controller cutoff and workload</a></li>
 <li><a href="#tco">Reconciled 20-year cost</a></li>
 <li><a href="#factors">What decides the winner</a></li>
 <li><a href="#deep">Each uncertainty, in depth</a></li>
@@ -127,8 +129,11 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <li><strong>Even free tape does not save it.</strong> With tape at $0/m, SMES extrapolates to about ${{free}}M, which is still above the cheapest supercap cases. The power converter, steel and cryogenics alone cost more than a supercap bank.</li>
 <li><strong>The two incumbents we under-priced before are cheaper still.</strong> A supercap on the facility DC bus skips the 20 MW AC converter (~${{rack}}M); an SMES on the same bus would be ~${{smes_dc}}M, so the gap stays. A site that already owns a Megapack-style battery pays only the added wear: ${{sh_k113}}M if shallow cycles wear LFP like the moderate law, ${{sh_k1}}M if every cycle counts fully.</li>
 <li><strong>Paying for uptime does not help SMES.</strong> It is down slightly more often (quench recovery, false trips). With the GPUs' firmware fallback the cost is negligible; without one, downtime adds about ${{dt_gap}}M more against SMES (§6.7).</li>
-<li><strong>Coupling time constant no longer matters.</strong> On the real trace the AC loss is tens of watts; sweeping τ from 0.3 ms to 1 s moves the SMES total only between ${{tau_lo}}M and ${{tau_hi}}M.</li>
-<li><strong>High-field (25 T) designs are worse, not better.</strong> Cycling loss rises about {{ratio}}× from 3 T to 25 T for plain tape, and no-insulation pancakes lose roughly the entire throughput in their turn-to-turn contacts.</li>
+<li><strong>The central controller would fail the proposed ERCOT limit</strong> (10 MW peak-to-peak in any 5 s, 0.1–55 Hz), with {{g_pp}} MW on our 20 MW cluster. The cheapest compliant controller (~{{c_fc}} Hz) needs {{c_ex}}× more stored energy, which raises SMES to ${{c_smes}}M against the supercap's ${{c_sc}}M (§3).</li>
+<li><strong>Slower workloads hurt SMES further.</strong> Across {{ens_n}} synthetic traces with iteration periods of 0.6–30 s, SMES is never cheapest (§3).</li>
+<li><strong>Coupling time constant does not matter.</strong> On the real trace the AC loss is tens of watts. Sweeping τ from 0.3 ms to 1 s moves the SMES total only between ${{tau_lo}}M and ${{tau_hi}}M, whether or not the magnet is re-optimised.</li>
+<li><strong>The SMES figure is slightly optimistic.</strong> The optimiser leaves the welds at a fatigue safety factor of {{sweld}}; a defensible 1.5–2 adds ${{w15}}–{{w20}}M (§6.8).</li>
+<li><strong>High-field (25 T) designs are worse, not better.</strong> Cycling loss rises {{hs_min}}–{{hs_max}}× from 3 T to 25 T for plain tape across the assumptions we bracketed ({{ratio}}× central). No-insulation pancakes with realistic contact time constants cannot deliver the peak power at all.</li>
 </ul>
 
 <h2 id="sims">2. What we simulate, and how</h2>
@@ -158,6 +163,21 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <thead><tr><th>Floor</th><th>Store energy</th><th>Store peak</th><th>Wasted power</th><th>Waste, 20 yr $M</th><th>Supercap $M</th><th>Total $M</th></tr></thead>
 <tbody>{{floor_table}}</tbody></table></div>
 <p>The floor shrinks the store a little but costs far more in electricity. A burner that switches on only during checkpoints and restarts was not modelled and could still be worth it.</p>
+
+<h3 id="grid">Grid limit, controller cutoff and workload</h3>
+<p><strong>The grid limit.</strong> ERCOT's Large Load Working Group proposed (19 June 2026, not yet adopted) that a large computational load's active power, filtered to keep 0.1–55 Hz, must stay within <strong>10 MW peak-to-peak over any rolling 5 s window</strong>. The limit is in absolute megawatts, so it bites harder the bigger the facility. NERC has no forced-oscillation limit yet. We now measure every duty against this rule.</p>
+<p><strong>Our central controller does not meet it.</strong> With the 0.2 Hz low-pass and 10 MW/s ramp limit, the grid still sees {{g_pp}} MW peak-to-peak in band on our 20 MW cluster (the raw load is {{g_load}} MW). The worst windows are straggler stalls (1–4 s at low power), which a 0.2 Hz filter mostly passes. The central controller would comply only on a facility of about {{g_max}} MW peak or less. A GPU power floor alone, with no storage, brings the 20 MW load to {{g_f70}} MW at a 70 % floor and {{g_f90}} MW at 90 %: at this size a floor complies on its own, but it wastes the power priced in the table above.</p>
+<p><strong>The cutoff is a first-order design variable.</strong> We re-ran every technology with the low-pass corner from 0.01 to 1 Hz and the ramp limit from 2 to 20 MW/s, re-optimising the magnet each time. The state-of-charge feedback now scales with the corner, so the effective corner is about 1.3× the nominal one. At a 10 MW/s ramp limit:</p>
+<div class="scroll"><table>
+<thead><tr><th>Low-pass corner</th><th>Store energy</th><th>Store peak</th><th>Grid p-p, 5 s, 0.1–55 Hz</th><th>Largest compliant facility</th><th>SMES $M</th><th>Supercap $M</th><th>Site LFP (k 1.13) $M</th></tr></thead>
+<tbody>{{ctl_table}}</tbody></table></div>
+<p>The cheapest controller that complies at 20 MW is a corner of about {{c_fc}} Hz. It costs SMES ${{c_smes}}M against the supercap's ${{c_sc}}M: compliance widens the gap from ${{gap}}M to ${{c_gap}}M, because a lower corner needs {{c_ex}}× more stored energy and SMES pays for energy while the supercap is sized mostly by power. Tightening the ramp limit instead is worse: at 0.2 Hz, 2 MW/s complies but needs {{r2_E}} MJ (SMES ${{r2_smes}}M, supercap ${{r2_sc}}M). SMES is not the cheapest option in any of the {{n_ctl}} controller cases.</p>
+<p><strong>Workload uncertainty.</strong> We have no measured trace, and the literature points to slower swings than ours. Microsoft, OpenAI and NVIDIA (arXiv 2508.14318) report FFT energy concentrated at 0.2–3 Hz and drops ranging from about once a second to once every tens of seconds, depending on job size. A UT Austin study (arXiv 2512.08076) uses a trace dominated by about 0.05 Hz, though that trace is synthetic. Our central trace iterates every 1.2 s, the fast end. So we generated {{ens_n}} Latin-hypercube traces spanning iteration period 0.6–30 s, idle level 0.2–0.5, compute fraction, one to four desynchronised jobs, stragglers 0–5 %, checkpoints every 5–60 min lasting 5–60 s, restarts and edge slew 20–500 ms. We sized every technology on each one twice: with the central 0.2 Hz controller, and with the corner scaled to the trace's period (the same attenuation of the fundamental).</p>
+<div class="scroll"><table>
+<thead><tr><th>Controller</th><th>Store energy P10 / 50 / 90</th><th>Grid p-p P10 / 50 / 90</th><th>Complies at 20 MW</th><th>SMES $M P10 / 50 / 90</th><th>Supercap $M P10 / 50 / 90</th><th>SMES cheapest</th></tr></thead>
+<tbody>{{ens_table}}</tbody></table></div>
+{{chart_ens}}
+<p>SMES is cheapest on none of the {{ens_n}} traces with either controller. Slower workloads make it worse: store energy grows with the iteration period, which SMES pays for in tape and steel, while a power-sized supercap bank barely notices. This range is an assumption-driven envelope, not a measured distribution. A real trace from a large training job would replace it.</p>
 
 <h2 id="tco">4. Reconciled 20-year cost</h2>
 <p>Bars show the range across every bracket we ran; the dark tick is the central case. Duty: no power floor, rack storage on.</p>
@@ -200,8 +220,8 @@ ol.src li{margin:.25em 0;word-break:break-word}
 ρ_t = 1e-9 Ω·m:  L_p 0.01 m → 1.6 ms,  0.1 m → 0.16 s,  0.3 m → 1.4 s
 ρ_t = 1e-7 Ω·m:  L_p 0.1 m → 1.6 ms,  0.3 m → 14 ms</span>
 <p>Our earlier 0.3–30 ms band was optimistic for a long-pitch coil. It no longer matters: on the real trace the swings are slow and shallow enough that coupling loss is tiny.</p>
-<div class="scroll"><table style="max-width:420px"><thead><tr><th>τ</th><th>AC loss (cold)</th><th>SMES 20-yr $M</th></tr></thead><tbody>{{tau_table}}</tbody></table></div>
-<p>τ mattered in earlier runs only because they assumed millions of full sine swings a year.</p>
+<div class="scroll"><table><thead><tr><th>τ</th><th>AC loss, re-optimised</th><th>SMES $M, re-optimised</th><th>AC loss, design frozen</th><th>SMES $M, design frozen</th></tr></thead><tbody>{{tau_table}}</tbody></table></div>
+<p>The re-optimised column changes the magnet at every τ, which mixes the physics with design changes. So we also froze the central design and changed only τ: the total moves between ${{tf_lo}}M and ${{tf_hi}}M, and the design stays feasible at every τ. The two views agree, so τ is genuinely unimportant on this duty. It mattered in earlier runs only because they assumed millions of full sine swings a year.</p>
 
 <h3>6.4 Tape price</h3>
 <p>SMES 20-yr cost ≈ ${{free}}M + ${{slope}}M × (tape $/m). To match the central supercap, tape must fall to about <strong>${{cross_c}}/m</strong>; to match the most pessimistic supercap ($25k/kWh, every cycle wears), about ${{cross_w}}/m. Central forecasts are about $13/m by 2030 and $8.7/m by 2035 (lever L05), so the central case is out of reach and only the pessimistic one is in it.</p>
@@ -226,6 +246,13 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <p>SMES is down more: quench recovery and false trips add to the converter faults both options share. With the firmware fallback the difference is negligible (${{dt_gap_burn}}M over 20 years). Without one, it adds about ${{dt_gap}}M more against SMES at $20k/h. So a buyer who pays for uptime widens the gap rather than closing it. That buyer's better move is a fallback or a little extra redundancy: with no fallback, downtime costs every option $7–8M over 20 years, nearly half the supercap's whole 20-year cost.</p>
 <p class="muted">The downtime rates are literature and vendor ranges, not field data for MW-class SMES (there is none). The per-hour prices are assumptions.</p>
 
+<h3>6.8 Weld fatigue margin</h3>
+<p>The optimiser drives the case welds onto their fatigue limit: the central design has a safety factor of only {{sweld}} against the IIW FAT 90 curve. That is too thin, given an extrapolated stress fit, a fatigue curve with no cryogenic data past 10⁴ cycles, and a rainflow-equivalent cycle count. Requiring more margin and re-optimising:</p>
+<div class="scroll"><table>
+<thead><tr><th>Required weld SF</th><th>Field</th><th>Tape</th><th>Steel</th><th>SMES 20-yr $M</th></tr></thead>
+<tbody>{{weld_table}}</tbody></table></div>
+<p>A defensible design would carry SF 1.5–2, which adds ${{w15}}–{{w20}}M. The headline SMES figure is therefore optimistic by about that much. It does not change the verdict.</p>
+
 <h2 id="rack">7. Rack-level storage and 800 V DC</h2>
 <p>NVIDIA's 800 V DC architecture moves power conversion out of the rack and puts a DC bus through the hall. Storage on that bus needs only a DC-DC stage, not a 20 MW medium-voltage inverter. Re-pricing the supercap that way (converter $250/kW → an assumed $50/kW, with the 1.56 multiplier) takes about ${{rackadj}}M off, for roughly <strong>${{rack}}M</strong>. That number is an estimate, not a design: the DC-DC cost and the bus layout are assumed.</p>
 <p><strong>Correction.</strong> An earlier version of this page said SMES cannot follow the supercap onto the DC bus. That was wrong. An SMES is a current source, and a DC chopper can tie it to a facility 800 V DC bus just as a supercap's DC-DC stage does. Priced the same way it would cost about ${{smes_dc}}M, so the DC bus lowers both options by the same ${{rackadj}}M and does not change the gap between them. What only batteries and capacitors can do is go <em>inside</em> the rack, as GB300 already does, and every joule stored there is a joule the facility store no longer has to supply.</p>
@@ -241,20 +268,23 @@ loss per cycle, large swing (full penetration):   Q′ ≈ I_c · w · B_m   per
   → total ∝ A·m · w · B_m ∝ E^(2/3) · B^(2/3)                  (I_c cancels)
 loss per cycle, small swing (below penetration):  Q′ ∝ I_c · w · B_m · (B_m / B_p)³,  B_p ∝ I_c / w
   → total ∝ A·m · w⁴ · B_m⁴ / I_c³  ∝  B^(11/3) / I_c(B)³       (very steep)</span>
-<p>On the real trace most cycles are small. At 3 T they stay below penetration and lose almost nothing; at 25 T the same fractional swing is a much larger absolute field swing, crosses into full penetration and also faces a lower I_c. So the effective scaling is far steeper than either formula alone: about {{ratio}}× more cold loss going from 3 T to 25 T for plain 4 mm tape.</p>
+<p>On the real trace most cycles are small. At 3 T, {{sub3}} % of the loss comes from cycles that stay below penetration; at 25 T none do, because the same fractional swing is a much larger absolute field swing. So the effective scaling is steeper than either formula alone. With our central assumptions it is {{ratio}}× more cold loss from 3 T to 25 T for plain 4 mm tape.</p>
+<p><strong>That number is an assumption-dependent estimate, not a result.</strong> We re-ran it over the full factorial of the inputs it rests on ({{hs_n}} combinations): field on the tape face 0.3–0.7 B, winding-average swing 0.15–0.4 B, operating point 0.5–0.85 I_c, coil aspect h/r 1–4, and four I_c laws above 8 T (the Kim fit extrapolated, and power laws B^−0.3 to B^−1.2). The ratio spans <strong>{{hs_min}}× to {{hs_max}}×</strong> (P10–P90 {{hs_p10}}–{{hs_p90}}×). Almost all of that spread comes from the swing fraction ({{hs_sw}}) and the perpendicular-field fraction ({{hs_bp}}), because they set how many cycles sit below penetration at 3 T. Operating fraction and aspect cancel out of the ratio, and the I_c law above 8 T moves it only {{hs_law}}. Not covered: the coil geometry itself (a real 25 T coil is not a scaled 3 T solenoid) and stack shielding between neighbouring tapes, which lowers small-swing loss. The conclusion that survives is "more than 100× worse", not "413×".</p>
 <p>Every cold watt at 20 K costs about 74 W at the wall (20 % of Carnot). So {{p25_cold}} kW of cold loss at 25 T becomes about {{p25_wall}} MW at the wall, ${{p25_usd}}M of electricity over 20 years. Striating to 0.1 mm filaments brings it down to about {{s25_wall}} kW, but at a tape and coupling cost the low-field design never pays.</p>
 {{chart_field}}
 <div class="scroll"><table>
 <thead><tr><th>Field</th><th>Coil radius</th><th>Plain 4 mm, cold</th><th>Plain 4 mm, wall</th><th>Plain 12 mm, wall</th><th>Striated τ 3 ms, wall</th><th>Plain 4 mm, 20-yr elec $M</th></tr></thead>
 <tbody>{{ac_table}}</tbody></table></div>
-<p class="muted">Generic solenoid, h = 2r, sized for the same usable energy. Field on the tape face taken as 0.5 B and the winding-average swing as 0.25 B (both assumed); tape run at 0.7 I_c; I_c above 8 T extrapolated from the Kim fit. Treat the absolute values as ±3× and the trend as solid.</p>
+<p class="muted">Generic solenoid, h = 2r, sized for the same usable energy. Central assumptions: field on the tape face 0.5 B, winding-average swing 0.25 B, tape run at 0.7 I_c, I_c above 8 T extrapolated from the Kim fit. Single isolated-strip Brandt–Indenbom loss per tape.</p>
 
-<h3>8.2 No-insulation pancakes leak the stored energy through their contacts</h3>
-<p>In an NI coil the current can take a shortcut radially between turns through contact resistance R_c. The coil behaves like its inductance L in parallel with R_c, with time constant τ_c = L / R_c. Charging or discharging at power P pushes part of the current through the shortcut, and</p>
-<span class="eq">loss / P ≈ P · τ_c / (2E)          (when τ_c is long compared with the swing)</span>
-<p>Large high-field NI coils have τ_c of tens to hundreds of seconds (our FiQuS runs gave 17–168 s). With P ≈ 6 MW rms, E ≈ 40 MJ and τ_c = 10 s the formula already exceeds 1, so the loss saturates at roughly everything that passes through. Simulating the trace confirms it:</p>
-<div class="scroll"><table style="max-width:420px"><thead><tr><th>τ_c</th><th>Loss / throughput</th><th>Average loss</th></tr></thead><tbody>{{ni_table}}</tbody></table></div>
-<p>NI is what lets compact high-field coils protect themselves in a quench; it is also what makes them useless as fast storage. An insulated 25 T coil avoids this loss but then faces a hard quench-protection problem at very high stored-energy density. Either way, high field is the wrong direction for this job, which is why lever L04 killed it.</p>
+<h3>8.2 No-insulation pancakes cannot deliver the power</h3>
+<p>In an NI coil the current can take a shortcut radially between turns through contact resistance R_c. The coil behaves like its inductance L in parallel with R_c, with time constant τ_c = L / R_c. To deliver power p from coil current I the terminal voltage u must satisfy p = u·I − u²/R_c, and the shortcut dissipates u²/R_c. Solving exactly, with x = p·τ_c / (2E):</p>
+<span class="eq">loss / p = z / (1 − z),   z = (1 − √(1 − 4x)) / 2      ≈ x  when x ≪ 1
+maximum deliverable power = E / (2 τ_c)                      (x = 1/4; above it there is no solution)</span>
+<p>An earlier version of this page quoted the small-x formula far outside its range and reported "~73 % of throughput lost". That figure was wrong: the simulation had no state-of-charge recharge, so the coil drained, and it counted undelivered power together with dissipated power. The corrected simulation recharges the coil from the bus, tracks delivered and commanded energy separately, and closes the energy balance to machine precision:</p>
+<div class="scroll"><table><thead><tr><th>τ_c</th><th>x at peak power</th><th>Loss / (delivered + loss)</th><th>Commanded energy not delivered</th><th>Stored energy needed just to reach peak power</th></tr></thead><tbody>{{ni_table}}</tbody></table></div>
+<p>So the real failure is deliverability, not efficiency. This coil stores {{ni_E}} MJ at mid-charge and must reach {{ni_Ppk}} MW, which only works for τ_c below {{ni_tau}} s. Below about 0.1 s the contact loss is a few percent and matches the formula. Our FiQuS runs of a full high-field NI coil gave τ_c of 17–168 s, which would need {{ni_E17}}–{{ni_E168}} GJ of stored energy ({{ni_m17}}–{{ni_m168}}× the energy this coil stores) just to deliver the peaks. A partially insulated or metal-insulated winding with τ_c well below a second would avoid this, but at that point it has given up most of the self-protection that NI is chosen for.</p>
+<p>An insulated 25 T coil avoids the contact problem but then faces a hard quench-protection problem at very high stored-energy density. Either way, high field is the wrong direction for this job, which is why lever L04 killed it.</p>
 
 <h2 id="magnet">9. Would a better magnet fix it?</h2>
 <p>No, not by itself. Split each option's 20-year cost into the part that converts power and the part that stores energy:</p>
@@ -298,7 +328,8 @@ loss per cycle, small swing (below penetration):  Q′ ∝ I_c · w · B_m · (B
 <ul>
 <li>Tape at or below about ${{cross_c}}/m delivered, with supercaps at their central price.</li>
 <li>A real quote showing multi-MW supercap systems well above $20k/kWh <em>and</em> cell tests showing shallow cycles wear them at full weight.</li>
-<li>A duty our trace doesn't capture: much deeper, slower swings (minutes) where supercaps get expensive per kWh, or a site that cannot have any batteries for safety reasons.</li>
+<li>A duty our ensemble doesn't capture: swings slow enough (minutes) that supercaps become energy-limited and expensive per kWh. Up to 30 s periods, slower swings favoured supercaps. Or a site that cannot have any batteries for safety reasons.</li>
+<li>A grid rule written as a ramp limit in MW/s rather than a band-limited peak-to-peak, which forces much larger stores. Even then, at 2 MW/s SMES costs ${{r2_smes}}M against ${{r2_sc}}M.</li>
 <li>A converter breakthrough that makes the SMES converter much cheaper than a supercap's. Today they cost about the same per kW.</li>
 </ul>
 <p>None of these looks likely on today's evidence. The ambitious and honest reading is: SMES for AI smoothing is not a business on present numbers, and the remaining open checks (a supercap quote, a cell test, LFP micro-cycle data) are worth doing mainly because they are cheap and would tell us for certain.</p>
@@ -318,7 +349,10 @@ loss per cycle, small swing (below penetration):  Q′ ∝ I_c · w · B_m · (B
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10343366/">Review of EDLC aging mechanisms</a></li>
 <li><a href="https://zenodo.org/records/3119479/files/A%20Platek%20et%20al%20Electrochimica%20Acta%20311%20(2019)%20211-220.pdf">Płatek et al. 2019, Electrochimica Acta 311: supercapacitor aging</a></li>
 <li>DOE Energy Storage Technology and Cost Characterization (supercapacitor chapter); Thunder Said Energy supercapacitor cost model.</li>
-<li>Repo documents: <code>FIDELITY-AUDIT.md</code> (V16/V17), <code>integrated/levers/SUMMARY.md</code> and lever results L04, L05, L07, L09; <code>integrated/economics/ai_smoothing.json</code>, <code>ac_scaling.json</code>.</li>
+<li><a href="https://www.ercot.com/files/docs/2026/06/19/ERCOT-LCL-Power-Variation-Limit-Discussion_fin.pdf">ERCOT LLWG: Large Computational Load power variation limit discussion (19 Jun 2026)</a>; background: <a href="https://www.ercot.com/files/docs/2026/01/21/ERCOT_Electranix-LEL-SSO-Power-Variation-Criteria_LLWG-20260122-post.pdf">ERCOT/Electranix LEL-SSO power variation (Jan 2026)</a></li>
+<li><a href="https://arxiv.org/abs/2508.14318">Choukse et al. 2025, Power Stabilization for AI Training Datacenters (Microsoft, OpenAI, NVIDIA), arXiv 2508.14318</a></li>
+<li><a href="https://arxiv.org/abs/2512.08076">Ko, Shim and Zhu 2025, hybrid ESS and supercapacitor smoothing of datacenter demand, arXiv 2512.08076</a></li>
+<li>Repo documents: <code>FIDELITY-AUDIT.md</code> (V16/V17), <code>integrated/levers/SUMMARY.md</code> and lever results L04, L05, L07, L09; <code>integrated/economics/ai_smoothing.json</code>, <code>sensitivity.json</code>, <code>ac_scaling.json</code>.</li>
 </ol>
 </main>
 </body>

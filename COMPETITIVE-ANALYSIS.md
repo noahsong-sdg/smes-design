@@ -16,7 +16,7 @@ Twenty-year cost of ownership (TCO) = capex + replacements + losses, standby and
 
 Engine: `integrated/economics/ai_smoothing.py` → `ai_smoothing.json`. Readable write-up with charts: `integrated/economics/smes_economics.html` (built by `build_page.py`).
 
-**Duty.** Synthetic 20 min, 1 kHz training trace (`load_profile.py` generator): ~1.2 s iterations, stragglers, 5-min checkpoints, one 60 s restart. Controller: 0.2 Hz low-pass, 10 MW/s grid ramp limit, state-of-charge feedback. After GB300 rack storage (65 J/GPU, half usable, assumed), the facility store must swing 19.7 MJ and deliver 16.9 MW peak.
+**Duty.** Synthetic 20 min, 1 kHz training trace (`load_profile.py` generator): ~1.2 s iterations, stragglers, 5-min checkpoints, one 60 s restart. Controller: 0.2 Hz low-pass, 10 MW/s grid ramp limit, state-of-charge feedback (gain scaled with the corner). This central controller does not meet the proposed ERCOT limit; see "Grid limit and controller" below. After GB300 rack storage (65 J/GPU, half usable, assumed), the facility store must swing 19.7 MJ and deliver 16.9 MW peak.
 
 **Every option on that one duty, same multipliers** (hardware × 1.56, 2 %/yr O&M):
 
@@ -36,11 +36,26 @@ Engine: `integrated/economics/ai_smoothing.py` → `ai_smoothing.json`. Readable
 
 **Downtime** (`reliability.py`, priced per fallback mode): SMES is down ~20 h/yr vs ~17 h/yr for supercaps (quench recovery, false trips). If the GPUs fall back to firmware power smoothing (~$600/h of wasted power) the difference is $0.04M over 20 yr; if the cluster must curtail instead ($5–50k/h), it adds ~$1.4M against SMES at $20k/h. Valuing uptime widens the gap.
 
-Not decisive: coupling time constant (τ 0.3 ms–1 s moves SMES < 2 %), power floors (burning power never pays: a 50 % floor wastes 1.6 MW, $34M over 20 yr), and higher field (worse; see below).
+**Grid limit and controller** (`integrated/economics/sensitivity.py` → `sensitivity.json`). ERCOT's proposed large-computational-load rule (LLWG, 19 Jun 2026, not adopted) is ≤ 10 MW peak-to-peak over any rolling 5 s window, with the signal filtered to keep 0.1–55 Hz. The rule is in absolute MW. The central controller fails it on the 20 MW cluster (14.8 MW in band; straggler stalls dominate) and would comply only up to ~15 MW peak. The cutoff is a first-order cost driver:
+
+| Corner (10 MW/s ramp) | Store energy | Grid p-p | SMES $M | Supercap $M |
+|---|---|---|---|---|
+| 0.2 Hz (central) | 20 MJ | 14.8 MW ✗ | 21.7 | 15.5 |
+| 0.1 Hz | 26 MJ | 10.9 MW ✗ | 23.5 | 15.4 |
+| 0.05 Hz (cheapest compliant) | 51 MJ | 7.7 MW ✓ | 30.1 | 16.1 |
+| 0.02 Hz | 116 MJ | 3.8 MW ✓ | 41.4 | 16.7 |
+
+Compliance widens the SMES gap from $6.3M to $14.0M, because SMES pays for energy and the supercap is sized mostly by power. Tightening the ramp limit to 2 MW/s also complies but needs 127 MJ (SMES $48.6M, supercap $20.8M). A GPU power floor alone complies at 20 MW (70 % floor → 8.7 MW) but wastes ~$69M of power. SMES is not cheapest in any of the 28 controller cases.
+
+**Workload ensemble.** No measured trace is available. Choukse et al. (arXiv 2508.14318) report FFT energy at 0.2–3 Hz and drops from about once a second to once every tens of seconds; our central trace iterates every 1.2 s. We generated 32 Latin-hypercube traces (period 0.6–30 s, idle 0.2–0.5, 1–4 desynchronised jobs, stragglers, checkpoints, restarts, slew) and sized every technology with the central controller and with the corner scaled to the period. SMES is cheapest on none of the 64 cases. Median SMES / supercap: $21.1M / $12.6M with the central controller; $26.4M / $14.1M with the scaled corner. Slower workloads hurt SMES most.
+
+**Weld margin.** The optimiser leaves the welds at SF 1.04. Requiring SF 1.5 / 2 / 3 costs +$1.0M / +$2.3M / +$4.3M, so the headline SMES number is optimistic by ~$1–2M. A fixed-design τ sweep (central magnet frozen) gives $21.70–22.21M, the same as re-optimising: τ is genuinely unimportant here.
+
+Not decisive: coupling time constant (τ 0.3 ms–1 s moves SMES < 3 %), power floors (burning power never pays: a 50 % floor wastes 1.6 MW, $34M over 20 yr), and higher field (worse; see below).
 
 Across 320 bracket corners (τ × tape × aging law × supercap price) SMES is cheapest in 52, almost all needing $5/m tape or a supercap that is both expensive and wears on every cycle. These are equally weighted corners, not probabilities. SMES never beats the rack-bus supercap.
 
-**High field makes it worse** (`integrated/economics/ac_scaling.py`). For fixed energy, ampere-metres ∝ E^(2/3) B^(−1/3); large-swing hysteresis per cycle ∝ B^(2/3), small-swing ∝ B^(11/3)/I_c³. On the real trace small cycles cross into full penetration at high field, so plain-tape cold loss rises ~400× from 3 T to 25 T (23 kW at 20 K, ~1.7 MW wall-plug). No-insulation pancakes, the usual compact high-field winding, lose ~73 % of throughput in turn-to-turn contacts at τ_c ≥ 1 s (FiQuS gave 17–168 s for the full coil). Lever L04 killed high field for this duty.
+**High field makes it worse** (`integrated/economics/ac_scaling.py`). For fixed energy, ampere-metres ∝ E^(2/3) B^(−1/3); large-swing hysteresis per cycle ∝ B^(2/3), small-swing ∝ B^(11/3)/I_c³. On the real trace small cycles cross into full penetration at high field, so plain-tape cold loss rises 413× from 3 T to 25 T under the central assumptions (23 kW at 20 K, ~1.7 MW wall-plug). Over the factorial of field-orientation, swing, operating-point, aspect and high-field I_c assumptions the ratio spans 117–1,745×, driven by the swing and perpendicular-field fractions: "> 100×" is robust, the exact factor is not. No-insulation pancakes fail on deliverability, not efficiency. A coil storing 25 MJ can deliver the trace's 19 MW peak only if τ_c < 0.65 s (maximum deliverable power E/2τ_c). FiQuS gave 17–168 s for a full coil, which would need 26–258× more stored energy. Below τ_c ≈ 0.1 s contact loss is ≤ 3.5 %. An earlier "~73 % lost" figure came from a drained coil and counted undelivered power as loss; it was wrong. Lever L04 killed high field for this duty.
 
 ## Pulsed power
 
