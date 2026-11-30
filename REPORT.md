@@ -105,7 +105,7 @@ The 2D model shows 1 GPa at the edge of the support. The later 3D Code_Aster mod
 
 ### 5.3 Cooling power of the two conductors
 
-At 10 MJ, the NbTi design at 4.2 K has the lower hardware cost. But its cryocoolers use approximately 48 kW continuously, or $42,000 each year. The REBCO design at 20 K needs approximately 2 kW. This was the first study. The later architecture study used a compact NbTi coil with less surface and fewer losses, and got a different result.
+At 10 MJ, the NbTi design at 4.2 K has the lower hardware cost. But its cryocoolers use approximately 48 kW continuously, or $42,000 each year. The REBCO design at 20 K needs approximately 2 kW. This was the first study. The later architecture study calculates approximately 28 kW of wall power for an NbTi coil at 39 MJ in its bottom-up model. That value has no measurement.
 
 ## 6. Procedure to do the analysis again
 

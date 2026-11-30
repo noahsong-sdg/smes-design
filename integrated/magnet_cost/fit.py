@@ -30,10 +30,9 @@ def main():
     out = dict(n=n, ols=dict(C0=math.exp(a), p=b, sd_ln=s, r=float(np.corrcoef(x, y)[0, 1])), published_eq3=dict(C0=0.95, p=0.67),
                published_eq1_all=dict(C0=0.92, p=0.60), theil_sen=dict(C0=math.exp(ts[1]), p=ts[0]),
                loo_ratio_p5_p50_p95=np.exp(np.percentile(loo, [5, 50, 95])).tolist(),
-               cover90_loo=float(np.mean([abs(l) < 1.69 * s for l in loo])), CPI=CPI, predict_M2026={}, share_below={})
+               cover90_loo=float(np.mean([abs(l) < 1.69 * s for l in loo])), CPI=CPI, predict_M2026={})
     for E0 in (20, 40, 94, 100, 144):
         out["predict_M2026"][E0] = dict(p90=predict(E0), p50=predict(E0, .5), robust_median=CPI * math.exp(np.polyval((ts[0], ts[1]), math.log(E0))))
-        x0 = math.log(E0); se = s * math.sqrt(1 + 1 / n + (x0 - x.mean()) ** 2 / ((x - x.mean()) ** 2).sum())
     out["sample_10_130MJ"] = dict(n=int(core.sum()), cost_per_E067_p10_p50_p90=(CPI * np.percentile(C[core] / E[core] ** 0.67, [10, 50, 90])).tolist(),
                                   below_1_5M_2026=int((C[core] * CPI < 1.5).sum()))
     (HERE / "fit.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
