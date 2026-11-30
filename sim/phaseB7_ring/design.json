@@ -96,5 +96,12 @@
   },
   "kill_seam_rule": "not triggered at mu 0.3; design basis 42.6 t holds conditional on a certified cold slip factor >= 0.3 (floor 0.252)",
   "wedged_leg": "NOT measured: full-coil Code_Aster friction run stopped (diverged 4 setups, 5th > 1 day projected)"
+ },
+ "leg_run_setup": {
+  "written": "2026-11-30, before leg0 / leg_dual were run; the prediction and kill rule are friction_prediction.wedged_leg (2026-11-29), unchanged",
+  "method": "full B7 coil (b7f.msh, h 24 mm, 12 mm at contacts). Seam BONDED (slip-critical; seam submodel <= 2.3 um). Pack interfaces CH/PC frictionless, linearised as normal-only ties on the set closed at both I0 and 0.5 I0 in leg0 (Code_Aster frictionless). Nose/bucking-cylinder contact solved exactly on the host with the condensed dual method of ss_dual.py: H = B K^-1 B^T from MUMPS solves in Code_Aster, Alart-Curnier semismooth Newton, mu 0.3 and 0.2 (and 0 as check against leg0).",
+  "path": "cool-down, then Lorentz 0 -> I0 (4 steps), then 3 cycles I0 -> 0.5 I0 (force x 0.25) -> I0, 2 + 2 steps each",
+  "reported": "nose slip range per cycle (p95, max, area > 10 um), amplitude = half range; stick area; nose Goodman SF from stresses rebuilt with the friction tractions; fretting knockdown 2 applied if amplitude > 10 um",
+  "known_limits": "pack contact states frozen at the frictionless closed set; seam bonded (no prying opening); bucking cylinder +-5 deg sector with DNOR faces; z = 0 symmetry (no friction traction in z on the symmetry plane); 12 mm contact mesh"
  }
 }
