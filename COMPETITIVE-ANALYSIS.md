@@ -66,26 +66,26 @@ Compliance widens the gap from $6.3M to $14.0M, because SMES pays for energy and
 Q_\text{large swing} \propto E^{2/3} B^{2/3}, \qquad Q_\text{small swing} \propto \frac{B^{11/3}}{I_c(B)^{3}}
 ```
 
-Plain-tape cold loss rises 413× from 3 T to 25 T under central assumptions (117–1,745× across the bracketed assumptions). Small cycles that stay sub-penetration at 3 T reach full penetration at 25 T. No-insulation pancakes fail on deliverability: a 25 MJ coil reaches the 19 MW peak only if $`\tau_c < 0.65`$ s, since $`P_\text{max} = E/(2\tau_c)`$; FiQuS gives 17–168 s. An earlier "~73 % lost" figure was wrong (drained coil). Lever L04 killed high field.
+Plain-tape cold loss rises 413× from 3 T to 25 T under central assumptions (117–1,745× across the bracketed assumptions). Small cycles that stay sub-penetration at 3 T reach full penetration at 25 T. No-insulation pancakes fail on deliverability: a 25 MJ coil reaches the 19 MW peak only if $`\tau_c < 0.65`$ s, since $`P_\text{max} = E/(2\tau_c)`$; FiQuS gives 17–168 s. High field is the wrong direction for this duty.
 
-**Competing magnet architectures** (`integrated/architectures/`; predictions pre-registered in its README, results in `RESULTS.md`). We competed 12 architecture/conductor combinations on both duties, each with its own physics model, the same accounting and the same optimiser budget:
+**Competing magnet architectures** (`integrated/architectures/`, results in `RESULTS.md`). We competed 12 architecture/conductor combinations on both duties, each with its own physics model, the same accounting and the same optimiser budget:
 - **Geometry:** solenoids (unshielded and shielded), modules, iron-gap designs (cold or warm coil), force-balanced coils.
 - **Conductor:** REBCO at 20 and 65 K, MgB<sub>2</sub> at 10 and 20 K, NbTi at 4.2 K.
 
 **Results:**
-- **NbTi solenoid, bottom-up:** a compact ~6 T coil at 4.2 K comes to $14.3M central and $15.5M compliant, below the supercap ($15.5M / $16.1M). That beat my prediction of $16–18.5M.
+- **NbTi solenoid, bottom-up:** a compact ~6 T coil at 4.2 K comes to $14.3M central and $15.5M compliant, below the supercap ($15.5M / $16.1M).
 - **Magnet cost:** magnet plus cryostat comes to only ~$0.6M installed, and break-even allows up to ~$1.5M.
-- **Empirical check:** Green & St. Lorant's cost scaling for superconducting solenoids (M\$, $`E`$ in MJ, escalated ×2.2),
+- **Empirical check:** Green & St. Lorant's cost scaling for superconducting solenoids (M\$, $`E`$ in MJ, escalated to today's dollars),
 
   ```math
-  C \approx 0.5\,E^{0.662} \quad\text{or}\quad C \approx 0.4\,(B\,V_\text{bore})^{0.635},
+  C \approx 2.2 \times 0.5\,E^{0.662} \quad\text{or}\quad C \approx 2.2 \times 0.4\,(B\,V_\text{bore})^{0.635},
   ```
 
-  says $3.9–12.5M for this magnet, which makes the total $18.9–31M, a loss. The same check finds the toroid's magnet ~2× under-costed, so SMES has been flattered throughout.
+  says $3.9–12.5M for this magnet, which makes the total $18.9–31M, a loss. The same check finds the toroid's magnet ~2× under-costed, so every SMES figure here is optimistic.
 - **Losers on any costing:** iron gaps ($31M, 2,600 t of iron), modules (worse for every N), force-balanced coils ($25M), REBCO at 65 K ($83M).
 - **DC-bus supercap:** out of reach whatever the magnet costs.
 
-A first run with a 6×6 filament grid was void: the optimiser exploited the coarse grid. The one input that would change the verdict is a firm quote for a ~40 MJ NbTi magnet plus cryostat at ≤ $1.5M, which is a vendor question, not a simulation one.
+The one input that would change the verdict is a firm quote for a ~40 MJ NbTi magnet plus cryostat at ≤ $1.5M, which is a vendor question, not a simulation one.
 
 ## Pulsed power
 

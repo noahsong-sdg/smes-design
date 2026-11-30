@@ -1,17 +1,45 @@
-// Replace \[...\] and \(...\) TeX in HTML files with static MathML (KaTeX).
-// MathML renders natively in current browsers, so the page needs no math script.
-// Usage: node render_math.cjs file.html [...]   (rewrites each file in place)
+// Render TeX to static KaTeX HTML (with hidden MathML for screen readers), plus the
+// KaTeX stylesheet with its core fonts embedded as data URIs. Pages need no script
+// and no network access to show equations.
+//
+// As a library: const { tex, katexCss, renderDelimited } = require("./render_math.cjs")
+// As a CLI:     node render_math.cjs file.html [...]   (rewrites \[..\] and \(..\) in place
+//               and adds the stylesheet before </head>)
 const fs = require("fs");
+const path = require("path");
 const katex = require("katex");
 
-const render = (tex, displayMode) =>
-  katex.renderToString(tex.trim(), { output: "mathml", displayMode, throwOnError: true });
+const DIST = path.dirname(require.resolve("katex/dist/katex.min.css"));
+const FONTS = ["AMS-Regular", "Main-Regular", "Main-Italic", "Main-Bold", "Math-Italic",
+  "Size1-Regular", "Size2-Regular", "Size3-Regular", "Size4-Regular"];
 
-for (const f of process.argv.slice(2)) {
-  let html = fs.readFileSync(f, "utf8");
-  let n = 0;
-  html = html.replace(/\\\[([\s\S]*?)\\\]/g, (_, t) => (n++, render(t, true)));
-  html = html.replace(/\\\(([\s\S]*?)\\\)/g, (_, t) => (n++, render(t, false)));
-  fs.writeFileSync(f, html);
-  console.log(`${f}: ${n} expressions rendered`);
+const tex = (t, displayMode = false) =>
+  katex.renderToString(t.trim(), { displayMode, throwOnError: true, output: "htmlAndMathml" });
+
+function katexCss() {
+  let css = fs.readFileSync(path.join(DIST, "katex.min.css"), "utf8");
+  // Keep only the embedded faces; others fall back to these or to the page font.
+  css = css.replace(/@font-face\{[^}]*\}/g, (face) => {
+    const m = face.match(/url\(fonts\/KaTeX_([A-Za-z0-9-]+)\.woff2\)/);
+    if (!m || !FONTS.includes(m[1])) return "";
+    const data = fs.readFileSync(path.join(DIST, "fonts", `KaTeX_${m[1]}.woff2`)).toString("base64");
+    return face.replace(/src:[^;}]*/, `src:url(data:font/woff2;base64,${data}) format("woff2")`);
+  });
+  return css;
+}
+
+// One pass, so rendered output (whose annotations hold the TeX) is never re-scanned.
+const renderDelimited = (html) =>
+  html.replace(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g,
+    (_, d, i) => (d !== undefined ? tex(d, true) : tex(i, false)));
+
+module.exports = { tex, katexCss, renderDelimited };
+
+if (require.main === module) {
+  for (const f of process.argv.slice(2)) {
+    let html = renderDelimited(fs.readFileSync(f, "utf8"));
+    if (!html.includes('id="katex-css"')) html = html.replace("</head>", `<style id="katex-css">${katexCss()}</style>\n</head>`);
+    fs.writeFileSync(f, html);
+    console.log(`${f}: math rendered`);
+  }
 }

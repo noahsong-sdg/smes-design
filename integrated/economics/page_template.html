@@ -122,7 +122,7 @@ math{font-size:1.08em}
 </ol></nav>
 
 <h2 id="bottom">1. Bottom line</h2>
-<p><strong>On present prices SMES loses to supercapacitors for this job.</strong> The 18–50 % odds I quoted earlier came from pre-audit runs and are withdrawn.</p>
+<p><strong>On present prices SMES loses to supercapacitors for this job.</strong></p>
 <ul>
 <li><strong>Central case:</strong> SMES ${{smes}}M against a substation supercap at ${{sc}}M, a ${{gap}}M gap. Across every bracket SMES spans ${{smin}}–{{smax}}M and the supercap ${{scmin}}–{{scmax}}M.</li>
 <li><strong>The converter sets a floor.</strong> It costs the same per kW for both, so the contest is the magnet (${{mag}}M) against the supercap bank (${{scstore}}M). Even free tape leaves SMES at ~${{free}}M.</li>
@@ -133,7 +133,7 @@ math{font-size:1.08em}
 </ul>
 
 <h2 id="sims">2. Method</h2>
-<p>A chain of models, each replacing a guess with physics or measured data. Every SMES variant is re-optimised on its own duty, and every lever study had its kill criterion written down before it ran.</p>
+<p>A chain of models, each replacing a guess with physics or measured data. Every SMES variant is re-optimised on its own duty.</p>
 <div class="scroll"><table>
 <thead><tr><th>Layer</th><th style="text-align:left">How</th></tr></thead>
 <tbody>
@@ -208,7 +208,7 @@ math{font-size:1.08em}
 <div class="math">\[ \tau = \frac{\mu_0}{2\rho_t} \cdot \frac{L_p^{2}}{4\pi^{2}} \]</div>
 <p class="eq-note">ρ<sub>t</sub> is the transverse resistivity and L<sub>p</sub> the twist pitch. At ρ<sub>t</sub> = 10<sup>−9</sup> Ω·m, L<sub>p</sub> of 0.01 / 0.1 / 0.3 m gives 1.6 ms / 0.16 s / 1.4 s. At 10<sup>−7</sup> Ω·m, 0.1 / 0.3 m gives 1.6 / 14 ms.</p>
 <div class="scroll"><table><thead><tr><th>τ</th><th>AC loss, re-optimised</th><th>SMES $M, re-optimised</th><th>AC loss, design frozen</th><th>SMES $M, design frozen</th></tr></thead><tbody>{{tau_table}}</tbody></table></div>
-<p>With the design frozen and only τ changed, the total stays within ${{tf_lo}}–{{tf_hi}}M. On the real trace the swings are slow and shallow, so coupling loss is tiny. τ mattered in earlier runs only because they assumed millions of full sine swings.</p>
+<p>With the design frozen and only τ changed, the total stays within ${{tf_lo}}–{{tf_hi}}M. On the real trace the swings are slow and shallow, so coupling loss is tiny.</p>
 
 <h3>5.4 Tape price</h3>
 <p>SMES ≈ ${{free}}M + ${{slope}}M × (tape $/m). Matching the central supercap needs tape at <strong>${{cross_c}}/m</strong>; matching the most pessimistic one needs ${{cross_w}}/m. Forecasts are ~$13/m by 2030 and $8.7/m by 2035, so only the pessimistic case is in reach.</p>
@@ -255,16 +255,16 @@ math{font-size:1.08em}
 <li><strong>Conductor:</strong> REBCO, MgB<sub>2</sub>, NbTi.</li>
 <li><strong>Temperature:</strong> 4.2–65 K.</li>
 </ul>
-<p>The axisymmetric coils use a filament-loop field and inductance engine, checked against analytic results to 0.1 %. The iron designs use a gap-and-yoke model. All share the toroid's accounting and optimiser budget, and the predictions were written down first (<code>integrated/architectures/README.md</code>).</p>
+<p>The axisymmetric coils use a filament-loop field and inductance engine, checked against analytic results to 0.1 %. The iron designs use a gap-and-yoke model. All share the toroid's accounting and optimiser budget (<code>integrated/architectures/</code>).</p>
 <div class="scroll"><table>
 <thead><tr><th></th><th>Architecture</th><th>Central, $M</th><th>ERCOT-compliant, $M</th><th>Central with empirical magnet cost, $M</th></tr></thead>
 <tbody>{{arc_table}}
 <tr><td>—</td><td>Substation supercap (reference)</td><td>{{sc}}</td><td>{{c_sc}}</td><td></td></tr>
 </tbody></table></div>
-<p><strong>Bottom-up, a compact NbTi solenoid at 4.2 K beats the supercap on both duties</strong> (${{arc_nb}}M and ${{arc_nbk}}M). That contradicted my prediction of $16–18.5M. A ~6 T coil about 2 m across needs little $1–2/kA·m conductor and has no welds, and its 4.2 K refrigeration takes only ~30 kW. Magnet plus cryostat come to ${{arc_mag}}M installed, so the total sits on the converter floor.</p>
-<p><strong>That margin needs a 40 MJ magnet at ~$1.5M installed, and none has been built that cheaply.</strong> Bottom-up costing omits engineering, tooling, supports, test and assembly. Green &amp; St. Lorant's scaling for superconducting solenoids (LBL-35002), escalated ×2.2, has two forms:</p>
-<div class="math">\[ C \approx 0.5\,E^{0.662} \quad\text{or}\quad C \approx 0.4\,(B\,V_\text{bore})^{0.635} \qquad (\text{M\$},\ E\ \text{in MJ}) \]</div>
-<p>These bracket CMS (they give 93 and 41 against ~55 as built). They put this magnet at ${{arc_gBV}}–{{arc_gE}}M and the total at ${{arc_tBV}}–{{arc_tE}}M, which loses. The same check says the toroid's ${{arc_tor_mag}}M magnet is ~2× under-costed, so SMES has been flattered throughout.</p>
+<p><strong>Bottom-up, a compact NbTi solenoid at 4.2 K beats the supercap on both duties</strong> (${{arc_nb}}M and ${{arc_nbk}}M). A ~6 T coil about 2 m across needs little $1–2/kA·m conductor and has no welds, and its 4.2 K refrigeration takes only ~30 kW. Magnet plus cryostat come to ${{arc_mag}}M installed, so the total sits on the converter floor.</p>
+<p><strong>That margin needs a 40 MJ magnet at ~$1.5M installed, and none has been built that cheaply.</strong> Bottom-up costing omits engineering, tooling, supports, test and assembly. Green &amp; St. Lorant's scaling for superconducting solenoids (LBL-35002), escalated to today's dollars, has two forms:</p>
+<div class="math">\[ C \approx 2.2 \times 0.5\,E^{0.662} \quad\text{or}\quad C \approx 2.2 \times 0.4\,(B\,V_\text{bore})^{0.635} \qquad (\text{M\$};\ E\ \text{in MJ},\ B\,V\ \text{in T}\cdot\text{m}^3) \]</div>
+<p>The two forms bracket CMS (93 and 41 against ~55 as built). They put this magnet at ${{arc_gBV}}–{{arc_gE}}M and the total at ${{arc_tBV}}–{{arc_tE}}M, which loses. The same check says the toroid's ${{arc_tor_mag}}M magnet is ~2× under-costed, so every SMES figure here is optimistic.</p>
 <p>The rest lose on any costing:</p>
 <ul>
 <li><strong>Iron gap:</strong> needs {{arc_iron}} t of laminated iron, because an iron-bounded gap stores at most ~1.6 MJ/m³.</li>
@@ -272,7 +272,6 @@ math{font-size:1.08em}
 <li><strong>Force-balanced coils:</strong> save steel, which was never the expense.</li>
 <li><strong>REBCO at 65 K:</strong> conductor costs ~20× more per kA·m.</li>
 </ul>
-<p class="muted">A first run reported a $13.8M winner. It was void: the optimiser exploited a coarse filament grid, and every winner failed on re-check. The engine now uses adaptive cells and re-checks each winner at 4× resolution (<code>integrated/architectures/RESULTS.md</code>).</p>
 
 <h2 id="field">7. Why 25 T coils are worse</h2>
 <p>Compact high-field magnets (fusion, NMR; ~25 T) are mostly stacks of <em>no-insulation (NI) pancakes</em>. Two effects make them bad at fast cycling.</p>
@@ -302,7 +301,7 @@ math{font-size:1.08em}
 <div class="math">\[ \frac{\text{loss}}{p} = \frac{z}{1-z}, \qquad z = \frac{1-\sqrt{1-4x}}{2} \approx x, \qquad x = \frac{p\,\tau_c}{2E} \]
 \[ P_\text{max} = \frac{E}{2\,\tau_c} \qquad (x = \tfrac14;\ \text{above it there is no solution}) \]</div>
 <div class="scroll"><table><thead><tr><th>τ<sub>c</sub></th><th>x at peak power</th><th>Loss / (delivered + loss)</th><th>Commanded energy not delivered</th><th>Stored energy needed just to reach peak power</th></tr></thead><tbody>{{ni_table}}</tbody></table></div>
-<p>The failure is deliverability. This coil stores {{ni_E}} MJ and must reach {{ni_Ppk}} MW, which works only for τ<sub>c</sub> below {{ni_tau}} s. Our FiQuS runs of a high-field NI coil gave τ<sub>c</sub> of 17–168 s. Delivering the peaks would then need {{ni_E17}}–{{ni_E168}} GJ, {{ni_m17}}–{{ni_m168}}× this coil's energy. A partially insulated winding avoids this but gives up most of NI's self-protection. An insulated 25 T coil instead faces hard quench protection. (An earlier "73 % lost" figure was wrong: that simulation had no recharge.)</p>
+<p>The failure is deliverability. This coil stores {{ni_E}} MJ and must reach {{ni_Ppk}} MW, which works only for τ<sub>c</sub> below {{ni_tau}} s. Our FiQuS runs of a high-field NI coil gave τ<sub>c</sub> of 17–168 s. Delivering the peaks would then need {{ni_E17}}–{{ni_E168}} GJ, {{ni_m17}}–{{ni_m168}}× this coil's energy. A partially insulated winding avoids this but gives up most of NI's self-protection. An insulated 25 T coil instead faces hard quench protection.</p>
 
 <h2 id="flip">8. What would change the verdict</h2>
 <ul>
@@ -334,7 +333,7 @@ math{font-size:1.08em}
 <li><a href="https://arxiv.org/abs/2512.08076">Ko, Shim and Zhu 2025, hybrid ESS and supercapacitor smoothing of datacenter demand, arXiv 2512.08076</a></li>
 <li><a href="https://digital.library.unt.edu/ark:/67531/metadc893044/m2/1/high_res_d/936254.pdf">Superconducting-magnet cost scaling after Green &amp; St. Lorant (LBL-35002, 1993), as applied to detector solenoids including CMS</a></li>
 <li><a href="https://arxiv.org/abs/cond-mat/0202386">Grant &amp; Sheahen, cost projections for superconducting wire (NbTi ≈ $1/kA·m)</a></li>
-<li>Repo: <code>FIDELITY-AUDIT.md</code>; <code>integrated/levers/SUMMARY.md</code> (L04, L05, L07, L09); <code>integrated/architectures/README.md</code>, <code>RESULTS.md</code>, <code>compete.json</code>; <code>integrated/economics/*.json</code>.</li>
+<li>Repo: <code>integrated/architectures/RESULTS.md</code>, <code>compete.json</code>; <code>integrated/economics/*.json</code>.</li>
 </ol>
 </main>
 </body>
