@@ -1,0 +1,5 @@
+comb_bonded --- DIAGNOSTIC JOB : <A>_ALARM
+comb_contact --- DIAGNOSTIC JOB : <S>_NO_CONVERGENCE
+lorentz_bonded --- DIAGNOSTIC JOB : <A>_ALARM
+cool_bonded --- DIAGNOSTIC JOB : <A>_ALARM
+lorentz_contact --- DIAGNOSTIC JOB : <F>_ABNORMAL_ABORT

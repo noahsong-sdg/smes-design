@@ -132,7 +132,7 @@ module.exports = [
   ],
   approx: "A lumped circuit with one L and one R_c. R_c does not change with current or temperature.",
   symbols: "τ_c: contact time constant, s. R_c: contact resistance, Ω. E: stored energy, J. p: supplied power, W.",
-  example: "The FiQuS runs of a high-field NI coil in this project gave τ_c of 17–168 s. These values come from a model, not from a coil test. A 25 MJ coil with τ_c = 17 s can supply a maximum of 0.74 MW. The duty needs 19 MW.",
+  example: "A scaling of the contact resistance to a 20 kA, 1141-turn coil gives τ_c of 17–168 s. It uses an assumed cable height of 12 mm. It is not a FiQuS result and not a coil test. (The 6-turn FiQuS model gives 0.0056–0.077 s, with an inductance that is 10 times too low.) A 25 MJ coil with τ_c = 17 s can supply a maximum of 0.74 MW. The duty needs 19 MW.",
   limit: "A lumped circuit. Partial insulation decreases τ_c, but it removes most of the self-protection of an NI coil.",
   prediction: { prompt: "τ_c increases by 2 times. What happens to the maximum power?", options: ["It decreases by 2 times.", "It increases by 2 times.", "It does not change."], answer: 0, why: "P_max = E/(2τ_c)." },
   calculation: { prompt: "A coil holds 25 MJ and must supply 19 MW. Calculate the largest τ_c that permits this, in s.", answer: 0.66, tol: 0.03, unit: "s", why: "τ_c ≤ E/(2P) = 25/(2 × 19) = 0.66 s." },

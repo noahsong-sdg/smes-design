@@ -16,6 +16,10 @@ A numerical check shows that a code solves its equations correctly. It does not 
 | V4 | Quench hot spot: closed-form MIITs against a time-stepped heat balance | 150.0 K against 150.02 K | **Pass** |
 | V6 | AC loss: slab equation in `power_design.py` against the Brandt–Indenbom thin-strip result | at x = B_m/B_d ≈ 1, the slab equation gives **9.6 times** more loss | **Conservative.** The slab equation gives up to 10 times too much hysteresis loss. *But* the model does not include coupling loss between the 40 filaments through the copper. This loss can cancel the decrease from striation if the cable has no twist or transposition. The net effect is not known. A measurement is necessary. |
 
+## V8: an error that the study found and corrected
+
+`econ.cost()` set the peak field back to 8 T inside `power_design.py`. Thus, the cryostat and the cooling of the 3 T design had the price of an 8 T geometry. The error is corrected. The cost model that contained it is no longer part of the results.
+
 ## V5 and V9: 3D stress (Code_Aster, phase B2)
 
 Details are in `sim/phaseB2_aster/RESULTS.md`.
@@ -67,7 +71,7 @@ To stay at 150 K, the insulated design needs 4–5 mm² of Cu per turn or faster
 **Limits.**
 - The model is coarse and has only 6 turns.
 - The heater energy adds to the joule heat. Thus, the result is pessimistic.
-- The study did not extract the normal-zone propagation speed.
+- A second run (V14) started the quench from a defect, not from a heater: Jc at 30 % over 2 cm. Detection took 473 ms. The hot spot was 229 K, more than the 150 K limit. The propagation speed was 0.24–0.42 m/s, 4–6 times the adiabatic estimate. No measurement confirms this speed.
 
 ## Not validated
 

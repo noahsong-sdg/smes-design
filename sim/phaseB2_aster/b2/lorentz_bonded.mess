@@ -1,0 +1,780 @@
+setting '--memory' value to 5400.00 MB (keyword RESERVE_MEMOIRE)
+copying '/work/b2/b2.msh' to 'fort.19'...
+checking MPI initialization...
+using COMM_WORLD.
+MPI is initialized.
+Ouverture en écriture du fichier ./vola.1
+
+<INFO> Démarrage de l'exécution.
+
+                        -- CODE_ASTER -- VERSION : EXPLOITATION (stable) --                         
+                               Version 17.4.0 modifiée le 02/01/2026                                
+                              révision spack-local - branche 'v17.4.0'                              
+                                   Copyright EDF R&D 1991 - 2026                                    
+                                                                                                    
+                              Exécution du : Fri Nov 27 06:07:58 2026                               
+                                  Nom de la machine : 7e1ed1cb63b1                                  
+                                        Architecture : 64bit                                        
+                                    Type de processeur : x86_64                                     
+               Système d'exploitation : Linux-6.12.68-linuxkit-x86_64-with-glibc2.36                
+                                  Langue des messages : en (UTF-8)                                  
+                                    Version de Python : 3.11.14                                     
+                                     Version de NumPy : 1.26.4                                      
+                                      Parallélisme MPI : actif                                      
+                                   Rang du processeur courant : 0                                   
+                               Nombre de processeurs MPI utilisés : 1                               
+                                    Parallélisme OpenMP : actif                                     
+                              Nombre de processus OpenMP utilisés : 4                               
+                               Version de la librairie HDF5 : 1.10.7                                
+                                Version de la librairie MED : 4.2.0                                 
+                               Version de la librairie MFront : 5.0.0                               
+                               Version de la librairie MUMPS : 5.6.2                                
+                              Version de la librairie PETSc : 3.24.0p0                              
+                              Version de la librairie SCOTCH : 7.0.10                               
+
+starting the execution...
+Valeur initiale du temps CPU maximum =   7200 secondes
+  Valeur du temps CPU maximum passé aux commandes =   6480 secondes
+  Réserve CPU prévue = 720 secondes
+
+Ouverture en écriture du fichier ./glob.1
+
+Ouverture en écriture du fichier ./vola.1
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Créée avec la version                   :  17.04.00
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre total d'accès en lecture         :  64
+     Volume des accès en lecture             :         50.00 Mo.
+     Nombre total d'accès en écriture        :  0
+     Volume des accès en écriture            :          0.00 Mo.
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Relecture des catalogues des éléments faite.
+
+Fin de lecture (durée  0.046413  s.) 
+
+                      Mémoire limite pour l'allocation dynamique : 5967.47 Mo                       
+                        ajouté à l'initialisation du processus : 1092.57 Mo                         
+                               Limite cible du processus : 7060.03 Mo                               
+                         Taille limite des fichiers d'échange : 2048.00 Go                          
+# Mémoire (Mo) :  1092.57 /  1084.46 /   207.61 /   183.67 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0001   user+syst:        0.03s (syst:        0.23s, elaps:        0.26s)
+# ----------------------------------------------------------------------------------------------
+lorentz_bonded.comm.changed.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/work/b2/geom.json' mode='r' encoding='UTF-8'>
+  G = json.load(open('/work/b2/geom.json'))
+
+.. _stg1_txt23
+# ----------------------------------------------------------------------------------------------
+# Commande #0002 de lorentz_bonded.comm.changed.py, ligne 23
+mesh = LIRE_MAILLAGE(FORMAT='GMSH',
+                     INFO=1,
+                     UNITE=19,
+                     VERI_MAIL=_F(APLAT=0.001,
+                                  VERIF='OUI'))
+
+
+ LECTURE DES NOMS DES GROUPES
+<I> Depuis la version 2.2.0 de GMSH il est possible de lire et écrire le format MED.
+     Conseil : Utilisez plutôt GMSH avec MED comme format d'entrée et de sortie.
+
+
+<I> Le ficher de maillage GMSH est au format version 2.
+
+
+ LECTURE DES NOEUDS ET DE LEURS COORDONNEES
+ NOMBRE DE NOEUDS :                 93145
+
+ LECTURE DES MAILLES
+ NOMBRE DE MAILLES :                 67369
+Vérification du maillage.
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 67369 est incluse dans une autre.                                               ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+------------ MAILLAGE 00000001 - IMPRESSIONS NIVEAU  1 ------------
+
+         AUTEUR=INTERFACE_GMSH                 DATE=27/11/2026                  
+
+NOMBRE DE NOEUDS                       93145
+
+NOMBRE DE MAILLES                      67369
+                              POI1                    1
+                              TRIA6                7750
+                              TETRA10             59618
+
+NOMBRE DE GROUPES DE NOEUDS                1
+
+NOMBRE DE GROUPES DE MAILLES              10
+
+--------------------------------------------------------------------------------
+
+# Résultat commande #0002 (LIRE_MAILLAGE): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1331.92 /  1100.29 /   242.50 /   209.45 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0002   user+syst:      127.64s (syst:       43.31s, elaps:      171.15s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt24
+# ----------------------------------------------------------------------------------------------
+# Commande #0006 de lorentz_bonded.comm.changed.py, ligne 24
+mesh = MODI_MAILLAGE(INFO=1,
+                     MAILLAGE=mesh,
+                     ORIE_PEAU=_F(GROUP_MA_PEAU=('NOSE_C', 'BUCK_C')),
+                     reuse=mesh)
+
+TRAITEMENT DU GROUP_MA: NOSE_C                   DE     854 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: BUCK_C                   DE    2488 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+# Résultat commande #0006 (MODI_MAILLAGE): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1331.92 /  1100.31 /   242.50 /   209.45 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0006   user+syst:        0.12s (syst:        0.00s, elaps:        0.12s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt26
+# ----------------------------------------------------------------------------------------------
+# Commande #0007 de lorentz_bonded.comm.changed.py, ligne 26
+mesh = DEFI_GROUP(ALARME='OUI',
+                  CREA_GROUP_NO=(_F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PACK',
+                                    NOM='N_PACK'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='CASE',
+                                    NOM='N_CASE'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='NOSE',
+                                    NOM='N_NOSE'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='BUCK',
+                                    NOM='N_BUCK')),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      4
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  N_PACK                       !     17071          !
+               !  N_CASE                       !     36860          !
+               !  N_NOSE                       !     10355          !
+               !  N_BUCK                       !     36450          !
+               ------------------------------------------------------
+
+# Résultat commande #0007 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1331.92 /  1101.10 /   242.50 /   209.45 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0007   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt27
+# ----------------------------------------------------------------------------------------------
+# Commande #0008 de lorentz_bonded.comm.changed.py, ligne 27
+model = AFFE_MODELE(AFFE=(_F(GROUP_MA=('PACK', 'CASE', 'NOSE', 'BUCK'),
+                             MODELISATION='3D',
+                             PHENOMENE='MECANIQUE'),
+                          _F(GROUP_MA='SPRING',
+                             MODELISATION='DIS_T',
+                             PHENOMENE='MECANIQUE')),
+                    DISTRIBUTION=_F(METHODE='SOUS_DOMAINE',
+                                    PARTITIONNEUR='METIS'),
+                    INFO=1,
+                    MAILLAGE=mesh,
+                    VERI_FORMULATION_IFS='OUI',
+                    VERI_JACOBIEN='OUI',
+                    VERI_NORM_IFS='OUI',
+                    VERI_PLAN='OUI')
+
+Sur les 67369 mailles du maillage 00000001, on a demandé l'affectation de 59619, on a pu en affecter
+59619.
+Modélisation     Formulation      Type maille  Élément fini     Nombre
+DIS_T            _                POI1         MECA_DIS_T_N     1
+3D               _                TETRA10      MECA_TETRA10     59618
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.03      0.00      0.04
+# Résultat commande #0008 (AFFE_MODELE): model ('<00000002>') de type <Model>
+# Mémoire (Mo) :  1331.92 /  1239.64 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0008   user+syst:        0.24s (syst:        0.00s, elaps:        0.24s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt29
+# ----------------------------------------------------------------------------------------------
+# Commande #0009 de lorentz_bonded.comm.changed.py, ligne 29
+cara = AFFE_CARA_ELEM(DISCRET=_F(CARA='K_T_D_N',
+                                 GROUP_MA='SPRING',
+                                 REPERE='GLOBAL',
+                                 SYME='OUI',
+                                 VALE=(1000000.0, 0.0, 0.0)),
+                      INFO=1,
+                      MASSIF=_F(ANGL_AXE=(90.0, 0.0),
+                                GROUP_MA='PACK',
+                                ORIG_AXE=(0.8485299022608989, 0.0, 0.0)),
+                      MODELE=model)
+
+
+     LE MODELE 00000002 CONTIENT : 
+                                        1 ELEMENT(S) DISCRET         
+                                    59618 ELEMENT(S) MASSIF          
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0009 (AFFE_CARA_ELEM): cara ('<00000003>') de type <ElementaryCharacteristics>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# Mémoire (Mo) :  1331.92 /  1239.68 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0009   user+syst:        0.07s (syst:        0.01s, elaps:        0.08s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt38
+# ----------------------------------------------------------------------------------------------
+# Commande #0010 de lorentz_bonded.comm.changed.py, ligne 38
+ss = DEFI_MATERIAU(ELAS=_F(ALPHA=1.0622710622710621e-05,
+                           B_ENDOGE=0.0,
+                           COEF_AMOR=1.0,
+                           E=205000000000.0,
+                           K_DESSIC=0.0,
+                           NU=0.3),
+                   INFO=1)
+
+# Résultat commande #0010 (DEFI_MATERIAU): ss ('<00000004>') de type <Material>
+# Mémoire (Mo) :  1331.92 /  1240.28 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0010   user+syst:        0.06s (syst:        0.00s, elaps:        0.07s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt39
+# ----------------------------------------------------------------------------------------------
+# Commande #0011 de lorentz_bonded.comm.changed.py, ligne 39
+wp = DEFI_MATERIAU(ELAS_ORTH=_F(ALPHA_L=1.4652014652014653e-05,
+                                ALPHA_N=1.0989010989010989e-05,
+                                ALPHA_T=1.4652014652014653e-05,
+                                E_L=35000000000.0,
+                                E_N=110000000000.0,
+                                E_T=35000000000.0,
+                                G_LN=12000000000.0,
+                                G_LT=12000000000.0,
+                                G_TN=12000000000.0,
+                                NU_LN=0.09545454545454546,
+                                NU_LT=0.3,
+                                NU_TN=0.09545454545454546,
+                                S_LT=1.0,
+                                XC=1.0,
+                                XT=1.0,
+                                YC=1.0,
+                                YT=1.0),
+                   INFO=1)
+
+# Résultat commande #0011 (DEFI_MATERIAU): wp ('<00000005>') de type <Material>
+# Mémoire (Mo) :  1331.92 /  1240.28 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0011   user+syst:        0.02s (syst:        0.01s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt41
+# ----------------------------------------------------------------------------------------------
+# Commande #0012 de lorentz_bonded.comm.changed.py, ligne 41
+T = CREA_CHAMP(AFFE=_F(NOM_CMP='TEMP',
+                       TOUT='OUI',
+                       VALE=20.0),
+               INFO=1,
+               MAILLAGE=mesh,
+               OPERATION='AFFE',
+               TYPE_CHAM='NOEU_TEMP_R')
+
+# Résultat commande #0012 (CREA_CHAMP): T ('<00000006>') de type <FieldOnNodesReal>
+# Mémoire (Mo) :  1331.92 /  1247.43 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0012   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt46
+# ----------------------------------------------------------------------------------------------
+# Commande #0013 de lorentz_bonded.comm.changed.py, ligne 46
+mat = AFFE_MATERIAU(AFFE=(_F(GROUP_MA=('CASE', 'NOSE', 'BUCK'),
+                             MATER=ss),
+                          _F(GROUP_MA='PACK',
+                             MATER=wp)),
+                    INFO=1,
+                    MAILLAGE=mesh)
+
+# Résultat commande #0013 (AFFE_MATERIAU): mat ('<00000007>') de type <MaterialField>
+# Mémoire (Mo) :  1331.92 /  1248.24 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0013   user+syst:        0.03s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt48
+# ----------------------------------------------------------------------------------------------
+# Commande #0014 de lorentz_bonded.comm.changed.py, ligne 48
+mesh = DEFI_GROUP(ALARME='OUI',
+                  CREA_GROUP_NO=(_F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SYMY',
+                                    NOM='N_SYMY'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SYMZ',
+                                    NOM='N_SYMZ'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='NOSE_C',
+                                    NOM='N_NOSE_C')),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      3
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  N_SYMY                       !      6164          !
+               !  N_SYMZ                       !      1562          !
+               !  N_NOSE_C                     !      1793          !
+               ------------------------------------------------------
+
+# Résultat commande #0014 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1331.92 /  1248.02 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0014   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt50
+# ----------------------------------------------------------------------------------------------
+# Commande #0015 de lorentz_bonded.comm.changed.py, ligne 50
+mesh = DEFI_GROUP(ALARME='OUI',
+                  CREA_GROUP_NO=(_F(DIFFE=('N_SYMY', 'N_NOSE_C'),
+                                    NOM='BC_Y'),
+                                 _F(DIFFE=('N_SYMZ', 'N_NOSE_C'),
+                                    NOM='BC_Z')),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      2
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  BC_Y                         !      6107          !
+               !  BC_Z                         !      1533          !
+               ------------------------------------------------------
+
+# Résultat commande #0015 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1331.92 /  1248.03 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0015   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt54
+# ----------------------------------------------------------------------------------------------
+# Commande #0016 de lorentz_bonded.comm.changed.py, ligne 54
+bc = AFFE_CHAR_MECA(DDL_IMPO=(_F(DY=0.0,
+                                 GROUP_NO='BC_Y'),
+                              _F(DZ=0.0,
+                                 GROUP_NO='BC_Z')),
+                    DOUBLE_LAGRANGE='OUI',
+                    FACE_IMPO=_F(DNOR=0.0,
+                                 GROUP_MA='SYMPHI'),
+                    INFO=1,
+                    MODELE=model,
+                    SYNTAXE='NON',
+                    VERI_AFFE='OUI',
+                    VERI_NORM='OUI')
+
+#4      Communications MPI                                CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0016 (AFFE_CHAR_MECA): bc ('<00000008>') de type <MechanicalLoadReal>
+# Mémoire (Mo) :  1331.92 /  1261.55 /   242.50 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0016   user+syst:        0.10s (syst:        0.00s, elaps:        0.10s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt58
+# ----------------------------------------------------------------------------------------------
+# Commande #0017 de lorentz_bonded.comm.changed.py, ligne 58
+tie = AFFE_CHAR_MECA(DOUBLE_LAGRANGE='OUI',
+                     INFO=1,
+                     LIAISON_MAIL=_F(ELIM_MULT='OUI',
+                                     GROUP_MA_ESCL='NOSE_C',
+                                     GROUP_MA_MAIT='BUCK',
+                                     TYPE_RACCORD='MASSIF'),
+                     MODELE=model,
+                     SYNTAXE='NON',
+                     VERI_AFFE='OUI',
+                     VERI_NORM='OUI')
+
+#4      Communications MPI                                CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0017 (AFFE_CHAR_MECA): tie ('<00000009>') de type <MechanicalLoadReal>
+# Mémoire (Mo) :  1331.92 /  1281.07 /   262.16 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0017   user+syst:        1.30s (syst:        0.01s, elaps:        1.30s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt71
+# ----------------------------------------------------------------------------------------------
+# Commande #0018 de lorentz_bonded.comm.changed.py, ligne 71
+fx = FORMULE(NOM_PARA=('X', 'Y', 'Z'),
+             VALE='interp(X,Y,Z,0)')
+
+# Résultat commande #0018 (FORMULE): fx ('<0000000a>') de type <Formula>
+# Mémoire (Mo) :  1331.92 /  1282.41 /   262.16 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0018   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt72
+# ----------------------------------------------------------------------------------------------
+# Commande #0019 de lorentz_bonded.comm.changed.py, ligne 72
+fy = FORMULE(NOM_PARA=('X', 'Y', 'Z'),
+             VALE='interp(X,Y,Z,1)')
+
+# Résultat commande #0019 (FORMULE): fy ('<0000000b>') de type <Formula>
+# Mémoire (Mo) :  1331.92 /  1282.41 /   262.16 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0019   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt73
+# ----------------------------------------------------------------------------------------------
+# Commande #0020 de lorentz_bonded.comm.changed.py, ligne 73
+fz = FORMULE(NOM_PARA=('X', 'Y', 'Z'),
+             VALE='interp(X,Y,Z,2)')
+
+# Résultat commande #0020 (FORMULE): fz ('<0000000c>') de type <Formula>
+# Mémoire (Mo) :  1331.92 /  1282.41 /   262.16 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0020   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt74
+# ----------------------------------------------------------------------------------------------
+# Commande #0021 de lorentz_bonded.comm.changed.py, ligne 74
+lor = AFFE_CHAR_MECA_F(DOUBLE_LAGRANGE='OUI',
+                       FORCE_INTERNE=_F(FX=fx,
+                                        FY=fy,
+                                        FZ=fz,
+                                        GROUP_MA='PACK'),
+                       INFO=1,
+                       MODELE=model,
+                       VERI_NORM='OUI')
+
+# Résultat commande #0021 (AFFE_CHAR_MECA_F): lor ('<0000000d>') de type <MechanicalLoadFunction>
+# Dépend de :
+# - fx ('<0000000a>') de type <Formula>
+# - fy ('<0000000b>') de type <Formula>
+# - fz ('<0000000c>') de type <Formula>
+# Mémoire (Mo) :  1331.92 /  1282.95 /   273.86 /   210.61 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0021   user+syst:        0.07s (syst:        0.00s, elaps:        0.07s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt98
+# ----------------------------------------------------------------------------------------------
+# Commande #0022 de lorentz_bonded.comm.changed.py, ligne 98
+res = MECA_STATIQUE(CARA_ELEM=cara,
+                    CHAM_MATER=mat,
+                    EXCIT=(_F(CHARGE=bc,
+                              TYPE_CHARGE='FIXE_CSTE'),
+                           _F(CHARGE=tie,
+                              TYPE_CHARGE='FIXE_CSTE'),
+                           _F(CHARGE=lor,
+                              TYPE_CHARGE='FIXE_CSTE')),
+                    INFO=1,
+                    INST=0.0,
+                    MODELE=model,
+                    OPTION='SIEF_ELGA',
+                    SOLVEUR=_F(ACCELERATION='AUTO',
+                               ELIM_LAGR='LAGR2',
+                               GESTION_MEMOIRE='AUTO',
+                               LOW_RANK_SEUIL=0.0,
+                               MATR_DISTRIBUEE='NON',
+                               METHODE='MUMPS',
+                               NB_RHS=1,
+                               NPREC=8,
+                               PCENT_PIVOT=35,
+                               POSTTRAITEMENTS='AUTO',
+                               PRETRAITEMENTS='AUTO',
+                               REDUCTION_MPI=0,
+                               RENUM='AUTO',
+                               RESI_RELA=1e-06,
+                               STOP_SINGULIER='OUI',
+                               TYPE_RESOL='AUTO'))
+
+Le système linéaire à résoudre a 308781 degrés de liberté:
+   - 279435 sont des degrés de liberté physiques
+     (ils sont portés par 93145 noeuds du maillage)
+   - 29346 sont les couples de paramètres de Lagrange associés
+     aux 14673 relations linéaires dualisées.
+La matrice est de taille 308781 équations.
+  Elle contient 11455116 termes non nuls si elle est symétrique et 22601451 termes non nuls si elle
+n'est pas symétrique.
+  Soit un taux de remplissage de   0.024 %.
+Champ stocké <DEPL> à l'instant  0.000000000000e+00 pour le numéro d'ordre 1
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.77      0.00      0.78
+# Résultat commande #0022 (MECA_STATIQUE): res ('<0000000e>') de type <ElasticResult>
+# Mémoire (Mo) :  5444.11 /  1480.67 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0022   user+syst:       51.50s (syst:        1.52s, elaps:       42.35s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt111
+# ----------------------------------------------------------------------------------------------
+# Commande #0024 de lorentz_bonded.comm.changed.py, ligne 111
+rg = CALC_CHAMP(CONTRAINTE='SIGM_NOEU',
+                CRITERE='RELATIF',
+                CRITERES='SIEQ_NOEU',
+                GROUP_MA='PACK',
+                INFO=1,
+                PARALLELISME_TEMPS='NON',
+                PRECISION=1e-06,
+                RESULTAT=res)
+
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.21      0.00      0.22
+# Résultat commande #0024 (CALC_CHAMP): rg ('<00000034>') de type <ElasticResult>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# - mat ('<00000007>') de type <MaterialField>
+# - cara ('<00000003>') de type <ElementaryCharacteristics>
+# Mémoire (Mo) :  5444.11 /  1481.75 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0024   user+syst:        0.55s (syst:        0.00s, elaps:        0.56s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt114
+# ----------------------------------------------------------------------------------------------
+# Commande #0025 de lorentz_bonded.comm.changed.py, ligne 114
+DETRUIRE(INFO=1,
+         NOM=rg)
+
+Suppression de la référence : 'rg'
+# Mémoire (Mo) :  5444.11 /  1481.75 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0025   user+syst:        0.04s (syst:        0.00s, elaps:        0.04s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt111
+# ----------------------------------------------------------------------------------------------
+# Commande #0026 de lorentz_bonded.comm.changed.py, ligne 111
+rg = CALC_CHAMP(CONTRAINTE='SIGM_NOEU',
+                CRITERE='RELATIF',
+                CRITERES='SIEQ_NOEU',
+                GROUP_MA='CASE',
+                INFO=1,
+                PARALLELISME_TEMPS='NON',
+                PRECISION=1e-06,
+                RESULTAT=res)
+
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.29      0.00      0.29
+# Résultat commande #0026 (CALC_CHAMP): rg ('<00000037>') de type <ElasticResult>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# - mat ('<00000007>') de type <MaterialField>
+# - cara ('<00000003>') de type <ElementaryCharacteristics>
+# Mémoire (Mo) :  5444.11 /  1508.70 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0026   user+syst:        1.05s (syst:        0.03s, elaps:        1.07s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt114
+# ----------------------------------------------------------------------------------------------
+# Commande #0027 de lorentz_bonded.comm.changed.py, ligne 114
+DETRUIRE(INFO=1,
+         NOM=rg)
+
+Suppression de la référence : 'rg'
+# Mémoire (Mo) :  5444.11 /  1520.79 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0027   user+syst:        0.05s (syst:        0.00s, elaps:        0.06s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt111
+# ----------------------------------------------------------------------------------------------
+# Commande #0028 de lorentz_bonded.comm.changed.py, ligne 111
+rg = CALC_CHAMP(CONTRAINTE='SIGM_NOEU',
+                CRITERE='RELATIF',
+                CRITERES='SIEQ_NOEU',
+                GROUP_MA='NOSE',
+                INFO=1,
+                PARALLELISME_TEMPS='NON',
+                PRECISION=1e-06,
+                RESULTAT=res)
+
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.15      0.00      0.14
+# Résultat commande #0028 (CALC_CHAMP): rg ('<0000003a>') de type <ElasticResult>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# - mat ('<00000007>') de type <MaterialField>
+# - cara ('<00000003>') de type <ElementaryCharacteristics>
+# Mémoire (Mo) :  5444.11 /  1493.84 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0028   user+syst:        0.38s (syst:        0.00s, elaps:        0.38s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt114
+# ----------------------------------------------------------------------------------------------
+# Commande #0029 de lorentz_bonded.comm.changed.py, ligne 114
+DETRUIRE(INFO=1,
+         NOM=rg)
+
+Suppression de la référence : 'rg'
+# Mémoire (Mo) :  5444.11 /  1493.84 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0029   user+syst:        0.03s (syst:        0.00s, elaps:        0.03s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt111
+# ----------------------------------------------------------------------------------------------
+# Commande #0030 de lorentz_bonded.comm.changed.py, ligne 111
+rg = CALC_CHAMP(CONTRAINTE='SIGM_NOEU',
+                CRITERE='RELATIF',
+                CRITERES='SIEQ_NOEU',
+                GROUP_MA='BUCK',
+                INFO=1,
+                PARALLELISME_TEMPS='NON',
+                PRECISION=1e-06,
+                RESULTAT=res)
+
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.27      0.01      0.28
+# Résultat commande #0030 (CALC_CHAMP): rg ('<0000003d>') de type <ElasticResult>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# - mat ('<00000007>') de type <MaterialField>
+# - cara ('<00000003>') de type <ElementaryCharacteristics>
+# Mémoire (Mo) :  5444.11 /  1520.58 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0030   user+syst:        0.77s (syst:        0.02s, elaps:        0.78s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt114
+# ----------------------------------------------------------------------------------------------
+# Commande #0031 de lorentz_bonded.comm.changed.py, ligne 114
+DETRUIRE(INFO=1,
+         NOM=rg)
+
+Suppression de la référence : 'rg'
+# Mémoire (Mo) :  5444.11 /  1532.66 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0031   user+syst:        0.02s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0032 de /opt/spack/opt/spack/linux-zen2/code-aster-17.4
+0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/CodeCommands/fin.py, ligne 76
+FIN(INFO_RESU='NON',
+    RETASSAGE='NON')
+
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/Supervis/Serializer.py:451: DeprecationWarning: `np.math` is a deprecated alias for the standard library `math` module (Deprecated Numpy 1.25). Replace usages of `np.math` with `math`
+  if getattr(numpy, name, None) is obj:  # see issue29282
+No database in results, objects not saved on processor #0
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <I> <CATAMESS_89>                                                                              ║
+ ║                                                                                                ║
+ ║ Liste des alarmes émises lors de l'exécution du calcul.                                        ║
+ ║                                                                                                ║
+ ║     Les alarmes que vous avez choisies d'ignorer sont précédées de (*).                        ║
+ ║     Nombre d'occurrences pour chacune des alarmes :                                            ║
+ ║            MODELISA8_14         émise    1 fois                                                ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+<I> <FIN> ARRET NORMAL DANS "FIN" PAR APPEL A "JEFINI".
+  
+ <I> <FIN> MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :                     372.63 Mo
+ <I> <FIN> MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :                     638.14 Mo
+ <I> <FIN> MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS LORS DE L'EXECUTION :    5444.11 Mo
+  
+ <I>       FERMETURE DES BASES EFFECTUEE
+  
+   STATISTIQUES CONCERNANT L'ALLOCATION DYNAMIQUE :
+     TAILLE CUMULEE MAXIMUM            :                  638  Mo.
+     TAILLE CUMULEE LIBEREE            :                87047  Mo.
+     NOMBRE TOTAL D'ALLOCATIONS        :              1752330
+     NOMBRE TOTAL DE LIBERATIONS       :              1751697
+     APPELS AU MECANISME DE LIBERATION :                    0
+     TAILLE MEMOIRE CUMULEE RECUPEREE  :                  136  Mo.
+     VOLUME DES LECTURES               :                    0  Mo.
+     VOLUME DES ECRITURES              :                  141  Mo.
+  
+   MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :     372.63 Mo
+     - IMPOSE DE NOMBREUX ACCES DISQUE
+     - RALENTIT LA VITESSE D'EXECUTION
+   MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :     638.14 Mo
+     - LIMITE LES ACCES DISQUE
+     - AMELIORE LA VITESSE D'EXECUTION
+   MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS     :    5444.11 Mo
+     - COMPREND LA MEMOIRE CONSOMMEE PAR  JEVEUX, 
+       LE SUPERVISEUR PYTHON, LES LIBRAIRIES EXTERNES
+  
+ <I>       FIN D'EXECUTION LE : VE-27-NOVE-2026 06:11:37
+INFO './glob.1' deleted
+Deleting './glob.2': No such file or directory
+INFO './vola.1' deleted
+Deleting './vola.2': No such file or directory
+
+ ********************************************************************************
+ * COMMAND                  :       USER :     SYSTEM :   USER+SYS :    ELAPSED *
+ ********************************************************************************
+ * DEBUT                    :       0.03 :       0.23 :       0.26 :       0.26 *
+ * LIRE_MAILLAGE            :     127.64 :      43.31 :     170.95 :     171.15 *
+ * MODI_MAILLAGE            :       0.12 :       0.00 :       0.12 :       0.12 *
+ * DEFI_GROUP               :       0.04 :       0.00 :       0.04 :       0.04 *
+ * AFFE_MODELE              :       0.24 :       0.00 :       0.24 :       0.24 *
+ * AFFE_CARA_ELEM           :       0.07 :       0.01 :       0.08 :       0.08 *
+ * DEFI_MATERIAU            :       0.06 :       0.00 :       0.06 :       0.07 *
+ * DEFI_MATERIAU            :       0.02 :       0.01 :       0.03 :       0.02 *
+ * CREA_CHAMP               :       0.01 :       0.00 :       0.01 :       0.01 *
+ * AFFE_MATERIAU            :       0.03 :       0.00 :       0.03 :       0.02 *
+ * DEFI_GROUP               :       0.01 :       0.00 :       0.01 :       0.01 *
+ * DEFI_GROUP               :       0.00 :       0.00 :       0.00 :       0.01 *
+ * AFFE_CHAR_MECA           :       0.10 :       0.00 :       0.10 :       0.10 *
+ * AFFE_CHAR_MECA           :       1.30 :       0.01 :       1.31 :       1.30 *
+ * FORMULE                  :       0.00 :       0.00 :       0.00 :       0.01 *
+ * FORMULE                  :       0.00 :       0.00 :       0.00 :       0.00 *
+ * FORMULE                  :       0.00 :       0.00 :       0.00 :       0.00 *
+ * AFFE_CHAR_MECA_F         :       0.07 :       0.00 :       0.07 :       0.07 *
+ * MECA_STATIQUE            :      51.50 :       1.52 :      53.02 :      42.35 *
+ * CALC_CHAMP               :       0.55 :       0.00 :       0.55 :       0.56 *
+ * DETRUIRE                 :       0.04 :       0.00 :       0.04 :       0.04 *
+ * CALC_CHAMP               :       1.05 :       0.03 :       1.08 :       1.07 *
+ * DETRUIRE                 :       0.05 :       0.00 :       0.05 :       0.06 *
+ * CALC_CHAMP               :       0.38 :       0.00 :       0.38 :       0.38 *
+ * DETRUIRE                 :       0.03 :       0.00 :       0.03 :       0.03 *
+ * CALC_CHAMP               :       0.77 :       0.02 :       0.79 :       0.78 *
+ * DETRUIRE                 :       0.02 :       0.00 :       0.02 :       0.02 *
+ * FIN                      :       0.09 :       0.01 :       0.10 :       0.09 *
+ *  . check syntax          :       0.02 :       0.00 :       0.02 :       0.03 *
+ *  . fortran               :     133.15 :      43.62 :     176.77 :     176.97 *
+ *  . cleanup               :       0.25 :       0.00 :       0.25 :       0.24 *
+ ********************************************************************************
+ * TOTAL_JOB                :     184.40 :      45.17 :     229.57 :     219.10 *
+ ********************************************************************************
+
+# Mémoire (Mo) :  5444.11 /  1514.00 /   638.14 /   372.63 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0032   user+syst:        0.09s (syst:        0.01s, elaps:        0.09s)
+# ----------------------------------------------------------------------------------------------
+End of the Code_Aster execution
+Code_Aster MPI exits normally
+Exited
+
+EXECUTION_CODE_ASTER_EXIT_10=0
+
+
+
+------------------------------------------------------------
+--- DIAGNOSTIC JOB : <A>_ALARM
+------------------------------------------------------------
+

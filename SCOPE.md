@@ -34,7 +34,7 @@ A numerical check shows that the code solves the equations correctly. It does no
 | Coupling loss in striated tape | Graduate to research | calculate | The time constant τ is not measured. The project uses a range. |
 | Cryogenic load and wall power | Undergraduate | calculate | A fixed Carnot fraction. No transient thermal network. |
 | Case stress and weld fatigue | Graduate | calculate, challenge | Code_Aster 3D contact stress. No cryogenic fatigue data past 10⁴ cycles. |
-| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). Normal-zone speed is not extracted. |
+| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). It gives a normal-zone speed of 0.24–0.42 m/s. This is 4–6 times the adiabatic estimate, and no measurement confirms it. |
 | No-insulation coil power limit | Graduate to research | derive the closed form | Contact resistance comes from model runs, not from a coil test. |
 | Supercapacitor and LFP aging | Research question | calculate the sensitivity scenarios | The shallow-cycle exponent k is not known. No cell test. |
 | Load trace and grid rule | Engineering | calculate | The trace is synthetic. No measured trace from a training job. |
@@ -54,10 +54,10 @@ A numerical check shows that the code solves the equations correctly. It does no
 2. **No vendor quotes.** The supercapacitor price and the NbTi magnet price set the verdict. Two quotes cost little and remove the largest cost uncertainty.
 3. **The shallow-cycle aging exponent k.** A two-month cell test measures it. It decides the supercapacitor and LFP costs.
 4. **The coupling time constant τ.** A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.
-5. **A full-size quench model.** The FiQuS model has 6 turns. A full coil model would give normal-zone speed and the real hot spot.
+5. **A full-size quench model.** The FiQuS model has 6 turns. A full coil model would give the real hot spot.
 6. **Transverse tension in REBCO.** Code_Aster calculates approximately 40 MPa, which is in the delamination range. A test or a better winding model must resolve this.
 7. **Radiation dose.** The shield result is transmission only. A Geant4 run with materials would give dose.
 
 ## Software status
 
-All results are reproducible from the scripts in `sim/` and `integrated/`. The FiQuS runs need the `smes/fiqus` Docker image. Each FiQuS quench run takes approximately 1.5 hours.
+The scripts in `sim/` and `integrated/` calculate the results. Some old runs have no complete record: their manual edits or large output files are not in the repository. The FiQuS runs need the `smes/fiqus` Docker image. Each FiQuS quench run takes approximately 1.5 hours.

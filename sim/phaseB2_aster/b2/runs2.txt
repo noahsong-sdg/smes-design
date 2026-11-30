@@ -1,0 +1,5 @@
+comb_bonded --- DIAGNOSTIC JOB : <A>_ALARM
+lorentz_contact --- DIAGNOSTIC JOB : <A>_ALARM
+comb_contact --- DIAGNOSTIC JOB : <A>_ALARM
+cool_contact --- DIAGNOSTIC JOB : <A>_ALARM
+lorentz_bonded_fine --- DIAGNOSTIC JOB : <A>_ALARM

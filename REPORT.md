@@ -103,6 +103,10 @@ Plots: `out/field_midplane.png`, `out/coil_stress.png`, `out/stray_field.png`.
 
 The 2D model shows 1 GPa at the edge of the support. The later 3D Code_Aster model (phase B2) shows that this is a singularity of the model. With contact, the case p99 is 181 MPa. The 3D model found a different risk: approximately 40 MPa transverse tension in the winding pack. This is in the delamination range of REBCO. `VALIDATION.md` (V9) gives the details.
 
+### 5.3 Cooling power of the two conductors
+
+At 10 MJ, the NbTi design at 4.2 K has the lower hardware cost. But its cryocoolers use approximately 48 kW continuously, or $42,000 each year. The REBCO design at 20 K needs approximately 2 kW. This was the first study. The later architecture study used a compact NbTi coil with less surface and fewer losses, and got a different result.
+
 ## 6. Procedure to do the analysis again
 
 1. Open a terminal in the folder `explorations/smes-design`.

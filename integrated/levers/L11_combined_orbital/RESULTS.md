@@ -42,12 +42,12 @@ The forged ring halves the welded mass. It does so by replacing the IIW FAT90 we
 
 SMES designs stay at their central optimum, which is conservative for SMES.
 
-| Variant | SMES t | Supercap / SMES (central) | P(SMES wins) | Ratio p10 / p50 / p90 |
-|---|---|---|---|---|
-| welded | 66.4 | 0.79 | **6 %** | 0.67 / 0.76 / 0.92 |
-| **ring_rt** | 35.9 | **1.46** | **100 %** | 1.24 / 1.39 / 1.69 |
-| ring_cryo | 22.0 | 2.37 | 100 % | 1.98 / 2.26 / 2.78 |
-| cfrp | 24.0 | 2.18 | 100 % | 1.83 / 2.07 / 2.55 |
+| Variant | SMES t | Supercap / SMES (central) | Ratio p10 / p50 / p90 |
+|---|---|---|---|
+| welded | 66.4 | 0.79 | 0.67 / 0.76 / 0.92 |
+| **ring_rt** | 35.9 | **1.46** | 1.24 / 1.39 / 1.69 |
+| ring_cryo | 22.0 | 2.37 | 1.98 / 2.26 / 2.78 |
+| cfrp | 24.0 | 2.18 | 1.83 / 2.07 / 2.55 |
 
 - Supercap lifetime mass, p10/50/90: 44.6 / 50.1 / 60.9 t.
 - Supercap lifetime mass against its fade exponent k: 54.4 t at k = 1, falling to 45.7 t at k = 2.
@@ -92,15 +92,15 @@ The ring_rt optimum was run with its own geometry: channel, 10 mm fillets, bolte
 
 ring_rt re-optimised with these rules (`fe_update.py`, `fe_update.json`). The Monte Carlo uses the same 400 draws (`fe_update_mc.py`, `fe_update_mc.json`); the first row reproduces the original MC exactly.
 
-| Case | ring_rt t | t_case mm | σ MPa | Supercap / SMES | P(SMES wins) | Ratio p10 / p50 / p90 |
-|---|---|---|---|---|---|---|
-| L01 basis (as first published) | 35.9 | 39.2 | 159 | 1.46 | 100 % | 1.24 / 1.39 / 1.69 |
-| FE-calibrated, slip-critical seam μ 0.3, margin 1.00 | 38.2 | 42.3 | 133 | 1.37 | 100 % | 1.16 / 1.30 / 1.59 |
-| **FE-calibrated, slip-critical seam μ 0.3, margin 1.15** | **42.6** | 46.3 | 133 | **1.23** | **97 %** | 1.04 / 1.17 / 1.42 |
-| same, μ 0.2 (more bolt rows) | 42.9 | 44.1 | 133 | 1.22 | 96 % | 1.04 / 1.16 / 1.41 |
-| no joint knockdown (KJ 1.0), margin 1.00 | 31.1 | 32.5 | 184 | 1.68 | 100 % | 1.42 / 1.60 / 1.95 |
-| fitted bolts in bearing (KJ 1.78 = 160/90), margin 1.15 | 47.1 | 55.0 | 108 | 1.11 | 72 % | 0.95 / 1.06 / 1.29 |
-| adverse: KJ 1.78, margin 1.30, production Ic | 51.3 | 54.9 | 108 | **1.02** | **39 %** | 0.87 / 0.97 / 1.18 |
+| Case | ring_rt t | t_case mm | σ MPa | Supercap / SMES | Ratio p10 / p50 / p90 |
+|---|---|---|---|---|---|
+| L01 basis (as first published) | 35.9 | 39.2 | 159 | 1.46 | 1.24 / 1.39 / 1.69 |
+| FE-calibrated, slip-critical seam μ 0.3, margin 1.00 | 38.2 | 42.3 | 133 | 1.37 | 1.16 / 1.30 / 1.59 |
+| **FE-calibrated, slip-critical seam μ 0.3, margin 1.15** | **42.6** | 46.3 | 133 | **1.23** | 1.04 / 1.17 / 1.42 |
+| same, μ 0.2 (more bolt rows) | 42.9 | 44.1 | 133 | 1.22 | 1.04 / 1.16 / 1.41 |
+| no joint knockdown (KJ 1.0), margin 1.00 | 31.1 | 32.5 | 184 | 1.68 | 1.42 / 1.60 / 1.95 |
+| fitted bolts in bearing (KJ 1.78 = 160/90), margin 1.15 | 47.1 | 55.0 | 108 | 1.11 | 0.95 / 1.06 / 1.29 |
+| adverse: KJ 1.78, margin 1.30, production Ic | 51.3 | 54.9 | 108 | **1.02** | 0.87 / 0.97 / 1.18 |
 
 The new design basis is the bold row. The 1.15 margin is kept because it covers fit error at other geometries, and the optimum moves (t 39 → 46 mm).
 
@@ -110,16 +110,16 @@ The new design basis is the bold row. The 1.15 margin is kept because it covers 
 - **Launch-price crossover.** At ~$1,500/kg launch, SMES still wins on 10-yr total cost at 42.6 t. The crossover rises from ~$680/kg to roughly **$1,150/kg**. This is estimated from the mass change; capex is not recomputed.
 
 **Revised verdict: survives, on a thinner margin, and now rests on a specific joint.**
-- **Win holds.** Weld-free SMES still wins at 1.23× central with P = 97 %.
+- **Win holds.** Weld-free SMES still wins at 1.23× central.
 - **Joint dependence.** That needs the cover seam to be a slip-critical preloaded joint, about 2.5× L01's bolt density at μ 0.3, and its fatigue knockdown to be no worse than EN 1993-1-9's 112/160.
-- **Fitted bolts.** If the seam instead behaves like fitted bolts in bearing, the margin is 1.11× (P 72 %).
-- **Worst corner.** With that and a 1.30 margin, it is a **coin flip (1.02×, P 39 %), which fails the kill criterion**.
+- **Fitted bolts.** If the seam instead behaves like fitted bolts in bearing, the margin is 1.11×.
+- **Worst corner.** With that and a 1.30 margin, the ratio is **1.02× (median 0.97), which fails the kill criterion**.
 - **Joint as the pivot.** The question has moved from "is Kf 1.5 right?" to "what is the fatigue strength of a preloaded bolted seam in forged 316LN at 5e7 cycles?". The swing between KJ 1.0 and 1.78 is 31 → 47 t, larger than any other single uncertainty in this study.
 
 ## Verdict as first published (before the ring FE; superseded by the FE update above)
 **Survives under the kill criterion, on the credit-free variant, narrowly at the worst corner.**
-- **Weld-free SMES wins** on orbital lifetime launched mass with no assumed material credit: ring_rt at 1.46× central, P = 100 %. It stays ahead under each unsampled stressor individually (1.20–1.47×). With all three adverse at once the margin falls to **1.09×**.
-- **Welded SMES loses**: 0.79×, P = 6 %. That reverses L07's "SMES wins orbit in 89 % of draws". L07 was computed against the old 43 t welded baseline; with the corrected stress fit, the welded design is 66 t. The win now belongs to the weld-free architecture, not to SMES as such.
+- **Weld-free SMES wins** on orbital lifetime launched mass with no assumed material credit: ring_rt at 1.46× central. It stays ahead under each unsampled stressor individually (1.20–1.47×). With all three adverse at once the margin falls to **1.09×**.
+- **Welded SMES loses**: 0.79×. That reverses the L07 result. L07 was computed against the old 43 t welded baseline; with the corrected stress fit, the welded design is 66 t. The win now belongs to the weld-free architecture, not to SMES as such.
 - **With the 4 K S-N credit or a CFRP case** the lead is about 2.1–2.4×, but each rests on an ASSUMED material property (see the test list).
 - **Duty.** The win holds at the orbital duty because the supercap must oversize ×7 and derate to 0.8 V_R to survive 5e7 cycles. At low cycle counts the supercap's 6–10 kJ/kg module density returns and SMES loses; L07 puts the crossover near 3e6 cycles/yr.
 

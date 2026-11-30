@@ -176,17 +176,17 @@ if __name__ == "__main__":
     out = {"supercap_central": {k: v for k, v in cen.items() if isinstance(v, (int, float, bool))},
            "supercap_l07_as_published_t": l07["m_life_t"], "smes": smes, "mc": {}, "N_MC": N_MC}
     sc = np.array([r["sc_t"] for r in rows]); ks = np.array([r["k"] for r in rows])
-    print(f"\n{'variant':10s} {'SMES t':>7s} {'kJ/kg':>6s} {'SC/SMES central':>16s} {'P(SMES wins)':>13s} {'ratio p10/p50/p90':>20s}")
+    print(f"\n{'variant':10s} {'SMES t':>7s} {'kJ/kg':>6s} {'SC/SMES central':>16s} {'ratio p10/p50/p90':>20s}")
     for arch, rec in smes.items():
         m = np.array([r[arch] for r in rows]); ratio = sc / m
         rc = cen["m_life_t"] / rec["mass_t"]
-        out["mc"][arch] = dict(central_ratio=rc, P_smes_wins=float((ratio > 1).mean()),
+        out["mc"][arch] = dict(central_ratio=rc,
                                ratio_p10_p50_p90=np.percentile(ratio, [10, 50, 90]).tolist(),
                                smes_t_p10_p50_p90=np.percentile(m, [10, 50, 90]).tolist(),
                                corr_k_logratio=float(np.corrcoef(ks, np.log(ratio))[0, 1]),
                                wins=bool(rc > 1 and (ratio > 1).mean() >= 0.5))
         o = out["mc"][arch]
-        print(f"{arch:10s} {rec['mass_t']:7.1f} {40e3 / (rec['mass_t'] * 1e3):6.2f} {rc:16.2f} {o['P_smes_wins']:13.2f} "
+        print(f"{arch:10s} {rec['mass_t']:7.1f} {40e3 / (rec['mass_t'] * 1e3):6.2f} {rc:16.2f} "
               + "/".join(f"{v:.2f}" for v in o["ratio_p10_p50_p90"]).rjust(20) + f"   corr(k) {o['corr_k_logratio']:+.2f}")
     print(f"supercap lifetime mass p10/50/90: " + "/".join(f"{v:.1f}" for v in np.percentile(sc, [10, 50, 90])) + " t")
     # supercap k sensitivity at central other values

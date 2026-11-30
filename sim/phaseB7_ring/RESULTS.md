@@ -156,7 +156,7 @@ To do the run again: `python ss_mesh.py; ./run.sh /work/ss_mat.export; python ss
   - Kf_eff 1.77 (seam)
   - the FE shear flow
 
-  Result: **42.6 t** (before: 35.9 t). With fitted bolts in bearing, the mass is higher. `integrated/levers/L11_combined_orbital/RESULTS.md` (FE update section) gives the details.
+  Result: **42.6 t** (before: 35.9 t). The supercapacitor bank has 1.23 times this mass. With fitted bolts in bearing, the SMES mass is 47.1 t and the ratio is 1.11. In the adverse corner (fitted bolts, margin 1.30, production Ic), the mass is 51.3 t and the ratio is 1.02. The stop criterion needs more than 1 with central values and in half of the draws. The adverse corner fails the second condition. `integrated/levers/L11_combined_orbital/RESULTS.md` (FE update section) gives the details.
 
 ## Model limits
 - **Pack layers bonded.** This makes the pack a little stiffer than in the B-series anchors. The case stress can change by some per cent.

@@ -10,7 +10,7 @@ Each lever was run by a separate agent against the integrated model, with a kill
 | 4 | High field 15–20 T | killed | best 3.6 kJ/L vs supercap module 5.4 kJ/L; inner leg runs out of room |
 | 5 | Cost curves | inconclusive (killed on central forecasts) | SMES ties at $3–5/m tape (4 mm) vs forecast $9–18/m; tape is only 14–21 % of TCO, PCS is the largest line |
 | 6 | Warmer / free cooling | killed | cryo is 5.5 % of TCO, 13 % of orbital mass; 20 K stays best; passive cooling infeasible in LEO |
-| 7 | Cycle life vs competitors | mostly killed; orbital narrow win | life-sized supercap falls to 0.6–0.9 kJ/kg system; SMES wins orbital lifetime mass in 89 % of Monte Carlo runs, loses ai_smoothing and navy |
+| 7 | Cycle life vs competitors | mostly killed; orbital narrow win | life-sized supercap falls to 0.6–0.9 kJ/kg system; SMES has the lower orbital lifetime mass at central values, loses ai_smoothing and navy |
 | 8 | Multi-use magnet | killed in orbit, inconclusive on the ground | radiation shielding credit only ~0.5 t; ground value hinges on sag ride-through above ~$7/kW-yr |
 | 9 | Hybrid SMES + supercap | killed | pure supercap beats the best hybrid ($8.1M vs $20.9M; 32.9 vs 36.4 t); hybrid is only a hedge if supercap shallow-cycle fade is bad |
 | 10 | New topologies | material is the lever | CFRP structure gives ~2.9–3.2 kJ/kg in every topology (3.4x); ~12 t non-structure floor remains |
@@ -85,7 +85,7 @@ Supercap (L07 engine, plus the heat loop it left out in orbit): 52.3 t lifetime.
 **Ring FE update (sim/phaseB7_ring).**
 - **What held.** The stress fit holds for the ring body (0.96), and the fillet is not the hot spot.
 - **What L01 missed.** The bolted cover seam must carry longitudinal shear. At 5 d pitch and μ 0.2 it would slip every cycle.
-- **Revised result.** With a slip-critical seam and its fatigue detail (EN 1993-1-9 112/160, ASSUMED), ring_rt is **42.6 t, 1.23x, P 97 %**.
+- **Revised result.** With a slip-critical seam and its fatigue detail (EN 1993-1-9 112/160, ASSUMED), ring_rt is **42.6 t, 1.23x**.
 - **Weaker joints.** Fitted bolts in bearing give 1.11x (P 72 %). With a 1.30 margin and production Ic as well, 1.02x (P 39 %), which fails the kill criterion.
 - **The deciding test.** Fatigue of a preloaded bolted 316LN seam at 5e7 cycles is now the test that decides it (31–47 t).
 - **Seam friction run (B7 section 5).** The slip-critical seam holds at μ 0.3: no gross slip, cyclic slip ≤ 2.3 µm, kill rule not triggered.

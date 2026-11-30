@@ -24,7 +24,7 @@ def job(name):
         for cst in K.CONST: setattr(K.M, cst, row[cst])
         ratio.append(row["sc_t"] / K.smes_mass("ring_rt", x)[0])
     ratio = np.array(ratio)
-    return name, {"P_win": float((ratio > 1).mean()), "p10": float(np.percentile(ratio, 10)), "p50": float(np.median(ratio)),
+    return name, {"p10": float(np.percentile(ratio, 10)), "p50": float(np.median(ratio)),
                   "p90": float(np.percentile(ratio, 90))}
 
 
@@ -32,5 +32,5 @@ if __name__ == "__main__":
     with Pool(4, maxtasksperchild=1) as p:
         res = dict(p.map(job, [k for k in DES if DES[k].get("mass_t")]))
     for k, v in res.items():
-        print(f"{k:48s} P(win) {v['P_win']:.0%}  ratio p10/50/90 {v['p10']:.2f} / {v['p50']:.2f} / {v['p90']:.2f}")
+        print(f"{k:48s} ratio p10/50/90 {v['p10']:.2f} / {v['p50']:.2f} / {v['p90']:.2f}")
     (HERE / "fe_update_mc.json").write_text(json.dumps(res, indent=1))
