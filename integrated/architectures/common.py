@@ -16,7 +16,7 @@ import model as M  # noqa: E402
 import ai_smoothing as AS  # noqa: E402
 
 MU0 = M.MU0
-S_MIN = 0.5                 # current swing floor, same as the toroid
+S_MIN = 0.5                 # reference current floor (Green-fit energy of the toroid); designs optimise their own s_min
 YEARS = AS.YEARS
 MULT = AS.MULT
 
@@ -96,7 +96,7 @@ def duty(fc):
     """Storage duty from ai_smoothing (rack caps on, 10 MW/s ramp). Returns E_usable (J), P (W), app dict."""
     d = AS.make_duty(rack=True, fc=fc)
     E_u, Pw = AS.ME * d["E_range_MJ"], AS.MP * d["P_peak_MW"]
-    app, mult, neq = AS.smes_app(E_u, Pw, d["_e"], M.TAU_COUPLING)
+    app, mult, neq = AS.smes_app(E_u, Pw, d["_e"], M.TAU_COUPLING, AS.smes_in(d)[3])
     return dict(fc=fc, E_u=E_u * 1e6, P=Pw * 1e6, app=app, d=d, ac_mult=mult, neq=neq,
                 E_range_MJ=d["E_range_MJ"], P_peak_MW=d["P_peak_MW"], grid_pp5_MW=d["grid_pp5_MW"])
 
@@ -130,15 +130,16 @@ def hot_spot(I, E, n_sect, V, A_cu, t_det=M.T_DETECT["cowound"]):
 
 
 # ------------------------------------------------------------------ roll-up
-def rollup(parts, P_W, wallplug_W, cryo_capex, n_sect, extra_opex=0.0, warm_loss_W=0.0, n_units=1):
+def rollup(parts, P_W, wallplug_W, cryo_capex, n_sect, s, thru_kWh_yr, extra_opex=0.0, warm_loss_W=0.0, n_units=1):
     """parts: hardware $ before contingency (conductor, structure, cryostat, iron, land, ...)."""
-    pcs = M.PCS_USD_PER_KW * P_W / 1e3
+    pcs = M.pcs_usd(P_W, P_W / s)
+    conv_W = M.smes_conv_loss_W(P_W, s, thru_kWh_yr)
     ctrl = M.CONTROLS_USD * (1 + 0.25 * (n_units - 1)) + M.SECTION_USD * n_sect
     capex = MULT * (sum(parts.values()) + pcs + ctrl + cryo_capex)
-    opex = (wallplug_W + warm_loss_W) * 8760 / 1e3 * ELEC + 0.02 * capex + M.CRYO_MAINT * cryo_capex + extra_opex
+    opex = (wallplug_W + warm_loss_W + conv_W) * 8760 / 1e3 * ELEC + 0.02 * capex + M.CRYO_MAINT * cryo_capex + extra_opex
     cost = {**{k: v / 1e6 for k, v in parts.items()}, "pcs": pcs / 1e6, "controls": ctrl / 1e6, "cryo": cryo_capex / 1e6}
     return dict(capex_musd=capex / 1e6, opex_musd_yr=opex / 1e6, tco_musd=(capex + YEARS * opex) / 1e6, cost_musd=cost,
-                wallplug_kW=(wallplug_W + warm_loss_W) / 1e3)
+                wallplug_kW=(wallplug_W + warm_loss_W) / 1e3, conv_loss_kW=conv_W / 1e3, s_min=s)
 
 
 ELEC = AS.ELEC

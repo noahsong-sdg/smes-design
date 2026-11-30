@@ -15,7 +15,7 @@ import numpy as np
 
 import axisym as X
 import common as C
-from common import M, MU0, P, S_MIN
+from common import M, MU0, P
 
 LOAD_FRAC = 0.70                    # operating fraction of Ic, same as the toroid default
 SIGMA_Z_ALLOW = 120e6               # ASSUMED transverse compressive limit on the winding pack (Pa)
@@ -35,7 +35,7 @@ def _lims(names):
 
 
 SOL_VARS = [("r1", 0.3, 12.0), ("alpha", 1.01, 3.0), ("beta", 0.02, 4.0), ("I_kA", 2.0, 60.0), ("A_cu_mm2", 0.0, 400.0),
-            ("n_sect", 1, 40), ("V_kV", 0.5, 5.0), ("n_fil", 1, 60)]
+            ("n_sect", 1, 40), ("V_kV", 0.5, 5.0), ("n_fil", 1, 60), ("s_min", 0.30, 0.95)]
 SHIELD_VARS = [("rho_s", 1.15, 4.0), ("beta_s", 0.3, 3.0), ("t_s", 0.005, 0.5)]
 
 
@@ -63,7 +63,7 @@ def _peaks(coils, cd):
 
 
 def evaluate_solenoid(x, duty, cond="REBCO20", struct="steel", shielded=False, nf=NF, stray=True):
-    cd = C.CONDUCTORS[cond]; st = STRUCT[struct]; app = duty["app"]
+    cd = C.CONDUCTORS[cond]; st = STRUCT[struct]; S_MIN = x["s_min"]; app = M.at_s(duty["app"], S_MIN)
     E_inst = duty["E_u"] / (1 - S_MIN**2)
     coils = _geometry(x, shielded, nf)
     E1 = X.energy(coils)
@@ -119,7 +119,7 @@ def evaluate_solenoid(x, duty, cond="REBCO20", struct="steel", shielded=False, n
                  cryostat=A_cryo * M.CRYOSTAT_USD_PER_M2, land=math.pi * R_eq**2 * P["land_usd_m2"])
     cons.update(power=V * S_MIN * I / duty["P"] - 1, hot_spot=1 - T_hot / M.T_HOT_MAX, dump_voltage=1 - V / 5e3,
                 fence=1 - R_eq / 150.0)
-    return dict(parts=parts, P_W=duty["P"], wallplug_W=cr["wallplug"], cryo_capex=cr["capex"], n_sect=ns,
+    return dict(parts=parts, P_W=duty["P"], s_min=S_MIN, thru=app["thru_kWh_yr"] * duty.get("share", 1.0), wallplug_W=cr["wallplug"], cryo_capex=cr["capex"], n_sect=ns,
                 constraints=cons, B_peak_T=Bpk, E_MJ=E_inst / 1e6, NI_MA=NI / 1e6, turns=tot_turns,
                 cond_km_equiv=V_cond / (M.W_TAPE * M.T_TAPE) / 1e3 if cd["df"] is None else V_cond * 1e6 / 1e3,
                 cond_m3=V_cond, struct_t=m_struct / 1e3, ac_loss_W=ac_W, Q_cold_W=cr["Q_cold"],
@@ -142,20 +142,20 @@ def units_rollup(r, n_units=1):
         else:
             parts[k] = n_units * v
     out = C.rollup(parts, r["P_W"] * n_units, r["wallplug_W"] * n_units, r["cryo_capex"] * n_units,
-                   r["n_sect"] * n_units, n_units=n_units)
+                   r["n_sect"] * n_units, r["s_min"], r["thru"] * n_units, n_units=n_units)
     return {**r, **out, "n_units": n_units, "feasible": all(v >= 0 for v in r["constraints"].values())}
 
 
 # ------------------------------------------------------------------ iron-bounded air gap
 IRON_VARS = [("B_g", 0.3, 2.2), ("gamma", 0.03, 1.0), ("B_fe", 0.6, 1.7), ("I_kA", 2.0, 60.0), ("A_cu_mm2", 0.0, 400.0),
-             ("n_sect", 1, 40), ("V_kV", 0.5, 5.0), ("J_cu_A_mm2", 0.1, 4.0)]
+             ("n_sect", 1, 40), ("V_kV", 0.5, 5.0), ("J_cu_A_mm2", 0.1, 4.0), ("s_min", 0.30, 0.95)]
 RHO_FE, K_HYST = 7650.0, 0.0073     # J/kg/cycle at 1 T amplitude, Steinmetz exponent 1.6 (ASSUMED, NGO steel)
 RHO_CU_300 = 1.72e-8
 WATER_USD_PER_W = 0.20              # ASSUMED warm heat-rejection capex
 
 
 def evaluate_irongap(x, duty, cond="NbTi_4K"):
-    app = duty["app"]; E_inst = duty["E_u"] / (1 - S_MIN**2)
+    S_MIN = x["s_min"]; app = M.at_s(duty["app"], S_MIN); E_inst = duty["E_u"] / (1 - S_MIN**2)
     Bg, g_ap, Bfe = x["B_g"], x["gamma"], x["B_fe"]
     u = Bg**2 / (2 * MU0)
     a_p = (E_inst / (u * g_ap * (1 + 0.5 * g_ap))) ** (1 / 3)        # fringe adds ~gap/2 of energy volume
@@ -200,7 +200,7 @@ def evaluate_irongap(x, duty, cond="NbTi_4K"):
         cons.update(power=V * S_MIN * I / duty["P"] - 1, hot_spot=1 - Thot / M.T_HOT_MAX, dump_voltage=1 - V / 5e3)
         extra = dict(warm_loss_W=core_W)
     cons["iron_sat"] = 1 - Bfe / 1.7
-    return dict(parts=parts, P_W=duty["P"], wallplug_W=wp, cryo_capex=cc, n_sect=ns, constraints=cons,
+    return dict(parts=parts, P_W=duty["P"], s_min=S_MIN, thru=app["thru_kWh_yr"] * duty.get("share", 1.0), wallplug_W=wp, cryo_capex=cc, n_sect=ns, constraints=cons,
                 iron_t=m_fe / 1e3, gap_m=g, pole_m=a_p, NI_MA=NI / 1e6, core_loss_kW=core_W / 1e3, T_hot_K=Thot,
                 E_MJ=E_inst / 1e6, **extra)
 
@@ -210,5 +210,5 @@ def finish(r, n_units=1):
         return None
     if n_units > 1 or "warm_loss_W" not in r:
         return units_rollup(r, n_units)
-    out = C.rollup(r["parts"], r["P_W"], r["wallplug_W"], r["cryo_capex"], r["n_sect"], warm_loss_W=r["warm_loss_W"])
+    out = C.rollup(r["parts"], r["P_W"], r["wallplug_W"], r["cryo_capex"], r["n_sect"], r["s_min"], r["thru"], warm_loss_W=r["warm_loss_W"])
     return {**r, **out, "n_units": 1, "feasible": all(v >= 0 for v in r["constraints"].values())}

@@ -48,6 +48,7 @@ The hybrid hot spot uses Z(T_hot) = Z(T_det) + I0²·τ/2 / A². T_det is the Fi
   - The study did not calculate the analytic charge delay τ = L_pancake / R_radial from the model output.
 
 ## Limits
+- **The end turns are short-circuited.** The terminal contact layer (1e-9 Ω·m, 360°) short-circuits turn 1 and turn 6. The inductance is 12 times too low. `RESULTS_NI_lag.md` gives the test. Do not use the hot-spot values for design until the runs are done again.
 - **The built-in detection does not operate.** The FiQuS resistive-voltage signal (`resistiveVoltage_0`) stayed near 3e-5 V while the hot spot increased to 400 K. Thus, the dump switch did not open, and the runs continued to the 400 K stop. Thus, a post-processing script applied detection and dump from `VoltageBetweenTerminals`. The dump phase is adiabatic. It has no 3D current sharing or propagation.
 - **No NZPV.** `nz_length.py` is a manual MSH 4.2 parser of `Temperature-DefaultFormat.pos`. It fails, because the `$ElementNodeData` layout of the file is different from the expected lines for each element. It needs more work. The voltage-rise times show a normal-zone growth of the order of cm/s. This value is not calculated.
 - **The defect trigger cannot be used.** The validator overwrites the `startTime` of `localDefects`. Thus, the defects start at t = 0. The study used the heater.

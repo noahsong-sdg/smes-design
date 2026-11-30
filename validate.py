@@ -2,12 +2,9 @@
 
 V1  stored energy: field-energy integral of the 3D magpylib model vs analytic L I^2 / 2 (sizing.py)
 V2  tape fits: hold out B > 5 T, refit, predict the held-out data (extrapolation error)
-V3  compare.py: reproduce one TCO line by hand
 V4  quench B3: closed-form MIITs sizing vs time-stepped hot-spot integration
 V5  3D stress: Code_Aster winding-pack stress vs magnetic-pressure / hoop estimate
 V6  AC-loss formula: full-penetration slab derivation vs the Brandt-Indenbom thin-strip result
-V7  Monte Carlo convergence: two seeds / sample sizes (out/uncertainty*.json)
-V8  power_design: geometry consistency (econ.cost now sees the 3 T preset)
 """
 import contextlib
 import io
@@ -56,19 +53,6 @@ for d in sorted((HERE / "data" / "robinson").glob("[0-9]*")):
     errs[d.name] = {"max_abs_pct": float(100 * np.abs(e).max()), "mean_pct": float(100 * e.mean())}
 V["V2_kim_holdout_5to8T"] = errs
 
-# ---------------------------------------------------------------- V3
-with contextlib.redirect_stdout(io.StringIO()):
-    import compare
-app = compare.APPS["Fab voltage-sag ride-through"]; t = compare.TECH["Supercapacitor"]
-Pk = app["P_MW"] * 1e3; E = Pk * app["t_s"] / 3600
-E_inst = max(E / t["dod"], Pk / t["C_rate"])
-capex = t["c_kW"] * Pk + t["c_kWh"] * E_inst
-life = min(t["cal_years"], t["cycles"] / app["cycles_yr"]); repl = math.ceil(20 / life) - 1
-loss = E * app["cycles_yr"] * (1 - t["eff"]) + t["standby_frac_per_h"] * E_inst * 8760
-hand = capex + repl * (capex - t["c_kW"] * Pk) + 20 * (loss * 0.10 + t["om_frac"] * capex)
-model = compare.tco(app, "Supercapacitor")["tco20_musd"] * 1e6
-V["V3_compare_hand"] = {"hand_usd": hand, "model_usd": model, "rel_diff": model / hand - 1}
-
 # ---------------------------------------------------------------- V4
 with contextlib.redirect_stdout(io.StringIO()):
     import b3_protection as B3
@@ -104,19 +88,6 @@ V["V6_ac_loss"] = {"Bm_T": Bm, "Bd_T": MU0 * (Ic_f / w_f) / math.pi,
                    "slab_J_per_m_per_filament": Ic_f * w_f * Bm,
                    "brandt_J_per_m_per_filament": brandt(Ic_f, w_f, Bm),
                    "slab_over_brandt": Ic_f * w_f * Bm / brandt(Ic_f, w_f, Bm), "note": "x=Bm/Bd near 1-2: slab form is an upper bound"}
-
-# ---------------------------------------------------------------- V7
-try:
-    u1 = json.loads((OUT / "uncertainty.json").read_text())["results"]
-    u2 = json.loads((OUT / "uncertainty_seed7.json").read_text())["results"]
-    V["V7_mc_convergence"] = {a: {"p_smes_cheapest": [u1[a]["p_cheapest"]["SMES (power design)"], u2[a]["p_cheapest"]["SMES (power design)"]],
-                                  "smes_p50": [u1[a]["pct"]["SMES (power design)"][1], u2[a]["pct"]["SMES (power design)"][1]]} for a in u1}
-except FileNotFoundError:
-    pass
-
-# ---------------------------------------------------------------- V8
-r3 = pdz.design(20e3, 3.0, 40); r8 = pdz.design(20e3, 8.0, 40)
-V["V8_power_geometry"] = {"R_3T_m": r3["R_m"], "R_8T_m": r8["R_m"], "capex_3T": r3["capex_musd"], "capex_8T": r8["capex_musd"]}
 
 (OUT / "validation.json").write_text(json.dumps(V, indent=2, default=float))
 print(json.dumps(V, indent=1, default=float))

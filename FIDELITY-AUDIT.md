@@ -87,36 +87,6 @@ Cost: a charge/discharge time constant, which must be checked against the 0.5 Hz
 - At 60 K, from the current leads: **1.68 kW**. This was the largest missing term.
 - Cryo wall-plug power 59 kW; cryo capex $1.0 M.
 
-## 5. Economics (`uncertainty.py`, N = 3000, seeds 1 and 7 agree)
-
-**What was done.**
-- New bands: tape Ic derate, lead W/kA, SMES balance of plant 12–35 %, supercap balance of plant 8–25 % (containers, HVAC, fire suppression).
-- The supercap balance of plant applies to both its $/kW and its $/kWh.
-
-| AI smoothing, 20 MW | Before audit | After audit |
-|---|---|---|
-| SMES 20-yr cost, P10 / P50 / P90 | 18.3 / 20.7 / 23.2 $M | **25.2 / 28.6 / 32.3 $M** |
-| Supercap 20-yr cost, P10 / P50 / P90 | 15.8 / 20.8 / 29.4 $M | 17.5 / 23.2 / 33.3 $M |
-| P(SMES cheapest) | ≈ 50 % | **18 %** (17 % with seed 7) |
-
-**The answer now depends on the supercap depth exponent k**, which can't be calibrated without cell test data.
-
-| Supercap depth exponent k | P(SMES cheapest) |
-|---|---|
-| 1.0–1.33 (cycle life only weakly depth-dependent) | 39–43 % |
-| 1.33–1.67 | 14–15 % |
-| 1.67–2.0 (shallow cycling strongly extends life) | 3 % |
-
-**Pulsed power.** SMES costs $74–101 M against $23–35 M for supercaps, so supercaps still win every draw. The main sensitivity is power-conversion $/kW.
-
-**Verdict changed.** AI smoothing went from a coin flip to **supercaps favoured about 4:1**.
-
-SMES wins only if two conditions hold together:
-1. Supercap cycle life barely improves at shallow depth (k ≲ 1.3).
-2. Supercap system prices stay above about $15 k/kWh.
-
-The two-week cell test proposed earlier is still the most valuable measurement. It now decides the question.
-
 ## Still open (next tier)
 
 **Open items:**
@@ -171,37 +141,6 @@ The two-week cell test proposed earlier is still the most valuable measurement. 
 - **Store size.** Only **20 MJ of the 40 MJ usable store is used**, and the current stays between 0.60 and 0.86 I0. Storage sized for the 0.5 Hz sine was 2× too big. AI smoothing now needs 1 s of full power, not 2 s.
 - **SMES cycling.** The real trace gives **1.2 % of the sine's AC loss** and **34 k fatigue-equivalent full swings per year, not 5 M**. Most cycles are small iteration-level wiggles.
 - **Supercap life.** On the same trace it is 0.8× to 2.5× what the sine predicted, depending on the depth exponent k.
-
-## Domain 5: reliability and learning curves (`reliability.py`, `uncertainty.py`)
-
-**Downtime** (N+1 cryocoolers and converter modules, false trips, real quenches with local warm-up):
-
-| | Downtime, P10 / P50 / P90 (h/yr) |
-|---|---|
-| SMES | 10 / 21 / 43 |
-| Supercap | 8 / 17 / 33 |
-
-Downtime is priced at $5–50 k/h, the cost of throttling a 20 MW GPU cluster.
-
-**Learning curves:**
-- REBCO tape: 12–25 % cheaper per doubling of cumulative output, with output doubling every 1.5–4 yr
-- supercaps: 5–15 % cheaper per doubling, every 3–6 yr
-
-| AI smoothing, 20-yr cost ($M) | SMES, P10 / P50 / P90 | Supercap, P10 / P50 / P90 | P(SMES cheapest) |
-|---|---|---|---|
-| Round 1 (sine, 2 s) | 25.2 / 28.6 / 32.3 | 17.5 / 23.2 / 33.3 | 18 % |
-| Real trace, 1 s store | 19.3 / 22.3 / 25.2 | 9.6 / 12.3 / 17.8 | 3 % |
-| + downtime, built 2026 | 27.2 / 33.9 / 43.1 | 16.2 / 21.8 / 30.6 | **0.3 %** (seeds 1 and 7 agree) |
-| Built 2030 | 25.7 / 32.4 / 41.5 | 15.8 / 21.5 / 30.6 | 0.9 % |
-| Built 2035 | 24.4 / 30.9 / 39.9 | 15.3 / 20.9 / 29.5 | 1.2 % |
-
-**Verdict: supercaps (and flywheels, at about $25 M) beat SMES for AI smoothing on every axis we can now model.**
-
-The real load spectrum hurts SMES twice:
-- The real trace halves the required storage. Supercaps scale down with energy, but SMES keeps its fixed costs: current leads, cryogenics and the power converter.
-- The real trace is far gentler than the sine. That is what extended supercap life, the main weakness the earlier analysis relied on.
-
-Tape learning curves narrow the gap only slowly: P(SMES cheapest) reaches about 1 % by 2035. **The supercap cell test no longer decides the question.** Even with k = 1.0–1.33, SMES wins only 1–4 % of draws.
 
 ## Domain 6: validation (so far)
 

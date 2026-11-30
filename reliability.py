@@ -8,7 +8,7 @@ downtime when a second unit fails during the first one's repair window. Rates ar
 - real quench: 0.02-0.2 / yr; hot spot / partial warm-up and re-cool (thermal_network: 30 t cold mass)
 - supercap: cell failures in large strings; module swap; balancing / BMS faults
 Downtime is priced as the cost of throttling the cluster or paying grid ramp penalties (band, $/h).
-Writes out/reliability.json (bands consumed by uncertainty.py); downtime_h_yr() is also used by
+Writes out/reliability.json ; downtime_h_yr() is also used by
 integrated/economics/ai_smoothing.py with the cryocooler count of each optimised design.
 """
 import json

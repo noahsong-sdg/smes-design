@@ -94,7 +94,7 @@ def size_all(d):
 
 
 def smes_args(d, tau=3e-3, tape=24.0, weld=1.0):
-    return (A.ME * d["E_range_MJ"], A.MP * d["P_peak_MW"], d["_e"], tau, tape, 1, weld)
+    return (A.smes_in(d), tau, tape, 1, weld)
 
 
 def pct(v):
@@ -127,7 +127,26 @@ if __name__ == "__main__":
     S = {(j[0], j[1]): r for j, r in zip(jobs, res)}
     print("SMES done %.0f s" % (time.time() - t0), flush=True)
 
-    out = {"grid_limit": dict(source="ERCOT LLWG, LCL Power Variation Limit Discussion, 19 Jun 2026 (proposed)",
+    # ---------------- grid-rule readings: smallest compliant store for each reading of the limit and each event class
+    rules = {"normal_band_edge0.05": ("grid_pp5_MW", None), "normal_band_edge0.1": ("grid_pp5_edge01_MW", None),
+             "normal_unfiltered": ("grid_pp5_unfiltered_MW", None), "with_trip_unfiltered": ("grid_pp5_unfiltered_MW", "trip"),
+             "with_trip_band_edge0.05": ("grid_pp5_MW", "trip")}
+    tripped = A.P0.copy(); tripped[(A.T >= 600.0) & (A.T < 720.0)] = 0.0      # all jobs stop for 120 s, then restart
+    RF = [(f, r) for f in (0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5) for r in (1e6, 1.5e6, 2e6, 3e6, 5e6, 10e6, 20e6)]
+    grid_d = {ev: {k: A.make_duty(0.0, True, *k, trace=tr) for k in RF} for ev, tr in ((None, None), ("trip", tripped))}
+    best_rule = {}
+    for nm, (metric, ev) in rules.items():
+        ok = [d for d in grid_d[ev].values() if d[metric] <= A.GRID_PP_LIMIT_MW]
+        best_rule[nm] = min(ok, key=lambda d: A.supercap(d, 12000.0, "k1.5")["tco_musd"]) if ok else None
+    with Pool(6) as pool:
+        rr = pool.map(A.smes_opt, [smes_args(d) for d in best_rule.values() if d])
+    rr = iter(rr)
+    grid_rule = {nm: None if d is None else {**A.strip(d), "metric": rules[nm][0], "smes": {k: v for k, v in next(rr).items() if k != "x"}, **size_all(d)}
+                 for nm, d in best_rule.items()}
+    for nm, g in grid_rule.items():
+        print("rule", nm, g and (g["fc_hz"], g["ramp_MW_s"], round(g["E_range_MJ"], 1), round(g[g["metric"]], 2), round(g["smes"]["tco_musd"], 2), round(g["supercap_k1_5"], 2)), flush=True)
+
+    out = {"grid_rule": grid_rule, "grid_limit": dict(source="ERCOT LLWG, LCL Power Variation Limit Discussion, 19 Jun 2026 (proposed)",
                               pp_MW=A.GRID_PP_LIMIT_MW, window_s=A.GRID_WIN_S, band_hz=[0.1, 55.0]),
            "controller": [], "workload": {"cases": []}, "tau_fixed_design": [], "weld": []}
     for (fc, r), d in ctl.items():
@@ -166,7 +185,7 @@ if __name__ == "__main__":
     reopt = json.loads((HERE / "ai_smoothing.json").read_text())["brackets"]["floor0.0_rackTrue"]
     for tau in TAUS:
         M.TAU_COUPLING = tau
-        app, mult, neq = A.smes_app(A.ME * dcen["E_range_MJ"], A.MP * dcen["P_peak_MW"], dcen["_e"], tau)
+        app, mult, neq = A.smes_app(*A.smes_in(dcen)[:3], tau, A.smes_in(dcen)[3])
         r = M.evaluate(xc, app)
         ro = reopt[f"tau{tau*1e3:g}ms_tape24"]
         out["tau_fixed_design"].append(dict(tau_ms=tau * 1e3, tco_musd=r["tco_musd"], ac_loss_W=r["ac_loss_W"], wallplug_kW=r["wallplug_kW"],

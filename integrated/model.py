@@ -8,7 +8,7 @@ Chain (each step uses only quantities computed upstream, no hand-copied constant
   pack cross-section <-> tapes per turn <-> B_perp              (fixed-point: field surrogate + Kim Ic fit)
   B_perp swing + duty          -> hysteresis + coupling AC loss (Brandt-Indenbom strip, striated tape)
   heat loads                   -> cryocooler size, wall-plug power, capex   (thermal_network.py scaling)
-  magnetic pressure, case t    -> case stress p99, weld fatigue range        (2-point fit to Code_Aster B2 + B3)
+  magnetic pressure, case t    -> case stress p99, weld fatigue range        (fit to the Code_Aster anchors B2-B6)
   L, sections, V, detection    -> MIITs -> hot-spot T                       (adiabatic Cu, NIST properties)
   everything                   -> capex, opex, TCO, mass, volume
 
@@ -65,6 +65,32 @@ T_DETECT = {"cowound": 0.10, "plain": 0.47}             # s; plain voltage taps:
 # ---------------------------------------------------------------- costs
 STRUCT_USD_PER_KG, CRYOSTAT_USD_PER_M2 = 40.0, 6000.0
 PCS_USD_PER_KW, CONTROLS_USD, SECTION_USD = 250.0, 250_000.0, 20_000.0
+# Converter split, see economics/CONVERTER.md: grid inverter on P, storage-side stage on its V x I rating.
+PCS_GRID_FRAC, PCS_BASIS = 0.7, "split"                # "split" | "whole" | "dcbus"
+CHOP_LOSS, DCDC_LOSS, INV_LOSS = 2 * 3.0 / 1800.0, 0.010, 0.015     # ASSUMED: chopper (of rating, continuous), DC-DC and inverter (of energy, each pass)
+
+
+def pcs_usd(P_W, rating_VA):
+    if PCS_BASIS == "whole":
+        return PCS_USD_PER_KW * rating_VA / 1e3
+    grid = 0.0 if PCS_BASIS == "dcbus" else PCS_GRID_FRAC * PCS_USD_PER_KW * P_W / 1e3
+    return grid + (1 - PCS_GRID_FRAC) * PCS_USD_PER_KW * rating_VA / 1e3
+
+
+def smes_conv_loss_W(P_W, s, thru_kWh_yr=0.0):
+    """Mean chopper conduction loss (magnet current always flows) plus the inverter loss on the throughput."""
+    inv = 0.0 if PCS_BASIS in ("dcbus", "whole") else INV_LOSS * 2 * thru_kWh_yr / 8.76
+    return CHOP_LOSS * P_W / s * math.sqrt(0.5 * (1 + s * s)) + inv
+
+
+def at_s(app, s):
+    """Duty of `app` for the lowest current fraction s. Apps from ai_smoothing carry a table over s."""
+    if "s_table" not in app:
+        return {**app, "s_min": s}
+    S, lm, ln = app["s_table"]
+    neq = math.exp(float(np.interp(s, S, ln)))
+    return {**app, "s_min": s, "cycles_per_yr": neq, "duty_mult": math.exp(float(np.interp(s, S, lm))) * 5e6 / neq}
+
 CONTINGENCY, BOP = 0.30, 0.20
 # ---------------------------------------------------------------- mass / volume (ship case)
 CRYOSTAT_KG_PER_M2 = 80.0                              # 10 mm SS vessel + shield + MLI
@@ -176,6 +202,8 @@ DEFAULT = dict(I_kA=20.0, B_nom_T=2.5, k=3.0, n=18, aspect=20.0, A_cu_mm2=0.0, A
 
 def evaluate(x, app="ai_smoothing"):
     x = {**DEFAULT, **x}; A = APPS[app] if isinstance(app, str) else app
+    if "s_min" in x:
+        A = at_s(A, x["s_min"])
     I = x["I_kA"] * 1e3; n = int(round(x["n"])); k = x["k"]; Bn = x["B_nom_T"]; s = A["s_min"]
     E_inst = A["E_usable_MJ"] * 1e6 / (1 - s**2)
     # ---- geometry (ideal toroid at the nominal inner-leg field)
@@ -238,10 +266,11 @@ def evaluate(x, app="ai_smoothing"):
     tape_usd = tape_m * TAPE_USD_PER_M * (1 + STRIATION_PREMIUM * (nf > 1)) * (1 + WIND_FAB)
     struct_usd = m_struct * STRUCT_USD_PER_KG
     cryostat_usd = A_cryo * CRYOSTAT_USD_PER_M2
-    pcs_usd = PCS_USD_PER_KW * A["P_MW"] * 1e3
+    pcs = pcs_usd(A["P_MW"] * 1e6, A["P_MW"] * 1e6 / s)
     ctrl_usd = CONTROLS_USD + SECTION_USD * ns
-    capex = (1 + CONTINGENCY) * (1 + BOP) * (tape_usd + struct_usd + cryostat_usd + pcs_usd + ctrl_usd + cryo_capex)
-    opex = wallplug * 8760 / 1e3 * A["elec_usd_kwh"] + 0.02 * capex + CRYO_MAINT * cryo_capex
+    capex = (1 + CONTINGENCY) * (1 + BOP) * (tape_usd + struct_usd + cryostat_usd + pcs + ctrl_usd + cryo_capex)
+    conv_W = smes_conv_loss_W(A["P_MW"] * 1e6, s, A.get("thru_kWh_yr", 0.0)) if A["elec_usd_kwh"] else 0.0
+    opex = (wallplug + conv_W) * 8760 / 1e3 * A["elec_usd_kwh"] + 0.02 * capex + CRYO_MAINT * cryo_capex
     tco = capex + A["years"] * opex
     # ---- mass / volume
     space = A.get("space", False)
@@ -269,12 +298,12 @@ def evaluate(x, app="ai_smoothing"):
            "dump_voltage": 1 - (I * (V / I)) / 5e3}
     return {"x": x, "app": app, "a_m": a, "R_m": R, "N": N, "turns_per_coil": Nc, "L_H": L, "E_MJ": E / 1e6,
             "pack_mm": (pr * 1e3, pa * 1e3), "J_eng_A_mm2": J_eng, "B_id_T": B_id, "B_peak_T": Bpk,
-            "B_perp_T": Bperp, "tapes_per_turn": tapes, "tape_km": tape_m / 1e3, "ac_loss_W": ac_W,
-            "Q20_W": Q20, "Q60_W": Q60, "wallplug_kW": wallplug / 1e3, "case_sigma_MPa": sigma,
+            "B_perp_T": Bperp, "tapes_per_turn": tapes, "tapes_converged": t_new == tapes, "tape_km": tape_m / 1e3, "ac_loss_W": ac_W,
+            "Q20_W": Q20, "Q60_W": Q60, "wallplug_kW": wallplug / 1e3, "conv_loss_kW": conv_W / 1e3, "s_min": s, "case_sigma_MPa": sigma,
             "case_dsigma_MPa": d_sigma, "weld_sf": weld_sf, "struct_t": m_struct / 1e3, "T_hot_K": T_hot,
             "tau_dump_s": tau, "P_avail_MW": P_avail / 1e6,
             "cost_musd": {"tape": tape_usd / 1e6, "structure": struct_usd / 1e6, "cryostat": cryostat_usd / 1e6,
-                          "pcs": pcs_usd / 1e6, "controls": ctrl_usd / 1e6, "cryo": cryo_capex / 1e6},
+                          "pcs": pcs / 1e6, "controls": ctrl_usd / 1e6, "cryo": cryo_capex / 1e6},
             "capex_musd": capex / 1e6, "opex_musd_yr": opex / 1e6, "tco_musd": tco / 1e6,
             "mass_t": mass / 1e3, "volume_m3": volume, "constraints": con,
             "feasible": all(v >= 0 for v in con.values())}

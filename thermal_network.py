@@ -6,7 +6,7 @@ material property integrals instead of a lumped 25 W:
 - conduction through the G10 support struts (thermal-conductivity integrals, NIST)
 - current leads (optimum Cu to 60 K, HTS 60->20 K), cable joints (n * R * I^2), AC loss (power_design)
 Transient: all cryocoolers trip; how long until the winding reaches its current-sharing temperature?
-Bands are sampled (Monte Carlo) and fed back to uncertainty.py via out/thermal_network.json.
+Bands are sampled (Monte Carlo).
 Writes out/thermal_network.json, out/thermal_network.png.
 """
 import contextlib

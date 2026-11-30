@@ -34,11 +34,6 @@
       "mean_pct": 3.1896383832425768
     }
   },
-  "V3_compare_hand": {
-    "hand_usd": 1053998.6111111112,
-    "model_usd": 1053998.6111111112,
-    "rel_diff": 0.0
-  },
   "V4_hotspot": {
     "closed_form_T_K": 150.0,
     "time_stepped_T_K": 150.01734151532708,
@@ -58,23 +53,5 @@
     "brandt_J_per_m_per_filament": 0.00012911569889694258,
     "slab_over_brandt": 5.054532157288213,
     "note": "x=Bm/Bd near 1-2: slab form is an upper bound"
-  },
-  "V7_mc_convergence": {
-    "Pulsed power (fusion/accelerator)": {
-      "p_smes_cheapest": [
-        0.0,
-        0.0
-      ],
-      "smes_p50": [
-        109.23661043286316,
-        108.1296368441478
-      ]
-    }
-  },
-  "V8_power_geometry": {
-    "R_3T_m": 2.8508818275299888,
-    "R_8T_m": 1.4825182927194447,
-    "capex_3T": 21.7221607657615,
-    "capex_8T": 19.6666799407122
   }
 }

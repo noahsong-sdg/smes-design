@@ -14,7 +14,7 @@ A numerical check shows that a code solves its equations correctly. It does not 
 | V1b | Bore field against the ideal toroid μ₀NI/2πr | in 2 % at r = R ± a/2 | **Pass** |
 | V2 | Kim fit extrapolation: fit at B ≤ 5 T, prediction at 5–8 T | 6 of 7 tapes in 2–7 %. The fit **over-predicts SuperPower HM by 15–18 %**. | **Pass with a caution.** Above 8 T, Kim extrapolations can be up to 15–20 % too high. |
 | V4 | Quench hot spot: closed-form MIITs against a time-stepped heat balance | 150.0 K against 150.02 K | **Pass** |
-| V6 | AC loss: slab equation in `power_design.py` against the Brandt–Indenbom thin-strip result | at x = B_m/B_d ≈ 1, the slab equation gives **9.6 times** more loss | **Conservative.** The slab equation gives up to 10 times too much hysteresis loss. *But* the model does not include coupling loss between the 40 filaments through the copper. This loss can cancel the decrease from striation if the cable has no twist or transposition. The net effect is not known. A measurement is necessary. |
+| V6 | AC loss: slab equation in `power_design.py` against the Brandt–Indenbom thin-strip result | at x = B_m/B_d ≈ 1, the slab equation gives **5.1 times** more loss | **Conservative.** The slab equation gives up to 5 times too much hysteresis loss. *But* the model does not include coupling loss between the 40 filaments through the copper. This loss can cancel the decrease from striation if the cable has no twist or transposition. The net effect is not known. A measurement is necessary. |
 
 ## V8: an error that the study found and corrected
 
@@ -69,6 +69,7 @@ Details are in `sim/phaseC_quench/RESULTS.md`.
 To stay at 150 K, the insulated design needs 4–5 mm² of Cu per turn or faster detection. A metal-insulated winding prevents the problem for this disturbance.
 
 **Limits.**
+- **The end turns of the model are short-circuited** by its terminal contact layer, and the inductance is 12 times too low. A test with a resistive layer gave 54–58 µH (analytic 57 µH). The prediction of that test (46.8 µH in 5 %) missed. Thus, 239 K and 229 K come from a defective model (`sim/phaseC_quench/RESULTS_NI_lag.md`).
 - The model is coarse and has only 6 turns.
 - The heater energy adds to the joule heat. Thus, the result is pessimistic.
 - A second run (V14) started the quench from a defect, not from a heater: Jc at 30 % over 2 cm. Detection took 473 ms. The hot spot was 229 K, more than the 150 K limit. The propagation speed was 0.24–0.42 m/s, 4–6 times the adiabatic estimate. No measurement confirms this speed.

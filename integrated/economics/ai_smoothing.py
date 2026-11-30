@@ -63,11 +63,12 @@ SOC_GAIN_PER_HZ = 0.4 / 0.2         # SoC feedback gain scales with the corner (
 # rolling 5 s window. Absolute MW, independent of facility size.
 GRID_PP_LIMIT_MW, GRID_WIN_S = 10.0, 5.0
 _SOS_BAND = butter(2, [0.05, 55.0], btype="bandpass", fs=FS, output="sos")   # passes 0.1-55 Hz with <6 % attenuation
+_SOS_BAND01 = butter(2, [0.1, 55.0], btype="bandpass", fs=FS, output="sos")   # other reading: 0.1 Hz is the -3 dB edge
 
 
-def pp_window(x, band=True):
+def pp_window(x, band=True, sos=_SOS_BAND):
     """Max peak-to-peak of x (W) over any rolling 5 s window, optionally after the ERCOT 0.1-55 Hz band filter."""
-    y = (sosfiltfilt(_SOS_BAND, x) if band else x)[10 * FS:-10 * FS]     # drop filter / convolution edge transients
+    y = (sosfiltfilt(sos, x) if band else x)[10 * FS:-10 * FS]     # drop filter / convolution edge transients
     w = int(GRID_WIN_S * FS)
     return float((maximum_filter1d(y, w) - minimum_filter1d(y, w)).max())
 
@@ -108,7 +109,7 @@ def make_duty(floor=0.0, rack=False, fc=FC_HZ, ramp=RAMP_W_S, trace=None):
     Pr = P0 if trace is None else trace
     P = np.maximum(Pr, floor)
     waste_W = 20e6 * float(np.mean(P - Pr))
-    P = np.convolve(P, np.ones(20) / 20, mode="same")
+    P = np.convolve(np.r_[np.full(10, P[0]), P, np.full(10, P[-1])], np.ones(20) / 20, mode="same")[10:-10]   # no step at the ends
     Pl = 0.5e6 + 20e6 * P
     rack_fc = None
     if rack:
@@ -136,6 +137,7 @@ def make_duty(floor=0.0, rack=False, fc=FC_HZ, ramp=RAMP_W_S, trace=None):
                 load_max_ramp_MW_s=float(np.abs(np.diff(Pl)).max() * FS / 1e6),
                 Ps_rms_MW=float(np.sqrt(np.mean(Ps**2))) / 1e6,
                 load_pp5_MW=pp_window(Pl) / 1e6, grid_pp5_MW=pp_window(Pg_tr) / 1e6,
+                grid_pp5_edge01_MW=pp_window(Pg_tr, sos=_SOS_BAND01) / 1e6,
                 grid_pp5_unfiltered_MW=pp_window(Pg_tr, band=False) / 1e6,
                 max_compliant_peak_MW=float(Pl.max()) / 1e6 * GRID_PP_LIMIT_MW / max(pp_window(Pg_tr) / 1e6, 1e-9),
                 _e=e, _cyc=cyc, _Ps=Ps)
@@ -143,7 +145,8 @@ def make_duty(floor=0.0, rack=False, fc=FC_HZ, ramp=RAMP_W_S, trace=None):
 
 # ------------------------------------------------------------------ SMES via the integrated model
 VARS = [("I_kA", 2, 40), ("B_nom_T", 1.0, 8.0), ("k", 2.0, 4.0), ("n", 12, 24), ("aspect", 1.0, 30.0),
-        ("A_cu_mm2", 0, 60), ("A_fill_mm2", 0, 150), ("t_case_mm", 5, 60), ("n_sect", 1, 36), ("V_kV", 0.5, 5.0), ("n_fil", 1, 60)]
+        ("A_cu_mm2", 0, 60), ("A_fill_mm2", 0, 150), ("t_case_mm", 5, 60), ("n_sect", 1, 36), ("V_kV", 0.5, 5.0), ("n_fil", 1, 60), ("s_min", 0.30, 0.95)]
+S_TAB = np.linspace(0.30, 0.95, 14)
 _xb = json.loads((ROOT / "integrated/optimize.json").read_text())["ai_smoothing/cowound"]["x"]
 _rb = M.evaluate(_xb, "ai_smoothing")
 _rM = M.field_ratios(int(round(_xb["n"])), _xb["k"], _rb["pack_mm"][0] / 1e3 / _rb["a_m"], _rb["pack_mm"][1] / 1e3 / _rb["a_m"])[2]
@@ -158,29 +161,38 @@ def q_cycle(dI_frac, period, tau):
     return q_h + (Bm**2 / M.MU0) * 2 * math.pi * 2 * wt / (1 + wt**2) * (M.W_TAPE * M.T_TAPE)
 
 
-def smes_duty(e, E_u, tau):
+def smes_duty(e, E_u, tau, s=0.5):
     """AC-loss multiplier (vs 5e6 sine swings at 0.5 Hz) and weld-fatigue-equivalent full swings per year."""
-    E_inst = E_u / 0.75; rngE = e.max() - e.min()
-    En = E_inst * 0.25 + (E_u - rngE) / 2 + (e - e.min())
+    E_inst = E_u / (1 - s * s); rngE = e.max() - e.min()
+    En = E_inst * s * s + (E_u - rngE) / 2 + (e - e.min())
     I = np.sqrt(En / E_inst)[::10]
     q = 0.0; neq = 0.0
     for r, mean, c, i0, i1 in rainflow.extract_cycles(I):
         q += c * q_cycle(r, (i1 - i0) / 100 * 2, tau)
-        neq += c * (((mean + r / 2) ** 2 - (mean - r / 2) ** 2) / 0.75) ** 3
-    return q * PER_YR / (5e6 * q_cycle(0.5, 2.0, tau)), max(neq * PER_YR, 1e3)
+        neq += c * (((mean + r / 2) ** 2 - (mean - r / 2) ** 2) / (1 - s * s)) ** 3
+    return q * PER_YR / (5e6 * q_cycle(1 - s, 2.0, tau)), max(neq * PER_YR, 1e3)
 
 
-def smes_app(E_u_MJ, P_MW, e, tau):
+def smes_app(E_u_MJ, P_MW, e, tau, thru_kWh_yr):
+    tab = [smes_duty(e, E_u_MJ * 1e6, tau, float(s)) for s in S_TAB]
+    s_table = (S_TAB, np.log([m for m, _ in tab]), np.log([n for _, n in tab]))
     mult, neq = smes_duty(e, E_u_MJ * 1e6, tau)
     return {**M.APPS["ai_smoothing"], "E_usable_MJ": E_u_MJ, "P_MW": P_MW, "cycles_per_yr": neq,
-            "duty_mult": mult * 5e6 / neq, "years": YEARS}, mult, neq
+            "duty_mult": mult * 5e6 / neq, "years": YEARS,
+            "s_table": s_table, "thru_kWh_yr": thru_kWh_yr}, mult, neq
+
+
+def smes_in(d):
+    """Duty tuple for smes_opt / smes_app."""
+    return ME * d["E_range_MJ"], MP * d["P_peak_MW"], d["_e"], MP * d["thru_GWh_yr"] * 1e6
 
 
 def smes_opt(args):
-    E_u_MJ, P_MW, e, tau, tape, seed, *rest = args
+    (E_u_MJ, P_MW, e, thru), tau, tape, seed, *rest = args
     M.TAU_COUPLING, M.TAPE_USD_PER_M = tau, tape
     M.WELD_SF_MIN = rest[0] if rest else 1.0
-    A, mult, neq = smes_app(E_u_MJ, P_MW, e, tau)
+    M.PCS_BASIS = rest[1] if len(rest) > 1 else "split"
+    A, mult, neq = smes_app(E_u_MJ, P_MW, e, tau, thru)
 
     def f(v):
         x = {nm: val for (nm, _, _), val in zip(VARS, v)}; x["detect"] = "cowound"
@@ -190,13 +202,13 @@ def smes_opt(args):
             return 1e9
         viol = sum(max(0.0, -c) for c in r["constraints"].values())
         return r["tco_musd"] * (1 + 20 * viol) + 10 * viol if math.isfinite(r["tco_musd"]) else 1e9
-    res = differential_evolution(f, [(lo, hi) for _, lo, hi in VARS], seed=seed, maxiter=120, popsize=14, tol=1e-7, polish=False)
+    res = differential_evolution(f, [(lo, hi) for _, lo, hi in VARS], seed=seed, maxiter=150, popsize=14, tol=1e-7, polish=False)
     x = {nm: float(val) for (nm, _, _), val in zip(VARS, res.x)}; x["detect"] = "cowound"
     r = M.evaluate(x, A)
     return dict(tco_musd=r["tco_musd"], feasible=r["feasible"], E_MJ=r["E_MJ"], B_peak_T=r["B_peak_T"], I_kA=x["I_kA"],
                 n_fil=x["n_fil"], tape_km=r["tape_km"], ac_loss_W=r["ac_loss_W"], wallplug_kW=r["wallplug_kW"],
                 capex_musd=r["capex_musd"], cost_musd=r["cost_musd"], weld_sf=r["weld_sf"], struct_t=r["struct_t"],
-                ac_mult=mult, fatigue_eq_swings_yr=neq, tau_ms=tau * 1e3, tape_usd_m=tape, weld_sf_min=M.WELD_SF_MIN,
+                s_min=r["s_min"], conv_loss_kW=r["conv_loss_kW"], pcs_basis=M.PCS_BASIS, ac_mult=mult, fatigue_eq_swings_yr=neq, tau_ms=tau * 1e3, tape_usd_m=tape, weld_sf_min=M.WELD_SF_MIN,
                 x={k: v for k, v in x.items() if k != "detect"})
 
 
@@ -222,8 +234,9 @@ def supercap(d, usd_kwh, hyp, bop=1.15):
             E_bot = Nm * 0.5 * SC["C"] * (Vt / 2) ** 2
             En = E_bot + (Ewin - (e.max())) / 2 + e                     # trace centred in the window
             V = np.sqrt(2 * En / Nm / SC["C"])
-            Vb = float(V.min()) * (1 - (ME - 1) / ME * 0.5)             # margin: deeper excursions than the trace
-            i_pk = P / Nm / max(Vb, Vt / 2)
+            Emid = E_bot + Ewin / 2                                     # limits of the design swing E_u, centred in the window
+            Vlo, Vhi = (math.sqrt(2 * (Emid + sg * E_u / 2) / Nm / SC["C"]) for sg in (-1, 1))
+            i_pk = P / Nm / Vlo
             if i_pk > SC["I_pulse_frac"] * SC["I_pk"]:
                 continue
             q_mod = SC["R"] * float(np.mean((MP * Ps / Nm / V) ** 2))   # ESR heat per module, W
@@ -242,18 +255,20 @@ def supercap(d, usd_kwh, hyp, bop=1.15):
             n_rep = max(0, math.ceil(YEARS / L - 1e-9) - 1)
             bank = Nm * 0.5 * SC["C"] * SC["V_R"] ** 2 / 3.6e6 * usd_kwh * bop
             th = 1000.0 * q_mod * Nm / 1e3
-            capex = MULT * (bank + th + M.PCS_USD_PER_KW * P / 1e3 + M.CONTROLS_USD)
-            opex = q_mod * Nm / 1e3 * 8760 * ELEC + 0.02 * capex
+            pcs = M.pcs_usd(P, P * Vhi / Vlo)
+            loss_kWh = 2 * MP * d["thru_GWh_yr"] * 1e6 * (M.DCDC_LOSS + (M.INV_LOSS if M.PCS_BASIS == "split" else 0.0))
+            capex = MULT * (bank + th + pcs + M.CONTROLS_USD)
+            opex = q_mod * Nm / 1e3 * 8760 * ELEC + loss_kWh * ELEC + 0.02 * capex
             tco = capex + n_rep * MULT * bank + YEARS * opex
             if best is None or tco < best["tco"]:
-                best = dict(tco=tco, X=float(X), v=float(v), life_yr=L, n_rep=n_rep, T_C=Tc, kWh_rated=Nm * 0.5 * SC["C"] * SC["V_R"] ** 2 / 3.6e6,
+                best = dict(tco=tco, pcs_usd=pcs, rating_ratio=Vhi / Vlo, loss_kWh=loss_kWh, X=float(X), v=float(v), life_yr=L, n_rep=n_rep, T_C=Tc, kWh_rated=Nm * 0.5 * SC["C"] * SC["V_R"] ** 2 / 3.6e6,
                             cal_share=cal_rate / (cal_rate + cyc_rate))
     best["tco_musd"] = best.pop("tco") / 1e6
     return best
 
 
 # ------------------------------------------------------------------ LFP energy-cell BESS (Megapack class)
-LFP_PCS_FRAC = 0.7                  # L05: grid-tie inverter only, no DC-DC stage (ASSUMED)
+LFP_PCS_FRAC = M.PCS_GRID_FRAC      # grid-tie inverter only, no DC-DC stage (ASSUMED)
 
 
 def lfp(d, usd_kwh=200.0, efc=6000.0, k=1.0, c_max=1.0, L_cal=15.0, rte=0.95):
@@ -309,7 +324,7 @@ if __name__ == "__main__":
     jobs = [(k, 3e-3, 24.0) for k in duties]                                     # central SMES on every duty
     for key in ((0.0, False), (0.0, True)):
         jobs += [(key, tau, tp) for tau in TAUS for tp in TAPES if not (tau == 3e-3 and tp == 24.0)]
-    args = [(ME * duties[k]["E_range_MJ"], MP * duties[k]["P_peak_MW"], duties[k]["_e"], tau, tp, 1) for k, tau, tp in jobs]
+    args = [(smes_in(duties[k]), tau, tp, 1) for k, tau, tp in jobs]
     with Pool(6) as pool:
         sm = pool.map(smes_opt, args)
     SMES = {(k, tau, tp): r for (k, tau, tp), r in zip(jobs, sm)}
@@ -339,5 +354,15 @@ if __name__ == "__main__":
               f"P {row['P_peak_MW']:5.1f} MW | SMES {row['smes']['tco_musd']:5.1f}  SC(k1.5,12k) {c:5.1f}  LFP(central) {l:5.1f}", flush=True)
     for key in ((0.0, False), (0.0, True)):
         out["brackets"][f"floor{key[0]}_rack{key[1]}"] = {f"tau{tau*1e3:g}ms_tape{tp:g}": SMES[(key, tau, tp)] for tau in TAUS for tp in TAPES}
+    # converter bases on the central duty (CONVERTER.md)
+    dc = duties[(0.0, True)]; out["bases"] = {}
+    with Pool(6) as pool:
+        bs = pool.map(smes_opt, [(smes_in(dc), 3e-3, 24.0, s, 1.0, b) for b in ("whole", "dcbus") for s in (1, 2)])
+    for i, b in enumerate(("split", "whole", "dcbus")):
+        M.PCS_BASIS = b
+        sms = [SMES[((0.0, True), 3e-3, 24.0)]] if b == "split" else [r for r in bs[2 * i - 2:2 * i] if r["feasible"]]
+        out["bases"][b] = dict(smes=min(sms, key=lambda r: r["tco_musd"]),
+                               supercap={f"{h}@{int(p)}": supercap(dc, p, h) for h in SC_HYP for p in SC_PRICES})
+    M.PCS_BASIS = "split"
     (HERE / "ai_smoothing.json").write_text(json.dumps(out, indent=1, default=float))
     print("done %.0f s" % (time.time() - t0))

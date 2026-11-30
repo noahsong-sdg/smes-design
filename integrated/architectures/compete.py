@@ -32,21 +32,27 @@ def _vars(kind):
 
 def _eval(kind, x, d, cond, struct, n_units, nf=A.NF):
     if kind in ("B", "C", "D"):
-        dd = d if n_units == 1 else {**d, "E_u": d["E_u"] / n_units, "P": d["P"] / n_units}
+        dd = d if n_units == 1 else {**d, "E_u": d["E_u"] / n_units, "P": d["P"] / n_units, "share": 1 / n_units}
         r = A.evaluate_solenoid(x, dd, cond, struct, shielded=kind != "B", nf=nf)
         return A.finish(r, n_units)
     return A.finish(A.evaluate_irongap(x, d, cond))
 
 
 def run(job):
-    kind, tag, cond, struct, n_units, seed, prices = job
+    kind, tag, cond, struct, n_units, seed, prices, basis = job
+    M.PCS_BASIS = basis
+    prices = dict(prices); form = prices.pop("_empirical", None)          # "E" | "BV": optimise on the empirical magnet cost
     P.clear(); P.update(P0); P.update(prices)
     d = duty(tag); V = _vars(kind)
 
     def f(v):
         x = {nm: val for (nm, _, _), val in zip(V, v)}
         try:
-            return C.penalised(_eval(kind, x, d, cond, struct, n_units))
+            r = _eval(kind, x, d, cond, struct, n_units)
+            if form and r is not None:
+                r = {**r, "tco_musd": empirical(dict(kind=kind, n_units=n_units, cost_musd=r["cost_musd"], tco_musd=r["tco_musd"],
+                                                     info=dict(E_MJ=r["E_MJ"], B_peak_T=r["B_peak_T"], dims_m=r["dims_m"])))["tco_green_" + form]}
+            return C.penalised(r)
         except (ValueError, ZeroDivisionError, OverflowError, FloatingPointError):
             return 1e9
     t = time.time()
@@ -54,7 +60,7 @@ def run(job):
     x = {nm: float(val) for (nm, _, _), val in zip(V, res.x)}
     r = _eval(kind, x, d, cond, struct, n_units)
     fine = _eval(kind, x, d, cond, struct, n_units, 4 * A.NF) if kind in ("B", "C", "D") else r
-    return dict(kind=kind, duty=tag, cond=cond, struct=struct, n_units=n_units, seed=seed, prices=prices,
+    return dict(kind=kind, duty=tag, cond=cond, struct=struct, n_units=n_units, seed=seed, prices=prices, empirical_form=form, basis=basis, s_min=r["s_min"],
                 tco_musd=r["tco_musd"], feasible=r["feasible"], tco_fine_musd=fine["tco_musd"], feasible_fine=fine["feasible"],
                 x=x, cost_musd={k: float(v) for k, v in r["cost_musd"].items()}, capex_musd=r["capex_musd"],
                 wallplug_kW=r["wallplug_kW"], constraints={k: float(v) for k, v in r["constraints"].items()},
@@ -66,18 +72,19 @@ def run(job):
 
 
 def toroid(job):
-    kind, tag, tape, struct_mult, seed = job
+    kind, tag, tape, struct_mult, seed, basis = job
     M.STRUCT_USD_PER_KG = 40.0 * struct_mult
     d = duty(tag)["d"]
-    r = AS.smes_opt((AS.ME * d["E_range_MJ"], AS.MP * d["P_peak_MW"], d["_e"], M.TAU_COUPLING, tape, seed, 1.0))
-    return dict(kind=kind, duty=tag, cond="REBCO20", struct="welded case", n_units=1, seed=seed,
+    r = AS.smes_opt((AS.smes_in(d), M.TAU_COUPLING, tape, seed, 1.0, basis))
+    return dict(kind=kind, duty=tag, cond="REBCO20", struct="welded case", n_units=1, seed=seed, basis=basis, s_min=r["s_min"],
                 tco_musd=r["tco_musd"], feasible=r["feasible"], tco_fine_musd=r["tco_musd"], feasible_fine=r["feasible"],
                 x=r["x"], cost_musd=r["cost_musd"], capex_musd=r["capex_musd"], wallplug_kW=r["wallplug_kW"],
-                info=dict(B_peak_T=r["B_peak_T"], cond_km_equiv=r["tape_km"], struct_t=r["struct_t"],
+                info=dict(E_MJ=r["E_MJ"], B_peak_T=r["B_peak_T"], cond_km_equiv=r["tape_km"], struct_t=r["struct_t"],
                           ac_loss_W=r["ac_loss_W"]))
 
 
 def best(rows, **kw):
+    kw = {"basis": "split", **kw}
     ok = [r for r in rows if all(r[k] == v for k, v in kw.items()) and r["feasible"] and r.get("feasible_fine", True)]
     return min(ok, key=lambda r: r["tco_musd"]) if ok else None
 
@@ -90,11 +97,13 @@ def main():
         for kind in ("B", "C"):
             for cond in conds:
                 for struct in ("steel", "cfrp"):
-                    jobs += [(kind, tag, cond, struct, 1, s, {}) for s in SEEDS]
-            jobs.append((kind, tag, "REBCO65", "steel", 1, 1, {}))
+                    jobs += [(kind, tag, cond, struct, 1, s, {}, "split") for s in SEEDS]
+            jobs.append((kind, tag, "REBCO65", "steel", 1, 1, {}, "split"))
         for cond in ("NbTi_4K", "MgB2_20", "REBCO20", "copper"):
-            jobs.append(("E", tag, cond, "-", 1, 1, {}))
-    tjobs = [(k, tag, 24.0 * cm, sm, 1) for tag in DUTIES for k, cm, sm in (("A", 1.0, 1.0), ("F", A.FBC_COND, A.FBC_STRUCT))]
+            jobs.append(("E", tag, cond, "-", 1, 1, {}, "split"))
+        # other converter bases, for the lowest-cost family only
+        jobs += [("B", tag, "NbTi_4K", st, 1, s, {}, b) for st in ("steel", "cfrp") for s in SEEDS for b in ("whole", "dcbus")]
+    tjobs = [(k, tag, 24.0 * cm, sm, 1, b) for tag in DUTIES for b in ("split", "whole", "dcbus") for k, cm, sm in (("A", 1.0, 1.0), ("F", A.FBC_COND, A.FBC_STRUCT)) if k == "A" or b == "split"]
     with Pool(8) as pool:
         rows = pool.map(run, jobs, chunksize=1)
         print(f"families B C E done {time.time() - t0:.0f} s", flush=True)
@@ -104,7 +113,7 @@ def main():
         djobs = []
         for tag in DUTIES:
             b = best(rows, kind="C", duty=tag)
-            djobs += [("D", tag, b["cond"], b["struct"], n, s, {}) for n in (2, 4, 8) for s in SEEDS]
+            djobs += [("D", tag, b["cond"], b["struct"], n, s, {}, "split") for n in (2, 4, 8) for s in SEEDS]
         rows += pool.map(run, djobs, chunksize=1)
         print(f"modules done {time.time() - t0:.0f} s", flush=True)
         # price / modelling brackets, re-optimised, for the best design of families B and C on each duty
@@ -118,13 +127,17 @@ def main():
                 b = best(rows, kind=kind, duty=tag)
                 common_br = [("land_usd_m2", 500.0), ("steel_strip_usd_kg", 40.0), ("cfrp_usd_kg", 80.0)]
                 for k, v in brk[b["cond"]] + common_br:
-                    bjobs.append((kind, tag, b["cond"], b["struct"], 1, 1, {k: v}))
+                    bjobs.append((kind, tag, b["cond"], b["struct"], 1, 1, {k: v}, "split"))
         brows = pool.map(run, bjobs, chunksize=1)
         print(f"brackets done {time.time() - t0:.0f} s", flush=True)
+        erows = pool.map(run, [("B", tag, "NbTi_4K", st, 1, s, {"_empirical": fm}, "split") for tag in DUTIES for st in ("steel", "cfrp")
+                               for s in SEEDS for fm in ("E", "BV")], chunksize=1)
+        for r in erows:
+            r["empirical"] = empirical(r)
     out = dict(duties={t: dict(fc=DUTIES[t], E_u_MJ=duty(t)["E_u"] / 1e6, P_MW=duty(t)["P"] / 1e6,
                                grid_pp5_MW=duty(t)["grid_pp5_MW"]) for t in DUTIES},
                prices=dict(A.P if hasattr(A, "P") else P), selftest=__import__("axisym").selftest(),
-               rows=rows, brackets=brows, secs=time.time() - t0)
+               rows=rows, brackets=brows, empirical_optimised=erows, secs=time.time() - t0)
     (C.HERE / "compete.json").write_text(json.dumps(out, indent=1, default=float))
     for tag in DUTIES:
         print(f"== {tag}")
@@ -136,13 +149,10 @@ def main():
     print(f"done {time.time() - t0:.0f} s")
 
 
-if __name__ == "__main__" and len(sys.argv) == 1:
-    main()
-
-
 # ------------------------------------------------------------------ empirical magnet-cost check
-# Green & St. Lorant (LBL-35002, 1993), thin detector solenoids: magnet + cryostat cost (M$ 1993)
-#   C_E = 0.5 E^0.662 (E in MJ);  C_BV = 0.4 (B V)^0.635 (B T, V bore m3). CMS: C_E 93 M$, C_BV 41 M$, actual ~55 M$.
+# E form: least-squares fit to 34 built solenoids read from Green & Strauss (2007), Fig. 2 (integrated/magnet_cost/fit.json, 2007 $).
+# BV form: thin-solenoid equation of Green & St. Lorant, LBL-35002 (1993 $), G = B (T) x bore volume (m3).
+GS = json.loads((C.HERE.parent / "magnet_cost" / "fit.json").read_text())
 CPI_1993_2026 = 2.2                 # ASSUMED US CPI ratio
 MAGNET_PARTS = ("conductor", "tape", "copper", "structure", "cryostat", "iron")
 
@@ -160,10 +170,10 @@ def empirical(r):
     out = dict(bottom_up_musd=bottom)
     n = r.get("n_units", 1)
     if E:
-        cE = CPI_1993_2026 * 0.5 * E ** 0.662 * n
+        cE = GS["CPI"] * GS["ols"]["C0"] * E ** GS["ols"]["p"] * n
         out.update(green_E_musd=cE, tco_green_E=r["tco_musd"] + life * max(0.0, cE - bottom))
     if BV:
-        cBV = CPI_1993_2026 * 0.4 * BV ** 0.635 * n
+        cBV = CPI_1993_2026 * 0.376 * BV ** 0.655 * n
         out.update(green_BV_musd=cBV, tco_green_BV=r["tco_musd"] + life * max(0.0, cBV - bottom))
     return out
 
@@ -172,7 +182,7 @@ def check():
     path = C.HERE / "compete.json"; d = json.loads(path.read_text())
     for r in d["rows"]:
         if r["kind"] in ("A", "F"):
-            r["info"]["E_MJ"] = AS.ME and duty(r["duty"])["E_u"] / (1 - C.S_MIN**2) / 1e6
+            r["info"].setdefault("E_MJ", duty(r["duty"])["E_u"] / (1 - r["s_min"] ** 2) / 1e6)
         r["empirical"] = empirical(r)
     path.write_text(json.dumps(d, indent=1, default=float))
     for tag in DUTIES:
@@ -185,5 +195,5 @@ def check():
                       f"  Green-BV {e.get('green_BV_musd', float('nan')):5.2f} -> {e.get('tco_green_BV', float('nan')):6.2f}")
 
 
-if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--check":
-    check()
+if __name__ == "__main__":
+    check() if "--check" in sys.argv else main()

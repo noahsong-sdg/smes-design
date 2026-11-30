@@ -65,6 +65,7 @@ The literature reports that REBCO tape propagation velocity is a few cm/s and se
 **Next step:** get the van Nugteren SCS4050 data (tape: 4 mm wide, 2×20 µm Cu, 50 µm Hastelloy). Then run a straight 1-tape FiQuS model or a 1D FD model at 25–40 K and 0.6–0.9 Ic.
 
 ## Limitations
+- **The end turns are short-circuited.** The terminal contact layer (1e-9 Ω·m, 360°) short-circuits turn 1 and turn 6. The inductance is 12 times too low. `RESULTS_NI_lag.md` gives the test. Do not use the hot-spot values for design until the runs are done again.
 - Defect start time is ignored by FiQuS, so the defect is active from t = 0.
 - The defect is narrower than one element (2 cm vs about 2.8 cm).
 - The FiQuS dump never fired, so the dump is post-hoc and adiabatic.
