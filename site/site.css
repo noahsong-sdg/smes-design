@@ -99,7 +99,7 @@ dl.facts dd{margin:4px 0 0;line-height:1.6}
 .course-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
 .lesson .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 
-/* long-form writing (economics + alternatives) */
+/* long-form writing (economics + other uses) */
 .doc{max-width:860px;border-top:1px solid var(--line);padding-top:10px}
 .doc>h1:first-child{display:none}
 .doc h2{font-size:26px;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line);scroll-margin-top:90px}
@@ -125,7 +125,7 @@ nav.toc ol{margin:.3em 0;padding-left:1.3em;columns:2;column-gap:28px}
 .doc th,.doc td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .doc th:first-child,.doc td:first-child{text-align:left}
 .doc thead th{font-weight:500;color:var(--muted);font-size:.82rem}
-#alternatives .doc td,#alternatives .doc th{white-space:normal;text-align:left;vertical-align:top;min-width:7em}
+#uses .doc td,#uses .doc th{white-space:normal;text-align:left;vertical-align:top;min-width:7em}
 table.grid-t td{text-align:center;font-size:.82rem;padding:5px 6px}
 table.grid-t th{text-align:center}
 td.win{background:var(--win);color:var(--win-ink);font-weight:600}

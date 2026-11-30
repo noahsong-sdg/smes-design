@@ -1,5 +1,5 @@
 // Build site/index.html: the renders, a short course, and the two writings, in one page.
-// Views are routed on the hash (#machine, #course, #lesson-<id>, #economics, #alternatives,
+// Views are routed on the hash (#machine, #course, #lesson-<id>, #economics, #uses,
 // or any element id inside a view). Without script every view shows, one after another.
 // Math is rendered to static KaTeX HTML here; the page runs no math code.
 // Usage (from the repo root, after build_page.py): node site/build.cjs
@@ -31,10 +31,13 @@ const machine = `
 <div class="intro"><p class="eyebrow">01 / The machine</p><h1 id="machine-h">Energy held in a magnetic field.</h1>
 <p>A superconducting magnet stores energy in its field and gives it back in milliseconds. Here it absorbs the power swings of a 20 MW AI training cluster, so the grid sees a steadier load.</p></div>
 <figure class="hero"><img src="media/hero_top.jpg" width="1600" height="750" alt="Render of a toroidal superconducting magnet seen from above: eighteen coils in a ring inside a cryostat."></figure>
-<p class="caveat"><strong>What the renders show.</strong> A 10 MJ concept toroid: 18 REBCO coils at 20 K, 8 T peak. The cost study re-sizes the magnet for the measured duty and competes several architectures; its cheapest, a compact NbTi solenoid at 4.2 K, is not rendered.</p>
+<p class="caveat"><strong>What the renders show.</strong> Most show a 10 MJ concept toroid: 18 REBCO coils at 20 K, 8 T peak. The cost study re-sizes the magnet for the measured duty and competes several architectures. Its cheapest, a compact NbTi solenoid at 4.2 K, is <a href="#solenoid">rendered below</a>.</p>
 <div class="gallery">${stills.map(([f, t, c]) => `
 <figure><img src="media/${f}.jpg" width="1600" height="750" loading="lazy" alt="${esc(t)}"><figcaption><b>${esc(t)}</b>${esc(c)}</figcaption></figure>`).join("")}
 </div>
+<h2 id="solenoid">The cheapest design</h2>
+<figure class="hero"><img src="media/solenoid.jpg" width="1600" height="750" loading="lazy" alt="Render of a compact solenoid magnet in a cryostat cut away in steps, with field lines through its bore."></figure>
+<p class="caveat" style="border-color:var(--source)">A single NbTi solenoid at 4.2 K, sized by the optimiser for the 20 MW duty: winding radius 0.80–1.04 m, 0.82 m tall, 6.4 T peak, 39 MJ stored, about 75 km of conductor with co-wound steel. Around it, cut away in steps: the helium vessel, the 80 K shield and the vacuum vessel, with two 4 K cryocoolers on the turret. The winding comes from the optimiser; the cryostat sizes are illustrative. Its magnet and cryostat cost about $0.6M bottom-up, against $3.9–12.4M from what built magnets have cost.</p>
 <h2>In motion</h2>
 <div class="films">
 <figure class="film"><video src="media/cutaway.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>Cutaway</b>The vessel turns translucent and the assembly separates, so the coils and supports can be seen.</figcaption></figure>
@@ -102,7 +105,7 @@ const course = `
 // ---------- 03 economics: the built page's <main>, already math-rendered ----------
 const econPage = fs.readFileSync(path.join(ECON, "smes_economics.html"), "utf8");
 let econ = econPage.match(/<main[^>]*>([\s\S]*)<\/main>/)[1];
-econ = econ.replace(/href="(?:\.\.\/\.\.\/)?COMPETITIVE-ANALYSIS\.(?:html|md)"/g, 'href="#alternatives"');
+econ = econ.replace(/href="(?:\.\.\/\.\.\/)?COMPETITIVE-ANALYSIS\.(?:html|md)"/g, 'href="#uses"');
 const economics = `
 <section class="view" id="economics" aria-labelledby="economics-h">
 <div class="intro"><p class="eyebrow">03 / Economics</p><h1 id="economics-h">Where SMES stands on cost.</h1>
@@ -110,7 +113,7 @@ const economics = `
 <div class="doc">${econ}</div>
 </section>`;
 
-// ---------- 04 alternatives: the memo, from Markdown ----------
+// ---------- 04 other uses: the memo, from Markdown ----------
 let md = fs.readFileSync(path.join(ROOT, "COMPETITIVE-ANALYSIS.md"), "utf8");
 const maths = [];
 const hold = (html) => `MATHSLOT${maths.push(html) - 1}X`;
@@ -123,10 +126,17 @@ memo = memo.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="h
 memo = memo.replace(/href="(?:integrated\/economics\/)?smes_economics\.html"/g, 'href="#economics"');
 let hn = 0;
 memo = memo.replace(/<h2>/g, () => `<h2 id="alt-${++hn}">`);
-const alternatives = `
-<section class="view" id="alternatives" aria-labelledby="alternatives-h">
-<div class="intro"><p class="eyebrow">04 / Alternatives</p><h1 id="alternatives-h">Where SMES is actually useful.</h1>
-<p>The same cost question asked of other jobs: pulsed power, fab ride-through, grid response, a lunar microgrid and a radiation shield.</p></div>
+memo = memo.replace("<code>integrated/economics/smes_economics.html</code>", '<a href="#economics">the economics</a>');
+const fig = (f, alt, cap) => `<figure class="hero" style="margin:18px 0"><img src="media/${f}.jpg" width="1600" height="750" loading="lazy" alt="${esc(alt)}"><figcaption>${esc(cap)}</figcaption></figure>`;
+memo = memo.replace(/(<h2 id="alt-1">[\s\S]*?<\/h2>)/, (h) => h + fig("still_25", "Proton tracks bending around the toroid's coils.",
+  "100 MeV protons traced through the toroid's field. Tracks through the windings bend away; tracks down the open hole get through."));
+memo = memo.replace(/(<h2 id="alt-2">[\s\S]*?<\/h2>)/, (h) => h + fig("quench", "The toroid with one coil glowing red while the others stay copper-coloured.",
+  "Coil 0 (red) quenches with its dump switch failed. The cold mass shifts 4.4 mm toward it, shown 20× larger, from the MuJoCo run."));
+if ((memo.match(/class="hero"/g) || []).length !== 2) throw new Error("memo figures not placed");
+const uses = `
+<section class="view" id="uses" aria-labelledby="uses-h">
+<div class="intro"><p class="eyebrow">04 / Other uses</p><h1 id="uses-h">Shield, fault and history.</h1>
+<p>What the project simulated apart from cost: the magnet as a radiation shield, the forces when one coil quenches, and where SMES has been built before.</p></div>
 <div class="doc">${memo}</div>
 </section>`;
 
@@ -186,8 +196,8 @@ const html = `<title>SMES Learning Laboratory</title>
 <style>${katexCss()}</style>
 <style>${fs.readFileSync(path.join(__dirname, "site.css"), "utf8")}</style>
 <header><a class="brand" href="#machine">SMES</a><span class="where">Superconducting storage / learning laboratory</span>
-<nav aria-label="Views"><a href="#machine">Machine</a><a href="#course">Course</a><a href="#economics">Economics</a><a href="#alternatives">Alternatives</a><a href="#sources">Source basis</a></nav></header>
-<main>${machine}${course}${economics}${alternatives}</main>
+<nav aria-label="Views"><a href="#machine">Machine</a><a href="#course">Course</a><a href="#economics">Economics</a><a href="#uses">Other uses</a><a href="#sources">Source basis</a></nav></header>
+<main>${machine}${course}${economics}${uses}</main>
 <footer>Every figure comes from this project's simulations and cost engine. The renders illustrate a concept design, not a built magnet.</footer>
 <script>${script}</script>
 `;

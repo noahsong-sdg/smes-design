@@ -38,7 +38,7 @@ A superconducting magnetic energy storage (SMES) system stores energy in the mag
   - Chubu Electric voltage-dip SMES in Japan (2007).
 - **Pulsed power and research:** e.g. a 10 MJ hybrid HTS module from Beijing Jiaotong University with Guangdong Power Grid (2024).
 - **Studies:** NASA-related studies (about 1990) for space-station eclipse power, and lunar ISRU studies.
-- **Fit:** SMES fits jobs with *short, frequent, high-power* events: fast cycling, power-quality support and pulsed loads (see COMPETITIVE-ANALYSIS.md for how it fares against supercaps and flywheels).
+- **Fit:** SMES fits jobs with *short, frequent, high-power* events: fast cycling, power-quality support and pulsed loads (see integrated/economics/smes_economics.html for how it fares against supercaps).
 
 ## Further reading
 - Y. Iwasa, *Case Studies in Superconducting Magnets*, 2nd ed. (Springer, 2009): the standard text on design, protection and stability

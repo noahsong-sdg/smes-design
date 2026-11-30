@@ -1,6 +1,6 @@
 """Blender sizzle reel of the SMES, built from the build123d model and the real simulation data.
 
-  /Applications/Blender.app/Contents/MacOS/Blender -b -P render/sizzle.py -- [--preview] [--still SECONDS]
+  /Applications/Blender.app/Contents/MacOS/Blender -b -P render/sizzle.py -- [--preview] [--still SECONDS] [--clean]
 
 Inputs: out/b123d/*.stl (model_b123d.py), render/reel_data.json (prep_reel.py: magpylib field lines and
 proton tracks), out/mujoco_track.json (mujoco_sim.py: cold-mass motion after a single-coil quench).
@@ -35,6 +35,7 @@ R, a, NC = P["major_radius_m"], P["minor_radius_m"], P["inputs"]["n_coils"]
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 preview = "--preview" in argv
 still = float(argv[argv.index("--still") + 1]) if "--still" in argv else None
+clean = "--clean" in argv  # no caption cards (for stills placed under a web caption)
 
 FPS, SECONDS = 24, 36
 S = lambda s: int(round(s * FPS)) + 1
@@ -333,20 +334,21 @@ def caption(text, cam, t_in, t_out, h=0.032, y=-0.38, z=-0.25):
     return ob
 
 
-caption("SUPERCONDUCTING MAGNETIC ENERGY STORAGE", c_title, 0.3, 3.0, 0.042, y=0.06)
-caption("10 MJ  |  18 REBCO coils  |  20 K  |  8 T peak", c_title, 0.8, 3.0, 0.022, y=-0.06)
-caption("6 double-pancakes per coil, bolted stainless cases", c_macro, 3.4, 8.0)
-caption("Vacuum cryostat + 80 K shield, 4 cryocoolers, no liquid helium", c_wide, 9.0, 13.0)
-caption("Exploded: coils, cases, wedges, bucking cylinder", c_wide, 13.4, 18.0)
-caption("Field lines (magpylib): 6.4 T toroidal field, 18-coil ripple", c_quench, 18.4, 23.0)
-caption("100 MeV protons: the field deflects about half from the equator", c_quench, 23.4, 28.0)
-caption("Coil 0 quench + failed dump switch: 0.13 MN, cold mass moves 4 mm (MuJoCo, x20)", c_quench, 28.5, 33.0)
-caption("SMES  |  ms response  |  unlimited cycles  |  >95 % efficient", c_wide, 33.3, 36.0, 0.036, y=-0.36)
+if not clean:
+    caption("SUPERCONDUCTING MAGNETIC ENERGY STORAGE", c_title, 0.3, 3.0, 0.042, y=0.06)
+    caption("10 MJ  |  18 REBCO coils  |  20 K  |  8 T peak", c_title, 0.8, 3.0, 0.022, y=-0.06)
+    caption("6 double-pancakes per coil, bolted stainless cases", c_macro, 3.4, 8.0)
+    caption("Vacuum cryostat + 80 K shield, 4 cryocoolers, no liquid helium", c_wide, 9.0, 13.0)
+    caption("Exploded: coils, cases, wedges, bucking cylinder", c_wide, 13.4, 18.0)
+    caption("Field lines (magpylib): 6.4 T toroidal field, 18-coil ripple", c_quench, 18.4, 23.0)
+    caption("100 MeV protons: the field deflects about half from the equator", c_quench, 23.4, 28.0)
+    caption("Coil 0 quench + failed dump switch: 0.13 MN, cold mass moves 4 mm (MuJoCo, x20)", c_quench, 28.5, 33.0)
+    caption("SMES  |  ms response  |  unlimited cycles  |  >95 % efficient", c_wide, 33.3, 36.0, 0.036, y=-0.36)
 
 # ---------------------------------------------------------------- render
 FR.mkdir(parents=True, exist_ok=True)
 if still is not None:
-    sc.frame_set(S(still)); sc.render.filepath = str(ROOT / "render" / f"still_{still:g}.png")
+    sc.frame_set(S(still)); sc.render.filepath = str(ROOT / "render" / f"still_{still:g}{'_clean' if clean else ''}.png")
     bpy.ops.render.render(write_still=True)
 else:
     if preview:

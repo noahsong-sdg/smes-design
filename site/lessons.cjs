@@ -129,6 +129,6 @@ module.exports = [
   limit: "The fit comes from detector and accelerator magnets, which carry costs a production SMES might avoid. A vendor quote is the only real answer.",
   prediction: { prompt: "Bottom-up says $0.6M; the empirical fit says $3.9–12.4M. What settles it?", options: ["A firm vendor quote for a ~40 MJ NbTi magnet and cryostat.", "A finer optimiser grid.", "Averaging the two estimates."], answer: 0, why: "Both estimates are models. Only a quote from a magnet maker measures the cost of building it." },
   calculation: { prompt: "Calculate the energy-form estimate for E = 39 MJ, in $M.", answer: 12.4, tol: 0.03, unit: "$M", why: "2.2 × 0.5 × 39^0.662 = 2.2 × 0.5 × 11.3 = 12.4." },
-  sources: [["economics#arch", "Radically different magnets, competed"], ["alternatives", "SMES against the alternatives"]],
+  sources: [["economics#arch", "Radically different magnets, competed"], ["solenoid", "The cheapest design, rendered"]],
 },
 ];
