@@ -1,0 +1,63 @@
+# Scope: what this project knows about SMES
+
+This memo uses the ASD-STE100 rules: short sentences, active voice, one topic per paragraph. A person did not check each word against the STE dictionary. Thus, this memo does not claim full compliance.
+
+## Result
+
+The physics in this project is at graduate level. Some topics touch research level. No part is at the research frontier, because no part has an experiment.
+
+- **Foundation and undergraduate:** complete. The learner can derive and calculate each result.
+- **Graduate:** mostly complete. The project uses finite-element tools that graduate research groups use (FiQuS, dolfinx, Code_Aster). It compares them with analytic results.
+- **Research:** partial. The project asks research questions (shallow-cycle aging, no-insulation coil power limits, coupling loss in striated tape). It does not answer them with new data.
+- **Cutting edge:** no. A cutting-edge result needs a measurement or a model that experts do not have. This project has neither.
+
+The decision that the work can support: "Does SMES smooth AI-cluster power at lower 20-year cost than supercapacitors?" The answer is no on present prices. Physical validation and design authority are not available for that answer.
+
+## Four separate levels of trust
+
+| Level | Status | Evidence |
+|---|---|---|
+| Learning coverage | Good | 8 course lessons. Each lesson has a derivation, a prediction and a calculation. |
+| Numerical fidelity | Good for some models | FiQuS 2D AC loss agrees with the Norris equation. Inductance agrees within approximately 1 %. The filament-loop field engine agrees within 0.1 %. |
+| Physical validation | None | The project has no measurement of its own. It compares with vendor data and published papers only. |
+| Design authority | None | No engineer reviewed the designs. No vendor gave a quote. No code (ASME, IIW) approval exists. |
+
+A numerical check shows that the code solves the equations correctly. It does not show that the equations describe a real magnet. Only an experiment can show that.
+
+## Depth by topic
+
+| Topic | Depth | The learner can... | Limit |
+|---|---|---|---|
+| Stored energy, inductance, field (Biot–Savart) | Undergraduate | derive, calculate, verify | Axisymmetric for most architectures |
+| Critical current Ic(B, T) | Graduate | calculate, challenge the fit | The Kim fit is extrapolated above 8 T. It over-predicts SuperPower data by 15–18 %. |
+| Hysteresis loss (Norris, Brandt–Indenbom) | Graduate | derive, verify with FiQuS | Single-strip loss per tape. No stack shielding. |
+| Coupling loss in striated tape | Graduate to research | calculate | The time constant τ is not measured. The project uses a range. |
+| Cryogenic load and wall power | Undergraduate | calculate | A fixed Carnot fraction. No transient thermal network. |
+| Case stress and weld fatigue | Graduate | calculate, challenge | Code_Aster 3D contact stress. No cryogenic fatigue data past 10⁴ cycles. |
+| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). Normal-zone speed is not extracted. |
+| No-insulation coil power limit | Graduate to research | derive the closed form | Contact resistance comes from model runs, not from a coil test. |
+| Supercapacitor and LFP aging | Research question | calculate the sensitivity scenarios | The shallow-cycle exponent k is not known. No cell test. |
+| Load trace and grid rule | Engineering | calculate | The trace is synthetic. No measured trace from a training job. |
+| Proton shielding | Undergraduate to graduate | calculate | The tracer gives transmission, not dose. No material interactions. |
+| Structural dynamics after a quench | Graduate | calculate | A MuJoCo spring model. Stiffness comes from Code_Aster. |
+
+## What the learner can do
+
+- **Derive:** energy, inductance, field scaling, hysteresis scaling, the NI power limit and MIITs. The course shows each step.
+- **Calculate:** each lesson has a numerical question with a tolerance.
+- **Verify:** the learner can compare the analytic results with the FiQuS and dolfinx results in `VALIDATION.md`.
+- **Challenge:** the economics page shows each assumption and its sensitivity scenario. The learner can see how each assumption changes the cost.
+
+## Gaps with the highest value
+
+1. **No measured load trace.** The 20-year cost depends on the load trace more than on the magnet. A trace from a real training job would replace the synthetic envelope.
+2. **No vendor quotes.** The supercapacitor price and the NbTi magnet price set the verdict. Two quotes cost little and remove the largest cost uncertainty.
+3. **The shallow-cycle aging exponent k.** A two-month cell test measures it. It decides the supercapacitor and LFP costs.
+4. **The coupling time constant τ.** A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.
+5. **A full-size quench model.** The FiQuS model has 6 turns. A full coil model would give normal-zone speed and the real hot spot.
+6. **Transverse tension in REBCO.** Code_Aster calculates approximately 40 MPa, which is in the delamination range. A test or a better winding model must resolve this.
+7. **Radiation dose.** The shield result is transmission only. A Geant4 run with materials would give dose.
+
+## Software status
+
+All results are reproducible from the scripts in `sim/` and `integrated/`. The FiQuS runs need the `smes/fiqus` Docker image. Each FiQuS quench run takes approximately 1.5 hours.

@@ -36,9 +36,9 @@ rack_vals = [v - RACK_ADJ for v in sc_vals]
 lfp_vals = [v["tco_musd"] for v in R["lfp"].values()]
 sh_vals = [v["tco_musd"] for v in R["lfp_shared_marginal"].values()]
 OPTS = [
-    ("SMES, re-optimised", R["smes"]["tco_musd"], min(smes_vals), max(smes_vals), "smes", "tape $5–30/m, coupling τ 0.3 ms–1 s"),
-    ("Supercap at the substation", SC["k1.5@12000"]["tco_musd"], min(sc_vals), max(sc_vals), "sc", "$7k–25k/kWh, four aging laws"),
-    ("Supercap on the 800 V DC bus", SC["k1.5@12000"]["tco_musd"] - RACK_ADJ, min(rack_vals), max(rack_vals), "rack", "estimate: no 20 MW AC converter"),
+    ("SMES, optimised for the duty", R["smes"]["tco_musd"], min(smes_vals), max(smes_vals), "smes", "tape $5–30/m, coupling τ 0.3 ms–1 s"),
+    ("Supercapacitor, substation", SC["k1.5@12000"]["tco_musd"], min(sc_vals), max(sc_vals), "sc", "$7k–25k/kWh, four aging laws"),
+    ("Supercapacitor, 800 V DC bus", SC["k1.5@12000"]["tco_musd"] - RACK_ADJ, min(rack_vals), max(rack_vals), "rack", "estimate: no 20 MW AC converter"),
     ("LFP battery, bought only for this", R["lfp"]["p200_efc6000_k1.0"]["tco_musd"], min(lfp_vals), max(lfp_vals), "lfp", "$150–280/kWh, micro-cycle exponent 1–1.25"),
     ("LFP battery the site already owns", R["lfp_shared_marginal"]["k1.13"]["tco_musd"], min(sh_vals), max(sh_vals), "lfp2", "added wear + losses only"),
 ]
@@ -48,7 +48,7 @@ def chart_options():
     W, H, L, top, rowh = 760, 40 + 58 * len(OPTS), 250, 34, 58
     xmax = 90.0
     sx = lambda v: L + (W - L - 30) * v / xmax
-    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="20-year cost of each smoothing option, central value and bracket range">']
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="20-year cost of each smoothing option, central value and sensitivity range">']
     for t in range(0, 91, 10):
         x = sx(t)
         g.append(f'<line x1="{x:.1f}" y1="{top-6}" x2="{x:.1f}" y2="{H-22}" class="grid"/>')
@@ -77,7 +77,7 @@ def stacks():
     pcs = MULT * 250 * P_RATED * 1e3 / 1e6
     ctrl = MULT * 0.25
     om = c["tco_musd"] - bank - pcs - ctrl
-    sc = [("Power converter", pcs), ("Supercap modules", bank), ("Controls", ctrl), ("20 yr O&M, losses, cooling", om)]
+    sc = [("Power converter", pcs), ("Supercapacitor modules", bank), ("Controls", ctrl), ("20 yr O&M, losses, cooling", om)]
     return smes, sc
 
 
@@ -88,13 +88,13 @@ def chart_stacks():
     sx = lambda v: (W - L - 20) * v / xmax
     cls = {"Power converter": "c-pcs", "Tape + winding": "c-tape", "Steel structure": "c-steel", "Cryocoolers + cryostat": "c-cryo",
            "Controls, protection": "c-ctrl", "Controls": "c-ctrl", "20 yr O&M + electricity": "c-om", "20 yr O&M, losses, cooling": "c-om",
-           "Supercap modules": "c-bank"}
+           "Supercapacitor modules": "c-bank"}
     g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Cost build-up of SMES and substation supercap">']
     for t in range(0, 25, 4):
         x = L + sx(t)
         g.append(f'<line x1="{x:.1f}" y1="14" x2="{x:.1f}" y2="{H-40}" class="grid"/><text x="{x:.1f}" y="{H-26}" class="tick" text-anchor="middle">{t}</text>')
     g.append(f'<text x="{W-20}" y="{H-8}" class="tick" text-anchor="end">$M over 20 years (central case)</text>')
-    for row, (nm, items) in enumerate((("SMES", smes), ("Supercap", sc))):
+    for row, (nm, items) in enumerate((("SMES", smes), ("Supercapacitor", sc))):
         y = 22 + row * 64; x = L
         g.append(f'<text x="0" y="{y+22}" class="lab">{nm}</text>')
         for k, v in items:
@@ -107,7 +107,7 @@ def chart_stacks():
     g.append("</svg>")
     legend = "".join(f'<span class="key"><i class="{c}"></i>{k}</span>' for k, c in
                      (("Power converter", "c-pcs"), ("Tape + winding", "c-tape"), ("Steel structure", "c-steel"), ("Cryocoolers + cryostat", "c-cryo"),
-                      ("Supercap modules", "c-bank"), ("Controls", "c-ctrl"), ("20 yr O&M, losses", "c-om")))
+                      ("Supercapacitor modules", "c-bank"), ("Controls", "c-ctrl"), ("20 yr O&M, losses", "c-om")))
     return "".join(g), legend
 
 
@@ -236,7 +236,7 @@ def chart_ens():
                 g.append(f'<circle cx="{x:.1f}" cy="{ys(c["central_fc"][key]):.1f}" r="4" class="pt off {cls}"/>')
     g.append("</svg>")
     leg = ('<div class="legend"><span class="key"><i style="background:var(--smes)"></i>SMES</span>'
-           '<span class="key"><i style="background:var(--sc)"></i>Supercap (k 1.5, $12k/kWh)</span>'
+           '<span class="key"><i style="background:var(--sc)"></i>Supercapacitor (k 1.5, $12k/kWh)</span>'
            '<span class="key">filled: corner scaled to the period; open: central 0.2 Hz controller</span></div>')
     return "".join(g) + leg
 
@@ -258,7 +258,7 @@ def sc_table():
 def downtime_table():
     DT = R["downtime"]
     base = {"smes": smes_c["tco_musd"], "supercap": sc_c["tco_musd"], "lfp": R["lfp_shared_marginal"]["k1.13"]["tco_musd"]}
-    names = {"smes": "SMES", "supercap": "Supercap (central)", "lfp": "Site battery (k 1.13)"}
+    names = {"smes": "SMES", "supercap": "Supercapacitor (central)", "lfp": "Site battery (k 1.13)"}
     rows = []
     for k in ("smes", "supercap", "lfp"):
         t = DT[k]; h = t["hours_yr"]; c = t["curtail_musd"]

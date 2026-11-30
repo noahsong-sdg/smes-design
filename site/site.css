@@ -68,7 +68,9 @@ figcaption b{display:block;color:var(--ink);font-weight:500;font-size:14px;margi
 
 /* course */
 .course{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4vw;border-top:1px solid var(--line);padding-top:30px}
-.course>nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:90px}
+.course>nav{align-self:start;position:sticky;top:90px;border:1px solid var(--line);padding:14px 10px 10px}
+.course>nav .eyebrow{margin:0 10px 8px}
+.course>nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .course>nav a{display:flex;gap:12px;text-decoration:none;padding:8px 10px;border:1px solid transparent;line-height:1.4;font-size:15px}
 .course>nav a span{font-size:11px;color:var(--accent);padding-top:3px}
 .course>nav a[aria-current="true"]{border-color:var(--accent)}
@@ -178,7 +180,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
   header nav a{padding:7px 8px;font-size:13px}
   .intro{padding-top:25px}
   .course{grid-template-columns:1fr}
-  .course>nav ol{position:static;grid-template-columns:1fr}
+  .course>nav{position:static}
   .lesson-grid{grid-template-columns:1fr;gap:10px}
   nav.toc ol{columns:1}
   .found output{font-size:30px}
