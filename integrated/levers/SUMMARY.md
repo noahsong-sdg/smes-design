@@ -82,4 +82,11 @@ Supercap (L07 engine, plus the heat loop it left out in orbit): 52.3 t lifetime.
   - the ring's own FE (Kf, seam, fretting)
   - the supercap aging basis (L09's rainflow basis gives 32.9 t)
 
+**Ring FE update (sim/phaseB7_ring).**
+- **What held.** The stress fit holds for the ring body (0.96), and the fillet is not the hot spot.
+- **What L01 missed.** The bolted cover seam must carry longitudinal shear. At 5 d pitch and μ 0.2 it would slip every cycle.
+- **Revised result.** With a slip-critical seam and its fatigue detail (EN 1993-1-9 112/160, ASSUMED), ring_rt is **42.6 t, 1.23x, P 97 %**.
+- **Weaker joints.** Fitted bolts in bearing give 1.11x (P 72 %). With a 1.30 margin and production Ic as well, 1.02x (P 39 %), which fails the kill criterion.
+- **The deciding test.** Fatigue of a preloaded bolted 316LN seam at 5e7 cycles is now the test that decides it (31–47 t).
+
 See L11_combined_orbital/RESULTS.md.

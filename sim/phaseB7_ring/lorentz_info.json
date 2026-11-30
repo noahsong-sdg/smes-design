@@ -1,0 +1,24 @@
+{
+ "J0_A_per_mm2": 143.2491019783265,
+ "NI_MA": 2.3702499284506318,
+ "inward_force_per_coil_MN": 1.374038549717227,
+ "quarter_force_N_xyz": [
+  -343509.63742930675,
+  -2264214.178804407,
+  2694818.096824526
+ ],
+ "B_max_in_pack_T": 9.081164440140554,
+ "f_max_MN_per_m3": 1300.8686509676465,
+ "tape_normal": "coil radial (rho)",
+ "B_perp_max_T": 4.7690407688878445,
+ "B_par_max_T": 9.081164440140554,
+ "B_perp_max_at_edge_T": 4.7690407688878445,
+ "B_par_at_edge_where_Bperp_max_T": 2.5114501405454512,
+ "B_at_Bmax": {
+  "Bperp": 3.2890357104520263e-15,
+  "Bpar": 9.081164440140554,
+  "psi_deg": 180.0,
+  "y_m": 0.0
+ },
+ "field_angle_from_tape_plane_at_Bperp_max_deg": 62.22801998916115
+}

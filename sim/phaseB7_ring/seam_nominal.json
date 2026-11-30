@@ -1,0 +1,74 @@
+{
+ "COVER_inner_gross(>1.5d from holes)": {
+  "n": 1416,
+  "hoop_range_p50_MPa": 45.695601661828945,
+  "hoop_range_p95_MPa": 83.37157195895085,
+  "hoop_I0_p95_MPa": 112.35338487448847,
+  "principal_range_p95_MPa": 83.65676560556015,
+  "principal_range_max_MPa": 109.07232012995483
+ },
+ "COVER_inner_net(<1.5d)": {
+  "n": 4951,
+  "hoop_range_p50_MPa": 49.96713710288152,
+  "hoop_range_p95_MPa": 94.58846514096929,
+  "hoop_I0_p95_MPa": 129.2159325666911,
+  "principal_range_p95_MPa": 147.21475960770226,
+  "principal_range_max_MPa": 592.8697394466599
+ },
+ "COVER_outer_gross(>1.5d from holes)": {
+  "n": 2096,
+  "hoop_range_p50_MPa": 39.42730408286841,
+  "hoop_range_p95_MPa": 53.780682091207446,
+  "hoop_I0_p95_MPa": 71.22899360084138,
+  "principal_range_p95_MPa": 54.80106020251036,
+  "principal_range_max_MPa": 68.83526807970638
+ },
+ "COVER_outer_net(<1.5d)": {
+  "n": 6871,
+  "hoop_range_p50_MPa": 35.65452636645937,
+  "hoop_range_p95_MPa": 67.70294539914995,
+  "hoop_I0_p95_MPa": 91.25258021633786,
+  "principal_range_p95_MPa": 109.44453461499504,
+  "principal_range_max_MPa": 453.13430936001214
+ },
+ "CHAN_inner_gross(>1.5d from holes)": {
+  "n": 1518,
+  "hoop_range_p50_MPa": 73.15875048753901,
+  "hoop_range_p95_MPa": 93.46261437129134,
+  "hoop_I0_p95_MPa": 125.75764771918152,
+  "principal_range_p95_MPa": 93.8890917509915,
+  "principal_range_max_MPa": 123.23350827574087
+ },
+ "CHAN_inner_net(<1.5d)": {
+  "n": 5448,
+  "hoop_range_p50_MPa": 68.4741308668098,
+  "hoop_range_p95_MPa": 108.81833570497726,
+  "hoop_I0_p95_MPa": 148.74623465138495,
+  "principal_range_p95_MPa": 138.85194936531462,
+  "principal_range_max_MPa": 478.21599081540097
+ },
+ "CHAN_outer_gross(>1.5d from holes)": {
+  "n": 2509,
+  "hoop_range_p50_MPa": 45.12841263051636,
+  "hoop_range_p95_MPa": 73.51511382997414,
+  "hoop_I0_p95_MPa": 95.59650649327747,
+  "principal_range_p95_MPa": 74.38225141768625,
+  "principal_range_max_MPa": 85.50184675016132
+ },
+ "CHAN_outer_net(<1.5d)": {
+  "n": 7765,
+  "hoop_range_p50_MPa": 50.0283141374015,
+  "hoop_range_p95_MPa": 72.95629427272671,
+  "hoop_I0_p95_MPa": 95.58002660200937,
+  "principal_range_p95_MPa": 100.96617331771957,
+  "principal_range_max_MPa": 426.0302432520711
+ },
+ "seam_shear_flow": {
+  "pitch_mm": 117.71721064961766,
+  "q_max_kN_per_m": 866.3527831609092,
+  "q_mean_kN_per_m": 547.0495327082415,
+  "q_max_over_sigfit_t": 0.16012158738616442,
+  "q_mean_over_sigfit_t": 0.10110712547896789,
+  "total_seam_shear_halfcoil_MN": 1.2235457564742283
+ }
+}
