@@ -11,6 +11,8 @@ const { tex, katexCss, renderDelimited } = require(path.join(ECON, "render_math.
 const { marked } = require(path.join(ECON, "node_modules", "marked"));
 const lessons = require("./lessons.cjs");
 
+const V = JSON.parse(fs.readFileSync(path.join(ECON, "page_values.json"), "utf8"));
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Escape the text. Render the \( \) and \[ \] spans.
 const prose = (s) => s.split(/(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/).map((part, i) =>
@@ -37,7 +39,7 @@ const machine = `
 </div>
 <h2 id="solenoid">The lowest-cost design</h2>
 <figure class="hero"><img src="media/solenoid.jpg" width="1600" height="750" loading="lazy" alt="Render of a compact solenoid magnet in a cryostat cut away in steps, with field lines through its bore."></figure>
-<p class="caveat" style="border-color:var(--source)">One NbTi solenoid at 4.2 K. The optimiser set its size for the 20 MW duty: winding radius 0.80–1.04 m, height 0.82 m, 6.4 T peak, 39 MJ stored, approximately 75 km of conductor with co-wound steel. Around it, with steps cut away: the helium vessel, the 80 K shield and the vacuum vessel. Two 4 K cryocoolers are on the turret. The winding dimensions come from the optimiser. The cryostat dimensions are an illustration. The field lines come from a coarse Biot–Savart calculation. The bottom-up cost of magnet and cryostat is approximately $0.6M. The cost fit to built magnets gives $3.9–12.4M.</p>
+<p class="caveat" style="border-color:var(--source)">One NbTi solenoid at 4.2 K. The render uses the winding of an earlier optimisation run: radius 0.80–1.04 m, height 0.82 m, 6.4 T peak, 39 MJ. The present optimum has a radius of ${V.arc_r1}–${V.arc_r2} m, a height of ${V.arc_h} m, ${V.arc_B} T peak and ${V.arc_E} MJ, with ${V.arc_struct}. Around the winding, with steps cut away: the helium vessel, the 80 K shield and the vacuum vessel. Two 4 K cryocoolers are on the turret. The cryostat dimensions are an illustration. The field lines come from a coarse Biot–Savart calculation. The bottom-up cost of magnet and cryostat is $${V.arc_mag}M. Built magnets of this energy cost $${V.bm_lo}–${V.bm_hi}M (90 % interval).</p>
 <h2>Animations</h2>
 <div class="films">
 <figure class="film"><video src="media/cutaway.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>Cutaway</b>The vessel becomes translucent and the assembly moves apart. Thus, you can see the coils and supports. Illustration.</figcaption></figure>
@@ -45,12 +47,12 @@ const machine = `
 </div>
 <h2>Results</h2>
 <div class="found">
-<div><output>$21.7M</output><span>SMES, 20-year cost on the synthetic duty</span></div>
-<div><output>$15.5M</output><span>Substation supercapacitor, central case</span></div>
-<div><output>~$1.5M</output><span>Magnet cost at which SMES equals the supercapacitor. The fit to built magnets gives $3.9–12.4M.</span></div>
-<div><output>117–1,745×</output><span>Increase in cycling loss from 3 T to 25 T, over the sensitivity scenarios</span></div>
+<div><output>$${V.smes}M</output><span>REBCO toroid, 20-year cost on the synthetic duty</span></div>
+<div><output>$${V.sc}M</output><span>Substation supercapacitor, central case</span></div>
+<div><output>$${V.arc_nb}M</output><span>NbTi solenoid with its bottom-up magnet cost. With the median cost of built magnets: $${V.bm_tco}M.</span></div>
+<div><output>${V.hs_min}–${V.hs_max}×</output><span>Increase in cycling loss from 3 T to 25 T, over the sensitivity scenarios</span></div>
 </div>
-<p style="max-width:720px">At present prices, supercapacitors do this work at a lower cost. The converter cost is the same for the two options. Thus, the magnet competes only with the capacitor bank. A firm quote for a 40 MJ NbTi magnet is the measurement that can decide the result.</p>
+<p style="max-width:720px">${V.verdict} ${V.arc_rule} A magnet quote, a converter quote, a supercapacitor quote and a cell test can decide the result.</p>
 <div class="next"><a class="btn" href="#lesson-energy">Start the course</a><a class="btn" href="#economics">Read the economics</a><a class="btn" href="#scope">Read the scope</a></div>
 </section>`;
 
@@ -58,7 +60,10 @@ const machine = `
 const lessonHtml = (L, i) => {
   const n = String(i + 1).padStart(2, "0");
   const prev = lessons[i - 1], next = lessons[i + 1];
-  const p = L.prediction, c = L.calculation;
+  const c = L.calculation;
+  // Move the correct option to a fixed place that changes from lesson to lesson.
+  const o0 = L.prediction.options, right = o0[L.prediction.answer], rest = o0.filter((x) => x !== right), at = (2 * i + 1) % o0.length;
+  const p = { ...L.prediction, options: [...rest.slice(0, at), right, ...rest.slice(at)], answer: at };
   return `
 <article class="lesson" id="lesson-${L.id}" tabindex="-1" aria-labelledby="lesson-${L.id}-h">
 <p class="eyebrow">Lesson ${n}</p><h2 id="lesson-${L.id}-h">${esc(L.title)}</h2>
@@ -91,6 +96,11 @@ ${p.options.map((o, k) => `<label><input type="radio" name="p-${L.id}" value="${
 </fieldset>
 <button type="submit">Examine answer</button><p role="status"></p>
 </form>
+<section class="check"><h3 class="eyebrow">Investigate</h3><p>${prose(L.investigate.task)}</p>
+<details><summary>Compare your observation</summary><p>${prose(L.investigate.observe)}</p></details>
+<p><b>Evidence.</b> ${prose(L.investigate.evidence)}</p></section>
+<section class="check"><h3 class="eyebrow">Find the error</h3><p>${prose(L.error.claim)}</p>
+<details><summary>Show the fault</summary><p>${prose(L.error.fault)}</p></details></section>
 <div class="course-source"><p class="eyebrow">Read further</p>${L.sources.map(([h, t]) =>
     `<p><a href="#${h.includes("#") ? h.split("#")[1] : h}">${esc(t)}</a></p>`).join("")}</div>
 </div></div>
@@ -99,8 +109,8 @@ ${p.options.map((o, k) => `<label><input type="radio" name="p-${L.id}" value="${
 };
 const course = `
 <section class="view" id="course" aria-labelledby="course-h">
-<div class="intro"><p class="eyebrow">02 / Course</p><h1 id="course-h">From field to cost, in eight lessons.</h1>
-<p>Each lesson gives one idea that the cost study uses. Each lesson uses the numbers from this project. At the end of each lesson, make a prediction and do a calculation. Then, examine your answer.</p></div>
+<div class="intro"><p class="eyebrow">02 / Course</p><h2 class="h1" id="course-h">From field to cost, in eight lessons.</h2>
+<p>Each lesson gives one idea that the cost study uses. Each lesson uses the numbers from this project. At the end of each lesson, make a prediction and do a calculation. Then, examine your answer. Each lesson also has an observation to make and an error to find.</p></div>
 <div class="course">
 <nav aria-label="Contents"><p class="eyebrow">Contents</p><ol>${lessons.map((L, i) => `<li><a href="#lesson-${L.id}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(L.title)}</a></li>`).join("")}</ol></nav>
 <div>${lessons.map(lessonHtml).join("")}</div>
@@ -114,9 +124,9 @@ econ = econ.replace(/href="(?:\.\.\/\.\.\/)?COMPETITIVE-ANALYSIS\.(?:html|md)"/g
 econ = econ.replace(/href="(?:\.\.\/\.\.\/)?SCOPE\.md"/g, 'href="#scope"');
 const economics = `
 <section class="view" id="economics" aria-labelledby="economics-h">
-<div class="intro"><p class="eyebrow">03 / Economics</p><h1 id="economics-h">The cost of SMES.</h1>
+<div class="intro"><p class="eyebrow">03 / Economics</p><h2 class="h1" id="economics-h">The cost of SMES.</h2>
 <p>The 20-year cost to make the load of a 20 MW training cluster smooth. The page compares SMES with supercapacitors and batteries. One cost model and one load trace give all the values.</p></div>
-<div class="doc">${econ}</div>
+<div class="doc">${econ.replace(/<h1[\s\S]*?<\/h1>/, "")}</div>
 </section>`;
 
 // ---------- 04 other uses and 05 scope: Markdown documents ----------
@@ -126,6 +136,7 @@ const hold = (html) => `MATHSLOT${maths.push(html) - 1}X`;
 md = md.replace(/^([ \t]*)```math\n([\s\S]*?)\n\1```/gm, (_, ind, t) => `\n${ind}<div class="math">${hold(tex(t, true))}</div>\n`);
 md = md.replace(/\$`([^`]+)`\$/g, (_, t) => hold(tex(t, false)));
 let memo = marked.parse(md, { gfm: true });
+memo = memo.replace(/<h1[\s\S]*?<\/h1>/, "");
 memo = memo.replace(/MATHSLOT(\d+)X/g, (_, i) => maths[+i]);
 memo = memo.replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, "</table></div>");
 memo = memo.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http');
@@ -141,7 +152,7 @@ memo = memo.replace(/(<h2 id="alt-2">[\s\S]*?<\/h2>)/, (h) => h + fig("quench", 
 if ((memo.match(/class="hero"/g) || []).length !== 2) throw new Error("memo figures not placed");
 const uses = `
 <section class="view" id="uses" aria-labelledby="uses-h">
-<div class="intro"><p class="eyebrow">04 / Other uses</p><h1 id="uses-h">Shield, fault and history.</h1>
+<div class="intro"><p class="eyebrow">04 / Other uses</p><h2 class="h1" id="uses-h">Shield, fault and history.</h2>
 <p>The project also simulated three subjects that are not cost: the magnet as a radiation shield, the forces when one coil quenches, and the SMES units that companies built before.</p></div>
 <div class="doc">${memo}</div>
 </section>`;
@@ -152,7 +163,7 @@ let sn = 0;
 scopeHtml = scopeHtml.replace(/<h2>/g, () => `<h2 id="scope-${++sn}">`);
 const scope = `
 <section class="view" id="scope" aria-labelledby="scope-h">
-<div class="intro"><p class="eyebrow">05 / Scope</p><h1 id="scope-h">What this project knows.</h1>
+<div class="intro"><p class="eyebrow">05 / Scope</p><h2 class="h1" id="scope-h">What this project knows.</h2>
 <p>The depth of the physics, by topic. The memo separates learning coverage, numerical fidelity, physical validation and design authority.</p></div>
 <div class="doc">${scopeHtml}</div>
 </section>`;
@@ -221,5 +232,12 @@ const html = `<title>SMES Learning Laboratory</title>
 if (/\\\(|\\\[/.test(html.replace(/<annotation[\s\S]*?<\/annotation>/g, "").replace(/<script>[\s\S]*?<\/script>/g, ""))) {
   throw new Error("unrendered TeX delimiter left in page");
 }
-fs.writeFileSync(path.join(__dirname, "index.html"), html);
+// The artifact host adds its own document skeleton. A local browser needs this one.
+const at = html.indexOf("<header>");
+fs.writeFileSync(path.join(__dirname, "index.html"), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${html.slice(0, at)}</head><body>
+${html.slice(at)}</body></html>
+`);
+fs.writeFileSync(path.join(__dirname, "artifact.html"), html);
 console.log(`site/index.html ${(html.length / 1024).toFixed(0)} KB, ${lessons.length} lessons, ${maths.length} memo equations`);

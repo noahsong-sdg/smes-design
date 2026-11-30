@@ -1,6 +1,7 @@
 """Render the economics explainer page from ai_smoothing.json, sensitivity.json and ac_scaling.json.
   .venv/bin/python integrated/economics/build_page.py <out.html>
-Every number on the page is read from those two files or from the repo documents cited on the page."""
+Also writes page_values.json, which site/lessons.cjs and site/build.cjs read. Every result on the page comes from these JSON files,
+compete.json, magnet_cost/apply.json and global_sensitivity.json."""
 import json
 import math
 import sys
@@ -17,8 +18,10 @@ DU = {(d["floor"], d["rack"]): d for d in O["duties"]}
 R = DU[(0.0, True)]; R0 = DU[(0.0, False)]
 BR = O["brackets"]["floor0.0_rackTrue"]
 SC = R["supercap"]
-P_RATED = 1.12 * R["P_peak_MW"]
-RACK_ADJ = MULT * (250 - 50) * P_RATED * 1e3 / 1e6        # in-rack supercap: no 20 MW MV converter (ASSUMED $50/kW DC-DC)
+DCB = O["bases"]["dcbus"]; WH = O["bases"]["whole"]               # other converter bases (CONVERTER.md)
+APP = json.loads((HERE.parent / "magnet_cost" / "apply.json").read_text())
+GS = json.loads((HERE / "global_sensitivity.json").read_text())["results"]
+FIT = json.loads((HERE.parent / "magnet_cost" / "fit.json").read_text())
 
 
 def f1(x):
@@ -32,13 +35,13 @@ def money(x):
 # ------------------------------------------------------------------ chart 1: cost range per option
 smes_vals = [v["tco_musd"] for v in BR.values()]
 sc_vals = [v["tco_musd"] for v in SC.values()]
-rack_vals = [v - RACK_ADJ for v in sc_vals]
+rack_vals = [v["tco_musd"] for v in DCB["supercap"].values()]
 lfp_vals = [v["tco_musd"] for v in R["lfp"].values()]
 sh_vals = [v["tco_musd"] for v in R["lfp_shared_marginal"].values()]
 OPTS = [
-    ("SMES, optimised for the duty", R["smes"]["tco_musd"], min(smes_vals), max(smes_vals), "smes", "tape $5–30/m, coupling τ 0.3 ms–1 s"),
+    ("SMES: REBCO toroid", R["smes"]["tco_musd"], min(smes_vals), max(smes_vals), "smes", "tape $5–30/m, coupling τ 0.3 ms–1 s"),
     ("Supercapacitor, substation", SC["k1.5@12000"]["tco_musd"], min(sc_vals), max(sc_vals), "sc", "$7k–25k/kWh, four aging laws"),
-    ("Supercapacitor, 800 V DC bus", SC["k1.5@12000"]["tco_musd"] - RACK_ADJ, min(rack_vals), max(rack_vals), "rack", "estimate: no 20 MW AC converter"),
+    ("Supercapacitor, 800 V DC bus", DCB["supercap"]["k1.5@12000"]["tco_musd"], min(rack_vals), max(rack_vals), "rack", "DC-DC stage only, no grid inverter"),
     ("LFP battery, bought only for this", R["lfp"]["p200_efc6000_k1.0"]["tco_musd"], min(lfp_vals), max(lfp_vals), "lfp", "$150–280/kWh, micro-cycle exponent 1–1.25"),
     ("LFP battery the site already owns", R["lfp_shared_marginal"]["k1.13"]["tco_musd"], min(sh_vals), max(sh_vals), "lfp2", "added wear + losses only"),
 ]
@@ -74,7 +77,7 @@ def stacks():
             ("20 yr O&M + electricity", s["tco_musd"] - capex)]
     c = SC["k1.5@12000"]
     bank = MULT * c["kWh_rated"] * 12000 * 1.15 / 1e6
-    pcs = MULT * 250 * P_RATED * 1e3 / 1e6
+    pcs = MULT * c["pcs_usd"] / 1e6
     ctrl = MULT * 0.25
     om = c["tco_musd"] - bank - pcs - ctrl
     sc = [("Power converter", pcs), ("Supercapacitor modules", bank), ("Controls", ctrl), ("20 yr O&M, losses, cooling", om)]
@@ -84,13 +87,13 @@ def stacks():
 def chart_stacks():
     smes, sc = stacks()
     W, H, L = 760, 190, 150
-    xmax = 24.0
+    xmax = 32.0
     sx = lambda v: (W - L - 20) * v / xmax
     cls = {"Power converter": "c-pcs", "Tape + winding": "c-tape", "Steel structure": "c-steel", "Cryocoolers + cryostat": "c-cryo",
            "Controls, protection": "c-ctrl", "Controls": "c-ctrl", "20 yr O&M + electricity": "c-om", "20 yr O&M, losses, cooling": "c-om",
            "Supercapacitor modules": "c-bank"}
     g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Cost build-up of SMES and substation supercap">']
-    for t in range(0, 25, 4):
+    for t in range(0, 33, 4):
         x = L + sx(t)
         g.append(f'<line x1="{x:.1f}" y1="14" x2="{x:.1f}" y2="{H-40}" class="grid"/><text x="{x:.1f}" y="{H-26}" class="tick" text-anchor="middle">{t}</text>')
     g.append(f'<text x="{W-20}" y="{H-8}" class="tick" text-anchor="end">$M over 20 years (central case)</text>')
@@ -293,7 +296,7 @@ def span(d):
 OM20 = 1 + 0.02 * A["YEARS"]                                   # 2 %/yr O&M on capex, both technologies
 CONV = (smes_c["cost_musd"]["pcs"] + smes_c["cost_musd"]["controls"]) * MULT * OM20
 MAG = smes_c["tco_musd"] - CONV
-SC_CONV = MULT * (250 * P_RATED * 1e3 + 0.25e6) / 1e6 * OM20
+SC_CONV = MULT * (sc_c["pcs_usd"] + 0.25e6) / 1e6 * OM20
 SC_STORE = {k: SC[k]["tco_musd"] - SC_CONV for k in ("Vonly@7000", "k1.5@12000", "k1@25000")}
 cm = smes_c["cost_musd"]
 STRUCT = cm["structure"] * MULT * OM20; CRYO = (cm["cryo"] + cm["cryostat"]) * MULT * OM20
@@ -306,10 +309,10 @@ SCEN = [("Today: tape $24/m", MAG), ("Tape at the 2035 forecast ($8.7/m)", MAG_2
 def chart_magnet():
     W, rowh, L, top = 760, 44, 290, 62
     H = top + rowh * len(SCEN) + 40
-    xmax = 24.0
+    xmax = 32.0
     sx = lambda v: L + (W - L - 40) * v / xmax
     g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="SMES 20-year cost as the magnet gets cheaper, against supercap and site-battery costs">']
-    for t in range(0, 25, 4):
+    for t in range(0, 33, 4):
         g.append(f'<line x1="{sx(t):.1f}" y1="{top-8}" x2="{sx(t):.1f}" y2="{H-30}" class="grid"/><text x="{sx(t):.1f}" y="{H-14}" class="tick" text-anchor="middle">{t}</text>')
     g.append(f'<text x="{W-40}" y="{H-0}" class="tick" text-anchor="end">20-year cost, $M</text>')
     refs = [(SC["k1.5@12000"]["tco_musd"], "supercap, central", "ref-sc"), (SC["Vonly@7000"]["tco_musd"], "supercap, cheap", "ref-sc2"),
@@ -329,8 +332,8 @@ def chart_magnet():
     return "".join(g)
 
 V = dict(
-    smes=f1(smes_c["tco_musd"]), sc=f1(sc_c["tco_musd"]), gap=f1(smes_c["tco_musd"] - sc_c["tco_musd"]),
-    rack=f1(sc_c["tco_musd"] - RACK_ADJ), rackadj=f1(RACK_ADJ),
+    smes=f1(smes_c["tco_musd"]), sE=f1(smes_c["E_MJ"]), su=f"{100 * (1 - smes_c['s_min'] ** 2):.0f}", sq=f"{smes_c['s_min'] ** 2:.2f}", sc=f1(sc_c["tco_musd"]), gap=f1(smes_c["tco_musd"] - sc_c["tco_musd"]),
+    rack=f1(DCB["supercap"]["k1.5@12000"]["tco_musd"]), sc_wh=f1(WH["supercap"]["k1.5@12000"]["tco_musd"]), smes_wh=f1(WH["smes"]["tco_musd"]), ssmin=f"{smes_c['s_min']:.2f}", sconv=f"{smes_c['conv_loss_kW']:.0f}", spcs=f1(smes_c["cost_musd"]["pcs"]), scpcs=f1(sc_c["pcs_usd"] / 1e6), srat=f"{1 / smes_c['s_min']:.2f}", scrat=f"{sc_c['rating_ratio']:.2f}",
     lfp_k1=f1(R["lfp"]["p200_efc6000_k1.0"]["tco_musd"]), lfp_k125=f1(R["lfp"]["p200_efc6000_k1.25"]["tco_musd"]),
     sh_k1=f1(R["lfp_shared_marginal"]["k1.0"]["tco_musd"]), sh_k113=f1(R["lfp_shared_marginal"]["k1.13"]["tco_musd"]),
     sh_k125=f1(R["lfp_shared_marginal"]["k1.25"]["tco_musd"]),
@@ -353,7 +356,7 @@ V = dict(
     conv=f1(CONV), mag=f1(MAG), scconv=f1(SC_CONV), scstore=f1(SC_STORE["k1.5@12000"]), scstore_lo=f1(SC_STORE["Vonly@7000"]),
     scstore_hi=f1(SC_STORE["k1@25000"]), magx=f"{MAG / SC_STORE['k1.5@12000']:.1f}", mag35=f1(MAG_2035),
     mag35b=f1(MAG_2035 - STRUCT / 2 - CRYO / 2), magfree=f1(MAG - tape_fit_slope * 24), tapeall=f1(tape_fit_slope * 24),
-    struct=f1(STRUCT), cryo=f1(CRYO), smes_dc=f1(smes_c["tco_musd"] - RACK_ADJ),
+    struct=f1(STRUCT), cryo=f1(CRYO), smes_dc=f1(DCB["smes"]["tco_musd"]),
     burn_h=f"{A['burn_usd_per_h']:.0f}", n_cc=R["downtime"]["smes"]["n_cryocoolers"],
     dt_gap=f1(R["downtime"]["smes"]["curtail_musd"]["20k"] - R["downtime"]["supercap"]["curtail_musd"]["20k"]),
     hs_n=HS["factorial"]["n"], hs_min=f"{HS['factorial']['min']:.0f}", hs_max=f"{HS['factorial']['max']:,.0f}",
@@ -385,38 +388,147 @@ ARC_ROWS = [("A", "REBCO20", "REBCO toroid, 20 K, welded case (calibrated baseli
             ("F", "REBCO20", "Force-balanced coil (toroid, 1.75× conductor, 0.4× structure)")]
 
 
-def arc_best(kind, cond, duty):
-    rs = [r for r in ARC["rows"] if r["kind"] == kind and r["cond"] == cond and r["duty"] == duty
+def arc_best(kind, cond, duty, basis="split"):
+    rs = [r for r in ARC["rows"] if r["kind"] == kind and r["cond"] == cond and r["duty"] == duty and r["basis"] == basis
           and r["feasible"] and r["feasible_fine"]]
     return min(rs, key=lambda r: r["tco_musd"]) if rs else None
+
+
+def tco_of(r, key="tco_musd"):
+    return "none feasible" if r is None else f"{r[key]:.1f}"
 
 
 def arc_table():
     out = []
     for kind, cond, lab in ARC_ROWS:
         c, k = arc_best(kind, cond, "central"), arc_best(kind, cond, "compliant")
-        e = c.get("empirical", {})
-        vals = sorted({round(e[k], 1) for k in ("tco_green_BV", "tco_green_E") if k in e})
-        emp = "–".join(f"{v:.1f}" for v in vals) if vals else "–"
-        out.append(f"<tr><td>{kind}</td><td>{lab}</td><td>{c['tco_musd']:.1f}</td><td>{k['tco_musd']:.1f}</td><td>{emp}</td></tr>")
+        e = (c or {}).get("empirical", {})
+        emp = f"{e['tco_green_E']:.1f}" if "tco_green_E" in e else "–"
+        out.append(f"<tr><td>{kind}</td><td>{lab}</td><td>{tco_of(c)}</td><td>{tco_of(k)}</td><td>{emp}</td></tr>")
     return "".join(out)
 
 
+DUTY_NAME = {"central": "Central", "compliant": "Compliant"}
+BASIS_NAME = {"split": "split (central)", "whole": "whole", "dcbus": "DC bus"}
+COND_NAME = {"NbTi_4K": "NbTi", "REBCO20": "REBCO 20 K"}
+
+
+def break_table():
+    return "".join(f"<tr><td>{DUTY_NAME[a['duty']]}</td><td>{BASIS_NAME[a['basis']]}</td><td>{COND_NAME[a['cond']]}</td><td>{a['E_MJ']:.0f} MJ</td>"
+                   f"<td>{a['bottom_up']:.2f}</td><td>{'below 0' if a['break_even'] <= 0 else format(a['break_even'], '.2f')}</td>"
+                   f"<td>{a['built_p5']:.1f} / {a['built_median']:.1f} / {a['built_p95']:.1f}</td></tr>" for a in APP)
+
+
+def basis_table():
+    rows = []
+    for b in ("split", "whole", "dcbus"):
+        o = R if b == "split" else O["bases"][b]; n = arc_best("B", "NbTi_4K", "central", b)
+        rows.append(f"<tr><td>{BASIS_NAME[b]}</td><td>{o['smes']['tco_musd']:.1f}</td><td>{tco_of(n)}</td><td>{o['supercap']['k1.5@12000']['tco_musd']:.1f}</td></tr>")
+    return "".join(rows)
+
+
+RULES = {"normal_band_edge0.05": "10 MW, band filter, 0.05 Hz lower corner", "normal_band_edge0.1": "10 MW, band filter, 0.1 Hz lower corner",
+         "normal_unfiltered": "10 MW, no filter", "with_trip_unfiltered": "10 MW, no filter, and one trip (all jobs stop for 120 s)"}
+
+
+def rule_table():
+    rows = []
+    for k, g in SEN["grid_rule"].items():
+        lab = RULES.get(k) or ("10 MW, band filter, " + k.split("edge")[-1] + " Hz lower corner, and one trip (all jobs stop for 120 s)")
+        if g is None:
+            rows.append(f"<tr><td>{lab}</td><td colspan=5>no controller in the search complies</td></tr>"); continue
+        rows.append(f"<tr><td>{lab}</td><td>{g['fc_hz']:g} Hz</td><td>{g['ramp_MW_s']:.0f} MW/s</td><td>{g['E_range_MJ']:.0f} MJ</td>"
+                    f"<td>{g['smes']['tco_musd']:.1f}{'' if g['smes']['feasible'] else ' *'}</td><td>{g['supercap_k1_5']:.1f}</td></tr>")
+    return "".join(rows)
+
+
+# ------------------------------------------------------------------ statements that depend on the results
+def app_row(duty, basis, cond="NbTi_4K"):
+    return next((a for a in APP if (a["duty"], a["basis"], a["cond"]) == (duty, basis, cond)), None)
+
+
 _nb = arc_best("B", "NbTi_4K", "central"); _nbk = arc_best("B", "NbTi_4K", "compliant")
-V.update(arc_nb=f"{_nb['tco_musd']:.1f}", arc_nbk=f"{_nbk['tco_musd']:.1f}", arc_mag=f"{_nb['empirical']['bottom_up_musd']:.1f}",
-         arc_gE=f"{_nb['empirical']['green_E_musd']:.0f}", arc_gBV=f"{_nb['empirical']['green_BV_musd']:.1f}",
-         arc_tE=f"{_nb['empirical']['tco_green_E']:.0f}", arc_tBV=f"{_nb['empirical']['tco_green_BV']:.1f}",
-         arc_tor_mag=f"{arc_best('A', 'REBCO20', 'central')['empirical']['bottom_up_musd']:.1f}",
-         arc_iron=f"{arc_best('E', 'NbTi_4K', 'central')['info']['iron_t']:,.0f}")
+CMP = {(d, b): (arc_best("B", "NbTi_4K", d, b), a["supercap"]) for d in ("central", "compliant") for b in ("split", "whole") if (a := app_row(d, b))}
+assert len(CMP) == 4
+lower = {k: (n is not None and n["tco_musd"] < c) for k, (n, c) in CMP.items()}
+diffs = [n["tco_musd"] - c for n, c in CMP.values() if n]
+KEEP = all(lower.values())                                    # decision rule of CONVERTER.md
+rng = f"from −${-min(diffs):.1f}M to +${max(diffs):.1f}M" if min(diffs) < 0 < max(diffs) else f"from ${min(diffs):.1f}M to ${max(diffs):.1f}M"
+verdict = ("The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has a lower cost than the substation supercapacitor, but only with its bottom-up magnet cost."
+           if KEEP else "The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has approximately the cost of the substation supercapacitor, but only with its bottom-up magnet cost.")
+arc_rule = ("It has the lower cost on each duty and converter basis that the project compared." if KEEP else
+            f"The NbTi cost minus the supercapacitor cost is {rng}, over the duties and the converter bases. The sign changes. Thus, the difference is less than the converter uncertainty.")
+if not KEEP and not (min(diffs) < 0 < max(diffs)):
+    arc_rule = f"On each compared duty and basis, the NbTi solenoid costs more ({rng})."
+arc_head = ("In the bottom-up model, a compact NbTi solenoid at 4.2 K costs less than the supercapacitor." if KEEP else
+            "In the bottom-up model, the difference between a compact NbTi solenoid at 4.2 K and the supercapacitor is less than the converter uncertainty.")
+a0 = app_row("central", "split"); a1 = app_row("compliant", "split")
+n_below = sum(1 for a in APP if a["cond"] == "NbTi_4K" and a["break_even"] >= a["built_median"]); n_nb = sum(a["cond"] == "NbTi_4K" for a in APP)
+break_note = (f"In {n_nb - n_below} of the {n_nb} NbTi cases, the break-even is less than the median of the built magnets. "
+              f"On the central duty, {100 * a0['position_in_built']:.1f} % of the fitted distribution is below the break-even.")
+ens_w = sum(SEN["workload"][t]["smes_wins_vs_supercap"] for t in ("central_fc", "tied_fc"))
+ens_win = (f"The toroid does not cost less than the supercapacitor on any of {SEN['workload']['n']} synthetic traces." if ens_w == 0
+           else f"The toroid costs less in {ens_w} of {2 * SEN['workload']['n']} cases of the synthetic traces.")
+cw = sum(c["smes"]["tco_musd"] < c["supercap_k1_5"] for c in SEN["controller"])
+ctl_win = f"The toroid costs less than the supercapacitor in {cw} of the {len(SEN['controller'])} controller cases."
+GR = SEN["grid_rule"]; gu = GR["normal_unfiltered"]
+bad = [k for k, g in GR.items() if g and not g["smes"]["feasible"]]
+rule_note = ("* The optimiser found no design that obeys all limits. The value is a lower limit, not a cost." if bad else "")
+min_s, max_c = min(smes_vals), max(sc_vals)
+win_note = (f"The lowest toroid cost (${min_s:.1f}M) is less than the highest supercapacitor cost (${max_c:.1f}M). Thus, the ranges overlap only at their ends."
+            if min_s < max_c else "The ranges do not overlap.")
+tape_note = (f"To equal the central supercapacitor, the tape must cost ${cross_central:.1f}/m." if cross_central > 0 else
+             f"At a tape cost of zero, the toroid costs ${smes_free_tape:.1f}M. The central supercapacitor costs ${sc_c['tco_musd']:.1f}M. Thus, no tape price makes them equal.")
+tape_note += (f" To equal the most pessimistic supercapacitor, it must cost ${cross_worst:.1f}/m." if cross_worst > 0 else " No tape price equals the most pessimistic supercapacitor.")
+perfect_note = (f"This is {'more' if CONV + MAG_2035 - STRUCT / 2 - CRYO / 2 > sc_c['tco_musd'] else 'not more'} than the supercapacitor in total "
+                f"(${CONV + MAG_2035 - STRUCT / 2 - CRYO / 2:.1f}M against ${sc_c['tco_musd']:.1f}M).")
+NM = {"magnet_factor": "the magnet cost factor", "sc_usd_kwh": "the supercapacitor price"}
+
+
+def gs_sentence(t):
+    g = GS[t]; lo, md, hi = g["diff_p5_p50_p95"]
+    return (f"On the {'central' if t == 'central' else 'compliant'} duty, NbTi minus supercapacitor has a 5 %–95 % range of {lo:+.1f} to {hi:+.1f} $M, with a median of {md:+.1f}. "
+            f"NbTi costs less in {100 * g['share_smes_lower']:.0f} % of {g['n']} samples.")
+
+
+gs_text = gs_sentence("central") + " " + gs_sentence("compliant") + " The ranges are assumptions. Thus, a share of the samples is not a probability."
+V.update(arc_nb=f1(_nb["tco_musd"]), arc_nbk=f1(_nbk["tco_musd"]), arc_mag=f"{_nb['empirical']['bottom_up_musd']:.1f}", arc_B=f1(_nb["info"]["B_peak_T"]),
+         arc_E=f"{_nb['info']['E_MJ']:.0f}", arc_s=f"{_nb['s_min']:.2f}", arc_iron=f"{arc_best('E', 'NbTi_4K', 'central')['info']['iron_t']:,.0f}",
+         arc_r1=f"{_nb['info']['dims_m'][0][0]:.2f}", arc_r2=f"{_nb['info']['dims_m'][0][1]:.2f}", arc_h=f"{_nb['info']['dims_m'][0][3] - _nb['info']['dims_m'][0][2]:.2f}",
+         arc_km=f"{_nb['info']['cond_km_equiv']:.0f}", arc_struct={"steel": "co-wound steel", "cfrp": "a CFRP band"}[_nb["struct"]],
+         bm_lo=f1(a0["built_p5"]), bm_md=f1(a0["built_median"]), bm_hi=f1(a0["built_p95"]), bm_tco=f1(_nb["tco_musd"] + 1.4 * (a0["built_median"] - a0["bottom_up"])),
+         arc_tlo=f"{_nb['tco_musd'] + 1.4 * (a0['built_p5'] - a0['bottom_up']):.0f}", arc_thi=f"{_nb['tco_musd'] + 1.4 * (a0['built_p95'] - a0['bottom_up']):.0f}",
+         be_c=f1(a0["break_even"]), be_k=f1(a1["break_even"]), verdict=verdict, arc_rule=arc_rule, arc_head=arc_head, break_note=break_note, ens_win=ens_win, ctl_win=ctl_win,
+         rule_note=rule_note, win_note=win_note, tape_note=tape_note, perfect_note=perfect_note, gs_text=gs_text,
+         gu_smes=f1(gu["smes"]["tco_musd"]), gu_sc=f1(gu["supercap_k1_5"]), gu_dsmes=f1(gu["smes"]["tco_musd"] - smes_c["tco_musd"]), gu_dsc=f1(gu["supercap_k1_5"] - sc_c["tco_musd"]),
+         c_E=f"{C_BEST['E_range_MJ']:.0f}", c_pp=f1(C_BEST["grid_pp5_MW"]), slab=f1(smes_c["B_peak_T"] ** 2 / (2 * 4e-7 * math.pi) / 1e6), sc_spread=f"{100 * (sc_c['cal_share']):.0f}",
+         fitC=f"{FIT['ols']['C0']:.3f}", fitp=f"{FIT['ols']['p']:.3f}", fit40=f"{FIT['CPI'] * FIT['ols']['C0'] * 40 ** FIT['ols']['p']:.1f}", magx2=f"{MAG / SC_STORE['k1.5@12000']:.1f}")
+(HERE / "page_values.json").write_text(json.dumps(V, indent=1))
+
+
+def figure(svg, cap, legend=""):
+    """a chart that scrolls sideways on a phone, so that its labels stay readable"""
+    return f'<figure class="chart"><div class="scroll" tabindex="0" role="group" aria-label="{cap.split(".")[0]}">{svg}</div>{legend}<figcaption>{cap}</figcaption></figure>'
+
+
+_ens, _, _ensleg = chart_ens().partition('<div class="legend">')
+FIGS = dict(
+    chart_options=figure(chart_options(), "20-year cost of each option. The bar is the range of the sensitivity scenarios. The mark is the central case."),
+    chart_stacks=figure(chart2, "Cost parts of the central case.", f'<div class="legend">{legend2}</div>'),
+    chart_field=figure(chart_field(), "Wall power to remove the cycling loss, against the central field of the coil. The vertical axis is logarithmic."),
+    chart_ens=figure(_ens, "20-year cost of the toroid and the supercapacitor on each synthetic trace, against its iteration period.", '<div class="legend">' + _ensleg),
+    chart_magnet=figure(chart_magnet(), "Cost of the toroid when its magnet costs less. The converter part does not change.",
+                        '<div class="legend"><span class="key"><i class="c-pcs"></i>Converter and controls</span><span class="key"><i class="c-tape"></i>Magnet: tape, steel, cryostat, cryocoolers, their maintenance and power</span></div>'))
 TPL = (HERE / "page_template.html").read_text()
 html = TPL
 for k, v in V.items():
     html = html.replace("{{" + k + "}}", str(v))
-html = (html.replace("{{chart_options}}", chart_options()).replace("{{chart_stacks}}", chart2).replace("{{legend_stacks}}", legend2)
-        .replace("{{winner_grid}}", winner_grid()).replace("{{chart_field}}", chart_field()).replace("{{ac_table}}", ac_table())
+html = (html.replace("{{chart_options}}", FIGS["chart_options"]).replace("{{chart_stacks}}", FIGS["chart_stacks"]).replace("{{basis_table}}", basis_table())
+        .replace("{{rule_table}}", rule_table()).replace("{{break_table}}", break_table())
+        .replace("{{winner_grid}}", winner_grid()).replace("{{chart_field}}", FIGS["chart_field"]).replace("{{ac_table}}", ac_table())
         .replace("{{ni_table}}", ni_table()).replace("{{floor_table}}", floor_table()).replace("{{tau_table}}", tau_table())
-        .replace("{{sc_table}}", sc_table()).replace("{{chart_magnet}}", chart_magnet()).replace("{{downtime_table}}", downtime_table())
-        .replace("{{ctl_table}}", ctl_table()).replace("{{ens_table}}", ens_table()).replace("{{chart_ens}}", chart_ens())
+        .replace("{{sc_table}}", sc_table()).replace("{{chart_magnet}}", FIGS["chart_magnet"]).replace("{{downtime_table}}", downtime_table())
+        .replace("{{ctl_table}}", ctl_table()).replace("{{ens_table}}", ens_table()).replace("{{chart_ens}}", FIGS["chart_ens"])
         .replace("{{weld_table}}", weld_table()).replace("{{arc_table}}", arc_table()))
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 Path(sys.argv[1]).write_text(html)

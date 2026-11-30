@@ -23,12 +23,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 header .brand{font-family:Literata,Georgia,serif;font-size:22px;text-decoration:none}
 header .where{color:var(--muted);font-size:13px}
 header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-header nav a{font-size:14px;text-decoration:none;border:1px solid transparent;padding:7px 11px}
+header .brand{min-height:44px;display:inline-flex;align-items:center}
+header nav a{font-size:14px;text-decoration:none;border:1px solid transparent;padding:7px 11px;min-height:44px;display:inline-flex;align-items:center}
 header nav a[aria-current="page"]{border-color:var(--accent);color:var(--accent)}
 main{max-width:1500px;margin:auto;padding-bottom:80px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 
 h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:500;text-wrap:balance}
-h1{font-size:clamp(32px,4vw,58px);line-height:1.1;margin:12px 0}
+h1,.h1{font-size:clamp(32px,4vw,58px);line-height:1.1;margin:12px 0}
 h2{font-size:28px;margin:12px 0 20px}
 h3{font-size:21px;margin:28px 0 10px}
 p,li{line-height:1.65}
@@ -72,6 +73,7 @@ figcaption b{display:block;color:var(--ink);font-weight:500;font-size:14px;margi
 .course>nav .eyebrow{margin:0 10px 8px}
 .course>nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .course>nav a{display:flex;gap:12px;text-decoration:none;padding:8px 10px;border:1px solid transparent;line-height:1.4;font-size:15px}
+.course>nav a{min-height:44px;align-items:center}
 .course>nav a span{font-size:11px;color:var(--accent);padding-top:3px}
 .course>nav a[aria-current="true"]{border-color:var(--accent)}
 .js .lesson{display:none}
@@ -96,6 +98,9 @@ dl.facts dd{margin:4px 0 0;line-height:1.6}
 .check [role=status]{border-left:3px solid #bdad78;padding-left:14px;margin:12px 0 0}
 .check [role=status]:empty{display:none}
 .check [role=status] b.ok{color:var(--good)} .check [role=status] b.no{color:var(--bad)}
+.check summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent)}
+.check h3.eyebrow{font-family:inherit;margin:0 0 8px}
+.check p{line-height:1.55}
 .course-source{border-left:3px solid var(--source);padding-left:16px;margin-block:22px}
 .course-source p{margin:6px 0}
 .course-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
@@ -104,6 +109,7 @@ dl.facts dd{margin:4px 0 0;line-height:1.6}
 /* long-form writing (economics + other uses) */
 .doc{max-width:860px;border-top:1px solid var(--line);padding-top:10px}
 .doc>h1:first-child{display:none}
+.intro .h1{border:0;padding:0}
 .doc h2{font-size:26px;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--line);scroll-margin-top:90px}
 .doc h3{scroll-margin-top:90px}
 .doc [id]{scroll-margin-top:90px}
@@ -135,6 +141,9 @@ td.close{background:var(--close)}
 td.lose{background:var(--lose);color:var(--lose-ink)}
 .doc svg{width:100%;height:auto;display:block;margin:10px 0}
 .doc svg text{fill:var(--ink);font-family:Commissioner,sans-serif}
+.doc figure.chart{margin:20px 0}
+.doc figure.chart svg{min-width:700px}
+.doc figure.chart figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 svg .tick{font-size:12px;fill:var(--muted)}
 svg .lab{font-size:14px;font-weight:600}
 svg .sub{font-size:12px;fill:var(--muted)}
@@ -177,7 +186,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
 @media(max-width:800px){
   header{gap:8px 14px;position:static}header .where{display:none}
   .doc [id],.doc h2,.doc h3{scroll-margin-top:16px}header nav{margin-left:0;width:100%}
-  header nav a{padding:7px 8px;font-size:13px}
+  header nav a{padding:7px 8px;font-size:13px;min-height:44px}
   .intro{padding-top:25px}
   .course{grid-template-columns:1fr}
   .course>nav{position:static}
