@@ -88,6 +88,11 @@ G["SM_M"] = [t for t in faces(chan_ids) if aty(t, Y_SEAM) and min(abs(zmax(t) - 
 G["UPB"] = [t for t in faces(pu_ids) if aty(t, Y_SEAM)]
 G["SM_S"] = G["SM_S"] + G["UPB"]          # master surface without holes (plug disks are tied anyway)
 G["LPT"] = [t for t in faces(pl_ids) if aty(t, Y_SEAM)]
+# friction run (B7f): bolt head / nut bearing faces for the preload pair, and a seam slave surface that includes the
+# lower-plug disks (no tie there: the seam is held by preload + Coulomb friction only)
+G["PUT"] = [t for t in faces(pu_ids) if aty(t, Y_TOP)]
+G["PLB"] = [t for t in faces(pl_ids) if aty(t, Y_SEAM - 2 * DB)]
+G["SM_MF"] = G["SM_M"] + G["LPT"]
 cyl_pt = lambda t: math.hypot(pt(t)[0], pt(t)[1])
 G["NOSE_C"] = [t for t in faces(nose_ids) if abs(cyl_pt(t) - r_bo) < 1e-6]
 G["BUCK_C"] = [t for t in faces(buck_ids) if abs(cyl_pt(t) - r_bo) < 1e-6]
@@ -99,7 +104,11 @@ def vtx(p):
         if math.dist(gmsh.model.getValue(0, t, []), p) < 1e-6: return t
 P1, P2 = (R + a + pr / 2 + ct, Y_WEB, 0.), (R - a - pr / 2 - ct, Y_WEB, 0.)
 sp = [vtx(P1), vtx(P2)]; print("spring", sp); pg(0, sp, "SPRING")
-json.dump({"P1": P1, "P2": P2}, open("springs.json", "w"))
+# B7f: with no plug tie the cover is held in-plane only by friction, which needs closed contact; two weak ground springs
+# (DX, DY) at the cover's outer top corners on z = 0 remove the rigid mode before contact engages
+Q1, Q2 = (R + a + pr / 2 + ct + OVH, Y_TOP, 0.), (R - a - pr / 2 - ct - OVH, Y_TOP, 0.)
+cq = [vtx(Q1), vtx(Q2)]; print("cover springs", cq); pg(0, cq, "CSPR")
+json.dump({"P1": P1, "P2": P2, "Q1": Q1, "Q2": Q2}, open("springs.json", "w"))
 gmsh.option.setNumber("Mesh.MeshSizeMax", 1.6 * h); gmsh.option.setNumber("Mesh.MeshSizeMin", RF / 4)
 f = gmsh.model.mesh.field
 d1 = f.add("Distance"); f.setNumbers(d1, "SurfacesList", G["I0_S"] + G["CH_S"] + G["PC_S"] + G["SM_S"] + G["NOSE_C"])

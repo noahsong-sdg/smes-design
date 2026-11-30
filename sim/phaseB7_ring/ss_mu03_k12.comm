@@ -1,0 +1,78 @@
+# Seam submodel (ss_mesh.py): slip-critical bolted cover seam strip, Coulomb friction, bolt preload, B7 shear flow + prying.
+# t 0->1 preload (head annulus -y, thread zone +y, self-equilibrated per bolt, constant after), then shear flow q and prying
+# I0 (t = 2,4,6) <-> 0.5 I0 (t = 3,5,7). Saved: slave/master node displacements at t = 2..7, CONT_NOEU, seam-face stresses.
+DEBUT(LANG='EN')
+import numpy as np, json, math
+G = json.load(open('/work/ss_geom.json')); TAG = 'ss_mu03_k12'; MU = 0.3; KT = 1e12
+mesh = LIRE_MAILLAGE(FORMAT='GMSH', UNITE=19)
+mesh = MODI_MAILLAGE(reuse=mesh, MAILLAGE=mesh, ORIE_PEAU=_F(GROUP_MA_PEAU=('SEAM_S', 'SEAM_M')))
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=[_F(GROUP_MA=g, NOM='N_' + g) for g in ('SEAM_S', 'SEAM_M', 'BOT', 'COVER', 'WALL')])
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=('COVER', 'WALL'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('HEAD', 'THREAD', 'PRY'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA='CSPR', PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+cara = AFFE_CARA_ELEM(MODELE=model, DISCRET=_F(GROUP_MA='CSPR', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 1.0e6)))
+ss = DEFI_MATERIAU(ELAS=_F(E=205e9, NU=0.3))
+mat = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=_F(TOUT='OUI', MATER=ss))
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=_F(GROUP_NO='N_BOT', DX=0., DY=0., DZ=0.))
+nb = G['NP'] * G['ROWS']
+A_head = math.pi * (G['rh'] ** 2 - G['rm'] ** 2); A_thr = 2 * math.pi * G['rs'] * G['t'] / 2
+pre = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=(_F(GROUP_MA='HEAD', FY=-G['FP'] / A_head), _F(GROUP_MA='THREAD', FY=G['FP'] / A_thr)))
+A_cov = G['t'] * (G['E'] + G['W'] + 2 * G['OVH'])
+# shear flow q [N/m of seam] as a uniform body force in the cover (dN_cover/dx = q), reacted through the seam by the wall
+shear = AFFE_CHAR_MECA(MODELE=model, FORCE_INTERNE=_F(GROUP_MA='COVER', FX=G['Q_I0'] / A_cov))
+pry = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=_F(GROUP_MA='PRY', FY=G['PRY_I0'] / (G['E'] - G['OVH'])))
+fq = G['Q_HALF'] / G['Q_I0']; fp = G['PRY_HALF'] / G['PRY_I0']
+rq = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 0., 2., 1., 3., fq, 4., 1., 5., fq, 6., 1., 7., fq))
+rp = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 0., 2., 1., 3., fp, 4., 1., 5., fp, 6., 1., 7., fp))
+pr_ = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 1., 7., 1.))
+# slave perimeter (x = 0, x = L, z = W edges) excluded from friction (zero tributary area -> singular LAGS_F, as in B7f)
+frx = []
+for k, (pt, nv) in enumerate([((0., 0., 0.), (1., 0., 0.)), ((G['L'], 0., 0.), (1., 0., 0.)), ((0., 0., G['W']), (0., 0., 1.)), ((0., 0., 0.), (0., 0., 1.))]):
+    mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(NOM='PL%d' % k, OPTION='PLAN', POINT=pt, VECT_NORMALE=nv, PRECISION=1e-6))
+    mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_SEAM_S', 'PL%d' % k), NOM='FE%d' % k))
+    if mesh.hasGroupOfNodes('FE%d' % k) and len(mesh.getNodes('FE%d' % k)) > 0:
+        frx.append('FE%d' % k)
+# CONTINUE, penalised. (DISCRETE penalised was tried 2026-11-30: frictionless preload stalled at RESI 4e-3 for 50 iterations.)
+# Friction penalty KT (Pa/m) adds elastic stick compliance tau/KT; at 1e14 the friction stage diverged (residual -> 1e12 with no
+# status changes = penalty ill-conditioning), so KT is lowered and the compliance range dtau/KT is reported and subtracted.
+pen = dict(ALGO_CONT='PENALISATION', COEF_PENA_CONT=1e14, ALGO_FROT='PENALISATION', COEF_PENA_FROT=KT)
+z0 = _F(GROUP_MA_ESCL='SEAM_S', GROUP_MA_MAIT='SEAM_M', CONTACT_INIT='OUI', ALGO_CONT='PENALISATION', COEF_PENA_CONT=1e14)
+c0 = DEFI_CONTACT(MODELE=model, FORMULATION='CONTINUE', ALGO_RESO_GEOM='POINT_FIXE', ALGO_RESO_CONT='NEWTON', FROTTEMENT='SANS', ZONE=z0)
+TEND = 7
+EX = (_F(CHARGE=bc), _F(CHARGE=pre, FONC_MULT=pr_), _F(CHARGE=shear, FONC_MULT=rq), _F(CHARGE=pry, FONC_MULT=rp))
+KW = dict(MODELE=model, CHAM_MATER=mat, CARA_ELEM=cara, EXCIT=EX, COMPORTEMENT=_F(RELATION='ELAS', TOUT='OUI'), NEWTON=_F(REAC_ITER=1),
+          CONVERGENCE=_F(ITER_GLOB_MAXI=50, RESI_GLOB_RELA=1e-6), SOLVEUR=_F(METHODE='MUMPS'))
+t0 = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=0., INTERVALLE=_F(JUSQU_A=1., NOMBRE=2))), ECHEC=_F(ACTION='DECOUPE', SUBD_NIVEAU=4))
+res0 = STAT_NON_LINE(CONTACT=c0, INCREMENT=_F(LIST_INST=t0), **KW)
+RES = {1: res0}
+if TEND > 1:
+    z1 = _F(GROUP_MA_ESCL='SEAM_S', GROUP_MA_MAIT='SEAM_M', CONTACT_INIT='OUI', COULOMB=MU, **pen,
+            **({'SANS_GROUP_NO_FR': tuple(frx)} if frx else {}))
+    c1 = DEFI_CONTACT(MODELE=model, FORMULATION='CONTINUE', ALGO_RESO_GEOM='POINT_FIXE', ALGO_RESO_CONT='NEWTON', FROTTEMENT='COULOMB',
+                      ALGO_RESO_FROT='NEWTON', ZONE=z1)
+    times = DEFI_LIST_REEL(DEBUT=1., INTERVALLE=[_F(JUSQU_A=2., NOMBRE=8)] + [_F(JUSQU_A=float(k), NOMBRE=8) for k in range(3, TEND + 1)])
+    tl = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST=times), ECHEC=_F(ACTION='DECOUPE', SUBD_NIVEAU=4))
+    res = STAT_NON_LINE(CONTACT=c1, ETAT_INIT=_F(EVOL_NOLI=res0), INCREMENT=_F(LIST_INST=tl), **KW)
+    for k in range(2, TEND + 1):
+        RES[k] = res
+xyz = np.array(mesh.getCoordinates().getValues()).reshape(-1, 3)
+out = {'xyz': xyz}
+def grab(r, name, idx):
+    sf = r.getField(name, idx).toSimpleFieldOnNodes(); v, m = sf.toNumpy()
+    return np.array(v, copy=True), np.array(m, copy=True), list(sf.getComponents())
+# slave / master node sets are taken from the mesh file in ss_post.py (same node order as Code_Aster)
+insts = []
+for k in range(1, TEND + 1):
+    res = RES[k]; acc = res.getAccessParameters(); it = list(acc['INST']); ords = list(acc['NUME_ORDRE']); insts += it
+    io = ords[int(np.argmin(np.abs(np.array(it) - k)))]
+    u, um, uc = grab(res, 'DEPL', io); out['u_%d' % k] = u[:, [uc.index(c) for c in ('DX', 'DY', 'DZ')]]
+    try:
+        cn, cm, cc = grab(res, 'CONT_NOEU', io); out['cont_%d' % k] = cn; out['cont_cmp'] = np.array(cc)
+    except Exception as e:
+        print('CONT_NOEU', e)
+    if k >= 6:
+        rg = CALC_CHAMP(RESULTAT=res, NUME_ORDRE=io, CONTRAINTE='SIGM_NOEU')
+        s, sm, _ = grab(rg, 'SIGM_NOEU', rg.getLastIndex()); out['s_%d' % k] = s; out['s_mask'] = sm[:, 0]
+        DETRUIRE(NOM=rg)
+np.savez('/work/out_%s.npz' % TAG, insts=np.array(insts), **out)
+FIN()

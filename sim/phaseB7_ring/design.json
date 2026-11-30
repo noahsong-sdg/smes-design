@@ -44,5 +44,57 @@
   "pr_over_a": 0.17635074931451644,
   "pa_over_a": 0.6983379332834998,
   "k": 3.965768033106338
+ },
+ "friction_prediction": {
+  "written": "2026-11-29, before the B7f run",
+  "case": "mu 0.3 on the seam and on the wedged leg; pack interfaces frictionless; per-bolt clamp (after cold loss) = 1.25 V_max / mu, i.e. the clamp per metre of the fe_update slip-critical rule at 5 d pitch",
+  "clamp_per_bolt_kN": 424.9166666666667,
+  "seam": "sticks over most of the faying area; micro-slip only at low-pressure edges/midway between bolts. Slip range per cycle p95 < 5 um, max < 15 um (frictionless was 32 p95 / 40 max)",
+  "wedged_leg": "partial slip remains; slip range max 30-60 um (frictionless 81), p95 20-50 um",
+  "case_body_p99_I0_MPa": "within +-5 % of 132.8 (frictionless)",
+  "kill_criteria": {
+   "seam_rule": "if seam slip range > 10 um over > 5 % of the seam contact area at mu 0.3, the fe_update slip-critical rule is not sufficient -> design basis (42.6 t) loses support",
+   "wedged_leg": "if leg slip amplitude (half range) > 10 um, apply a fretting knockdown of 2 to the nose; nose SF < 1 -> the wedged leg needs a different interface (bonded/keyed/slip layer) and ring_rt mass must carry it"
+  }
+ },
+ "seam_submodel_prediction": {
+  "written": "2026-11-30, before building/running the seam submodel (the full-coil untied-seam friction run diverged in 4 setups; the submodel replaces it for the seam)",
+  "case": "global-local strip of the ACTUAL fe_update slip-critical joint at the B7 geometry: 2 bolt rows across a 2 x 2.5 d = 117.7 mm flange/lip, pitch 115.8 mm per row (4.92 d), M23.5 Inconel 718 at Fp = 0.7 Rp02 As = 245.8 kN less 15 % cold loss = 208.9 kN per bolt, clearance holes (no bearing), mu 0.3; 3 pitches, centre pitch evaluated. Loads from B7 frictionless at the worst bolt (psi ~123 deg): seam shear flow 866 kN/m at I0 / 255 kN/m at 0.5 I0 (body force in the cover), prying 219 / 53 kN/m (pressure on the cover inboard of the seam). Cycles as B7f: I0 <-> 0.5 I0 x 2.5.",
+  "prediction": "no gross slip; partial slip at low-pressure zones (between bolts along the seam, flange edges). Slip range per cycle p95 < 5 um, max < 15 um; area fraction with range > 10 um < 5 %; stick area fraction at I0 > 70 %.",
+  "kill_criterion": "same as friction_prediction.seam_rule: slip range > 10 um over > 5 % of the faying area -> the slip-critical rule (gamma 1.25, mu 0.3, 15 % loss) is not sufficient -> 42.6 t basis loses support",
+  "known_limits": "strip has no global seam-direction strain mismatch beyond the shear flow; prying modelled as a cantilever pressure; isothermal (cold loss carried in Fp)"
+ },
+ "seam_submodel_outcome": {
+  "written": "2026-11-30, after the run (ss_dual.py exact interface solve; Code_Aster friction did not converge)",
+  "mu03": {
+   "gross_slip": false,
+   "utilisation_T_over_muP": 0.84,
+   "cycle3_slip_range_um": {
+    "p95": 0.65,
+    "max_tri": 1.53,
+    "max_node": 2.28
+   },
+   "area_frac_gt_10um": 0.0,
+   "stick_area_I0": 0.086,
+   "ratchet_c2_c3_p95_um": 0.04,
+   "first_load_bedding_max_node_um": 19.6,
+   "clamp_loss_from_prying": 0.062,
+   "effective_capacity_over_V": 1.19,
+   "mu_for_no_gross_slip": 0.252
+  },
+  "mu02_same_joint": {
+   "gross_slip": true,
+   "friction_cap_kN": 235,
+   "applied_kN": 296,
+   "note": "slip magnitudes spring-governed (no bolt bearing in submodel); real joint would go into bearing, which fails at holes (B7 section 3)"
+  },
+  "prediction_check": {
+   "no_gross_slip": "held",
+   "p95_lt_5um_max_lt_15um": "held",
+   "area_gt_10um_lt_5pct": "held",
+   "stick_area_gt_70pct": "FALSIFIED (8.6 %)"
+  },
+  "kill_seam_rule": "not triggered at mu 0.3; design basis 42.6 t holds conditional on a certified cold slip factor >= 0.3 (floor 0.252)",
+  "wedged_leg": "NOT measured: full-coil Code_Aster friction run stopped (diverged 4 setups, 5th > 1 day projected)"
  }
 }

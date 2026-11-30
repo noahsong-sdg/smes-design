@@ -1,0 +1,91 @@
+# STICK-CONSISTENCY CHECK (ss_lin): frictionless preload with contact (stage 1, as ss.comm), then the closed slave set is BONDED
+# (LIAISON_MAIL, all dofs) and the B7 shear / prying are applied as linear load cases. If at every closed node the total normal
+# force stays compressive and |F_t| <= mu F_n, the bonded state satisfies all Coulomb conditions = it is the friction solution.
+# Written 2026-11-30 after 6 CONTINUE / DISCRETE friction setups failed to converge (see RESULTS.md).
+# Original header: Seam submodel (ss_mesh.py): slip-critical bolted cover seam strip, Coulomb friction, bolt preload, B7 shear flow + prying.
+# t 0->1 preload (head annulus -y, thread zone +y, self-equilibrated per bolt, constant after), then shear flow q and prying
+# I0 (t = 2,4,6) <-> 0.5 I0 (t = 3,5,7). Saved: slave/master node displacements at t = 2..7, CONT_NOEU, seam-face stresses.
+DEBUT(LANG='EN')
+import numpy as np, json, math
+G = json.load(open('/work/ss_geom.json')); TAG = 'ss_lin'
+mesh = LIRE_MAILLAGE(FORMAT='GMSH', UNITE=19)
+mesh = MODI_MAILLAGE(reuse=mesh, MAILLAGE=mesh, ORIE_PEAU=_F(GROUP_MA_PEAU=('SEAM_S', 'SEAM_M')))
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=[_F(GROUP_MA=g, NOM='N_' + g) for g in ('SEAM_S', 'SEAM_M', 'BOT', 'COVER', 'WALL')])
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=('COVER', 'WALL'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('HEAD', 'THREAD', 'PRY'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA='CSPR', PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+cara = AFFE_CARA_ELEM(MODELE=model, DISCRET=_F(GROUP_MA='CSPR', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 1.0e6)))
+ss = DEFI_MATERIAU(ELAS=_F(E=205e9, NU=0.3))
+mat = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=_F(TOUT='OUI', MATER=ss))
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=_F(GROUP_NO='N_BOT', DX=0., DY=0., DZ=0.))
+nb = G['NP'] * G['ROWS']
+A_head = math.pi * (G['rh'] ** 2 - G['rm'] ** 2); A_thr = 2 * math.pi * G['rs'] * G['t'] / 2
+pre = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=(_F(GROUP_MA='HEAD', FY=-G['FP'] / A_head), _F(GROUP_MA='THREAD', FY=G['FP'] / A_thr)))
+A_cov = G['t'] * (G['E'] + G['W'] + 2 * G['OVH'])
+# shear flow q [N/m of seam] as a uniform body force in the cover (dN_cover/dx = q), reacted through the seam by the wall
+shear = AFFE_CHAR_MECA(MODELE=model, FORCE_INTERNE=_F(GROUP_MA='COVER', FX=G['Q_I0'] / A_cov))
+pry = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=_F(GROUP_MA='PRY', FY=G['PRY_I0'] / (G['E'] - G['OVH'])))
+fq = G['Q_HALF'] / G['Q_I0']; fp = G['PRY_HALF'] / G['PRY_I0']
+rq = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 0., 2., 1., 3., fq, 4., 1., 5., fq, 6., 1., 7., fq))
+rp = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 0., 2., 1., 3., fp, 4., 1., 5., fp, 6., 1., 7., fp))
+pr_ = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 1., 7., 1.))
+# slave perimeter (x = 0, x = L, z = W edges) excluded from friction (zero tributary area -> singular LAGS_F, as in B7f)
+frx = []
+for k, (pt, nv) in enumerate([((0., 0., 0.), (1., 0., 0.)), ((G['L'], 0., 0.), (1., 0., 0.)), ((0., 0., G['W']), (0., 0., 1.)), ((0., 0., 0.), (0., 0., 1.))]):
+    mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(NOM='PL%d' % k, OPTION='PLAN', POINT=pt, VECT_NORMALE=nv, PRECISION=1e-6))
+    mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_SEAM_S', 'PL%d' % k), NOM='FE%d' % k))
+    if mesh.hasGroupOfNodes('FE%d' % k) and len(mesh.getNodes('FE%d' % k)) > 0:
+        frx.append('FE%d' % k)
+# CONTINUE, penalised. (DISCRETE penalised was tried 2026-11-30: frictionless preload stalled at RESI 4e-3 for 50 iterations.)
+# Friction penalty KT (Pa/m) adds elastic stick compliance tau/KT; at 1e14 the friction stage diverged (residual -> 1e12 with no
+# status changes = penalty ill-conditioning), so KT is lowered and the compliance range dtau/KT is reported and subtracted.
+z0 = _F(GROUP_MA_ESCL='SEAM_S', GROUP_MA_MAIT='SEAM_M', CONTACT_INIT='OUI', ALGO_CONT='PENALISATION', COEF_PENA_CONT=1e14)
+c0 = DEFI_CONTACT(MODELE=model, FORMULATION='CONTINUE', ALGO_RESO_GEOM='POINT_FIXE', ALGO_RESO_CONT='NEWTON', FROTTEMENT='SANS', ZONE=z0)
+EX = (_F(CHARGE=bc), _F(CHARGE=pre, FONC_MULT=pr_))
+KW = dict(MODELE=model, CHAM_MATER=mat, CARA_ELEM=cara, EXCIT=EX, COMPORTEMENT=_F(RELATION='ELAS', TOUT='OUI'), NEWTON=_F(REAC_ITER=1),
+          CONVERGENCE=_F(ITER_GLOB_MAXI=50, RESI_GLOB_RELA=1e-6), SOLVEUR=_F(METHODE='MUMPS'))
+t0 = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=0., INTERVALLE=_F(JUSQU_A=1., NOMBRE=2))), ECHEC=_F(ACTION='DECOUPE', SUBD_NIVEAU=4))
+res0 = STAT_NON_LINE(CONTACT=c0, INCREMENT=_F(LIST_INST=t0), **KW)
+xyz = np.array(mesh.getCoordinates().getValues()).reshape(-1, 3)
+out = {'xyz': xyz}
+def grab(r, name, idx):
+    sf = r.getField(name, idx).toSimpleFieldOnNodes(); v, m = sf.toNumpy()
+    return np.array(v, copy=True), np.array(m, copy=True), list(sf.getComponents())
+i0 = res0.getLastIndex()
+u, _, uc = grab(res0, 'DEPL', i0); out['u_pre'] = u[:, [uc.index(c) for c in ('DX', 'DY', 'DZ')]]
+cn, cm, cc = grab(res0, 'CONT_NOEU', i0); out['cont_pre'] = cn; out['cont_cmp'] = np.array(cc)
+f0 = CALC_CHAMP(RESULTAT=res0, NUME_ORDRE=i0, FORCE='FORC_NODA')
+fn, _, fc = grab(f0, 'FORC_NODA', f0.getLastIndex()); out['f_pre'] = fn[:, [fc.index(c) for c in ('DX', 'DY', 'DZ')]]
+sl = np.array(mesh.getNodes('N_SEAM_S'), dtype=int)
+off = 0 if np.abs(xyz[sl, 1]).max() < 1e-9 else 1        # 0- or 1-based node ids from the API
+assert np.abs(xyz[sl - off, 1]).max() < 1e-9, 'slave ids do not map to y = 0'
+sl0 = sl - off
+L, OVH = G['L'], G['OVH']
+closed = sl0[cn[sl0, cc.index('CONT')] >= 0.5]
+closed = closed[(np.abs(xyz[closed, 0]) > 1e-7) & (np.abs(xyz[closed, 0] - L) > 1e-7)]   # period-edge seam nodes: not tied (avoid redundant MPCs)
+print('SLAVE', len(sl0), 'CLOSED', len(closed), 'offset', off)
+def setg(name, ids):
+    mesh.setGroupOfNodes(name, [int(i) + off for i in ids])
+    chk = np.array(mesh.getNodes(name), dtype=int) - off
+    assert set(chk.tolist()) == set(np.asarray(ids).tolist()), name + ' group mismatch'
+setg('CLOSED', closed)
+out['closed'] = closed; out['slave'] = sl0
+# PERIODIC in x (the real seam is continuous: every pitch carries q*P). Free ends made the transfer parabolic (end bins 7 kN,
+# centre 36 kN; centre pitch 140 kN vs q*P = 100 kN) in the first ss_lin run. Wall face x = L tied to the wall at x = 0; cover
+# face x = L + OVH tied to the cover at x = -OVH (cover period is 2*OVH = 10 mm longer: ~3 % extra unbonded cover length).
+nw = np.array(mesh.getNodes('N_WALL'), dtype=int) - off; nc = np.array(mesh.getNodes('N_COVER'), dtype=int) - off
+excl = set((np.array(mesh.getNodes('N_BOT'), dtype=int) - off).tolist()) | set(sl0.tolist())
+pw = np.array([i for i in nw[np.abs(xyz[nw, 0] - L) < 1e-7] if i not in excl]); pc = nc[np.abs(xyz[nc, 0] - (L + OVH)) < 1e-7]
+print('PERIODIC wall', len(pw), 'cover', len(pc))
+setg('PER_W', pw); setg('PER_C', pc)
+per = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=(_F(GROUP_MA_MAIT='WALL', GROUP_NO_ESCL='PER_W', TRAN=(-L, 0., 0.)),
+                                                 _F(GROUP_MA_MAIT='COVER', GROUP_NO_ESCL='PER_C', TRAN=(-(L + 2 * OVH), 0., 0.))))
+tie = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=_F(GROUP_MA_MAIT='COVER', GROUP_NO_ESCL='CLOSED'))
+for lab, ch in (('shear', shear), ('pry', pry)):
+    r = MECA_STATIQUE(MODELE=model, CHAM_MATER=mat, CARA_ELEM=cara, EXCIT=(_F(CHARGE=bc), _F(CHARGE=tie), _F(CHARGE=per), _F(CHARGE=ch)),
+                      SOLVEUR=_F(METHODE='MUMPS'))
+    r = CALC_CHAMP(reuse=r, RESULTAT=r, FORCE='FORC_NODA')
+    u, _, uc = grab(r, 'DEPL', r.getLastIndex()); out['u_' + lab] = u[:, [uc.index(c) for c in ('DX', 'DY', 'DZ')]]
+    f, _, fc = grab(r, 'FORC_NODA', r.getLastIndex()); out['f_' + lab] = f[:, [fc.index(c) for c in ('DX', 'DY', 'DZ')]]
+np.savez('/work/out_ss_lin.npz', **out)
+FIN()

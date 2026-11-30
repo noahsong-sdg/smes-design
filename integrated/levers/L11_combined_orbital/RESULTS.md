@@ -82,6 +82,14 @@ The ring_rt optimum was run with its own geometry: channel, 10 mm fillets, bolte
 - **Slip-critical seam.** The bolt density needed is μ(1 − 0.15) Fp ≥ 1.25 V, with pitch ≥ 3 d. The gross section along the bolt lines then governs at an effective **Kf 1.77**. This includes KJ = 1.43, the EN 1993-1-9 ratio of plain plate (detail 160) to a slip-resistant joint (detail 112), ASSUMED to transfer to forged 316LN.
 - **Wedged leg.** It slides up to 81 µm per cycle in the frictionless upper bound. There is no fretting knockdown in the numbers below; nose SF is 1.39 before any.
 
+**Friction run on the seam (B7 section 5, added later).** The slip-critical seam was run as a periodic strip with Coulomb friction, bolt preload and 3 load cycles. It was solved exactly on the interface (`ss_dual.py`) because Code_Aster friction would not converge.
+- **μ 0.3: holds.** There is no gross slip (utilisation 0.84). Cyclic slip range is 0.65 µm p95 and 2.3 µm max, so the kill rule (> 10 µm over > 5 %) is not triggered. Ratchet after cycle 2 is 0.04 µm, below the fretting regime.
+- **Blind prediction partly wrong.** Stick area at I0 is 8.6 %, not > 70 %. The interface slips once (bedding, ≤ 20 µm) and then cycles elastically.
+- **Prying.** It removes 6 % of the clamp, so the rule's 1.25 is really **1.19**. No gross slip needs μ ≥ 0.25.
+- **μ 0.2 on the same 2-row joint: gross slip**, as the hand rule predicts. It would go into bearing, which fails at the holes.
+- **The table below stands.** The μ 0.3 row needs a faying surface certified at μ ≥ 0.3 cold. If only μ 0.2 can be certified, the μ 0.2 row (42.9 t) applies.
+- **Wedged-leg fretting is still unmeasured.** The full-coil friction run was stopped as non-viable.
+
 ring_rt re-optimised with these rules (`fe_update.py`, `fe_update.json`). The Monte Carlo uses the same 400 draws (`fe_update_mc.py`, `fe_update_mc.json`); the first row reproduces the original MC exactly.
 
 | Case | ring_rt t | t_case mm | σ MPa | Supercap / SMES | P(SMES wins) | Ratio p10 / p50 / p90 |
@@ -116,14 +124,15 @@ The new design basis is the bold row. The 1.15 margin is kept because it covers 
 - **Duty.** The win holds at the orbital duty because the supercap must oversize ×7 and derate to 0.8 V_R to survive 5e7 cycles. At low cycle counts the supercap's 6–10 kJ/kg module density returns and SMES loses; L07 puts the crossover near 3e6 cycles/yr.
 
 **Caveats that could flip it**
-1. **The ring architecture has no FE of its own.** Its stress comes from the welded-case fit, which assumes the same channel cross-section. Kf, the cover-seam bolt leak (10 %), the joint mass and fretting at the wedged legs are all ASSUMED (L01). *Now done (B7), see the FE update. Still open: the seam joint's fatigue detail and fretting at the wedged legs.*
+1. **The ring architecture has no FE of its own.** Its stress comes from the welded-case fit, which assumes the same channel cross-section. Kf, the cover-seam bolt leak (10 %), the joint mass and fretting at the wedged legs are all ASSUMED (L01). *Now done (B7), see the FE update. Seam friction now done too: it holds at μ 0.3. Still open: the seam joint's fatigue detail, its cold slip factor, and fretting at the wedged legs.*
 2. **The supercap aging basis.** On L09's rainflow/Maxwell basis the central supercap is 32.9 t, below ring_rt's 35.9 t (although L09's k = 1 case is 123 t). Whether the real duty looks like 5e6 full swings/yr or like the AI rainflow trace decides this. L07 found the real trace is 0.8–2.5× easier on supercap life.
 3. **Space constants are ASSUMED.** They are sampled, but the bands themselves are guesses. Flight 20 K cryocoolers at 15–40 kg/W and no vacuum vessel are the important ones.
 4. **Not priced, and favouring SMES:** a vacuum/radiation enclosure for the supercap bank. **Not priced, and favouring supercaps:** SMES quench and fault handling in orbit, and the dipole torque (8e4 A·m² residual for the toroid; L10).
 
 ## What it would take to test for real
 1. ~~Code_Aster on the ring_rt optimum with the real channel, fillet radius, bolted cover seam and wedged legs~~ (done, B7). Next:
-   - a friction run (μ 0.2–0.3, preload, several cycles) for real seam and wedged-leg slip
+   - ~~a friction run for real seam slip~~ (done for the seam, B7 section 5: ≤ 2.3 µm at μ 0.3). Wedged-leg slip is still open; the full-coil run was not viable, so next is the condensed dual solve on the nose contact.
+   - a slip-factor test of the chosen 316LN faying surface at 20 K (needs μ ≥ 0.3 certified; 0.25 is the floor)
    - a slip-factor and fatigue test of a preloaded 316LN bolted seam coupon to 5e7 cycles, which settles KJ (31–47 t)
 2. A room-temperature and 77 K S-N campaign on forged 316LN ring stock, notched at Kt 1.5–2, out to 5e7 cycles.
 3. A supercap cycling test at 0.8 V_R and the orbital depth (D ≈ 0.14) to 1e7 cycles, which settles k and whether 52 t or 33 t is right.

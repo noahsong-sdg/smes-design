@@ -1,0 +1,121 @@
+# B7f ring_rt FRICTION run: same geometry as B7 mu0, but the cover seam is held only by bolt preload + Coulomb friction
+# (no plug tie; the bolt-hole disks carry no contact), and the wedged nose / bucking cylinder has Coulomb friction. Pack interfaces stay frictionless (slip planes).
+# Path (friction makes it path-dependent): t 0->1 cool-down + preload + Lorentz 0 -> 0.5 I0 together (a Lorentz-free first step leaves the coil floating on the nose contact -> chatter); I0 at t=2, and 2.5 cycles
+# I0 <-> 0.5 I0 (t = 3,5,7 at 0.5 I0; 4,6 at I0). Saved: u_t for t = 2..7, stresses at t = 6 (I0) and 7 (0.5 I0), CONT_NOEU.
+DEBUT(LANG='EN')
+import numpy as np, json, math
+TAG = 'f_smoke'; TEND = 7
+G = json.load(open('/work/geom.json')); R = G['R']
+mesh = LIRE_MAILLAGE(FORMAT='GMSH', UNITE=19)
+# (slave, master); slave surfaces must share no nodes: B0 outer | B1 outer/web/fillet faces | cover middle | flange ends | nose
+ZONES = [('CH_M', 'CH_S'), ('PC_M', 'PC_S'), ('SM_M', 'SM_S'), ('NOSE_C', 'BUCK_C')]
+MU = {'SM_M': 0.3, 'NOSE_C': 0.3}
+CSURF = sum([list(z) for z in ZONES], [])
+mesh = MODI_MAILLAGE(reuse=mesh, MAILLAGE=mesh, ORIE_PEAU=_F(GROUP_MA_PEAU=CSURF))
+BUND = ('B0', 'B1'); STR = ('CHAN', 'NOSE', 'BUCK', 'COVER', 'PLUGU', 'PLUGL'); VOLS = BUND + STR
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=[_F(GROUP_MA=g, NOM='N_' + g) for g in VOLS + ('SYMZ', 'UPB', 'LPT', 'SPRING', 'I0_M') + tuple(CSURF)])
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=VOLS, PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('PUT', 'PLB'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('SPRING', 'CSPR'), PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+cara = AFFE_CARA_ELEM(MODELE=model, MASSIF=_F(GROUP_MA=BUND, ANGL_AXE=(90., 0.), ORIG_AXE=(R, 0., 0.)),
+                      DISCRET=(_F(GROUP_MA='SPRING', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 0.)),
+                               _F(GROUP_MA='CSPR', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 0.))))
+dT = 20. - 293.
+ss = DEFI_MATERIAU(ELAS=_F(E=205e9, NU=0.3, ALPHA=-2.9e-3 / dT))
+wp = DEFI_MATERIAU(ELAS_ORTH=_F(E_L=35e9, E_T=35e9, E_N=110e9, NU_LT=0.3, NU_LN=0.3 * 35 / 110, NU_TN=0.3 * 35 / 110,
+                                G_LT=12e9, G_LN=12e9, G_TN=12e9, ALPHA_L=-2.9e-3 / dT, ALPHA_T=-2.9e-3 / dT, ALPHA_N=-3.0e-3 / dT))
+T0 = CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=mesh, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=293.))
+T1 = CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=mesh, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=20.))
+evo = CREA_RESU(OPERATION='AFFE', TYPE_RESU='EVOL_THER', AFFE=(_F(NOM_CHAM='TEMP', CHAM_GD=T0, INST=0.), _F(NOM_CHAM='TEMP', CHAM_GD=T1, INST=1.),
+                                                             _F(NOM_CHAM='TEMP', CHAM_GD=T1, INST=7.)))
+mat = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=STR, MATER=ss), _F(GROUP_MA=BUND, MATER=wp)),
+                    AFFE_VARC=_F(TOUT='OUI', NOM_VARC='TEMP', EVOL=evo, VALE_REF=293.))
+# y: no symmetry plane now; DY=0 at two points fixes y-translation and z-rotation
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=(_F(GROUP_NO='N_SYMZ', DZ=0.), _F(GROUP_NO='N_SPRING', DY=0.)), FACE_IMPO=_F(GROUP_MA='SYMPHI', DNOR=0.))
+# bolts: upper plug (in cover) bottom-disk nodes tied to the lower plug (in flange) volume
+# B1 (outer pack layer) tied to B0 at their interface: without the y-symmetry plane a frictionless B1 has a free y mode once
+# the Lorentz load lifts it off both side walls (contact chatter in attempts 3-4). Bonded layers stiffen the pack slightly.
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=_F(DIFFE=('N_I0_M', 'N_SYMZ'), NOM='N_I0_T'))   # no double constraint with DZ=0
+TIE_SEAM = 0
+tie = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=((_F(GROUP_MA_MAIT='PLUGL', GROUP_NO_ESCL='N_UPB'),) if TIE_SEAM else ()) + (_F(GROUP_MA_MAIT='B0', GROUP_NO_ESCL='N_I0_T'),))
+# bolt preload as a self-equilibrated pair: head bearing (upper-plug top, -y) and nut / thread (lower-plug bottom, +y)
+PP = G['FP'] / (math.pi / 4 * G['DB'] ** 2)
+pre = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=(_F(GROUP_MA='PUT', FY=-PP), _F(GROUP_MA='PLB', FY=PP)))
+L = np.load('/work/lorentz_grid.npz'); gp, gr, gy, gf = L['psi'], L['rho'], L['y'], L['f']
+def interp(X, Y, Z, c):
+    # grid is y >= 0; force field is mirror-symmetric in y (f_y odd)
+    u = X - R; ps = math.atan2(Z, u); rh = math.hypot(u, Z); sg = -1. if (c == 1 and Y < 0) else 1.; Y = abs(Y)
+    def idx(g, v):
+        v = min(max(v, g[0]), g[-1]); s = (v - g[0]) / (g[1] - g[0]); i = min(int(s), len(g) - 2); return i, s - i
+    i, ti = idx(gp, ps); j, tj = idx(gr, rh); k, tk = idx(gy, Y)
+    c3 = gf[i:i + 2, j:j + 2, k:k + 2, c]; c2 = c3[0] * (1 - ti) + c3[1] * ti; c1 = c2[0] * (1 - tj) + c2[1] * tj
+    return sg * float(c1[0] * (1 - tk) + c1[1] * tk)
+fx = FORMULE(VALE='interp(X,Y,Z,0)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+fy = FORMULE(VALE='interp(X,Y,Z,1)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+fz = FORMULE(VALE='interp(X,Y,Z,2)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+lor = AFFE_CHAR_MECA_F(MODELE=model, FORCE_INTERNE=_F(GROUP_MA=BUND, FX=fx, FY=fy, FZ=fz))
+ramp = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., .25, 2., 1., 3., .25, 4., 1., 5., .25, 6., 1., 7., .25))
+pramp = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 1., 7., 1.))
+SANS = {}; prev = []
+for s_, m_ in ZONES:
+    excl = []
+    for other in [m_] + prev + (['PLUGL'] if s_ == 'SM_M' else ['I0_M'] if s_ == 'CH_M' else []):
+        nm = 'X%d_%s' % (len(excl), s_)
+        mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_' + s_, 'N_' + other), NOM=nm))
+        if mesh.hasGroupOfNodes(nm) and len(mesh.getNodes(nm)) > 0:
+            excl.append(nm); print('COMMON', s_, other, len(mesh.getNodes(nm)))
+    SANS[s_] = {'SANS_GROUP_NO': tuple(excl)} if excl else {}
+    # slave nodes on the z = 0 symmetry plane: DZ is imposed there, so exclude the z direction from friction (else LAGS_F singular)
+    fz = 'FZ_' + s_
+    mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_' + s_, 'N_SYMZ'), NOM=fz))
+    frx = [fz] if mesh.hasGroupOfNodes(fz) and len(mesh.getNodes(fz)) > 0 else []
+    if s_ == 'NOSE_C':
+        # the rest of the nose-face perimeter (y = ymin / ymax, z = zmax edges): near-zero tributary area -> singular LAGS_F
+        for k, (pt, nv) in enumerate([((0., -0.167225900461267, 0.), (0., 1., 0.)), ((0., 0.1279868302447104, 0.), (0., 1., 0.)),
+                                      ((0., 0., 0.1851517937717945), (0., 0., 1.))]):
+            mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(NOM='PL%d' % k, OPTION='PLAN', POINT=pt, VECT_NORMALE=nv, PRECISION=1e-5))
+            mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'PL%d' % k), NOM='FE%d' % k))
+            if mesh.hasGroupOfNodes('FE%d' % k) and len(mesh.getNodes('FE%d' % k)) > 0:
+                frx.append('FE%d' % k); print('NOSE EDGE', k, len(mesh.getNodes('FE%d' % k)))
+    if frx:
+        SANS[s_].update(SANS_GROUP_NO_FR=tuple(frx))
+    prev.append(s_)
+# Two stages (seam-submodel lesson, ss.comm): ramping cool-down / preload / first load with friction active opens thousands of
+# contact points in one iteration and leaves their friction multipliers singular. (1) t 0 -> 1 frictionless; (2) restart from
+# that converged state (ETAT_INIT) with Coulomb friction for I0 (t = 2) and the cycles.
+z0 = [_F(GROUP_MA_ESCL=s, GROUP_MA_MAIT=m, CONTACT_INIT='OUI', **{k: v for k, v in SANS[s].items() if k != 'SANS_GROUP_NO_FR'},
+         ALGO_CONT='PENALISATION', COEF_PENA_CONT=1e14) for s, m in ZONES]
+c0 = DEFI_CONTACT(MODELE=model, FORMULATION='CONTINUE', FROTTEMENT='SANS', ALGO_RESO_GEOM='POINT_FIXE', ALGO_RESO_CONT='NEWTON', ZONE=z0)
+zones = [_F(GROUP_MA_ESCL=s, GROUP_MA_MAIT=m, CONTACT_INIT='OUI', **SANS[s], ALGO_CONT='PENALISATION', COEF_PENA_CONT=1e14,
+            COULOMB=MU.get(s, 0.), ALGO_FROT='PENALISATION', COEF_PENA_FROT=1e14) for s, m in ZONES]
+cont = DEFI_CONTACT(MODELE=model, FORMULATION='CONTINUE', FROTTEMENT='COULOMB', ALGO_RESO_GEOM='POINT_FIXE', ALGO_RESO_CONT='NEWTON',
+                    ALGO_RESO_FROT='NEWTON', ZONE=zones)
+KW = dict(MODELE=model, CHAM_MATER=mat, CARA_ELEM=cara, EXCIT=(_F(CHARGE=bc), _F(CHARGE=tie), _F(CHARGE=pre, FONC_MULT=pramp), _F(CHARGE=lor, FONC_MULT=ramp)),
+          COMPORTEMENT=_F(RELATION='ELAS', TOUT='OUI'), NEWTON=_F(REAC_ITER=1), CONVERGENCE=_F(ITER_GLOB_MAXI=50, RESI_GLOB_RELA=1e-5), SOLVEUR=_F(METHODE='MUMPS'))
+t0 = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=0., INTERVALLE=_F(JUSQU_A=1., NOMBRE=4))), ECHEC=_F(ACTION='DECOUPE', SUBD_NIVEAU=4))
+res0 = STAT_NON_LINE(CONTACT=c0, INCREMENT=_F(LIST_INST=t0), **KW)
+iv = [_F(JUSQU_A=2., NOMBRE=4)] + [_F(JUSQU_A=float(t), NOMBRE=2) for t in range(3, TEND + 1)]
+tl = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=1., INTERVALLE=iv)), ECHEC=_F(ACTION='DECOUPE', SUBD_NIVEAU=4))
+res = STAT_NON_LINE(CONTACT=cont, ETAT_INIT=_F(EVOL_NOLI=res0), INCREMENT=_F(LIST_INST=tl), **KW)
+acc = res.getAccessParameters(); insts = list(acc['INST']); ords = list(acc['NUME_ORDRE'])
+xyz = np.array(mesh.getCoordinates().getValues()).reshape(-1, 3)
+out = {'xyz': xyz}
+def grab(r, name, idx):
+    sf = r.getField(name, idx).toSimpleFieldOnNodes(); v, m = sf.toNumpy()
+    return np.array(v, copy=True), np.array(m, copy=True), list(sf.getComponents())
+for t in range(2, TEND + 1):
+    io = ords[int(np.argmin(np.abs(np.array(insts) - t)))]
+    u, um, uc = grab(res, 'DEPL', io); out['u_%d' % t] = u[:, [uc.index(c) for c in ('DX', 'DY', 'DZ')]]
+    try:
+        cn, cm, cc = grab(res, 'CONT_NOEU', io); out['cont_%d' % t] = cn; out['cont_mask'] = cm[:, 0]; out['cont_cmp'] = np.array(cc)
+    except Exception as e:
+        print('CONT_NOEU', e)
+    if t < TEND - 1:
+        continue
+    for g in VOLS:
+        rg = CALC_CHAMP(RESULTAT=res, GROUP_MA=g, NUME_ORDRE=io, CONTRAINTE='SIGM_NOEU', CRITERES='SIEQ_NOEU')
+        s, sm, _ = grab(rg, 'SIGM_NOEU', rg.getLastIndex()); q, qm, qc = grab(rg, 'SIEQ_NOEU', rg.getLastIndex())
+        out['s_%s_%d' % (g, t)] = s; out['m_' + g] = sm[:, 0]; out['vm_%s_%d' % (g, t)] = q[:, qc.index('VMIS')]
+        DETRUIRE(NOM=rg)
+np.savez('/work/out_%s.npz' % TAG, insts=np.array(insts), **out)
+FIN()

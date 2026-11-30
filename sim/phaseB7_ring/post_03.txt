@@ -1,0 +1,183 @@
+
+{
+ "tag": "ss_dual_mu03",
+ "mu": 0.3,
+ "method": "exact interface solve: H = B K^-1 B^T (all 3213 seam slave nodes), Alart-Curnier semismooth Newton per load step, friction active from preload; periodic in x; bodies from Code_Aster (ss_mat.comm)",
+ "steps_done": 20,
+ "slip_range": {
+  "cycle1": {
+   "centre_pitch": {
+    "p50_area_um": 0.03208414629400656,
+    "p95_area_um": 0.6767883830325937,
+    "max_tri_um": 1.55464023720894,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "whole_strip": {
+    "p50_area_um": 0.0332085872716801,
+    "p95_area_um": 0.7140111931428917,
+    "max_tri_um": 1.688430635312226,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "max_node_in_contact_um": 2.301902118388276
+  },
+  "cycle2": {
+   "centre_pitch": {
+    "p50_area_um": 0.02264752595811403,
+    "p95_area_um": 0.6539033313737652,
+    "max_tri_um": 1.5344865336324223,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "whole_strip": {
+    "p50_area_um": 0.023127849702010362,
+    "p95_area_um": 0.685115674658352,
+    "max_tri_um": 1.6679159356375273,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "max_node_in_contact_um": 2.277268790809784
+  },
+  "cycle3": {
+   "centre_pitch": {
+    "p50_area_um": 0.021200273903944314,
+    "p95_area_um": 0.6506410832208214,
+    "max_tri_um": 1.5342162032845732,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "whole_strip": {
+    "p50_area_um": 0.022699511740434903,
+    "p95_area_um": 0.6841774005427939,
+    "max_tri_um": 1.6671231039760996,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "max_node_in_contact_um": 2.2757538558158843
+  },
+  "ratchet_c2_c3_I0": {
+   "centre_pitch": {
+    "p50_area_um": 0.01332900511104374,
+    "p95_area_um": 0.042661871730641406,
+    "max_tri_um": 0.07181260544478112,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "whole_strip": {
+    "p50_area_um": 0.013613103170007211,
+    "p95_area_um": 0.041162345822543155,
+    "max_tri_um": 0.0762803682657658,
+    "area_frac_gt_5um": 0.0,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.0
+   },
+   "max_node_in_contact_um": 0.16333456191134038
+  },
+  "first_load_0_to_I0": {
+   "centre_pitch": {
+    "p50_area_um": 1.4743903957494162,
+    "p95_area_um": 11.450770006981458,
+    "max_tri_um": 16.670195623668146,
+    "area_frac_gt_5um": 0.25558138046905443,
+    "area_frac_gt_10um": 0.09628900426574112,
+    "area_frac_gt_2um": 0.45067088271990846
+   },
+   "whole_strip": {
+    "p50_area_um": 1.3737168344825452,
+    "p95_area_um": 11.469767167803656,
+    "max_tri_um": 17.315696216397868,
+    "area_frac_gt_5um": 0.2515036650730231,
+    "area_frac_gt_10um": 0.0836386155269281,
+    "area_frac_gt_2um": 0.4442576063445566
+   },
+   "max_node_in_contact_um": 19.63859355750885
+  }
+ },
+ "state": {
+  "preload": {
+   "sum_P_N": 1253371.5683533973,
+   "sum_Tx_N": 0.04035500333236541,
+   "centre_pitch": {
+    "contact_area_frac": 0.8624190133859937,
+    "stick_area_frac": 0.6363376180274153,
+    "mean_pressure_contact_MPa": 38.556630940446375
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.8437961835827362,
+    "stick_area_frac": 0.5871504755704374,
+    "mean_pressure_contact_MPa": 39.31727037484632
+   }
+  },
+  "I0_first": {
+   "sum_P_N": 1175227.8460467826,
+   "sum_Tx_N": 296228.9997840972,
+   "centre_pitch": {
+    "contact_area_frac": 0.7197099570278468,
+    "stick_area_frac": 0.08377552534972782,
+    "mean_pressure_contact_MPa": 42.97129597755831
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.7065941117117036,
+    "stick_area_frac": 0.08117277127184182,
+    "mean_pressure_contact_MPa": 43.66233035254021
+   }
+  },
+  "half_c1": {
+   "sum_P_N": 1234439.2282685037,
+   "sum_Tx_N": 87333.48923354046,
+   "centre_pitch": {
+    "contact_area_frac": 0.8254272643481273,
+    "stick_area_frac": 0.40791960457618887,
+    "mean_pressure_contact_MPa": 39.66056158388195
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.8071127904481926,
+    "stick_area_frac": 0.4084037335918434,
+    "mean_pressure_contact_MPa": 40.452575685112635
+   }
+  },
+  "I0_c3": {
+   "sum_P_N": 1175227.797040576,
+   "sum_Tx_N": 296228.67457153124,
+   "centre_pitch": {
+    "contact_area_frac": 0.7197099570278468,
+    "stick_area_frac": 0.0859777784294753,
+    "mean_pressure_contact_MPa": 42.97204565332604
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.7071855642381161,
+    "stick_area_frac": 0.0862054385528144,
+    "mean_pressure_contact_MPa": 43.637671350569754
+   }
+  },
+  "half_c3": {
+   "sum_P_N": 1234439.196693582,
+   "sum_Tx_N": 87333.24360052194,
+   "centre_pitch": {
+    "contact_area_frac": 0.8254272643481273,
+    "stick_area_frac": 0.4096706736094767,
+    "mean_pressure_contact_MPa": 39.660161974627556
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.8071127904481926,
+    "stick_area_frac": 0.3897413251210441,
+    "mean_pressure_contact_MPa": 40.45208760828016
+   }
+  }
+ },
+ "fretting_tau_x_slip_max_MPa_um": 6.89126689610171,
+ "kill": {
+  "basis": "cycle3",
+  "area_frac_gt_10um_centre": 0.0,
+  "seam_rule_fails": false
+ }
+}
+convergence max resid N: 0.9832221565429791 max it: 77

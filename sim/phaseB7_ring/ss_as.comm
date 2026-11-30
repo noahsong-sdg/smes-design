@@ -1,0 +1,119 @@
+# ACTIVE-SET FRICTION SOLVE of the slip-critical seam submodel (manual Coulomb iteration with linear solves).
+# Why: Code_Aster CONTINUE / DISCRETE friction contact did not converge on this model (6 setups, 2026-11-30; see RESULTS.md).
+# Base state: preload with frictionless contact (ss_lin stage 1): closed slave set C and its interface forces (as_in.npz).
+# Each load increment (0 -> I0 -> 0.5 I0 -> I0 -> 0.5 I0 -> I0) is a linear problem on top of the previous state:
+#   stick nodes  : slave bonded to the cover (LIAISON_MAIL, all dofs) -> relative tangential increment 0
+#   slip nodes   : normal-only tie (DDL DY; the seam is the plane y = 0) + friction force mu*Fn*d on the slave and the
+#                  equal-opposite force on the cover, distributed with the same TRIA6 weights as the tie (VECT_ASSE)
+#   iterate      : stick -> slip if |T| > mu Fn or Fn <= 0; slip -> stick if the slip increment does not oppose d;
+#                  d <- -(slip increment direction). One stick/slip state per increment (proportional loading in each
+#                  half-cycle, Mindlin-Cattaneo); normal contact stays bilateral on the preload-closed set (tension reported).
+# Periodic in x as ss_lin. Outputs per increment: accumulated slip g, interface forces, stick/slip masks, iteration log.
+DEBUT(LANG='EN')
+import numpy as np, json, math
+G = json.load(open('/work/ss_geom.json')); TAG = 'ss_lin'
+mesh = LIRE_MAILLAGE(FORMAT='GMSH', UNITE=19)
+mesh = MODI_MAILLAGE(reuse=mesh, MAILLAGE=mesh, ORIE_PEAU=_F(GROUP_MA_PEAU=('SEAM_S', 'SEAM_M')))
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=[_F(GROUP_MA=g, NOM='N_' + g) for g in ('SEAM_S', 'SEAM_M', 'BOT', 'COVER', 'WALL')])
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=('COVER', 'WALL'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('HEAD', 'THREAD', 'PRY'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA='CSPR', PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+cara = AFFE_CARA_ELEM(MODELE=model, DISCRET=_F(GROUP_MA='CSPR', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 1.0e6)))
+ss = DEFI_MATERIAU(ELAS=_F(E=205e9, NU=0.3))
+mat = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=_F(TOUT='OUI', MATER=ss))
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=_F(GROUP_NO='N_BOT', DX=0., DY=0., DZ=0.))
+nb = G['NP'] * G['ROWS']
+A_head = math.pi * (G['rh'] ** 2 - G['rm'] ** 2); A_thr = 2 * math.pi * G['rs'] * G['t'] / 2
+pre = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=(_F(GROUP_MA='HEAD', FY=-G['FP'] / A_head), _F(GROUP_MA='THREAD', FY=G['FP'] / A_thr)))
+A_cov = G['t'] * (G['E'] + G['W'] + 2 * G['OVH'])
+# shear flow q [N/m of seam] as a uniform body force in the cover (dN_cover/dx = q), reacted through the seam by the wall
+shear = AFFE_CHAR_MECA(MODELE=model, FORCE_INTERNE=_F(GROUP_MA='COVER', FX=G['Q_I0'] / A_cov))
+pry = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=_F(GROUP_MA='PRY', FY=G['PRY_I0'] / (G['E'] - G['OVH'])))
+fq = G['Q_HALF'] / G['Q_I0']; fp = G['PRY_HALF'] / G['PRY_I0']
+from code_aster.Objects import SimpleFieldOnNodesReal
+I = np.load('/work/as_in.npz'); C = I['C']; W = I['W']; Mi = I['Mi']; nn = int(I['nn'])
+xyz = np.array(mesh.getCoordinates().getValues()).reshape(-1, 3); assert len(xyz) == nn
+MU = 0.3; L, OVH = G['L'], G['OVH']
+def setg(name, ids):
+    mesh.setGroupOfNodes(name, [int(i) for i in ids])
+    chk = np.array(mesh.getNodes(name), dtype=int)
+    assert set(chk.tolist()) == set(np.asarray(ids).tolist()), name + ' group mismatch'
+def grab(r, name, idx):
+    sf = r.getField(name, idx).toSimpleFieldOnNodes(); v, m = sf.toNumpy()
+    cm = list(sf.getComponents()); return np.array(v, copy=True)[:, [cm.index(c) for c in ('DX', 'DY', 'DZ')]]
+nw = np.array(mesh.getNodes('N_WALL'), dtype=int); nc = np.array(mesh.getNodes('N_COVER'), dtype=int)
+sl0 = np.array(mesh.getNodes('N_SEAM_S'), dtype=int); assert np.abs(xyz[sl0, 1]).max() < 1e-9
+excl = set(np.array(mesh.getNodes('N_BOT'), dtype=int).tolist()) | set(sl0.tolist())
+pw = np.array([i for i in nw[np.abs(xyz[nw, 0] - L) < 1e-7] if i not in excl]); pc = nc[np.abs(xyz[nc, 0] - (L + OVH)) < 1e-7]
+setg('PER_W', pw); setg('PER_C', pc)
+per = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=(_F(GROUP_MA_MAIT='WALL', GROUP_NO_ESCL='PER_W', TRAN=(-L, 0., 0.)),
+                                                 _F(GROUP_MA_MAIT='COVER', GROUP_NO_ESCL='PER_C', TRAN=(-(L + 2 * OVH), 0., 0.))))
+# interface state on C: T (force on the slave from the cover, x/z), Fn (compressive +), g (slave - master slip, x/z),
+# hN (slave - master normal displacement since preload; > 0 = penetration of an open node).
+# v2 (after v1 oscillated: ~200 flips/iteration, mostly TRIA6 corner nodes whose nodal force is noise, median 11 N):
+#  - corner nodes: normal tie only, frictionless (standard node-to-segment practice for quadratic faces)
+#  - mid nodes: normal state too (open if Fn < 0, re-close on penetration), stick/slip as before
+#  - Fn used for the friction limit is under-relaxed (0.5); a node that changes state > 4 times in one increment is frozen
+#    in its current state (count reported)
+T = I['Fpre'][:, [0, 2]].copy(); Fn = -I['Fpre'][:, 1].copy(); g = np.zeros((len(C), 2)); hN = np.zeros(len(C))
+corner = I['corner'].astype(bool); opn = np.zeros(len(C), bool)
+print('AS preload: sum Fn %.1f N, max |T| %.3g N, corners %d' % (Fn.sum(), np.abs(T).max(), corner.sum()))
+NIT = 40; snaps = {}; log = []
+incs = [(1., 1.), (fq - 1, fp - 1), (1 - fq, 1 - fp), (fq - 1, fp - 1), (1 - fq, 1 - fp)]
+gid = [0]
+def solve(da, db, K, Sdy, Fapp):
+    gid[0] += 1; k = gid[0]
+    ch = [_F(CHARGE=bc), _F(CHARGE=per),
+          _F(CHARGE=shear, FONC_MULT=DEFI_CONSTANTE(VALE=da)), _F(CHARGE=pry, FONC_MULT=DEFI_CONSTANTE(VALE=db))]
+    if K.any():
+        setg('K%d' % k, C[K]); ch.append(_F(CHARGE=AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=_F(GROUP_MA_MAIT='COVER', GROUP_NO_ESCL='K%d' % k))))
+    if Sdy.any():
+        setg('S%d' % k, C[Sdy])
+        ch.append(_F(CHARGE=AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=_F(GROUP_MA_MAIT='COVER', GROUP_NO_ESCL='S%d' % k, DDL=('DY',)))))
+    ap = np.abs(Fapp).sum(1) > 0
+    if ap.any():
+        v = np.zeros((nn, 3)); f3 = Fapp[ap]
+        np.add.at(v, C[ap], f3)
+        np.add.at(v, Mi[ap].ravel(), -(W[ap][:, :, None] * f3[:, None, :]).reshape(-1, 3))
+        sf = SimpleFieldOnNodesReal(mesh); sf.allocate('DEPL_R', ['DX', 'DY', 'DZ']); sf.setValues(v)
+        ch.append(_F(CHARGE=AFFE_CHAR_MECA(MODELE=model, VECT_ASSE=sf.toFieldOnNodes())))
+    r = MECA_STATIQUE(MODELE=model, CHAM_MATER=mat, CARA_ELEM=cara, EXCIT=ch, SOLVEUR=_F(METHODE='MUMPS'))
+    r = CALC_CHAMP(reuse=r, RESULTAT=r, FORCE='FORC_NODA')
+    return grab(r, 'DEPL', r.getLastIndex()), grab(r, 'FORC_NODA', r.getLastIndex())
+mid = ~corner
+for n, (da, db) in enumerate(incs):
+    slip = corner.copy(); d = np.zeros((len(C), 2)); Fit = Fn.copy(); flips = np.zeros(len(C), int); conv = False
+    for it in range(NIT):
+        fr = slip & mid & ~opn
+        Fapp = np.zeros((len(C), 3))
+        Ttar = MU * np.maximum(Fit, 0.)[:, None] * d
+        Fapp[fr, 0] = Ttar[fr, 0] - T[fr, 0]; Fapp[fr, 2] = Ttar[fr, 1] - T[fr, 1]
+        Fapp[corner & ~opn, 0] = -T[corner & ~opn, 0]; Fapp[corner & ~opn, 2] = -T[corner & ~opn, 1]
+        Fapp[opn, 0] = -T[opn, 0]; Fapp[opn, 1] = Fn[opn]; Fapp[opn, 2] = -T[opn, 1]      # open: total interface force -> 0
+        du, dF = solve(da, db, ~opn & ~slip, ~opn & slip, Fapp)
+        Tn = T + dF[C][:, [0, 2]]; Fnn = Fn - dF[C][:, 1]
+        dv = du[C] - (W[:, :, None] * du[Mi]).sum(1); dg = dv[:, [0, 2]]; hn = hN + dv[:, 1]
+        tn = np.hypot(*Tn.T); gn = np.hypot(*dg.T); fz = flips > 4
+        to_open = mid & ~fz & ~opn & (Fnn < 0)
+        to_close = mid & ~fz & opn & (hn > 1e-7)
+        to_slip = mid & ~fz & ~opn & ~slip & ~to_open & (tn > MU * Fnn * (1 + 1e-3))
+        to_stick = mid & ~fz & ~opn & slip & ~to_open & ((dg * d).sum(1) > 1e-10)
+        dn = d.copy()
+        dn[to_slip] = Tn[to_slip] / np.maximum(tn[to_slip], 1e-30)[:, None]
+        mv = fr & ~to_stick & ~to_open & (gn > 1e-10); dn[mv] = -dg[mv] / gn[mv][:, None]
+        ang = np.degrees(np.arccos(np.clip((dn[mv] * d[mv]).sum(1), -1, 1))).max() if mv.any() else 0.
+        dFn = np.abs(Fnn - Fit)[mid & ~opn].max() / max(Fn[mid].max(), 1.)
+        ch_ = to_open | to_close | to_slip | to_stick; flips += ch_
+        log.append((n, it, int((slip & mid).sum()), int(opn.sum()), int(to_slip.sum()), int(to_stick.sum()), int(to_open.sum()), int(to_close.sum()),
+                    int(fz.sum()), float(ang), float(dFn)))
+        print('AS inc %d it %d slip %d open %d +s %d -s %d +o %d -o %d frozen %d dang %.2f dFn %.2e' % log[-1])
+        opn = (opn | to_open) & ~to_close; slip = ((slip | to_slip) & ~to_stick & ~to_close) | corner; slip[opn & mid] = False
+        d = dn; Fit = 0.5 * Fit + 0.5 * Fnn
+        if not ch_.any() and ang < 2. and dFn < 5e-3:
+            conv = True
+            break
+    T = Tn; Fn = Fnn; g = g + dg; hN = hn
+    snaps['g_%d' % n] = g.copy(); snaps['T_%d' % n] = T.copy(); snaps['Fn_%d' % n] = Fn.copy(); snaps['slip_%d' % n] = (slip & mid).copy()
+    snaps['open_%d' % n] = opn.copy(); snaps['frozen_%d' % n] = (flips > 4).copy(); snaps['conv_%d' % n] = np.array(conv)
+    np.savez('/work/out_ss_as.npz', C=C, corner=corner, log=np.array(log), xyz=xyz, **snaps)
+FIN()

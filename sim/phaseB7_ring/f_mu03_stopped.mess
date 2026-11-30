@@ -1,0 +1,521 @@
+setting '--memory' value to 4500.00 MB (keyword RESERVE_MEMOIRE)
+copying '/work/b7f.msh' to 'fort.19'...
+checking MPI initialization...
+using COMM_WORLD.
+MPI is initialized.
+Ouverture en écriture du fichier ./vola.1
+
+<INFO> Démarrage de l'exécution.
+
+                        -- CODE_ASTER -- VERSION : EXPLOITATION (stable) --                         
+                               Version 17.4.0 modifiée le 02/01/2026                                
+                              révision spack-local - branche 'v17.4.0'                              
+                                   Copyright EDF R&D 1991 - 2026                                    
+                                                                                                    
+                              Exécution du : Mon Nov 30 05:50:00 2026                               
+                                  Nom de la machine : e38936c45eb6                                  
+                                        Architecture : 64bit                                        
+                                    Type de processeur : x86_64                                     
+      Système d'exploitation : Linux-7.2.12-orbstack-00394-gbecdd6130068-x86_64-with-glibc2.36      
+                                  Langue des messages : en (UTF-8)                                  
+                                    Version de Python : 3.11.14                                     
+                                     Version de NumPy : 1.26.4                                      
+                                      Parallélisme MPI : actif                                      
+                                   Rang du processeur courant : 0                                   
+                               Nombre de processeurs MPI utilisés : 1                               
+                                    Parallélisme OpenMP : actif                                     
+                              Nombre de processus OpenMP utilisés : 6                               
+                               Version de la librairie HDF5 : 1.10.7                                
+                                Version de la librairie MED : 4.2.0                                 
+                               Version de la librairie MFront : 5.0.0                               
+                               Version de la librairie MUMPS : 5.6.2                                
+                              Version de la librairie PETSc : 3.24.0p0                              
+                              Version de la librairie SCOTCH : 7.0.10                               
+
+starting the execution...
+Valeur initiale du temps CPU maximum =   150000 secondes
+  Valeur du temps CPU maximum passé aux commandes =   135000 secondes
+  Réserve CPU prévue = 15000 secondes
+
+Ouverture en écriture du fichier ./glob.1
+
+Ouverture en écriture du fichier ./vola.1
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Créée avec la version                   :  17.04.00
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre total d'accès en lecture         :  64
+     Volume des accès en lecture             :         50.00 Mo.
+     Nombre total d'accès en écriture        :  0
+     Volume des accès en écriture            :          0.00 Mo.
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Relecture des catalogues des éléments faite.
+
+Fin de lecture (durée  0.071355  s.) 
+
+                      Mémoire limite pour l'allocation dynamique : 5067.49 Mo                       
+                        ajouté à l'initialisation du processus : 1237.02 Mo                         
+                               Limite cible du processus : 6304.51 Mo                               
+                         Taille limite des fichiers d'échange : 2048.00 Go                          
+# Mémoire (Mo) :  1237.02 /  1229.62 /   207.61 /   183.67 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0001   user+syst:        0.05s (syst:        0.13s, elaps:        0.17s)
+# ----------------------------------------------------------------------------------------------
+f_mu03.comm.changed.py:20: ResourceWarning: unclosed file <_io.TextIOWrapper name='/work/geom.json' mode='r' encoding='UTF-8'>
+  G = json.load(open('/work/geom.json')); R = G['R']
+
+.. _stg1_txt21
+# ----------------------------------------------------------------------------------------------
+# Commande #0002 de f_mu03.comm.changed.py, ligne 21
+mesh = LIRE_MAILLAGE(FORMAT='GMSH',
+                     INFO=1,
+                     UNITE=19,
+                     VERI_MAIL=_F(APLAT=0.001,
+                                  VERIF='OUI'))
+
+
+ LECTURE DES NOMS DES GROUPES
+<I> Depuis la version 2.2.0 de GMSH il est possible de lire et écrire le format MED.
+     Conseil : Utilisez plutôt GMSH avec MED comme format d'entrée et de sortie.
+
+
+<I> Le ficher de maillage GMSH est au format version 2.
+
+
+ LECTURE DES NOEUDS ET DE LEURS COORDONNEES
+ NOMBRE DE NOEUDS :                178793
+
+ LECTURE DES MAILLES
+ NOMBRE DE MAILLES :                142658
+Vérification du maillage.
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11172 et 11171 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11174 et 11173 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11176 et 11175 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11178 et 11177 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11180 et 11179 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <CATAMESS_41>                                                                              ║
+ ║                                                                                                ║
+ ║ Le message d'alarme 'MODELISA8_13' a été émis 5 fois, il ne sera plus affiché.                 ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 142657 est incluse dans une autre.                                              ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 142658 est incluse dans une autre.                                              ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA4_8>                                                                              ║
+ ║                                                                                                ║
+ ║ -> Phase de vérification du maillage : présence de mailles doubles (ou triples, ...)           ║
+ ║      Les mailles multiples sont des mailles de noms différents qui ont la même connectivité    ║
+ ║      (elles s'appuient sur les mêmes noeuds).                                                  ║
+ ║                                                                                                ║
+ ║   -> Risque & Conseil :                                                                        ║
+ ║      Le risque est de modéliser 2 fois (ou plus) l'espace. On peut par exemple avoir           ║
+ ║      un modèle 2 fois trop lourd ou 2 fois trop rigide.                                        ║
+ ║      Remarque : les mailles concernées sont imprimées dans le fichier "message".               ║
+ ║      Sur ce maillage, il est imprudent d'affecter des quantités avec le mot clé TOUT='OUI'.    ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+------------ MAILLAGE 00000001 - IMPRESSIONS NIVEAU  1 ------------
+
+         AUTEUR=INTERFACE_GMSH                 DATE=30/11/2026                  
+
+NOMBRE DE NOEUDS                      178793
+
+NOMBRE DE MAILLES                     142658
+                              POI1                    2
+                              TRIA6               35647
+                              TETRA10            107009
+
+NOMBRE DE GROUPES DE MAILLES              27
+
+--------------------------------------------------------------------------------
+
+# Résultat commande #0002 (LIRE_MAILLAGE): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.34 /  1265.35 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0002   user+syst:      448.55s (syst:      185.55s, elaps:      634.43s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt26
+# ----------------------------------------------------------------------------------------------
+# Commande #0006 de f_mu03.comm.changed.py, ligne 26
+mesh = MODI_MAILLAGE(INFO=1,
+                     MAILLAGE=mesh,
+                     ORIE_PEAU=_F(GROUP_MA_PEAU=('CH_M', 'CH_S', 'PC_M', 'PC_S', 'SM_M', 'SM_S', 'NOSE_C', 'BUCK_C')),
+                     reuse=mesh)
+
+TRAITEMENT DU GROUP_MA: CH_M                     DE    7086 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: CH_S                     DE    7086 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: PC_M                     DE    1058 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: PC_S                     DE    1151 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: SM_M                     DE    1251 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: SM_S                     DE    1723 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: NOSE_C                   DE     908 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: BUCK_C                   DE    1181 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+# Résultat commande #0006 (MODI_MAILLAGE): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.34 /  1265.37 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0006   user+syst:        0.33s (syst:        0.01s, elaps:        0.34s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt28
+# ----------------------------------------------------------------------------------------------
+# Commande #0007 de f_mu03.comm.changed.py, ligne 28
+mesh = DEFI_GROUP(ALARME='OUI',
+                  CREA_GROUP_NO=(_F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='B0',
+                                    NOM='N_B0'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='B1',
+                                    NOM='N_B1'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='CHAN',
+                                    NOM='N_CHAN'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='NOSE',
+                                    NOM='N_NOSE'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='BUCK',
+                                    NOM='N_BUCK'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='COVER',
+                                    NOM='N_COVER'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PLUGU',
+                                    NOM='N_PLUGU'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PLUGL',
+                                    NOM='N_PLUGL'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SYMZ',
+                                    NOM='N_SYMZ'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='UPB',
+                                    NOM='N_UPB'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='LPT',
+                                    NOM='N_LPT'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SPRING',
+                                    NOM='N_SPRING'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='I0_M',
+                                    NOM='N_I0_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='CH_M',
+                                    NOM='N_CH_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='CH_S',
+                                    NOM='N_CH_S'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PC_M',
+                                    NOM='N_PC_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PC_S',
+                                    NOM='N_PC_S'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SM_M',
+                                    NOM='N_SM_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SM_S',
+                                    NOM='N_SM_S'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='NOSE_C',
+                                    NOM='N_NOSE_C'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='BUCK_C',
+                                    NOM='N_BUCK_C')),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :     21
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  N_B0                         !     30631          !
+               !  N_B1                         !     38493          !
+               !  N_CHAN                       !     79280          !
+               !  N_NOSE                       !      5506          !
+               !  N_BUCK                       !      7546          !
+               !  N_COVER                      !     23551          !
+               !  N_PLUGU                      !      6231          !
+               !  N_PLUGL                      !      6630          !
+               !  N_SYMZ                       !      2777          !
+               !  N_UPB                        !       703          !
+               !  N_LPT                        !       703          !
+               !  N_SPRING                     !         2          !
+               !  N_I0_M                       !      6649          !
+               !  N_CH_M                       !     14397          !
+               !  N_CH_S                       !     14397          !
+               !  N_PC_M                       !      2313          !
+               !  N_PC_S                       !      2693          !
+               !  N_SM_M                       !      2988          !
+               !  N_SM_S                       !      3803          !
+               !  N_NOSE_C                     !      1897          !
+               !  N_BUCK_C                     !      2432          !
+               ------------------------------------------------------
+
+# Résultat commande #0007 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.34 /  1266.10 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0007   user+syst:        0.10s (syst:        0.00s, elaps:        0.11s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt29
+# ----------------------------------------------------------------------------------------------
+# Commande #0008 de f_mu03.comm.changed.py, ligne 29
+model = AFFE_MODELE(AFFE=(_F(GROUP_MA=('B0', 'B1', 'CHAN', 'NOSE', 'BUCK', 'COVER', 'PLUGU', 'PLUGL'),
+                             MODELISATION='3D',
+                             PHENOMENE='MECANIQUE'),
+                          _F(GROUP_MA=('PUT', 'PLB'),
+                             MODELISATION='3D',
+                             PHENOMENE='MECANIQUE'),
+                          _F(GROUP_MA=('SPRING', 'CSPR'),
+                             MODELISATION='DIS_T',
+                             PHENOMENE='MECANIQUE')),
+                    DISTRIBUTION=_F(METHODE='SOUS_DOMAINE',
+                                    PARTITIONNEUR='METIS'),
+                    INFO=1,
+                    MAILLAGE=mesh,
+                    VERI_FORMULATION_IFS='OUI',
+                    VERI_JACOBIEN='OUI',
+                    VERI_NORM_IFS='OUI',
+                    VERI_PLAN='OUI')
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <EXCEPTION> <MODELISA7_77>                                                                     ║
+ ║                                                                                                ║
+ ║ le GROUP_MA  CSPR  ne fait pas partie du maillage :  00000001                                  ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+Destruction du concept '00000002' suite à l'erreur précédente.
+
+# Résultat commande #0008 (AFFE_MODELE): model ('<00000002>') de type <Model>
+# Mémoire (Mo) :  1730.34 /  1266.15 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0008   user+syst:        0.02s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/spack/var/spack/environments/simvia_env/.spack-env/view/lib/python3.11/site-packages/mpi4py/__main__.py", line 7, in <module>
+    main()
+  File "/opt/spack/var/spack/environments/simvia_env/.spack-env/view/lib/python3.11/site-packages/mpi4py/run.py", line 230, in main
+    run_command_line(args)
+  File "/opt/spack/var/spack/environments/simvia_env/.spack-env/view/lib/python3.11/site-packages/mpi4py/run.py", line 47, in run_command_line
+    run_path(sys.argv[0], run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "f_mu03.comm.changed.py", line 29, in <module>
+    model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=VOLS, PHENOMENE='MECANIQUE', MODELISATION='3D'),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/Supervis/ExecuteCommand.py", line 183, in run
+    return cmd.run_(**kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/Supervis/ExecuteCommand.py", line 226, in run_
+    self.exec_(keywords)
+  File "/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/Supervis/ExecuteCommand.py", line 516, in exec_
+    self._call_oper(syntax)
+  File "/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/Supervis/ExecuteCommand.py", line 282, in _call_oper
+    return libaster.call_oper(syntax, 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+libaster.AsterError: 
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <EXCEPTION> <MODELISA7_77>                                                                     ║
+ ║                                                                                                ║
+ ║ le GROUP_MA  CSPR  ne fait pas partie du maillage :  00000001                                  ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+Exception: Trying to close the database after an uncaught exception...
+
+
+Publishing the result of the current command AFFE_MODELE...
+
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/code_aster/Supervis/Serializer.py:451: DeprecationWarning: `np.math` is a deprecated alias for the standard library `math` module (Deprecated Numpy 1.25). Replace usages of `np.math` with `math`
+  if getattr(numpy, name, None) is obj:  # see issue29282
+No database in results, objects not saved on processor #0
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <I> <CATAMESS_89>                                                                              ║
+ ║                                                                                                ║
+ ║ Liste des alarmes émises lors de l'exécution du calcul.                                        ║
+ ║                                                                                                ║
+ ║     Les alarmes que vous avez choisies d'ignorer sont précédées de (*).                        ║
+ ║     Nombre d'occurrences pour chacune des alarmes :                                            ║
+ ║            MODELISA4_8          émise    1 fois                                                ║
+ ║            MODELISA8_13         émise 3649 fois                                                ║
+ ║            MODELISA8_14         émise    2 fois                                                ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+<I> <FIN> ARRET NORMAL DANS "FIN" PAR APPEL A "JEFINI".
+  
+ <I> <FIN> MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :                     254.16 Mo
+ <I> <FIN> MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :                     289.82 Mo
+ <I> <FIN> MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS LORS DE L'EXECUTION :    1730.34 Mo
+  
+ <I>       FERMETURE DES BASES EFFECTUEE
+  
+   STATISTIQUES CONCERNANT L'ALLOCATION DYNAMIQUE :
+     TAILLE CUMULEE MAXIMUM            :                  290  Mo.
+     TAILLE CUMULEE LIBEREE            :               388462  Mo.
+     NOMBRE TOTAL D'ALLOCATIONS        :              2694261
+     NOMBRE TOTAL DE LIBERATIONS       :              2693992
+     APPELS AU MECANISME DE LIBERATION :                    0
+     TAILLE MEMOIRE CUMULEE RECUPEREE  :                    0  Mo.
+     VOLUME DES LECTURES               :                    0  Mo.
+     VOLUME DES ECRITURES              :                    0  Mo.
+  
+   MEMOIRE JEVEUX MINIMALE REQUISE POUR L'EXECUTION :     254.16 Mo
+     - IMPOSE DE NOMBREUX ACCES DISQUE
+     - RALENTIT LA VITESSE D'EXECUTION
+   MEMOIRE JEVEUX OPTIMALE REQUISE POUR L'EXECUTION :     289.82 Mo
+     - LIMITE LES ACCES DISQUE
+     - AMELIORE LA VITESSE D'EXECUTION
+   MAXIMUM DE MEMOIRE UTILISEE PAR LE PROCESSUS     :    1730.34 Mo
+     - COMPREND LA MEMOIRE CONSOMMEE PAR  JEVEUX, 
+       LE SUPERVISEUR PYTHON, LES LIBRAIRIES EXTERNES
+  
+ <I>       FIN D'EXECUTION LE : LU-30-NOVE-2026 06:00:35
+INFO './glob.1' deleted
+Deleting './glob.2': No such file or directory
+INFO './vola.1' deleted
+Deleting './vola.2': No such file or directory
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+  Proc: [[5306,0],0]
+  Errorcode: 1
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+
+EXECUTION_CODE_ASTER_EXIT_9=1
+
+
+
+------------------------------------------------------------
+--- DIAGNOSTIC JOB : <S>_ERROR
+------------------------------------------------------------
+

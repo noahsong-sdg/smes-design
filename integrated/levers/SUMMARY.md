@@ -88,5 +88,9 @@ Supercap (L07 engine, plus the heat loop it left out in orbit): 52.3 t lifetime.
 - **Revised result.** With a slip-critical seam and its fatigue detail (EN 1993-1-9 112/160, ASSUMED), ring_rt is **42.6 t, 1.23x, P 97 %**.
 - **Weaker joints.** Fitted bolts in bearing give 1.11x (P 72 %). With a 1.30 margin and production Ic as well, 1.02x (P 39 %), which fails the kill criterion.
 - **The deciding test.** Fatigue of a preloaded bolted 316LN seam at 5e7 cycles is now the test that decides it (31–47 t).
+- **Seam friction run (B7 section 5).** The slip-critical seam holds at μ 0.3: no gross slip, cyclic slip ≤ 2.3 µm, kill rule not triggered.
+  - Prying cuts its margin from 1.25 to 1.19.
+  - At μ 0.2 the same joint slips grossly, so a certified cold slip factor ≥ 0.3 joins the test list.
+  - Wedged-leg fretting is still unmeasured.
 
 See L11_combined_orbital/RESULTS.md.

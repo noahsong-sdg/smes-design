@@ -1,0 +1,270 @@
+{
+ "tag": "ss_dual_mu02",
+ "mu": 0.2,
+ "method": "exact interface solve: H = B K^-1 B^T (all 3213 seam slave nodes), Alart-Curnier semismooth Newton per load step, friction active from preload; periodic in x; bodies from Code_Aster (ss_mat.comm)",
+ "steps_done": 20,
+ "convergence": {
+  "0": {
+   "it": 9,
+   "resid_N": 0.28363175989530376
+  },
+  "1": {
+   "it": 9,
+   "resid_N": 0.1314265167058668
+  },
+  "2": {
+   "it": 8,
+   "resid_N": 0.6427848238726206
+  },
+  "3": {
+   "it": 9,
+   "resid_N": 0.30761792336095084
+  },
+  "4": {
+   "it": 30,
+   "resid_N": 0.19701887332129076
+  },
+  "5": {
+   "it": 41,
+   "resid_N": 0.9444719468650931
+  },
+  "6": {
+   "it": 27,
+   "resid_N": 0.6878013140854193
+  },
+  "7": {
+   "it": 14,
+   "resid_N": 0.00024991745181319477
+  },
+  "8": {
+   "it": 62,
+   "resid_N": 0.8728933444687073
+  },
+  "9": {
+   "it": 20,
+   "resid_N": 0.6534646326408904
+  },
+  "10": {
+   "it": 36,
+   "resid_N": 0.9501406871467708
+  },
+  "11": {
+   "it": 37,
+   "resid_N": 0.19319502314353293
+  },
+  "12": {
+   "it": 57,
+   "resid_N": 0.9967165751700691
+  },
+  "13": {
+   "it": 15,
+   "resid_N": 0.5060831324253385
+  },
+  "14": {
+   "it": 33,
+   "resid_N": 0.4614186680466794
+  },
+  "15": {
+   "it": 34,
+   "resid_N": 0.789736701915615
+  },
+  "16": {
+   "it": 48,
+   "resid_N": 0.9262820131324077
+  },
+  "17": {
+   "it": 20,
+   "resid_N": 0.7596743464478877
+  },
+  "18": {
+   "it": 30,
+   "resid_N": 0.3302510946459911
+  },
+  "19": {
+   "it": 35,
+   "resid_N": 0.3979012613414312
+  }
+ },
+ "slip_range": {
+  "cycle1": {
+   "centre_pitch": {
+    "p50_area_um": 7.3026934782173925,
+    "p95_area_um": 8.6468011121407,
+    "max_tri_um": 9.69232645045361,
+    "area_frac_gt_5um": 0.7078029914084295,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.760224359923204
+   },
+   "whole_strip": {
+    "p50_area_um": 7.303170007903474,
+    "p95_area_um": 8.618275969040536,
+    "max_tri_um": 10.41679124057404,
+    "area_frac_gt_5um": 0.6989309938831184,
+    "area_frac_gt_10um": 0.0012867017813280887,
+    "area_frac_gt_2um": 0.7509072704156861
+   },
+   "max_node_in_contact_um": 11.34706724860113
+  },
+  "cycle2": {
+   "centre_pitch": {
+    "p50_area_um": 3.6143683926328376,
+    "p95_area_um": 5.123321349365426,
+    "max_tri_um": 6.001003811994518,
+    "area_frac_gt_5um": 0.053139951228398444,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.7504051589639026
+   },
+   "whole_strip": {
+    "p50_area_um": 3.61464278715628,
+    "p95_area_um": 5.139978222090393,
+    "max_tri_um": 6.721465687903294,
+    "area_frac_gt_5um": 0.05745460372104509,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.7345335373865362
+   },
+   "max_node_in_contact_um": 7.686538421300748
+  },
+  "cycle3": {
+   "centre_pitch": {
+    "p50_area_um": 5.3910535610961405,
+    "p95_area_um": 6.736443275116757,
+    "max_tri_um": 7.768611138140007,
+    "area_frac_gt_5um": 0.6615962290590636,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.7557417802323723
+   },
+   "whole_strip": {
+    "p50_area_um": 5.39101905248743,
+    "p95_area_um": 6.76162817836651,
+    "max_tri_um": 8.489519556773226,
+    "area_frac_gt_5um": 0.6445788784926448,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.743585905251775
+   },
+   "max_node_in_contact_um": 9.433209582414872
+  },
+  "ratchet_c2_c3_I0": {
+   "centre_pitch": {
+    "p50_area_um": 5.390656565858134,
+    "p95_area_um": 5.391425102803506,
+    "max_tri_um": 5.392122704183996,
+    "area_frac_gt_5um": 0.6338830639445789,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.7528402138100978
+   },
+   "whole_strip": {
+    "p50_area_um": 5.390664322545454,
+    "p95_area_um": 5.391576912910084,
+    "max_tri_um": 5.3932910105839476,
+    "area_frac_gt_5um": 0.6128771423102302,
+    "area_frac_gt_10um": 0.0,
+    "area_frac_gt_2um": 0.7401964663566439
+   },
+   "max_node_in_contact_um": 5.394082931313239
+  },
+  "first_load_0_to_I0": {
+   "centre_pitch": {
+    "p50_area_um": 20445.345084335742,
+    "p95_area_um": 20456.434768768107,
+    "max_tri_um": 20462.087692072986,
+    "area_frac_gt_5um": 0.7858346010235651,
+    "area_frac_gt_10um": 0.7858346010235651,
+    "area_frac_gt_2um": 0.7858346010235651
+   },
+   "whole_strip": {
+    "p50_area_um": 20444.94667710685,
+    "p95_area_um": 20456.554578964362,
+    "max_tri_um": 20462.928848160944,
+    "area_frac_gt_5um": 0.7721351146037061,
+    "area_frac_gt_10um": 0.7721351146037061,
+    "area_frac_gt_2um": 0.7721351146037061
+   },
+   "max_node_in_contact_um": 20464.654149453312
+  }
+ },
+ "state": {
+  "preload": {
+   "sum_P_N": 1253371.610081208,
+   "sum_Tx_N": 0.03835864319034954,
+   "centre_pitch": {
+    "contact_area_frac": 0.8646474594368566,
+    "stick_area_frac": 0.4079170627469737,
+    "mean_pressure_contact_MPa": 38.45981007437122
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.846581801784462,
+    "stick_area_frac": 0.3991418564359718,
+    "mean_pressure_contact_MPa": 39.19459307432444
+   }
+  },
+  "I0_first": {
+   "sum_P_N": 1175227.0499180625,
+   "sum_Tx_N": 235044.99837296014,
+   "centre_pitch": {
+    "contact_area_frac": 0.7197815101723948,
+    "stick_area_frac": 0.0,
+    "mean_pressure_contact_MPa": 43.058622051083866
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.7062220164691104,
+    "stick_area_frac": 0.0,
+    "mean_pressure_contact_MPa": 43.784782424195384
+   }
+  },
+  "half_c1": {
+   "sum_P_N": 1234437.7523058653,
+   "sum_Tx_N": 26151.81131697532,
+   "centre_pitch": {
+    "contact_area_frac": 0.8268653820445845,
+    "stick_area_frac": 0.3552051254916641,
+    "mean_pressure_contact_MPa": 39.589635954485345
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.8096859691310255,
+    "stick_area_frac": 0.3517015861128937,
+    "mean_pressure_contact_MPa": 40.315044268663165
+   }
+  },
+  "I0_c3": {
+   "sum_P_N": 1175226.772721555,
+   "sum_Tx_N": 234996.1902348954,
+   "centre_pitch": {
+    "contact_area_frac": 0.7197815101723948,
+    "stick_area_frac": 0.0,
+    "mean_pressure_contact_MPa": 43.05929977710744
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.7062220164691104,
+    "stick_area_frac": 0.0,
+    "mean_pressure_contact_MPa": 43.785336813662084
+   }
+  },
+  "half_c3": {
+   "sum_P_N": 1234437.5402653562,
+   "sum_Tx_N": 26119.086834244015,
+   "centre_pitch": {
+    "contact_area_frac": 0.8268653820445845,
+    "stick_area_frac": 0.35596737802862216,
+    "mean_pressure_contact_MPa": 39.588896981496504
+   },
+   "whole_strip": {
+    "contact_area_frac": 0.8096859691310255,
+    "stick_area_frac": 0.3519360168507475,
+    "mean_pressure_contact_MPa": 40.31412191394274
+   }
+  }
+ },
+ "fretting_tau_x_slip_max_MPa_um": 122.14496278198253,
+ "kill": {
+  "basis": "cycle3",
+  "area_frac_gt_10um_centre": 0.0,
+  "seam_rule_fails": false
+ },
+ "prediction": {
+  "written": "2026-11-30, before building/running the seam submodel (the full-coil untied-seam friction run diverged in 4 setups; the submodel replaces it for the seam)",
+  "case": "global-local strip of the ACTUAL fe_update slip-critical joint at the B7 geometry: 2 bolt rows across a 2 x 2.5 d = 117.7 mm flange/lip, pitch 115.8 mm per row (4.92 d), M23.5 Inconel 718 at Fp = 0.7 Rp02 As = 245.8 kN less 15 % cold loss = 208.9 kN per bolt, clearance holes (no bearing), mu 0.3; 3 pitches, centre pitch evaluated. Loads from B7 frictionless at the worst bolt (psi ~123 deg): seam shear flow 866 kN/m at I0 / 255 kN/m at 0.5 I0 (body force in the cover), prying 219 / 53 kN/m (pressure on the cover inboard of the seam). Cycles as B7f: I0 <-> 0.5 I0 x 2.5.",
+  "prediction": "no gross slip; partial slip at low-pressure zones (between bolts along the seam, flange edges). Slip range per cycle p95 < 5 um, max < 15 um; area fraction with range > 10 um < 5 %; stick area fraction at I0 > 70 %.",
+  "kill_criterion": "same as friction_prediction.seam_rule: slip range > 10 um over > 5 % of the faying area -> the slip-critical rule (gamma 1.25, mu 0.3, 15 % loss) is not sufficient -> 42.6 t basis loses support",
+  "known_limits": "strip has no global seam-direction strain mismatch beyond the shear flow; prying modelled as a cantilever pressure; isothermal (cold loss carried in Fp)"
+ }
+}

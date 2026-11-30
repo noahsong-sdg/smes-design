@@ -1,0 +1,7 @@
+P time_limit 30000
+P memory_limit 1000
+P ncpus 1
+P mpi_nbcpu 1
+F comm /work/ss_mu03_pen.comm D 1
+F msh /work/ss.msh D 19
+F mess /work/ss_mu03_pen.mess R 6

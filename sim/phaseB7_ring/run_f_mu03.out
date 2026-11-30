@@ -1,0 +1,1882 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+
+# ------------------------------------------------------------------------------
+Execution of code_aster
+
+# ------------------------------------------------------------------------------
+Prepare environment in /tmp/run_aster_xl2yl1n4/proc.0
+
+# ------------------------------------------------------------------------------
+Command file #1 / 1
+
+Content of the file to execute:
+# coding=utf-8
+# original filename
+__file__ = r"/work/f_mu03.comm"
+
+# B7f ring_rt FRICTION run: same geometry as B7 mu0, but the cover seam is held only by bolt preload + Coulomb friction
+# (no plug tie; the bolt-hole disks carry no contact), and the wedged nose / bucking cylinder has Coulomb friction. Pack interfaces stay frictionless (slip planes).
+# Path (friction makes it path-dependent): t 0->1 cool-down + preload + Lorentz 0 -> 0.5 I0 together (a Lorentz-free first step leaves the coil floating on the nose contact -> chatter); I0 at t=2, and 2.5 cycles
+# I0 <-> 0.5 I0 (t = 3,5,7 at 0.5 I0; 4,6 at I0). Saved: u_t for t = 2..7, stresses at t = 6 (I0) and 7 (0.5 I0), CONT_NOEU.
+
+# temporarly added for compatibility with code_aster legacy
+from math import *
+
+import code_aster
+from code_aster.Commands import *
+from code_aster import CA
+
+DEBUT(LANG='EN')
+import numpy as np, json, math
+TAG = 'f_mu03'; TEND = 7
+G = json.load(open('/work/geom.json')); R = G['R']
+mesh = LIRE_MAILLAGE(FORMAT='GMSH', UNITE=19)
+# (slave, master); slave surfaces must share no nodes: B0 outer | B1 outer/web/fillet faces | cover middle | flange ends | nose
+ZONES = [('CH_M', 'CH_S'), ('PC_M', 'PC_S'), ('SM_M', 'SM_S'), ('NOSE_C', 'BUCK_C')]
+MU = {'SM_M': 0.3, 'NOSE_C': 0.3}
+CSURF = sum([list(z) for z in ZONES], [])
+mesh = MODI_MAILLAGE(reuse=mesh, MAILLAGE=mesh, ORIE_PEAU=_F(GROUP_MA_PEAU=CSURF))
+BUND = ('B0', 'B1'); STR = ('CHAN', 'NOSE', 'BUCK', 'COVER', 'PLUGU', 'PLUGL'); VOLS = BUND + STR
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=[_F(GROUP_MA=g, NOM='N_' + g) for g in VOLS + ('SYMZ', 'UPB', 'LPT', 'SPRING', 'I0_M') + tuple(CSURF)])
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=VOLS, PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('PUT', 'PLB'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('SPRING', 'CSPR'), PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+cara = AFFE_CARA_ELEM(MODELE=model, MASSIF=_F(GROUP_MA=BUND, ANGL_AXE=(90., 0.), ORIG_AXE=(R, 0., 0.)),
+                      DISCRET=(_F(GROUP_MA='SPRING', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 0.)),
+                               _F(GROUP_MA='CSPR', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 0.))))
+dT = 20. - 293.
+ss = DEFI_MATERIAU(ELAS=_F(E=205e9, NU=0.3, ALPHA=-2.9e-3 / dT))
+wp = DEFI_MATERIAU(ELAS_ORTH=_F(E_L=35e9, E_T=35e9, E_N=110e9, NU_LT=0.3, NU_LN=0.3 * 35 / 110, NU_TN=0.3 * 35 / 110,
+                                G_LT=12e9, G_LN=12e9, G_TN=12e9, ALPHA_L=-2.9e-3 / dT, ALPHA_T=-2.9e-3 / dT, ALPHA_N=-3.0e-3 / dT))
+T0 = CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=mesh, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=293.))
+T1 = CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=mesh, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=20.))
+evo = CREA_RESU(OPERATION='AFFE', TYPE_RESU='EVOL_THER', AFFE=(_F(NOM_CHAM='TEMP', CHAM_GD=T0, INST=0.), _F(NOM_CHAM='TEMP', CHAM_GD=T1, INST=1.),
+                                                             _F(NOM_CHAM='TEMP', CHAM_GD=T1, INST=7.)))
+mat = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=STR, MATER=ss), _F(GROUP_MA=BUND, MATER=wp)),
+                    AFFE_VARC=_F(TOUT='OUI', NOM_VARC='TEMP', EVOL=evo, VALE_REF=293.))
+# y: no symmetry plane now; DY=0 at two points fixes y-translation and z-rotation
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=(_F(GROUP_NO='N_SYMZ', DZ=0.), _F(GROUP_NO='N_SPRING', DY=0.)), FACE_IMPO=_F(GROUP_MA='SYMPHI', DNOR=0.))
+# bolts: upper plug (in cover) bottom-disk nodes tied to the lower plug (in flange) volume
+# B1 (outer pack layer) tied to B0 at their interface: without the y-symmetry plane a frictionless B1 has a free y mode once
+# the Lorentz load lifts it off both side walls (contact chatter in attempts 3-4). Bonded layers stiffen the pack slightly.
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=_F(DIFFE=('N_I0_M', 'N_SYMZ'), NOM='N_I0_T'))   # no double constraint with DZ=0
+TIE_SEAM = 0
+tie = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=((_F(GROUP_MA_MAIT='PLUGL', GROUP_NO_ESCL='N_UPB'),) if TIE_SEAM else ()) + (_F(GROUP_MA_MAIT='B0', GROUP_NO_ESCL='N_I0_T'),))
+# bolt preload as a self-equilibrated pair: head bearing (upper-plug top, -y) and nut / thread (lower-plug bottom, +y)
+PP = G['FP'] / (math.pi / 4 * G['DB'] ** 2)
+pre = AFFE_CHAR_MECA(MODELE=model, FORCE_FACE=(_F(GROUP_MA='PUT', FY=-PP), _F(GROUP_MA='PLB', FY=PP)))
+L = np.load('/work/lorentz_grid.npz'); gp, gr, gy, gf = L['psi'], L['rho'], L['y'], L['f']
+def interp(X, Y, Z, c):
+    # grid is y >= 0; force field is mirror-symmetric in y (f_y odd)
+    u = X - R; ps = math.atan2(Z, u); rh = math.hypot(u, Z); sg = -1. if (c == 1 and Y < 0) else 1.; Y = abs(Y)
+    def idx(g, v):
+        v = min(max(v, g[0]), g[-1]); s = (v - g[0]) / (g[1] - g[0]); i = min(int(s), len(g) - 2); return i, s - i
+    i, ti = idx(gp, ps); j, tj = idx(gr, rh); k, tk = idx(gy, Y)
+    c3 = gf[i:i + 2, j:j + 2, k:k + 2, c]; c2 = c3[0] * (1 - ti) + c3[1] * ti; c1 = c2[0] * (1 - tj) + c2[1] * tj
+    return sg * float(c1[0] * (1 - tk) + c1[1] * tk)
+fx = FORMULE(VALE='interp(X,Y,Z,0)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+fy = FORMULE(VALE='interp(X,Y,Z,1)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+fz = FORMULE(VALE='interp(X,Y,Z,2)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+lor = AFFE_CHAR_MECA_F(MODELE=model, FORCE_INTERNE=_F(GROUP_MA=BUND, FX=fx, FY=fy, FZ=fz))
+ramp = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., .25, 2., 1., 3., .25, 4., 1., 5., .25, 6., 1., 7., .25))
+pramp = DEFI_FONCTION(NOM_PARA='INST', VALE=(0., 0., 1., 1., 7., 1.))
+SANS = {}; prev = []
+for s_, m_ in ZONES:
+    excl = []
+    for other in [m_] + prev + (['PLUGL'] if s_ == 'SM_M' else ['I0_M'] if s_ == 'CH_M' else []):
+        nm = 'X%d_%s' % (len(excl), s_)
+        mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_' + s_, 'N_' + other), NOM=nm))
+        if mesh.hasGroupOfNodes(nm) and len(mesh.getNodes(nm)) > 0:
+            excl.append(nm); print('COMMON', s_, other, len(mesh.getNodes(nm)))
+    SANS[s_] = {'SANS_GROUP_NO': tuple(excl)} if excl else {}
+    # slave nodes on the z = 0 symmetry plane: DZ is imposed there, so exclude the z direction from friction (else LAGS_F singular)
+    fz = 'FZ_' + s_
+    mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_' + s_, 'N_SYMZ'), NOM=fz))
+    frx = [fz] if mesh.hasGroupOfNodes(fz) and len(mesh.getNodes(fz)) > 0 else []
+    if s_ == 'NOSE_C':
+        # the rest of the nose-face perimeter (y = ymin / ymax, z = zmax edges): near-zero tributary area -> singular LAGS_F
+        for k, (pt, nv) in enumerate([((0., -0.167225900461267, 0.), (0., 1., 0.)), ((0., 0.1279868302447104, 0.), (0., 1., 0.)),
+                                      ((0., 0., 0.1851517937717945), (0., 0., 1.))]):
+            mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(NOM='PL%d' % k, OPTION='PLAN', POINT=pt, VECT_NORMALE=nv, PRECISION=1e-5))
+            mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, ALARME='NON', CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'PL%d' % k), NOM='FE%d' % k))
+            if mesh.hasGroupOfNodes('FE%d' % k) and len(mesh.getNodes('FE%d' % k)) > 0:
+                frx.append('FE%d' % k); print('NOSE EDGE', k, len(mesh.getNodes('FE%d' % k)))
+    if frx:
+        SANS[s_].update(SANS_GROUP_NO_FR=tuple(frx))
+    prev.append(s_)
+# Two stages (seam-submodel lesson, ss.comm): ramping cool-down / preload / first load with friction active opens thousands of
+# contact points in one iteration and leaves their friction multipliers singular. (1) t 0 -> 1 frictionless; (2) restart from
+# that converged state (ETAT_INIT) with Coulomb friction for I0 (t = 2) and the cycles.
+z0 = [_F(GROUP_MA_ESCL=s, GROUP_MA_MAIT=m, CONTACT_INIT='OUI', **{k: v for k, v in SANS[s].items() if k != 'SANS_GROUP_NO_FR'},
+         ALGO_CONT='PENALISATION', COEF_PENA_CONT=1e14) for s, m in ZONES]
+c0 = DEFI_CONTACT(MODELE=model, FORMULATION='CONTINUE', FROTTEMENT='SANS', ALGO_RESO_GEOM='POINT_FIXE', ALGO_RESO_CONT='NEWTON', ZONE=z0)
+zones = [_F(GROUP_MA_ESCL=s, GROUP_MA_MAIT=m, CONTACT_INIT='OUI', **SANS[s], ALGO_CONT='PENALISATION', COEF_PENA_CONT=1e14,
+            COULOMB=MU.get(s, 0.), ALGO_FROT='PENALISATION', COEF_PENA_FROT=1e14) for s, m in ZONES]
+cont = DEFI_CONTACT(MODELE=model, FORMULATION='CONTINUE', FROTTEMENT='COULOMB', ALGO_RESO_GEOM='POINT_FIXE', ALGO_RESO_CONT='NEWTON',
+                    ALGO_RESO_FROT='NEWTON', ZONE=zones)
+KW = dict(MODELE=model, CHAM_MATER=mat, CARA_ELEM=cara, EXCIT=(_F(CHARGE=bc), _F(CHARGE=tie), _F(CHARGE=pre, FONC_MULT=pramp), _F(CHARGE=lor, FONC_MULT=ramp)),
+          COMPORTEMENT=_F(RELATION='ELAS', TOUT='OUI'), NEWTON=_F(REAC_ITER=1), CONVERGENCE=_F(ITER_GLOB_MAXI=50, RESI_GLOB_RELA=1e-5), SOLVEUR=_F(METHODE='MUMPS'))
+t0 = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=0., INTERVALLE=_F(JUSQU_A=1., NOMBRE=4))), ECHEC=_F(ACTION='DECOUPE', SUBD_NIVEAU=4))
+res0 = STAT_NON_LINE(CONTACT=c0, INCREMENT=_F(LIST_INST=t0), **KW)
+iv = [_F(JUSQU_A=2., NOMBRE=4)] + [_F(JUSQU_A=float(t), NOMBRE=2) for t in range(3, TEND + 1)]
+tl = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=1., INTERVALLE=iv)), ECHEC=_F(ACTION='DECOUPE', SUBD_NIVEAU=4))
+res = STAT_NON_LINE(CONTACT=cont, ETAT_INIT=_F(EVOL_NOLI=res0), INCREMENT=_F(LIST_INST=tl), **KW)
+acc = res.getAccessParameters(); insts = list(acc['INST']); ords = list(acc['NUME_ORDRE'])
+xyz = np.array(mesh.getCoordinates().getValues()).reshape(-1, 3)
+out = {'xyz': xyz}
+def grab(r, name, idx):
+    sf = r.getField(name, idx).toSimpleFieldOnNodes(); v, m = sf.toNumpy()
+    return np.array(v, copy=True), np.array(m, copy=True), list(sf.getComponents())
+for t in range(2, TEND + 1):
+    io = ords[int(np.argmin(np.abs(np.array(insts) - t)))]
+    u, um, uc = grab(res, 'DEPL', io); out['u_%d' % t] = u[:, [uc.index(c) for c in ('DX', 'DY', 'DZ')]]
+    try:
+        cn, cm, cc = grab(res, 'CONT_NOEU', io); out['cont_%d' % t] = cn; out['cont_mask'] = cm[:, 0]; out['cont_cmp'] = np.array(cc)
+    except Exception as e:
+        print('CONT_NOEU', e)
+    if t < TEND - 1:
+        continue
+    for g in VOLS:
+        rg = CALC_CHAMP(RESULTAT=res, GROUP_MA=g, NUME_ORDRE=io, CONTRAINTE='SIGM_NOEU', CRITERES='SIEQ_NOEU')
+        s, sm, _ = grab(rg, 'SIGM_NOEU', rg.getLastIndex()); q, qm, qc = grab(rg, 'SIEQ_NOEU', rg.getLastIndex())
+        out['s_%s_%d' % (g, t)] = s; out['m_' + g] = sm[:, 0]; out['vm_%s_%d' % (g, t)] = q[:, qc.index('VMIS')]
+        DETRUIRE(NOM=rg)
+np.savez('/work/out_%s.npz' % TAG, insts=np.array(insts), **out)
+FIN()
+
+
+
+# ------------------------------------------------------------------------------
+Command line #1:
+    ulimit -c unlimited ; ulimit -t 1125000 ; ( /opt/spack/opt/spack/linux-zen2/python-3.11.14-crxgllx4ijrk74sukxvebk3ulzuavesl/bin/python3 -m mpi4py "f_mu03.comm.changed.py" --last --link="F::msh::/work/b7f.msh::D::19" --memory 5000.0 --tpmax 150000 --numthreads 6 ; echo $? > _exit_code_ ) 2>&1 | tee -a fort.6
+setting '--memory' value to 4500.00 MB (keyword RESERVE_MEMOIRE)
+copying '/work/b7f.msh' to 'fort.19'...
+checking MPI initialization...
+using COMM_WORLD.
+MPI is initialized.
+Ouverture en écriture du fichier ./vola.1
+
+<INFO> Démarrage de l'exécution.
+
+                        -- CODE_ASTER -- VERSION : EXPLOITATION (stable) --                         
+                               Version 17.4.0 modifiée le 02/01/2026                                
+                              révision spack-local - branche 'v17.4.0'                              
+                                   Copyright EDF R&D 1991 - 2026                                    
+                                                                                                    
+                              Exécution du : Mon Nov 30 11:49:37 2026                               
+                                  Nom de la machine : 74e116318317                                  
+                                        Architecture : 64bit                                        
+                                    Type de processeur : x86_64                                     
+      Système d'exploitation : Linux-7.2.12-orbstack-00394-gbecdd6130068-x86_64-with-glibc2.36      
+                                  Langue des messages : en (UTF-8)                                  
+                                    Version de Python : 3.11.14                                     
+                                     Version de NumPy : 1.26.4                                      
+                                      Parallélisme MPI : actif                                      
+                                   Rang du processeur courant : 0                                   
+                               Nombre de processeurs MPI utilisés : 1                               
+                                    Parallélisme OpenMP : actif                                     
+                              Nombre de processus OpenMP utilisés : 6                               
+                               Version de la librairie HDF5 : 1.10.7                                
+                                Version de la librairie MED : 4.2.0                                 
+                               Version de la librairie MFront : 5.0.0                               
+                               Version de la librairie MUMPS : 5.6.2                                
+                              Version de la librairie PETSc : 3.24.0p0                              
+                              Version de la librairie SCOTCH : 7.0.10                               
+
+starting the execution...
+Valeur initiale du temps CPU maximum =   150000 secondes
+  Valeur du temps CPU maximum passé aux commandes =   135000 secondes
+  Réserve CPU prévue = 15000 secondes
+
+Ouverture en écriture du fichier ./glob.1
+
+Ouverture en écriture du fichier ./vola.1
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Créée avec la version                   :  17.04.00
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Ouverture en lecture du fichier
+/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/lib64/aster/elem
+1
+
+Nom de la base                          :  ELEMBASE
+     Nombre d'enregistrements utilisés       :  46
+     Nombre d'enregistrements maximum        :  512
+     Nombre d'enregistrements par fichier    :  512
+     Longueur d'enregistrement (octets)      :  819200
+     Nombre total d'accès en lecture         :  64
+     Volume des accès en lecture             :         50.00 Mo.
+     Nombre total d'accès en écriture        :  0
+     Volume des accès en écriture            :          0.00 Mo.
+     Nombre d'identificateurs utilisés       :  123
+     Taille maximum du répertoire            :  300
+     Pourcentage d'utilisation du répertoire :  41 %
+
+Relecture des catalogues des éléments faite.
+
+Fin de lecture (durée  0.227467  s.) 
+
+                      Mémoire limite pour l'allocation dynamique : 5067.47 Mo                       
+                        ajouté à l'initialisation du processus : 1237.37 Mo                         
+                               Limite cible du processus : 6304.84 Mo                               
+                         Taille limite des fichiers d'échange : 2048.00 Go                          
+# Mémoire (Mo) :  1237.37 /  1229.62 /   207.61 /   183.67 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0001   user+syst:        0.07s (syst:        0.12s, elaps:        0.37s)
+# ----------------------------------------------------------------------------------------------
+f_mu03.comm.changed.py:20: ResourceWarning: unclosed file <_io.TextIOWrapper name='/work/geom.json' mode='r' encoding='UTF-8'>
+  G = json.load(open('/work/geom.json')); R = G['R']
+
+.. _stg1_txt21
+# ----------------------------------------------------------------------------------------------
+# Commande #0002 de f_mu03.comm.changed.py, ligne 21
+mesh = LIRE_MAILLAGE(FORMAT='GMSH',
+                     INFO=1,
+                     UNITE=19,
+                     VERI_MAIL=_F(APLAT=0.001,
+                                  VERIF='OUI'))
+
+
+ LECTURE DES NOMS DES GROUPES
+<I> Depuis la version 2.2.0 de GMSH il est possible de lire et écrire le format MED.
+     Conseil : Utilisez plutôt GMSH avec MED comme format d'entrée et de sortie.
+
+
+<I> Le ficher de maillage GMSH est au format version 2.
+
+
+ LECTURE DES NOEUDS ET DE LEURS COORDONNEES
+ NOMBRE DE NOEUDS :                178793
+
+ LECTURE DES MAILLES
+ NOMBRE DE MAILLES :                142660
+Vérification du maillage.
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11172 et 11171 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11174 et 11173 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11176 et 11175 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11178 et 11177 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_13>                                                                             ║
+ ║                                                                                                ║
+ ║ Les mailles 11180 et 11179 sont doubles (même noeuds en support).                              ║
+ ║     Type de maille : TRIA6                                                                     ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <CATAMESS_41>                                                                              ║
+ ║                                                                                                ║
+ ║ Le message d'alarme 'MODELISA8_13' a été émis 5 fois, il ne sera plus affiché.                 ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 142657 est incluse dans une autre.                                              ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 142658 est incluse dans une autre.                                              ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 142659 est incluse dans une autre.                                              ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA8_14>                                                                             ║
+ ║                                                                                                ║
+ ║ La maille POI1 142660 est incluse dans une autre.                                              ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+ ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
+ ║ <A> <MODELISA4_8>                                                                              ║
+ ║                                                                                                ║
+ ║ -> Phase de vérification du maillage : présence de mailles doubles (ou triples, ...)           ║
+ ║      Les mailles multiples sont des mailles de noms différents qui ont la même connectivité    ║
+ ║      (elles s'appuient sur les mêmes noeuds).                                                  ║
+ ║                                                                                                ║
+ ║   -> Risque & Conseil :                                                                        ║
+ ║      Le risque est de modéliser 2 fois (ou plus) l'espace. On peut par exemple avoir           ║
+ ║      un modèle 2 fois trop lourd ou 2 fois trop rigide.                                        ║
+ ║      Remarque : les mailles concernées sont imprimées dans le fichier "message".               ║
+ ║      Sur ce maillage, il est imprudent d'affecter des quantités avec le mot clé TOUT='OUI'.    ║
+ ║                                                                                                ║
+ ║                                                                                                ║
+ ║ Ceci est une alarme. Si vous ne comprenez pas le sens de cette                                 ║
+ ║ alarme, vous pouvez obtenir des résultats inattendus !                                         ║
+ ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+
+------------ MAILLAGE 00000001 - IMPRESSIONS NIVEAU  1 ------------
+
+         AUTEUR=INTERFACE_GMSH                 DATE=30/11/2026                  
+
+NOMBRE DE NOEUDS                      178793
+
+NOMBRE DE MAILLES                     142660
+                              POI1                    4
+                              TRIA6               35647
+                              TETRA10            107009
+
+NOMBRE DE GROUPES DE MAILLES              28
+
+--------------------------------------------------------------------------------
+
+# Résultat commande #0002 (LIRE_MAILLAGE): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1265.34 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0002   user+syst:      423.32s (syst:      174.36s, elaps:     1194.22s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt26
+# ----------------------------------------------------------------------------------------------
+# Commande #0006 de f_mu03.comm.changed.py, ligne 26
+mesh = MODI_MAILLAGE(INFO=1,
+                     MAILLAGE=mesh,
+                     ORIE_PEAU=_F(GROUP_MA_PEAU=('CH_M', 'CH_S', 'PC_M', 'PC_S', 'SM_M', 'SM_S', 'NOSE_C', 'BUCK_C')),
+                     reuse=mesh)
+
+TRAITEMENT DU GROUP_MA: CH_M                     DE    7086 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: CH_S                     DE    7086 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: PC_M                     DE    1058 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: PC_S                     DE    1151 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: SM_M                     DE    1251 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: SM_S                     DE    1723 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: NOSE_C                   DE     908 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+TRAITEMENT DU GROUP_MA: BUCK_C                   DE    1181 MAILLES
+                              0 MAILLE(S) ONT ETE ORIENTEE(S)
+# Résultat commande #0006 (MODI_MAILLAGE): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1265.36 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0006   user+syst:        0.33s (syst:        0.01s, elaps:        0.63s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt28
+# ----------------------------------------------------------------------------------------------
+# Commande #0007 de f_mu03.comm.changed.py, ligne 28
+mesh = DEFI_GROUP(ALARME='OUI',
+                  CREA_GROUP_NO=(_F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='B0',
+                                    NOM='N_B0'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='B1',
+                                    NOM='N_B1'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='CHAN',
+                                    NOM='N_CHAN'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='NOSE',
+                                    NOM='N_NOSE'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='BUCK',
+                                    NOM='N_BUCK'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='COVER',
+                                    NOM='N_COVER'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PLUGU',
+                                    NOM='N_PLUGU'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PLUGL',
+                                    NOM='N_PLUGL'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SYMZ',
+                                    NOM='N_SYMZ'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='UPB',
+                                    NOM='N_UPB'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='LPT',
+                                    NOM='N_LPT'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SPRING',
+                                    NOM='N_SPRING'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='I0_M',
+                                    NOM='N_I0_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='CH_M',
+                                    NOM='N_CH_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='CH_S',
+                                    NOM='N_CH_S'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PC_M',
+                                    NOM='N_PC_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='PC_S',
+                                    NOM='N_PC_S'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SM_M',
+                                    NOM='N_SM_M'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='SM_S',
+                                    NOM='N_SM_S'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='NOSE_C',
+                                    NOM='N_NOSE_C'),
+                                 _F(CRIT_NOEUD='TOUS',
+                                    GROUP_MA='BUCK_C',
+                                    NOM='N_BUCK_C')),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :     21
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  N_B0                         !     30631          !
+               !  N_B1                         !     38493          !
+               !  N_CHAN                       !     79280          !
+               !  N_NOSE                       !      5506          !
+               !  N_BUCK                       !      7546          !
+               !  N_COVER                      !     23551          !
+               !  N_PLUGU                      !      6231          !
+               !  N_PLUGL                      !      6630          !
+               !  N_SYMZ                       !      2777          !
+               !  N_UPB                        !       703          !
+               !  N_LPT                        !       703          !
+               !  N_SPRING                     !         2          !
+               !  N_I0_M                       !      6649          !
+               !  N_CH_M                       !     14397          !
+               !  N_CH_S                       !     14397          !
+               !  N_PC_M                       !      2313          !
+               !  N_PC_S                       !      2693          !
+               !  N_SM_M                       !      2988          !
+               !  N_SM_S                       !      3803          !
+               !  N_NOSE_C                     !      1897          !
+               !  N_BUCK_C                     !      2432          !
+               ------------------------------------------------------
+
+# Résultat commande #0007 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1266.09 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0007   user+syst:        0.13s (syst:        0.00s, elaps:        0.27s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt29
+# ----------------------------------------------------------------------------------------------
+# Commande #0008 de f_mu03.comm.changed.py, ligne 29
+model = AFFE_MODELE(AFFE=(_F(GROUP_MA=('B0', 'B1', 'CHAN', 'NOSE', 'BUCK', 'COVER', 'PLUGU', 'PLUGL'),
+                             MODELISATION='3D',
+                             PHENOMENE='MECANIQUE'),
+                          _F(GROUP_MA=('PUT', 'PLB'),
+                             MODELISATION='3D',
+                             PHENOMENE='MECANIQUE'),
+                          _F(GROUP_MA=('SPRING', 'CSPR'),
+                             MODELISATION='DIS_T',
+                             PHENOMENE='MECANIQUE')),
+                    DISTRIBUTION=_F(METHODE='SOUS_DOMAINE',
+                                    PARTITIONNEUR='METIS'),
+                    INFO=1,
+                    MAILLAGE=mesh,
+                    VERI_FORMULATION_IFS='OUI',
+                    VERI_JACOBIEN='OUI',
+                    VERI_NORM_IFS='OUI',
+                    VERI_PLAN='OUI')
+
+Sur les 142660 mailles du maillage 00000001, on a demandé l'affectation de 107545, on a pu en
+affecter 107545.
+Modélisation     Formulation      Type maille  Élément fini     Nombre
+DIS_T            _                POI1         MECA_DIS_T_N     4
+_                _                TRIA6        MECA_FACE6       532
+3D               _                TETRA10      MECA_TETRA10     107009
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.06      0.00      0.12
+# Résultat commande #0008 (AFFE_MODELE): model ('<00000002>') de type <Model>
+# Mémoire (Mo) :  1730.33 /  1412.34 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0008   user+syst:        0.40s (syst:        0.02s, elaps:        0.83s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt32
+# ----------------------------------------------------------------------------------------------
+# Commande #0009 de f_mu03.comm.changed.py, ligne 32
+cara = AFFE_CARA_ELEM(DISCRET=(_F(CARA='K_T_D_N',
+                                  GROUP_MA='SPRING',
+                                  REPERE='GLOBAL',
+                                  SYME='OUI',
+                                  VALE=(1000000.0, 1000000.0, 0.0)),
+                               _F(CARA='K_T_D_N',
+                                  GROUP_MA='CSPR',
+                                  REPERE='GLOBAL',
+                                  SYME='OUI',
+                                  VALE=(1000000.0, 1000000.0, 0.0))),
+                      INFO=1,
+                      MASSIF=_F(ANGL_AXE=(90.0, 0.0),
+                                GROUP_MA=('B0', 'B1'),
+                                ORIG_AXE=(1.4536402960571422, 0.0, 0.0)),
+                      MODELE=model)
+
+
+     LE MODELE 00000002 CONTIENT : 
+                                        4 ELEMENT(S) DISCRET         
+                                   107009 ELEMENT(S) MASSIF          
+#2      Calculs elementaires et assemblages               CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0009 (AFFE_CARA_ELEM): cara ('<00000003>') de type <ElementaryCharacteristics>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# Mémoire (Mo) :  1730.33 /  1412.38 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0009   user+syst:        0.11s (syst:        0.00s, elaps:        0.23s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt36
+# ----------------------------------------------------------------------------------------------
+# Commande #0010 de f_mu03.comm.changed.py, ligne 36
+ss = DEFI_MATERIAU(ELAS=_F(ALPHA=1.0622710622710621e-05,
+                           B_ENDOGE=0.0,
+                           COEF_AMOR=1.0,
+                           E=205000000000.0,
+                           K_DESSIC=0.0,
+                           NU=0.3),
+                   INFO=1)
+
+# Résultat commande #0010 (DEFI_MATERIAU): ss ('<00000004>') de type <Material>
+# Mémoire (Mo) :  1730.33 /  1413.11 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0010   user+syst:        0.03s (syst:        0.01s, elaps:        0.07s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt37
+# ----------------------------------------------------------------------------------------------
+# Commande #0011 de f_mu03.comm.changed.py, ligne 37
+wp = DEFI_MATERIAU(ELAS_ORTH=_F(ALPHA_L=1.0622710622710621e-05,
+                                ALPHA_N=1.0989010989010989e-05,
+                                ALPHA_T=1.0622710622710621e-05,
+                                E_L=35000000000.0,
+                                E_N=110000000000.0,
+                                E_T=35000000000.0,
+                                G_LN=12000000000.0,
+                                G_LT=12000000000.0,
+                                G_TN=12000000000.0,
+                                NU_LN=0.09545454545454546,
+                                NU_LT=0.3,
+                                NU_TN=0.09545454545454546,
+                                S_LT=1.0,
+                                XC=1.0,
+                                XT=1.0,
+                                YC=1.0,
+                                YT=1.0),
+                   INFO=1)
+
+# Résultat commande #0011 (DEFI_MATERIAU): wp ('<00000005>') de type <Material>
+# Mémoire (Mo) :  1730.33 /  1413.12 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0011   user+syst:        0.02s (syst:        0.00s, elaps:        0.05s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt39
+# ----------------------------------------------------------------------------------------------
+# Commande #0012 de f_mu03.comm.changed.py, ligne 39
+T0 = CREA_CHAMP(AFFE=_F(NOM_CMP='TEMP',
+                        TOUT='OUI',
+                        VALE=293.0),
+                INFO=1,
+                MAILLAGE=mesh,
+                OPERATION='AFFE',
+                TYPE_CHAM='NOEU_TEMP_R')
+
+# Résultat commande #0012 (CREA_CHAMP): T0 ('<00000006>') de type <FieldOnNodesReal>
+# Mémoire (Mo) :  1730.33 /  1426.81 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0012   user+syst:        0.01s (syst:        0.00s, elaps:        0.03s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt40
+# ----------------------------------------------------------------------------------------------
+# Commande #0013 de f_mu03.comm.changed.py, ligne 40
+T1 = CREA_CHAMP(AFFE=_F(NOM_CMP='TEMP',
+                        TOUT='OUI',
+                        VALE=20.0),
+                INFO=1,
+                MAILLAGE=mesh,
+                OPERATION='AFFE',
+                TYPE_CHAM='NOEU_TEMP_R')
+
+# Résultat commande #0013 (CREA_CHAMP): T1 ('<00000007>') de type <FieldOnNodesReal>
+# Mémoire (Mo) :  1730.33 /  1440.47 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0013   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt41
+# ----------------------------------------------------------------------------------------------
+# Commande #0014 de f_mu03.comm.changed.py, ligne 41
+evo = CREA_RESU(AFFE=(_F(CHAM_GD=T0,
+                         CRITERE='RELATIF',
+                         INST=0.0,
+                         NOM_CHAM='TEMP',
+                         PRECISION=0.0),
+                      _F(CHAM_GD=T1,
+                         CRITERE='RELATIF',
+                         INST=1.0,
+                         NOM_CHAM='TEMP',
+                         PRECISION=0.0),
+                      _F(CHAM_GD=T1,
+                         CRITERE='RELATIF',
+                         INST=7.0,
+                         NOM_CHAM='TEMP',
+                         PRECISION=0.0)),
+                OPERATION='AFFE',
+                TYPE_RESU='EVOL_THER')
+
+# Résultat commande #0014 (CREA_RESU): evo ('<00000008>') de type <ThermalResult>
+# Mémoire (Mo) :  1730.33 /  1456.93 /   289.82 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0014   user+syst:        0.01s (syst:        0.00s, elaps:        0.03s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt43
+# ----------------------------------------------------------------------------------------------
+# Commande #0015 de f_mu03.comm.changed.py, ligne 43
+mat = AFFE_MATERIAU(AFFE=(_F(GROUP_MA=('CHAN', 'NOSE', 'BUCK', 'COVER', 'PLUGU', 'PLUGL'),
+                             MATER=ss),
+                          _F(GROUP_MA=('B0', 'B1'),
+                             MATER=wp)),
+                    AFFE_VARC=_F(EVOL=evo,
+                                 NOM_VARC='TEMP',
+                                 PROL_DROITE='EXCLU',
+                                 PROL_GAUCHE='EXCLU',
+                                 TOUT='OUI',
+                                 VALE_REF=293.0),
+                    INFO=1,
+                    MAILLAGE=mesh)
+
+# Résultat commande #0015 (AFFE_MATERIAU): mat ('<00000009>') de type <MaterialField>
+# Mémoire (Mo) :  1730.33 /  1458.10 /   331.28 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0015   user+syst:        0.06s (syst:        0.01s, elaps:        0.13s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt46
+# ----------------------------------------------------------------------------------------------
+# Commande #0016 de f_mu03.comm.changed.py, ligne 46
+bc = AFFE_CHAR_MECA(DDL_IMPO=(_F(DZ=0.0,
+                                 GROUP_NO='N_SYMZ'),
+                              _F(DY=0.0,
+                                 GROUP_NO='N_SPRING')),
+                    DOUBLE_LAGRANGE='OUI',
+                    FACE_IMPO=_F(DNOR=0.0,
+                                 GROUP_MA='SYMPHI'),
+                    INFO=1,
+                    MODELE=model,
+                    SYNTAXE='NON',
+                    VERI_AFFE='OUI',
+                    VERI_NORM='OUI')
+
+#4      Communications MPI                                CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0016 (AFFE_CHAR_MECA): bc ('<0000000a>') de type <MechanicalLoadReal>
+# Mémoire (Mo) :  1730.33 /  1474.57 /   331.28 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0016   user+syst:        0.07s (syst:        0.00s, elaps:        0.14s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt50
+# ----------------------------------------------------------------------------------------------
+# Commande #0017 de f_mu03.comm.changed.py, ligne 50
+mesh = DEFI_GROUP(ALARME='OUI',
+                  CREA_GROUP_NO=_F(DIFFE=('N_I0_M', 'N_SYMZ'),
+                                   NOM='N_I0_T'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  N_I0_T                       !      6581          !
+               ------------------------------------------------------
+
+# Résultat commande #0017 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1474.59 /   331.28 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0017   user+syst:        0.01s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt52
+# ----------------------------------------------------------------------------------------------
+# Commande #0018 de f_mu03.comm.changed.py, ligne 52
+tie = AFFE_CHAR_MECA(DOUBLE_LAGRANGE='OUI',
+                     INFO=1,
+                     LIAISON_MAIL=_F(ELIM_MULT='OUI',
+                                     GROUP_MA_MAIT='B0',
+                                     GROUP_NO_ESCL='N_I0_T',
+                                     TYPE_RACCORD='MASSIF'),
+                     MODELE=model,
+                     SYNTAXE='NON',
+                     VERI_AFFE='OUI',
+                     VERI_NORM='OUI')
+
+#4      Communications MPI                                CPU (USER+SYST/SYST/ELAPS):      0.00      0.00      0.00
+# Résultat commande #0018 (AFFE_CHAR_MECA): tie ('<0000000b>') de type <MechanicalLoadReal>
+# Mémoire (Mo) :  1730.33 /  1532.63 /   362.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0018   user+syst:        2.41s (syst:        0.01s, elaps:        4.89s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt55
+# ----------------------------------------------------------------------------------------------
+# Commande #0019 de f_mu03.comm.changed.py, ligne 55
+pre = AFFE_CHAR_MECA(DOUBLE_LAGRANGE='OUI',
+                     FORCE_FACE=(_F(FY=-976054274.3126363,
+                                    GROUP_MA='PUT'),
+                                 _F(FY=976054274.3126363,
+                                    GROUP_MA='PLB')),
+                     INFO=1,
+                     MODELE=model,
+                     SYNTAXE='NON',
+                     VERI_AFFE='OUI',
+                     VERI_NORM='OUI')
+
+# Résultat commande #0019 (AFFE_CHAR_MECA): pre ('<0000000c>') de type <MechanicalLoadReal>
+# Mémoire (Mo) :  1730.33 /  1533.73 /   387.62 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0019   user+syst:        0.09s (syst:        0.00s, elaps:        0.18s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt65
+# ----------------------------------------------------------------------------------------------
+# Commande #0020 de f_mu03.comm.changed.py, ligne 65
+fx = FORMULE(NOM_PARA=('X', 'Y', 'Z'),
+             VALE='interp(X,Y,Z,0)')
+
+# Résultat commande #0020 (FORMULE): fx ('<0000000d>') de type <Formula>
+# Mémoire (Mo) :  1730.33 /  1536.02 /   387.62 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0020   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt66
+# ----------------------------------------------------------------------------------------------
+# Commande #0021 de f_mu03.comm.changed.py, ligne 66
+fy = FORMULE(NOM_PARA=('X', 'Y', 'Z'),
+             VALE='interp(X,Y,Z,1)')
+
+# Résultat commande #0021 (FORMULE): fy ('<0000000e>') de type <Formula>
+# Mémoire (Mo) :  1730.33 /  1536.02 /   387.62 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0021   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt67
+# ----------------------------------------------------------------------------------------------
+# Commande #0022 de f_mu03.comm.changed.py, ligne 67
+fz = FORMULE(NOM_PARA=('X', 'Y', 'Z'),
+             VALE='interp(X,Y,Z,2)')
+
+# Résultat commande #0022 (FORMULE): fz ('<0000000f>') de type <Formula>
+# Mémoire (Mo) :  1730.33 /  1536.02 /   387.62 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0022   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt68
+# ----------------------------------------------------------------------------------------------
+# Commande #0023 de f_mu03.comm.changed.py, ligne 68
+lor = AFFE_CHAR_MECA_F(DOUBLE_LAGRANGE='OUI',
+                       FORCE_INTERNE=_F(FX=fx,
+                                        FY=fy,
+                                        FZ=fz,
+                                        GROUP_MA=('B0', 'B1')),
+                       INFO=1,
+                       MODELE=model,
+                       VERI_NORM='OUI')
+
+# Résultat commande #0023 (AFFE_CHAR_MECA_F): lor ('<00000010>') de type <MechanicalLoadFunction>
+# Dépend de :
+# - fx ('<0000000d>') de type <Formula>
+# - fy ('<0000000e>') de type <Formula>
+# - fz ('<0000000f>') de type <Formula>
+# Mémoire (Mo) :  1730.33 /  1537.12 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0023   user+syst:        0.10s (syst:        0.00s, elaps:        0.20s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt69
+# ----------------------------------------------------------------------------------------------
+# Commande #0024 de f_mu03.comm.changed.py, ligne 69
+ramp = DEFI_FONCTION(INFO=1,
+                     INTERPOL='LIN',
+                     NOM_PARA='INST',
+                     NOM_RESU='TOUTRESU',
+                     PROL_DROITE='EXCLU',
+                     PROL_GAUCHE='EXCLU',
+                     VALE=(0.0, 0.0, 1.0, 0.25, 2.0, 1.0, 3.0, 0.25, 4.0, 1.0, 5.0, 0.25, 6.0, 1.0, 7.0, 0.25),
+                     VERIF='CROISSANT')
+
+# Résultat commande #0024 (DEFI_FONCTION): ramp ('<00000011>') de type <Function>
+# Mémoire (Mo) :  1730.33 /  1537.13 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0024   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt70
+# ----------------------------------------------------------------------------------------------
+# Commande #0025 de f_mu03.comm.changed.py, ligne 70
+pramp = DEFI_FONCTION(INFO=1,
+                      INTERPOL='LIN',
+                      NOM_PARA='INST',
+                      NOM_RESU='TOUTRESU',
+                      PROL_DROITE='EXCLU',
+                      PROL_GAUCHE='EXCLU',
+                      VALE=(0.0, 0.0, 1.0, 1.0, 7.0, 1.0),
+                      VERIF='CROISSANT')
+
+# Résultat commande #0025 (DEFI_FONCTION): pramp ('<00000012>') de type <Function>
+# Mémoire (Mo) :  1730.33 /  1537.13 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0025   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0026 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_CH_M', 'N_CH_S'),
+                                   NOM='X0_CH_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0026 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0026   user+syst:        0.06s (syst:        0.00s, elaps:        0.11s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0027 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_CH_M', 'N_I0_M'),
+                                   NOM='X0_CH_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  X0_CH_M                      !       143          !
+               ------------------------------------------------------
+
+# Résultat commande #0027 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0027   user+syst:        0.02s (syst:        0.00s, elaps:        0.05s)
+# ----------------------------------------------------------------------------------------------
+COMMON CH_M I0_M 143
+
+.. _stg1_txt82
+# ----------------------------------------------------------------------------------------------
+# Commande #0028 de f_mu03.comm.changed.py, ligne 82
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_CH_M', 'N_SYMZ'),
+                                   NOM='FZ_CH_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  FZ_CH_M                      !        98          !
+               ------------------------------------------------------
+
+# Résultat commande #0028 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.17 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0028   user+syst:        0.02s (syst:        0.00s, elaps:        0.03s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0029 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_PC_M', 'N_PC_S'),
+                                   NOM='X0_PC_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0029 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.17 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0029   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0030 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_PC_M', 'N_CH_M'),
+                                   NOM='X0_PC_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0030 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.17 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0030   user+syst:        0.01s (syst:        0.00s, elaps:        0.03s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt82
+# ----------------------------------------------------------------------------------------------
+# Commande #0031 de f_mu03.comm.changed.py, ligne 82
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_PC_M', 'N_SYMZ'),
+                                   NOM='FZ_PC_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  FZ_PC_M                      !        22          !
+               ------------------------------------------------------
+
+# Résultat commande #0031 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0031   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0032 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_SM_M', 'N_SM_S'),
+                                   NOM='X0_SM_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0032 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0032   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0033 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_SM_M', 'N_CH_M'),
+                                   NOM='X0_SM_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0033 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0033   user+syst:        0.01s (syst:        0.00s, elaps:        0.03s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0034 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_SM_M', 'N_PC_M'),
+                                   NOM='X0_SM_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0034 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0034   user+syst:        0.01s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0035 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_SM_M', 'N_PLUGL'),
+                                   NOM='X0_SM_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  X0_SM_M                      !       304          !
+               ------------------------------------------------------
+
+# Résultat commande #0035 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0035   user+syst:        0.01s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+COMMON SM_M PLUGL 304
+
+.. _stg1_txt82
+# ----------------------------------------------------------------------------------------------
+# Commande #0036 de f_mu03.comm.changed.py, ligne 82
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_SM_M', 'N_SYMZ'),
+                                   NOM='FZ_SM_M'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  FZ_SM_M                      !        28          !
+               ------------------------------------------------------
+
+# Résultat commande #0036 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0036   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0037 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'N_BUCK_C'),
+                                   NOM='X0_NOSE_C'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0037 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0037   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0038 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'N_CH_M'),
+                                   NOM='X0_NOSE_C'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0038 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0038   user+syst:        0.00s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0039 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'N_PC_M'),
+                                   NOM='X0_NOSE_C'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0039 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0039   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt76
+# ----------------------------------------------------------------------------------------------
+# Commande #0040 de f_mu03.comm.changed.py, ligne 76
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'N_SM_M'),
+                                   NOM='X0_NOSE_C'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+# Résultat commande #0040 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0040   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt82
+# ----------------------------------------------------------------------------------------------
+# Commande #0041 de f_mu03.comm.changed.py, ligne 82
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'N_SYMZ'),
+                                   NOM='FZ_NOSE_C'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  FZ_NOSE_C                    !        47          !
+               ------------------------------------------------------
+
+# Résultat commande #0041 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0041   user+syst:        0.01s (syst:        0.01s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt88
+# ----------------------------------------------------------------------------------------------
+# Commande #0042 de f_mu03.comm.changed.py, ligne 88
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(NOM='PL0',
+                                   OPTION='PLAN',
+                                   POINT=(0.0, -0.167225900461267, 0.0),
+                                   PRECISION=1e-05,
+                                   VECT_NORMALE=(0.0, 1.0, 0.0)),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  PL0                          !      1048          !
+               ------------------------------------------------------
+
+# Résultat commande #0042 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0042   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt89
+# ----------------------------------------------------------------------------------------------
+# Commande #0043 de f_mu03.comm.changed.py, ligne 89
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'PL0'),
+                                   NOM='FE0'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  FE0                          !        33          !
+               ------------------------------------------------------
+
+# Résultat commande #0043 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.16 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0043   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+NOSE EDGE 0 33
+
+.. _stg1_txt88
+# ----------------------------------------------------------------------------------------------
+# Commande #0044 de f_mu03.comm.changed.py, ligne 88
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(NOM='PL1',
+                                   OPTION='PLAN',
+                                   POINT=(0.0, 0.1279868302447104, 0.0),
+                                   PRECISION=1e-05,
+                                   VECT_NORMALE=(0.0, 1.0, 0.0)),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  PL1                          !     11862          !
+               ------------------------------------------------------
+
+# Résultat commande #0044 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.25 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0044   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt89
+# ----------------------------------------------------------------------------------------------
+# Commande #0045 de f_mu03.comm.changed.py, ligne 89
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'PL1'),
+                                   NOM='FE1'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  FE1                          !        33          !
+               ------------------------------------------------------
+
+# Résultat commande #0045 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.25 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0045   user+syst:        0.01s (syst:        0.00s, elaps:        0.02s)
+# ----------------------------------------------------------------------------------------------
+NOSE EDGE 1 33
+
+.. _stg1_txt88
+# ----------------------------------------------------------------------------------------------
+# Commande #0046 de f_mu03.comm.changed.py, ligne 88
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(NOM='PL2',
+                                   OPTION='PLAN',
+                                   POINT=(0.0, 0.0, 0.1851517937717945),
+                                   PRECISION=1e-05,
+                                   VECT_NORMALE=(0.0, 0.0, 1.0)),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  PL2                          !       371          !
+               ------------------------------------------------------
+
+# Résultat commande #0046 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.25 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0046   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt89
+# ----------------------------------------------------------------------------------------------
+# Commande #0047 de f_mu03.comm.changed.py, ligne 89
+mesh = DEFI_GROUP(ALARME='NON',
+                  CREA_GROUP_NO=_F(INTERSEC=('N_NOSE_C', 'PL2'),
+                                   NOM='FE2'),
+                  MAILLAGE=mesh,
+                  reuse=mesh)
+
+
+
+NOMBRE  DE GROUPES DE NOEUDS CREES :      1
+=======================================
+
+               ------------------------------------------------------
+               !         NOM DU GROUPE         ! NBRE DE NOEUDS DU  !
+               !            NOEUDS             !      GROUPE_NO     !
+               ------------------------------------------------------
+               !  FE2                          !        51          !
+               ------------------------------------------------------
+
+# Résultat commande #0047 (DEFI_GROUP): mesh ('<00000001>') de type <Mesh>
+# Mémoire (Mo) :  1730.33 /  1537.25 /   388.71 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0047   user+syst:        0.01s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+NOSE EDGE 2 51
+
+.. _stg1_txt100
+# ----------------------------------------------------------------------------------------------
+# Commande #0048 de f_mu03.comm.changed.py, ligne 100
+c0 = DEFI_CONTACT(ALGO_RESO_CONT='NEWTON',
+                  ALGO_RESO_GEOM='POINT_FIXE',
+                  CONT_STAT_ELAS=0,
+                  FORMULATION='CONTINUE',
+                  FROTTEMENT='SANS',
+                  ITER_GEOM_MAXI=10,
+                  LISSAGE='NON',
+                  MODELE=model,
+                  REAC_GEOM='AUTOMATIQUE',
+                  RESI_CONT=-1,
+                  RESI_GEOM=0.01,
+                  STOP_INTERP='NON',
+                  VERI_NORM='OUI',
+                  ZONE=(_F(ADAPTATION='CYCLAGE',
+                           ALGO_CONT='PENALISATION',
+                           APPARIEMENT='MAIT_ESCL',
+                           COEF_PENA_CONT=100000000000000.0,
+                           CONTACT_INIT='OUI',
+                           DIST_APPA=-1.0,
+                           DIST_COQUE='NON',
+                           DIST_POUTRE='NON',
+                           GLISSIERE='NON',
+                           GROUP_MA_ESCL='CH_M',
+                           GROUP_MA_MAIT='CH_S',
+                           INTEGRATION='AUTO',
+                           NORMALE='MAIT',
+                           RESOLUTION='OUI',
+                           SANS_GROUP_NO='X0_CH_M',
+                           TOLE_PROJ_EXT=0.5,
+                           TYPE_PROJECTION='ORTHOGONALE',
+                           VECT_ESCL='AUTO',
+                           VECT_MAIT='AUTO'),
+                        _F(ADAPTATION='CYCLAGE',
+                           ALGO_CONT='PENALISATION',
+                           APPARIEMENT='MAIT_ESCL',
+                           COEF_PENA_CONT=100000000000000.0,
+                           CONTACT_INIT='OUI',
+                           DIST_APPA=-1.0,
+                           DIST_COQUE='NON',
+                           DIST_POUTRE='NON',
+                           GLISSIERE='NON',
+                           GROUP_MA_ESCL='PC_M',
+                           GROUP_MA_MAIT='PC_S',
+                           INTEGRATION='AUTO',
+                           NORMALE='MAIT',
+                           RESOLUTION='OUI',
+                           TOLE_PROJ_EXT=0.5,
+                           TYPE_PROJECTION='ORTHOGONALE',
+                           VECT_ESCL='AUTO',
+                           VECT_MAIT='AUTO'),
+                        _F(ADAPTATION='CYCLAGE',
+                           ALGO_CONT='PENALISATION',
+                           APPARIEMENT='MAIT_ESCL',
+                           COEF_PENA_CONT=100000000000000.0,
+                           CONTACT_INIT='OUI',
+                           DIST_APPA=-1.0,
+                           DIST_COQUE='NON',
+                           DIST_POUTRE='NON',
+                           GLISSIERE='NON',
+                           GROUP_MA_ESCL='SM_M',
+                           GROUP_MA_MAIT='SM_S',
+                           INTEGRATION='AUTO',
+                           NORMALE='MAIT',
+                           RESOLUTION='OUI',
+                           SANS_GROUP_NO='X0_SM_M',
+                           TOLE_PROJ_EXT=0.5,
+                           TYPE_PROJECTION='ORTHOGONALE',
+                           VECT_ESCL='AUTO',
+                           VECT_MAIT='AUTO'),
+                        _F(ADAPTATION='CYCLAGE',
+                           ALGO_CONT='PENALISATION',
+                           APPARIEMENT='MAIT_ESCL',
+                           COEF_PENA_CONT=100000000000000.0,
+                           CONTACT_INIT='OUI',
+                           DIST_APPA=-1.0,
+                           DIST_COQUE='NON',
+                           DIST_POUTRE='NON',
+                           GLISSIERE='NON',
+                           GROUP_MA_ESCL='NOSE_C',
+                           GROUP_MA_MAIT='BUCK_C',
+                           INTEGRATION='AUTO',
+                           NORMALE='MAIT',
+                           RESOLUTION='OUI',
+                           TOLE_PROJ_EXT=0.5,
+                           TYPE_PROJECTION='ORTHOGONALE',
+                           VECT_ESCL='AUTO',
+                           VECT_MAIT='AUTO')))
+
+# Résultat commande #0048 (DEFI_CONTACT): c0 ('<00000013>') de type <Contact>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# Mémoire (Mo) :  1730.33 /  1571.40 /   415.32 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0048   user+syst:        1.68s (syst:        0.01s, elaps:        3.38s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt103
+# ----------------------------------------------------------------------------------------------
+# Commande #0049 de f_mu03.comm.changed.py, ligne 103
+cont = DEFI_CONTACT(ALGO_RESO_CONT='NEWTON',
+                    ALGO_RESO_FROT='NEWTON',
+                    ALGO_RESO_GEOM='POINT_FIXE',
+                    CONT_STAT_ELAS=0,
+                    FORMULATION='CONTINUE',
+                    FROTTEMENT='COULOMB',
+                    ITER_GEOM_MAXI=10,
+                    LISSAGE='NON',
+                    MODELE=model,
+                    REAC_GEOM='AUTOMATIQUE',
+                    RESI_CONT=-1,
+                    RESI_FROT=0.0001,
+                    RESI_GEOM=0.01,
+                    STOP_INTERP='NON',
+                    VERI_NORM='OUI',
+                    ZONE=(_F(ADAPTATION='CYCLAGE',
+                             ALGO_CONT='PENALISATION',
+                             ALGO_FROT='PENALISATION',
+                             APPARIEMENT='MAIT_ESCL',
+                             COEF_PENA_CONT=100000000000000.0,
+                             COEF_PENA_FROT=100000000000000.0,
+                             CONTACT_INIT='OUI',
+                             COULOMB=0.0,
+                             DIST_APPA=-1.0,
+                             DIST_COQUE='NON',
+                             DIST_POUTRE='NON',
+                             GLISSIERE='NON',
+                             GRAND_GLIS='NON',
+                             GROUP_MA_ESCL='CH_M',
+                             GROUP_MA_MAIT='CH_S',
+                             INTEGRATION='AUTO',
+                             NORMALE='MAIT',
+                             RESOLUTION='OUI',
+                             SANS_GROUP_NO='X0_CH_M',
+                             SANS_GROUP_NO_FR='FZ_CH_M',
+                             TOLE_PROJ_EXT=0.5,
+                             TYPE_PROJECTION='ORTHOGONALE',
+                             VECT_ESCL='AUTO',
+                             VECT_MAIT='AUTO'),
+                          _F(ADAPTATION='CYCLAGE',
+                             ALGO_CONT='PENALISATION',
+                             ALGO_FROT='PENALISATION',
+                             APPARIEMENT='MAIT_ESCL',
+                             COEF_PENA_CONT=100000000000000.0,
+                             COEF_PENA_FROT=100000000000000.0,
+                             CONTACT_INIT='OUI',
+                             COULOMB=0.0,
+                             DIST_APPA=-1.0,
+                             DIST_COQUE='NON',
+                             DIST_POUTRE='NON',
+                             GLISSIERE='NON',
+                             GRAND_GLIS='NON',
+                             GROUP_MA_ESCL='PC_M',
+                             GROUP_MA_MAIT='PC_S',
+                             INTEGRATION='AUTO',
+                             NORMALE='MAIT',
+                             RESOLUTION='OUI',
+                             SANS_GROUP_NO_FR='FZ_PC_M',
+                             TOLE_PROJ_EXT=0.5,
+                             TYPE_PROJECTION='ORTHOGONALE',
+                             VECT_ESCL='AUTO',
+                             VECT_MAIT='AUTO'),
+                          _F(ADAPTATION='CYCLAGE',
+                             ALGO_CONT='PENALISATION',
+                             ALGO_FROT='PENALISATION',
+                             APPARIEMENT='MAIT_ESCL',
+                             COEF_PENA_CONT=100000000000000.0,
+                             COEF_PENA_FROT=100000000000000.0,
+                             CONTACT_INIT='OUI',
+                             COULOMB=0.3,
+                             DIST_APPA=-1.0,
+                             DIST_COQUE='NON',
+                             DIST_POUTRE='NON',
+                             GLISSIERE='NON',
+                             GRAND_GLIS='NON',
+                             GROUP_MA_ESCL='SM_M',
+                             GROUP_MA_MAIT='SM_S',
+                             INTEGRATION='AUTO',
+                             NORMALE='MAIT',
+                             RESOLUTION='OUI',
+                             SANS_GROUP_NO='X0_SM_M',
+                             SANS_GROUP_NO_FR='FZ_SM_M',
+                             TOLE_PROJ_EXT=0.5,
+                             TYPE_PROJECTION='ORTHOGONALE',
+                             VECT_ESCL='AUTO',
+                             VECT_MAIT='AUTO'),
+                          _F(ADAPTATION='CYCLAGE',
+                             ALGO_CONT='PENALISATION',
+                             ALGO_FROT='PENALISATION',
+                             APPARIEMENT='MAIT_ESCL',
+                             COEF_PENA_CONT=100000000000000.0,
+                             COEF_PENA_FROT=100000000000000.0,
+                             CONTACT_INIT='OUI',
+                             COULOMB=0.3,
+                             DIST_APPA=-1.0,
+                             DIST_COQUE='NON',
+                             DIST_POUTRE='NON',
+                             GLISSIERE='NON',
+                             GRAND_GLIS='NON',
+                             GROUP_MA_ESCL='NOSE_C',
+                             GROUP_MA_MAIT='BUCK_C',
+                             INTEGRATION='AUTO',
+                             NORMALE='MAIT',
+                             RESOLUTION='OUI',
+                             SANS_GROUP_NO_FR=('FZ_NOSE_C', 'FE0', 'FE1', 'FE2'),
+                             TOLE_PROJ_EXT=0.5,
+                             TYPE_PROJECTION='ORTHOGONALE',
+                             VECT_ESCL='AUTO',
+                             VECT_MAIT='AUTO')))
+
+# Résultat commande #0049 (DEFI_CONTACT): cont ('<00000014>') de type <Contact>
+# Dépend de :
+# - model ('<00000002>') de type <Model>
+# Mémoire (Mo) :  1730.33 /  1605.13 /   448.97 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0049   user+syst:        1.70s (syst:        0.01s, elaps:        3.21s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt107
+# ----------------------------------------------------------------------------------------------
+# Commande #0050 de f_mu03.comm.changed.py, ligne 107
+t0 = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST = DEFI_LIST_REEL(DEBUT=0.0,
+                                                            INFO=1,
+                                                            INTERVALLE=_F(JUSQU_A=1.0,
+                                                                          NOMBRE=4))
+
+# Résultat commande #0050 (DEFI_LIST_REEL): '<00000015>' de type <ListOfFloats>
+# Mémoire (Mo) :  1730.33 /  1605.14 /   448.97 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0050   user+syst:        0.00s (syst:        0.00s, elaps:        0.00s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt107
+# ----------------------------------------------------------------------------------------------
+# Commande #0051 de f_mu03.comm.changed.py, ligne 107
+t0 = DEFI_LIST_INST(DEFI_LIST=_F(LIST_INST='<00000015>'),
+                    ECHEC=_F(ACTION='DECOUPE',
+                             EVENEMENT='ERREUR',
+                             SUBD_METHODE='MANUEL',
+                             SUBD_NIVEAU=4,
+                             SUBD_PAS=4,
+                             SUBD_PAS_MINI=0.0),
+                    INFO=1,
+                    METHODE='MANUEL')
+
+Gestion manuelle de la liste d'instants.
+La liste d'instants contient 5 pas de temps et le pas de temps minimum vaut          0.25.
+Il y a 1 événements.
+L'événement 1 est pour capturer les erreurs.
+Si cet événement se déclenche, on découpe le pas de temps.
+La découpe du pas de temps est manuelle.
+On découpe le pas de temps en 4 incréments jusqu'à ce que le niveau atteigne 4.
+# Résultat commande #0051 (DEFI_LIST_INST): t0 ('<00000016>') de type <TimesList>
+# Dépend de :
+# - '<00000015>' de type <ListOfFloats>
+# Mémoire (Mo) :  1730.33 /  1605.15 /   448.97 /   254.16 (VmPeak / VmSize / Optimum / Minimum)
+# Fin commande #0051   user+syst:        0.00s (syst:        0.00s, elaps:        0.01s)
+# ----------------------------------------------------------------------------------------------
+
+.. _stg1_txt108
+# ----------------------------------------------------------------------------------------------
+# Commande #0052 de f_mu03.comm.changed.py, ligne 108
+res0 = STAT_NON_LINE(AFFICHAGE=_F(INFO_RESIDU='NON',
+                                  INFO_TEMPS='NON'),
+                     ARCHIVAGE=_F(CHAM_EXCLU=('RESI_NOEU', 'RESI_RELA_NOEU'),
+                                  PAS_ARCH=1),
+                     CARA_ELEM=cara,
+                     CHAM_MATER=mat,
+                     COMPORTEMENT=_F(DEFORMATION='PETIT',
+                                     ITER_CPLAN_MAXI=10,
+                                     ITER_INTE_MAXI=20,
+                                     ITER_INTE_PAS=0,
+                                     PARM_THETA=1.0,
+                                     REGU_VISC='NON',
+                                     RELATION='ELAS',
+                                     RESI_CPLAN_RELA=1e-06,
+                                     RESI_INTE=1e-06,
+                                     TOUT='OUI'),
+                     CONTACT=c0,
+                     CONVERGENCE=_F(ARRET='OUI',
+                                    ITER_GLOB_ELAS=25,
+                                    ITER_GLOB_MAXI=50,
+                                    RESI_GLOB_RELA=1e-05,
+                                    VERIF='TOUT'),
+                     EXCIT=(_F(CHARGE=bc,
+                               TYPE_CHARGE='FIXE_CSTE'),
+                            _F(CHARGE=tie,
+                               TYPE_CHARGE='FIXE_CSTE'),
+                            _F(CHARGE=pre,
+                               FONC_MULT=pramp,
+                               TYPE_CHARGE='FIXE_CSTE'),
+                            _F(CHARGE=lor,
+                               FONC_MULT=ramp,
+                               TYPE_CHARGE='FIXE_CSTE')),
+                     INCREMENT=_F(LIST_INST=t0,
+                                  NUME_INST_INIT=0),
+                     MESURE=_F(TABLE='NON'),
+                     METHODE='NEWTON',
+                     MODELE=model,
+                     NEWTON=_F(MATRICE='TANGENTE',
+                               MATR_RIGI_SYME='NON',
+                               REAC_INCR=1,
+                               REAC_ITER=1,
+                               REAC_ITER_ELAS=0),
+                     SOLVEUR=_F(ACCELERATION='AUTO',
+                                ELIM_LAGR='LAGR2',
+                                FILTRAGE_MATRICE=-1.0,
+                                GESTION_MEMOIRE='AUTO',
+                                LOW_RANK_SEUIL=0.0,
+                                MATR_DISTRIBUEE='NON',
+                                METHODE='MUMPS',
+                                MIXER_PRECISION='NON',
+                                NB_RHS=1,
+                                NPREC=8,
+                                PCENT_PIVOT=35,
+                                POSTTRAITEMENTS='AUTO',
+                                PRETRAITEMENTS='AUTO',
+                                REDUCTION_MPI=0,
+                                RENUM='AUTO',
+                                RESI_RELA=-1.0,
+                                STOP_SINGULIER='OUI',
+                                TYPE_RESOL='AUTO'))
+
+Liste des comportements
+
+Affecté sur 107545 éléments
+Relation                             : ELAS
+Déformation                          : PETIT
+Pas de régularisation visqueuse
+Pas de post-traitement à la fin du pas de temps
+Nombre total de variables internes   : 1
+V1 : VIDE
+Le système linéaire à résoudre a 603982 degrés de liberté:
+   - 557974 sont des degrés de liberté physiques
+     (ils sont portés par 178793 noeuds du maillage)
+   - 46008 sont les couples de paramètres de Lagrange associés
+     aux 23004 relations linéaires dualisées.
+La matrice est de taille 603982 équations.
+  Elle contient 22895047 termes non nuls si elle est symétrique et 45186112 termes non nuls si elle
+n'est pas symétrique.
+  Soit un taux de remplissage de   0.012 %.
+Il n'y a pas d'état initial défini. On prend un état initial nul.
+Le champ <DEPL> est initialisé a zéro
+Le champ <SIEF_ELGA> est initialisé a zéro
+Le champ <VARI_ELGA> est initialisé a zéro
+Archivage de l'état initial
+Archivage des champs
+
+Champ stocké <DEPL> à l'instant  0.000000000000e+00 pour le numéro d'ordre 0
+Champ stocké <SIEF_ELGA> à l'instant  0.000000000000e+00 pour le numéro d'ordre 0
+Champ stocké <VARI_ELGA> à l'instant  0.000000000000e+00 pour le numéro d'ordre 0
+Champ stocké <COMPORTEMENT> à l'instant  0.000000000000e+00 pour le numéro d'ordre 0
+Champ stocké <CONT_NOEU> à l'instant  0.000000000000e+00 pour le numéro d'ordre 0
+Il y a 61818 points initialement en contact et 1015 points exclus.
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+Instant de calcul:  2.500000000000e-01 - Niveau de découpe: 1
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+|     CONTACT    |     NEWTON     |     RESIDU     |     RESIDU     |     OPTION     |     CONTACT    |     CONTACT    |     CONTACT    |     CONTACT    |
+|    BCL. GEOM.  |    ITERATION   |     RELATIF    |     ABSOLU     |   ASSEMBLAGE   |   NEWTON GENE  |    PRESSURE    |     CRITERE    |  PENETRATION   |
+|    ITERATION   |                | RESI_GLOB_RELA | RESI_GLOB_MAXI |(+ TYPE MATRICE)|   VARI. CONT.  |    ERROR       |    VALEUR      |                |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+La mémoire consommée actuellement hors JEVEUX est de 2907.95 Mo.
+La mémoire limite pour l'allocation dynamique est fixée à 3396.89 Mo (-1877.67 Mo).
+Cette valeur limite a été réactualisée lors de la mise en oeuvre d'un processus de libération.
+
+|     1        X |     0        X | 1.32273E-02  X | 2.65744E+03    |TANGENTE (NOSYM)| 37115        X | 3.80663E+06    |                | 0.00000E+00    |
+|     1        X |     1        X | 1.23304E-03  X | 2.47726E+02    |TANGENTE (NOSYM)|  5062        X | 4.23541E+04    |                | 5.80735E-08    |
+|     1        X |     2        X | 4.43750E-03  X | 8.91523E+02    |TANGENTE (NOSYM)|  2676        X | 1.57611E+04    |                | 5.90750E-08    |
+|     1        X |     3        X | 1.22778E-03  X | 2.46669E+02    |TANGENTE (NOSYM)|  1527        X | 1.31529E+04    |                | 5.96523E-08    |
+|     1        X |     4        X | 1.16072E-03  X | 2.33197E+02    |TANGENTE (NOSYM)|   820        X | 9.69709E+03    |                | 6.16770E-08    |
+|     1        X |     5        X | 7.52297E-04  X | 1.51141E+02    |TANGENTE (NOSYM)|   503        X | 6.31566E+03    |                | 6.21524E-08    |
+|     1        X |     6        X | 5.55337E-04  X | 1.11571E+02    |TANGENTE (NOSYM)|   229        X | 3.53220E+03    |                | 6.24145E-08    |
+|     1        X |     7        X | 3.25549E-04  X | 6.54049E+01    |TANGENTE (NOSYM)|   108        X | 1.60901E+03    |                | 6.25472E-08    |
+|     1        X |     8        X | 1.55625E-04  X | 3.12661E+01    |TANGENTE (NOSYM)|    33        X | 6.47862E+02    |                | 6.26074E-08    |
+|     1        X |     9        X | 3.82335E-05  X | 7.68136E+00    |TANGENTE (NOSYM)|     8        X | 1.11879E+02    |                | 6.26300E-08    |
+|     1        X |    10          | 8.87008E-06    | 1.78206E+00    |TANGENTE (NOSYM)|     0          | 2.34851E+00    | 1.00000E-01    | 6.26326E-08    |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ POINT A PROJETER :    1.2399090403624065       0.12774421585817677       0.36898891900241310     
+ MAILLE             TR6                         6
+   NOEUD                     1
+    (X,Y,Z)   1.2275491093123299       0.12774107785348721       0.36356627746412806     
+   NOEUD                     2
+    (X,Y,Z)   1.2358681706786521       0.12774228555286604       0.36012074109221859     
+   NOEUD                     3
+    (X,Y,Z)   1.2385429426098495       0.12774387027165701       0.36688179109646496     
+   NOEUD                     4
+    (X,Y,Z)   1.2320514321152718       0.12774186672012380       0.36267091626991077     
+   NOEUD                     5
+    (X,Y,Z)   1.2372055030603069       0.12774355160359163       0.36350127713179414     
+   NOEUD                     6
+    (X,Y,Z)   1.2330462121592756       0.12774309530736619       0.36522411081202544     
+ KSI   :   -2.7173541531038063        3.0032815865322955     
+ ALPHA :    5.9336476476088045E-003
+La mémoire consommée actuellement hors JEVEUX est de 3279.69 Mo.
+La mémoire limite pour l'allocation dynamique est fixée à 3025.15 Mo (-371.74 Mo).
+Cette valeur limite a été réactualisée lors de la mise en oeuvre d'un processus de libération.
+
+|     2        X |     0        E | 1.59774E-02  X | 3.20997E+03    |TANGENTE (NOSYM)|  3659        X | 2.70166E+03    |                | 6.26327E-08    |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+<Erreur> Échec de l'appariement de contact lors de l'actualisation géométrique en Newton généralisé.
+ 
+<Action> On essaie de découper le pas de temps.
+
+On utilise la découpe manuelle.
+Découpe uniforme à partir de l'instant  0.000000000000e+00 en 4 pas de temps.
+(soit un incrément constant de  6.250000000000e-02)
+<Action> On découpe le pas de temps.
+Temps CPU consommé dans ce pas de temps    : 1 h 14 min 13 s
+
+* Nombre d'itérations de Newton                     : 12
+* Temps total intégration comportement              : 1 min 53 s (14 intégrations)
+* Temps total factorisation matrice                 : 1 h  4 min 17 s (12 factorisations)
+* Temps construction second membre                  : 20.298 s
+* Temps total résolution K.U=F                      : 4 min 56 s (12 résolutions)
+* Temps appariement contact                         : 14.718 s (2 appariements)
+* Temps préparation données contact                 : 32.598 s (26 préparations)
+* Temps calculs élémentaires contact                : 28.832 s
+* Temps assemblage matrice                          : 0.000 s
+* Nombre de liaisons de contact                     : 0
+* Nombre de cycles de type contact/pas contact      : 0
+* Nombre de cycles de type glissement/adhérence     : 0
+* Nombre de cycles de type glissement avant/arrière : 0
+* Nombre de cycles de type point fixe contact       : 0
+* Temps autres opérations                           : 1 min 28 s
+Mémoire (Mo) :  5953.46 /  3204.78 /  4162.81 /  1022.94 (VmPeak / VmSize / Optimum / Minimum)
+
+Il y a 61818 points initialement en contact et 1015 points exclus.
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+Instant de calcul:  6.250000000000e-02 - Niveau de découpe: 2
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+|     CONTACT    |     NEWTON     |     RESIDU     |     RESIDU     |     OPTION     |     CONTACT    |     CONTACT    |     CONTACT    |     CONTACT    |
+|    BCL. GEOM.  |    ITERATION   |     RELATIF    |     ABSOLU     |   ASSEMBLAGE   |   NEWTON GENE  |    PRESSURE    |     CRITERE    |  PENETRATION   |
+|    ITERATION   |                | RESI_GLOB_RELA | RESI_GLOB_MAXI |(+ TYPE MATRICE)|   VARI. CONT.  |    ERROR       |    VALEUR      |                |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+|     1        X |     0        X | 1.32273E-02  X | 6.64361E+02    |TANGENTE (NOSYM)| 37118        X | 2.75894E+06    |                | 5.85951E-08    |
+|     1        X |     1        X | 1.23310E-03  X | 6.19345E+01    |TANGENTE (NOSYM)|  5070        X | 1.06522E+04    |                | 1.45228E-08    |
+|     1        X |     2        X | 4.43763E-03  X | 2.22887E+02    |TANGENTE (NOSYM)|  2697        X | 4.02027E+03    |                | 1.47722E-08    |
+|     1        X |     3        X | 1.22370E-03  X | 6.14625E+01    |TANGENTE (NOSYM)|  1531        X | 3.30303E+03    |                | 1.49170E-08    |
+|     1        X |     4        X | 1.16126E-03  X | 5.83263E+01    |TANGENTE (NOSYM)|   827        X | 2.42916E+03    |                | 1.54226E-08    |
+|     1        X |     5        X | 7.52568E-04  X | 3.77990E+01    |TANGENTE (NOSYM)|   504        X | 1.57522E+03    |                | 1.55430E-08    |
+|     1        X |     6        X | 5.55687E-04  X | 2.79103E+01    |TANGENTE (NOSYM)|   235        X | 8.85249E+02    |                | 1.56086E-08    |
+|     1        X |     7        X | 3.25838E-04  X | 1.63657E+01    |TANGENTE (NOSYM)|   107        X | 4.03301E+02    |                | 1.56418E-08    |
+|     1        X |     8        X | 1.55816E-04  X | 7.82611E+00    |TANGENTE (NOSYM)|    31        X | 1.61072E+02    |                | 1.56569E-08    |
+|     1        X |     9        X | 3.83088E-05  X | 1.92412E+00    |TANGENTE (NOSYM)|    10        X | 2.81491E+01    |                | 1.56625E-08    |
+|     1        X |    10          | 8.87346E-06    | 4.45684E-01    |TANGENTE (NOSYM)|     0          | 5.76209E-01    | 1.00000E-01    | 1.56632E-08    |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+|     2        X |     0        X | 1.34405E-02  X | 6.75071E+02    |TANGENTE (NOSYM)|   941        X | 2.04667E+02    |                | 1.56632E-08    |
+|     2        X |     1        X | 1.19143E-03  X | 5.98414E+01    |TANGENTE (NOSYM)|   224        X | 1.32582E+02    |                | 1.54090E-08    |
+|     2        X |     2        X | 2.88425E-04  X | 1.44866E+01    |TANGENTE (NOSYM)|    79        X | 1.31867E+02    |                | 1.54083E-08    |
+|     2        X |     3        X | 3.78691E-05  X | 1.90203E+00    |TANGENTE (NOSYM)|    19        X | 9.60923E+00    |                | 1.54094E-08    |
+|     2        X |     4        X | 4.09447E-06    | 2.05651E-01    |TANGENTE (NOSYM)|     5        X | 1.92865E+00    |                | 1.54094E-08    |
+|     2        X |     5        X | 1.51199E-05  X | 7.59422E-01    |TANGENTE (NOSYM)|     3        X | 4.47463E-01    |                | 1.54094E-08    |
+|     2        X |     6        X | 1.45091E-06    | 7.28742E-02    |TANGENTE (NOSYM)|     3        X | 4.63526E-01    |                | 1.54094E-08    |
+|     2        X |     7        X | 1.51199E-05  X | 7.59421E-01    |TANGENTE (NOSYM)|     3        X | 4.63526E-01    |                | 1.54094E-08    |
+|     2        X |     8        X | 1.45091E-06    | 7.28742E-02    |TANGENTE (NOSYM)|     3        X | 4.63525E-01    |                | 1.54094E-08    |
+|     2        X |     9        X | 1.51199E-05  X | 7.59421E-01    |TANGENTE (NOSYM)|     3        X | 4.63526E-01    |                | 1.54094E-08    |
+|     2          |    10          | 1.45091E-06    | 7.28742E-02    |TANGENTE (NOSYM)|     0          | 3.77206E-01    | 3.06930E-03    | 1.54094E-08    |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+Critère(s) de convergence atteint(s)
+
+Le résidu de type <RESI_GLOB_RELA> vaut  1.450908856627e-06 au noeud et degré de liberté <69160  
+DY>
+Le résidu de type <RESI_PENE> vaut  1.540940524387e-08 au noeud et degré de liberté <>
+Temps CPU consommé dans ce pas de temps    : 1 h 48 min 38 s
+
+* Nombre d'itérations de Newton                     : 22
+* Temps total intégration comportement              : 2 min 44 s (24 intégrations)
+* Temps total factorisation matrice                 : 1 h 35 min 16 s (22 factorisations)
+* Temps construction second membre                  : 23.357 s
+* Temps total résolution K.U=F                      : 6 min  2 s (22 résolutions)
+* Temps appariement contact                         : 14.295 s (2 appariements)
+* Temps préparation données contact                 : 42.561 s (46 préparations)
+* Temps calculs élémentaires contact                : 46.270 s
+* Temps assemblage matrice                          : 0.000 s
+* Nombre de liaisons de contact                     : 10073
+* Nombre de cycles de type contact/pas contact      : 0
+* Nombre de cycles de type glissement/adhérence     : 0
+* Nombre de cycles de type glissement avant/arrière : 0
+* Nombre de cycles de type point fixe contact       : 0
+* Temps autres opérations                           : 2 min 28 s
+Mémoire (Mo) :  5953.46 /  3453.74 /  4162.81 /  1022.94 (VmPeak / VmSize / Optimum / Minimum)
+
+Archivage des champs
+
+Champ stocké <DEPL> à l'instant  6.250000000000e-02 pour le numéro d'ordre 1
+Champ stocké <SIEF_ELGA> à l'instant  6.250000000000e-02 pour le numéro d'ordre 1
+Champ stocké <VARI_ELGA> à l'instant  6.250000000000e-02 pour le numéro d'ordre 1
+Champ stocké <COMPORTEMENT> à l'instant  6.250000000000e-02 pour le numéro d'ordre 1
+Champ stocké <CONT_NOEU> à l'instant  6.250000000000e-02 pour le numéro d'ordre 1
+[  6%] Instant calculé : 6.25000e-02, dernier instant archivé : 6.25000e-02, au numéro d'ordre :    
+1
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+Instant de calcul:  1.250000000000e-01 - Niveau de découpe: 2
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+|     CONTACT    |     NEWTON     |     RESIDU     |     RESIDU     |     OPTION     |     CONTACT    |     CONTACT    |     CONTACT    |     CONTACT    |
+|    BCL. GEOM.  |    ITERATION   |     RELATIF    |     ABSOLU     |   ASSEMBLAGE   |   NEWTON GENE  |    PRESSURE    |     CRITERE    |  PENETRATION   |
+|    ITERATION   |                | RESI_GLOB_RELA | RESI_GLOB_MAXI |(+ TYPE MATRICE)|   VARI. CONT.  |    ERROR       |    VALEUR      |                |
+----------------------------------------------------------------------------------------------------------------------------------------------------------
