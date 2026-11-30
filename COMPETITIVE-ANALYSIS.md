@@ -35,7 +35,7 @@ All options share the same multipliers: hardware × 1.56, 2 %/yr O&M.
 **What decides it, in order:**
 1. **Tape price.** SMES ≈ $14.8M + $0.28M per $/m. Matching the central supercap needs ~$2/m; the forecasts are $13/m for 2030 and $8.7/m for 2035. Even free tape loses to the cheapest supercap cases, because the converter, steel and cryogenics alone cost more than a supercap bank.
 2. **Supercap price.** The supercap spans $13.9–22.2M across $7–25k/kWh and four aging laws. A real multi-MW quote is the most useful missing number; ask Siemens Energy/Skeleton, Eaton or an integrator.
-3. **Supercap shallow-cycle aging (k).** This moves the supercap only $14.8–17.0M, because calendar aging is 40–70 % of the damage. Settling it takes a ~2-month cell test: 2 Hz, 1–15 % depth, 0.8 V<sub>R</sub>.
+3. **Supercap shallow-cycle aging (k).** This moves the supercap only $14.8–17.0M, because calendar aging is 40–70 % of the damage. Settling it takes a ~2-month cell test: 2 Hz, 1–15 % depth, $`0.8\,V_R`$.
 4. **LFP micro-cycle wear.** This decides whether an existing site battery (the xAI Megapack pattern) does the job almost free.
 
 Across 320 bracket corners SMES is cheapest in 52. Nearly all of those need $5/m tape, or a supercap that is both expensive and wears on every cycle. The corners are equally weighted, not probabilities. SMES never beats the DC-bus supercap.
@@ -60,7 +60,13 @@ Compliance widens the gap from $6.3M to $14.0M, because SMES pays for energy and
 - **Power floors.** A 50 % floor wastes $34M over 20 years.
 - **High field.** It makes SMES worse; see below.
 
-**High field** (`ac_scaling.py`). Plain-tape cold loss rises 413× from 3 T to 25 T under central assumptions (117–1,745× across the bracketed assumptions). Small cycles that stay sub-penetration at 3 T reach full penetration at 25 T. No-insulation pancakes fail on deliverability: a 25 MJ coil reaches the 19 MW peak only if τ<sub>c</sub> < 0.65 s (P<sub>max</sub> = E/2τ<sub>c</sub>), while FiQuS gives 17–168 s. An earlier "~73 % lost" figure was wrong (drained coil). Lever L04 killed high field.
+**High field** (`ac_scaling.py`). Per cycle, for a coil storing $`E`$ at field $`B`$:
+
+```math
+Q_\text{large swing} \propto E^{2/3} B^{2/3}, \qquad Q_\text{small swing} \propto \frac{B^{11/3}}{I_c(B)^{3}}
+```
+
+Plain-tape cold loss rises 413× from 3 T to 25 T under central assumptions (117–1,745× across the bracketed assumptions). Small cycles that stay sub-penetration at 3 T reach full penetration at 25 T. No-insulation pancakes fail on deliverability: a 25 MJ coil reaches the 19 MW peak only if $`\tau_c < 0.65`$ s, since $`P_\text{max} = E/(2\tau_c)`$; FiQuS gives 17–168 s. An earlier "~73 % lost" figure was wrong (drained coil). Lever L04 killed high field.
 
 **Competing magnet architectures** (`integrated/architectures/`; predictions pre-registered in its README, results in `RESULTS.md`). We competed 12 architecture/conductor combinations on both duties, each with its own physics model, the same accounting and the same optimiser budget:
 - **Geometry:** solenoids (unshielded and shielded), modules, iron-gap designs (cold or warm coil), force-balanced coils.
@@ -69,7 +75,13 @@ Compliance widens the gap from $6.3M to $14.0M, because SMES pays for energy and
 **Results:**
 - **NbTi solenoid, bottom-up:** a compact ~6 T coil at 4.2 K comes to $14.3M central and $15.5M compliant, below the supercap ($15.5M / $16.1M). That beat my prediction of $16–18.5M.
 - **Magnet cost:** magnet plus cryostat comes to only ~$0.6M installed, and break-even allows up to ~$1.5M.
-- **Empirical check:** Green & St. Lorant's cost scaling, escalated to today, says $3.9–12.5M for this magnet, which makes the total $18.9–31M, a loss. The same check finds the toroid's magnet ~2× under-costed, so SMES has been flattered throughout.
+- **Empirical check:** Green & St. Lorant's cost scaling for superconducting solenoids (M\$, $`E`$ in MJ, escalated ×2.2),
+
+  ```math
+  C \approx 0.5\,E^{0.662} \quad\text{or}\quad C \approx 0.4\,(B\,V_\text{bore})^{0.635},
+  ```
+
+  says $3.9–12.5M for this magnet, which makes the total $18.9–31M, a loss. The same check finds the toroid's magnet ~2× under-costed, so SMES has been flattered throughout.
 - **Losers on any costing:** iron gaps ($31M, 2,600 t of iron), modules (worse for every N), force-balanced coils ($25M), REBCO at 65 K ($83M).
 - **DC-bus supercap:** out of reach whatever the magnet costs.
 
@@ -113,7 +125,7 @@ Price basis for `compare.py`:
 | 10 s – 1 h, any power | Composite flywheel | SMES 1.1–3× heavier |
 | ≥ 6 h (lunar-night scale) | Regenerative fuel cell | SMES 1.4–2× heavier |
 
-**Why.** Flywheels and SMES share the virial mass bound E/M ≲ σ/ρ. A flywheel's rotor *is* its structure; SMES carries structure plus ~100 km of conductor and MLI. The Moon removes the vacuum vessel and most cryogenics, but not that bound. The lunar SMES thesis (DTIC AD1213225) ranked SMES first by comparing it with batteries and fuel cells on cycle life, not with flywheels on mass.
+**Why.** Flywheels and SMES share the virial mass bound $`E/M \lesssim \sigma/\rho`$. A flywheel's rotor *is* its structure; SMES carries structure plus ~100 km of conductor and MLI. The Moon removes the vacuum vessel and most cryogenics, but not that bound. The lunar SMES thesis (DTIC AD1213225) ranked SMES first by comparing it with batteries and fuel cells on cycle life, not with flywheels on mass.
 
 **Where lunar SMES could still win (not modelled):**
 - MW-class pulses of a second or less;
@@ -131,13 +143,13 @@ Protons of 50 MeV–2 GeV were traced through the 3D field of the 10 MJ toroid. 
 | 1–2 GeV (cosmic-ray peak) | 80–88 % | 76–86 % | 93 % |
 | 50–100 MeV at **50 % current** | 58–68 % | 46–56 % | 91 % |
 
-∫B·dl = 3.1 T·m, an analytic cutoff of ~110 MeV. This coil is a weak shield, for four reasons:
+$`\int B\,dl = 3.1`$ T·m, an analytic cutoff of ~110 MeV. This coil is a weak shield, for four reasons:
 - the protected hole is only 0.7 m;
 - the poles are open;
 - cosmic rays need > 10 T·m;
 - discharging it weakens the shield just when storms hit.
 
-**The version that works runs the other way: a shield that also stores energy.** A habitat-scale toroidal shield (ESA SR2S class, > 10 T·m) stores GJ anyway. Drawing down the top 15 % of its current yields 28 % of its energy (1 − 0.85²) and keeps 85 % of its bending power. That is hundreds of MJ of near-free pulsed storage, the most interesting dual-use direction found. Modelling it needs a much larger coil design.
+**The version that works runs the other way: a shield that also stores energy.** A habitat-scale toroidal shield (ESA SR2S class, > 10 T·m) stores GJ anyway. Drawing down the top 15 % of its current yields 28 % of its energy ($`1 - 0.85^2`$) and keeps 85 % of its bending power. That is hundreds of MJ of near-free pulsed storage, the most interesting dual-use direction found. Modelling it needs a much larger coil design.
 
 ## NASA and superconducting storage
 

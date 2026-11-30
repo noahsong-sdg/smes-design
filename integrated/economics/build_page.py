@@ -420,4 +420,6 @@ html = (html.replace("{{chart_options}}", chart_options()).replace("{{chart_stac
         .replace("{{weld_table}}", weld_table()).replace("{{arc_table}}", arc_table()))
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 Path(sys.argv[1]).write_text(html)
+import subprocess
+subprocess.run(["node", str(HERE / "render_math.cjs"), sys.argv[1]], check=True)
 print("wrote", sys.argv[1], len(html), "bytes")

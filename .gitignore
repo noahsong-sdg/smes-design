@@ -20,3 +20,4 @@ render/still_*.png
 render/r?.png
 # Code_Aster raw nodal results (100-200 MB each)
 sim/**/out_*.npz
+node_modules/
