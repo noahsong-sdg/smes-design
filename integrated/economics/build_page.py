@@ -10,6 +10,7 @@ HERE = Path(__file__).parent
 O = json.loads((HERE / "ai_smoothing.json").read_text())
 ACS = json.loads((HERE / "ac_scaling.json").read_text())
 SEN = json.loads((HERE / "sensitivity.json").read_text())
+ARC = json.loads((HERE.parent / "architectures" / "compete.json").read_text())
 CTL = {(c["fc_hz"], round(c["ramp_MW_s"])): c for c in SEN["controller"]}
 A = O["assumptions"]; MULT = A["MULT"]
 DU = {(d["floor"], d["rack"]): d for d in O["duties"]}
@@ -373,6 +374,40 @@ V = dict(
     dt_gap_burn=f"{R['downtime']['smes']['burn_musd'] - R['downtime']['supercap']['burn_musd']:.2f}",
 )
 
+ARC_ROWS = [("A", "REBCO20", "REBCO toroid, 20 K, welded case (calibrated baseline)"),
+            ("B", "NbTi_4K", "NbTi solenoid, 4.2 K, unshielded, fenced 0.5 mT zone"),
+            ("B", "MgB2_10", "MgB2 solenoid, 10 K"), ("B", "REBCO20", "REBCO solenoid, 20 K"),
+            ("B", "MgB2_20", "MgB2 solenoid, 20 K"), ("B", "REBCO65", "REBCO solenoid, 65 K"),
+            ("C", "NbTi_4K", "NbTi actively shielded pair"), ("C", "REBCO20", "REBCO actively shielded pair"),
+            ("D", "NbTi_4K", "Factory-built shielded modules (best N = 2)"),
+            ("E", "NbTi_4K", "Iron-bounded air gap, NbTi coil, warm laminated iron"),
+            ("E", "copper", "Iron-bounded air gap, warm copper coil"),
+            ("F", "REBCO20", "Force-balanced coil (toroid, 1.75× conductor, 0.4× structure)")]
+
+
+def arc_best(kind, cond, duty):
+    rs = [r for r in ARC["rows"] if r["kind"] == kind and r["cond"] == cond and r["duty"] == duty
+          and r["feasible"] and r["feasible_fine"]]
+    return min(rs, key=lambda r: r["tco_musd"]) if rs else None
+
+
+def arc_table():
+    out = []
+    for kind, cond, lab in ARC_ROWS:
+        c, k = arc_best(kind, cond, "central"), arc_best(kind, cond, "compliant")
+        e = c.get("empirical", {})
+        vals = sorted({round(e[k], 1) for k in ("tco_green_BV", "tco_green_E") if k in e})
+        emp = "–".join(f"{v:.1f}" for v in vals) if vals else "–"
+        out.append(f"<tr><td>{kind}</td><td>{lab}</td><td>{c['tco_musd']:.1f}</td><td>{k['tco_musd']:.1f}</td><td>{emp}</td></tr>")
+    return "".join(out)
+
+
+_nb = arc_best("B", "NbTi_4K", "central"); _nbk = arc_best("B", "NbTi_4K", "compliant")
+V.update(arc_nb=f"{_nb['tco_musd']:.1f}", arc_nbk=f"{_nbk['tco_musd']:.1f}", arc_mag=f"{_nb['empirical']['bottom_up_musd']:.1f}",
+         arc_gE=f"{_nb['empirical']['green_E_musd']:.0f}", arc_gBV=f"{_nb['empirical']['green_BV_musd']:.1f}",
+         arc_tE=f"{_nb['empirical']['tco_green_E']:.0f}", arc_tBV=f"{_nb['empirical']['tco_green_BV']:.1f}",
+         arc_tor_mag=f"{arc_best('A', 'REBCO20', 'central')['empirical']['bottom_up_musd']:.1f}",
+         arc_iron=f"{arc_best('E', 'NbTi_4K', 'central')['info']['iron_t']:,.0f}")
 TPL = (HERE / "page_template.html").read_text()
 html = TPL
 for k, v in V.items():
@@ -382,7 +417,7 @@ html = (html.replace("{{chart_options}}", chart_options()).replace("{{chart_stac
         .replace("{{ni_table}}", ni_table()).replace("{{floor_table}}", floor_table()).replace("{{tau_table}}", tau_table())
         .replace("{{sc_table}}", sc_table()).replace("{{chart_magnet}}", chart_magnet()).replace("{{downtime_table}}", downtime_table())
         .replace("{{ctl_table}}", ctl_table()).replace("{{ens_table}}", ens_table()).replace("{{chart_ens}}", chart_ens())
-        .replace("{{weld_table}}", weld_table()))
+        .replace("{{weld_table}}", weld_table()).replace("{{arc_table}}", arc_table()))
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 Path(sys.argv[1]).write_text(html)
 print("wrote", sys.argv[1], len(html), "bytes")

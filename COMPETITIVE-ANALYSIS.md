@@ -57,6 +57,25 @@ Across 320 bracket corners (τ × tape × aging law × supercap price) SMES is c
 
 **High field makes it worse** (`integrated/economics/ac_scaling.py`). For fixed energy, ampere-metres ∝ E^(2/3) B^(−1/3); large-swing hysteresis per cycle ∝ B^(2/3), small-swing ∝ B^(11/3)/I_c³. On the real trace small cycles cross into full penetration at high field, so plain-tape cold loss rises 413× from 3 T to 25 T under the central assumptions (23 kW at 20 K, ~1.7 MW wall-plug). Over the factorial of field-orientation, swing, operating-point, aspect and high-field I_c assumptions the ratio spans 117–1,745×, driven by the swing and perpendicular-field fractions: "> 100×" is robust, the exact factor is not. No-insulation pancakes fail on deliverability, not efficiency. A coil storing 25 MJ can deliver the trace's 19 MW peak only if τ_c < 0.65 s (maximum deliverable power E/2τ_c). FiQuS gave 17–168 s for a full coil, which would need 26–258× more stored energy. Below τ_c ≈ 0.1 s contact loss is ≤ 3.5 %. An earlier "~73 % lost" figure came from a drained coil and counted undelivered power as loss; it was wrong. Lever L04 killed high field for this duty.
 
+**Competing magnet architectures** (`integrated/architectures/`, predictions pre-registered in its README, results in `RESULTS.md`). We competed 12 architecture/conductor combinations on both duties with their own physics models and the same accounting and optimiser budget:
+- solenoids, unshielded and actively shielded;
+- factory-built modules;
+- iron-bounded air gaps, with cold or warm coils;
+- a force-balanced coil;
+- REBCO at 20 and 65 K, MgB2 at 10 and 20 K, and NbTi at 4.2 K.
+
+**Results:**
+- On bottom-up costs, a compact ~6 T NbTi solenoid at 4.2 K wins: $14.3M central and $15.5M compliant. That is below the substation supercap ($15.5M / $16.1M) and beat my prediction ($16–18.5M).
+- Its magnet plus cryostat costs only ~$0.6M installed, so the total sits on the converter floor. Break-even needs ≤ ~$1.5M for a 39 MJ magnet.
+- The Green & St. Lorant cost scaling for superconducting solenoids, escalated to today, says $3.9–12.5M. That puts the total at $18.9–31M, a loss.
+- The same check says the calibrated toroid's own magnet is ~2× under-costed, so SMES has been flattered throughout.
+- Iron gaps ($31M, 2,600 t of iron), modules (worse for every N), force-balanced coils ($25M) and REBCO at 65 K ($83M) lose on any costing.
+- The DC-bus supercap (~$9.6M) is out of reach whatever the magnet costs.
+
+**What would change this:** a firm quote for a ~40 MJ NbTi magnet plus cryostat at ≤ $1.5M. That is a vendor question, not a simulation one.
+
+A first competition run (6×6 filament grid) was void. The optimiser exploited the coarse grid, and every winner failed on re-check.
+
 ## Pulsed power
 
 SMES costs more than twice a supercap bank in every draw. The largest sensitivities are converter $/kW, SMES balance of plant, downtime and tape price; none of them closes the gap. SMES stays relevant only where floor space or no-wear matters more than dollars, for example accelerator or fusion sites that already run a cryoplant (CERN is studying HTS SMES demonstrators).
