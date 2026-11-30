@@ -23,3 +23,5 @@ sim/**/out_*.npz
 node_modules/
 # the same page as site/index.html, without the document skeleton (for the artifact host)
 site/artifact.html
+# cache of wide_band.py
+integrated/economics/wide_band_duties.pkl

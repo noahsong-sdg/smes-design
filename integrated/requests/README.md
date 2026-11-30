@@ -2,7 +2,7 @@
 
 This file uses the ASD-STE100 rules. Nobody has sent these drafts. The owner of the project selects the recipients, adds a name and sends them.
 
-Each draft asks only for the numbers that the result is sensitive to. The target is five quotes for each item.
+The project does not wait for answers. `integrated/economics/WIDE-BAND.md` calculates the result for a wide band of answers. A real answer makes that band smaller.
 
 ## What the answers change
 
@@ -13,30 +13,32 @@ Each draft asks only for the numbers that the result is sensitive to. The target
 | 3 Converter | 175 + 75 $/kW split | ASSUMED | Can change the sign of the difference |
 | 4 Solenoid loss and fatigue | AC loss model, weld class | Coupon data from other conductors | Can make the magnet not practical |
 | 5 Raw power traces | Synthetic trace | Published 8-GPU node only | Can change energy and power ratings |
-| 6 Grid rule filter | Two readings of the text | Draft text | Usable energy 26 to 92 MJ, with no trip |
+| 6 Grid rule filter | Two readings of the text | Draft text | Usable energy 39 to 138 MJ, with no trip |
 
 Do not add project names or confidential data to a request. Send each request to a different person at each organisation, not to a list.
 
 ## Duty (give this block to each vendor)
 
-| Item | Central duty | Grid-rule duty |
-|---|---|---|
-| Usable energy | 29.6 MJ | 77.0 MJ |
-| Peak power | 18.9 MW | 19.9 MW |
-| Lowest cycle frequency of interest | 0.2 Hz | 0.05 Hz |
-| Fatigue-equivalent full swings in 20 years (model, exponent 3) | 1.55 million | 0.44 million |
-| Location | outdoor or a technical building, industrial site | same |
-| Life | 20 years | 20 years |
+Quote the price for each row. The energy depends on the filter that the grid rule uses, and that text is not final.
 
-The vendor may select the stored energy and the lowest current. The buyer pays the difference in energy.
+| Grid-rule case | Swing of the trace | Usable energy (swing × 1.5) | Peak power (× 1.12) |
+|---|---|---|---|
+| No 10 MW rule, 0.2 Hz controller | 19.7 MJ | 29.6 MJ | 18.9 MW |
+| 10 MW rule, band edge 0.1 Hz | 26.1 MJ | 39.2 MJ | 18.8 MW |
+| 10 MW rule, band edge 0.05 Hz | 36.2 MJ | 54.2 MJ | 19.6 MW |
+| 10 MW rule, band edge 0.05 Hz, with a full-load trip | 42.7 MJ | 64.1 MJ | 19.7 MW |
+| 10 MW rule, no filter | 91.9 MJ | 137.9 MJ | 20.0 MW |
+| 10 MW rule, no filter, with a full-load trip | 120.9 MJ | 181.4 MJ | 20.9 MW |
+
+The factors 1.5 and 1.12 are design margins of the buyer. Do not add a second margin. All values are from a synthetic 20 MW trace. The store cycles at 0.1–5 Hz, with a slower base movement. The fatigue effect is 1.55 million full swings in 20 years (first row, exponent 3). Life: 20 years. Site: industrial, indoor or outdoor.
 
 ## 1. Superconducting magnet and cryostat
 
-> Subject: Budget price for a 30–80 MJ pulsed-duty superconducting solenoid
+> Subject: Budget price for a 30–180 MJ pulsed-duty superconducting solenoid
 >
 > We examine a solenoid that smooths the power of an industrial load. Please give a budget price (±30 %) and the basis of the price for:
-> 1. One magnet with cryostat, supports, current leads and factory test: 30 MJ usable (central duty above).
-> 2. The same for 77 MJ usable.
+> 1. One magnet with cryostat, supports, current leads and factory test: 30 MJ usable.
+> 2. The same for 54 and 138 MJ usable.
 > 3. The price of the second, fifth and tenth unit.
 >
 > Please state the conductor, the operating temperature, the peak field, the stored energy and the lowest current that you assume. Please give the heat load at 4.2 K during the cycles. If the duty is not possible, please say which item makes it not possible.
@@ -58,16 +60,16 @@ The vendor may select the stored energy and the lowest current. The buyer pays t
 
 > Subject: Budget price for a 20 MW bidirectional converter, magnet and capacitor versions
 >
-> Please give a budget price ($/kW) for a bidirectional converter that connects to 34.5 kV, with the transformer shown separately, in each of these forms:
-> 1. A current-source or chopper converter for a superconducting magnet. The current goes from I₀ to 0.5 I₀ and the DC voltage is ±5 kV.
-> 2. A DC-DC and inverter for a capacitor with a 2:1 voltage window.
+> Please give a budget price ($/kW) for a bidirectional converter. Show the transformer separately. These values are our assumptions, and you can change each one: 34.5 kV grid, ±5 kV magnet voltage, lowest current 0.5 I₀, 2:1 capacitor voltage window. Please quote:
+> 1. A current-source or chopper converter for a superconducting magnet. 
+> 2. A DC-DC and inverter for a capacitor with the voltage window above.
 > 3. The DC-DC stage only, for an 800 V DC bus.
 >
 > Please give the loss at 25, 50 and 100 % power, and at zero power with full current in the magnet.
 
 ## 4. Conductor loss and fatigue data
 
-> Subject: AC loss and cyclic data on NbTi or REBCO conductors at low amplitude
+> Subject: AC loss and cyclic data on NbTi or REBCO conductors at small ripple
 >
 > We calculate the loss of a solenoid with a duty that has the fatigue effect of 1.55 million full swings in 20 years. Most real cycles are small and more numerous. Can you share:
 > 1. Loss data for your conductor at 0.05–5 Hz, at 4–6 T, for a small ripple on a large DC field.
@@ -78,7 +80,7 @@ The vendor may select the stored energy and the lowest current. The buyer pays t
 
 > Subject: Request for a de-identified facility power trace
 >
-> Your publication shows a power trace of [publication]. We examine storage for grid ripple. Can you share the raw trace of one training job, or a part of it?
+> Your publication, [title and DOI], shows a power trace. We examine storage for grid ripple. Can you share the raw trace of one training job, or a part of it?
 > 1. 1 Hz or faster; 10 ms if you have it.
 > 2. Scale and time labels only. No site identity, user identity or model name is necessary.
 > 3. Please say if the rights permit us to publish a figure and the summary statistics.
