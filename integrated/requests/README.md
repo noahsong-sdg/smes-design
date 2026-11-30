@@ -61,7 +61,7 @@ The factors 1.5 and 1.12 are design margins of the buyer. Do not add a second ma
 > Subject: Budget price for a 20 MW bidirectional converter, magnet and capacitor versions
 >
 > Please give a budget price ($/kW) for a bidirectional converter. Show the transformer separately. These values are our assumptions, and you can change each one: 34.5 kV grid, ±5 kV magnet voltage, lowest current 0.5 I₀, 2:1 capacitor voltage window. Please quote:
-> 1. A current-source or chopper converter for a superconducting magnet. 
+> 1. A current-source or chopper converter for a superconducting magnet.
 > 2. A DC-DC and inverter for a capacitor with the voltage window above.
 > 3. The DC-DC stage only, for an 800 V DC bus.
 >

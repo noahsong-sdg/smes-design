@@ -19,7 +19,14 @@ import global_sensitivity as G      # noqa: E402
 import sensitivity as S             # noqa: E402
 import fit                          # noqa: E402
 A, C, AS, M = G.A, G.C, G.AS, G.M
-V = A.SOL_VARS
+
+
+def bounds(mw):
+    """Solenoid variables. Conductor current and added copper scale with the power above 20 MW (the voltage limit stays at 5 kV)."""
+    g = max(1.0, mw / 20)
+    return [(n, lo, hi * g if n in ("I_kA", "A_cu_mm2") else hi) for n, lo, hi in A.SOL_VARS]
+
+
 
 SCALES = (5, 20, 50, 100, 200)                      # facility MW (the trace scales linearly; the 10 MW rule does not)
 RULES = {"none": None, "edge0.05": ("grid_pp5_MW", 0), "edge0.1": ("grid_pp5_edge01_MW", 0), "unfiltered": ("grid_pp5_unfiltered_MW", 0),
@@ -89,6 +96,7 @@ def setup(p):
 
 
 def optimise(p, dd, price, maxiter):
+    V = bounds(p["mw"])
     def ev(v):
         r = A.evaluate_solenoid({n: q for (n, _, _), q in zip(V, v)}, dd, "NbTi_4K", "steel")
         if r is None:
