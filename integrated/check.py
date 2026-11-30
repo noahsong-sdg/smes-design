@@ -43,11 +43,11 @@ cmp("energy: L (H)", en["L_H"], 5.0, 0.03, "sizing.py")
 # calibration.json (1.249 x B_nom = 8.0 T) used 4 filaments/side and under-resolves the pack edge; a direct
 # NF 18/36 Richardson run at this geometry gives 1.338 x B_nom = 8.57 T. The energy design really peaks ~8.6 T.
 cmp("energy: B_peak (T)", en["B_peak_T"], 8.567, 0.05, "direct magpylib NF18/36 Richardson (supersedes calibration.json)")
-# B4 was run on the navy optimum of the 2-anchor fit (optimize_2anchor.json), B5 on the orbital optimum of the 3-anchor fit
+# each FE run keeps the design vector it was run on (sim/phaseB*/x.json)
 HERE = Path(__file__).parent
-nv = M.evaluate(json.loads((HERE / "optimize_2anchor.json").read_text())["navy_pulse/cowound"]["x"], "navy_pulse")
+nv = M.evaluate(json.loads((HERE.parent / "sim" / "phaseB4_navy" / "x.json").read_text()), "navy_pulse")
 cmp("navy B4: case sigma p99 (MPa)", nv["case_sigma_MPa"], 139.5, 0.10, "Code_Aster B4 (anchor)")
-ob_x = {**json.loads((HERE.parent / "sim" / "phaseB5_orbital" / "x_orbital_3anchor.json").read_text()), "n": 24}
+ob_x = {**json.loads((HERE.parent / "sim" / "phaseB5_orbital" / "x.json").read_text()), "n": 24}
 ob = M.evaluate(ob_x, "orbital_dc")
 cmp("orbital B5: case sigma p99 (MPa)", ob["case_sigma_MPa"], 74.3, 0.10, "Code_Aster B5 (anchor)")
 b6 = json.loads((HERE.parent / "sim" / "phaseB6_deeppack" / "design.json").read_text())["x"]

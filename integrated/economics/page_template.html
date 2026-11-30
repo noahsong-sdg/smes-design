@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMES Economics Findings</title>
+<style>
+:root{
+  --bg:#f7f6f2;--surface:#ffffff;--ink:#1d1c1a;--muted:#6b6862;--line:#e3e0d8;--accent:#1f5f8b;--warn-bg:#fbf1de;--warn-ink:#7a4b00;
+  --smes:#2f6db5;--sc:#c2572b;--rack:#d99a2b;--lfp:#6b7d3a;--lfp2:#9aab6a;
+  --pcs:#2f6db5;--tape:#7a9fd4;--steel:#8a8478;--cryo:#4bb0b0;--bank:#c2572b;--ctrl:#c9b98f;--om:#d9d3c4;
+  --hot:#c2382b;--warm:#e08a2b;--cool:#4b8fc2;--cold:#2a5f8f;
+  --win:#d7ead2;--win-ink:#24521b;--close:#f6ecd0;--lose:#f3dad4;--lose-ink:#7a2a1a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151515;--surface:#1d1d1c;--ink:#ecebe7;--muted:#a19e96;--line:#34332f;--accent:#7fb2e0;--warn-bg:#3a2e18;--warn-ink:#f3d08c;
+  --smes:#6fa3e3;--sc:#e8875c;--rack:#f0b955;--lfp:#9fb466;--lfp2:#c3d199;
+  --pcs:#6fa3e3;--tape:#9dbbe6;--steel:#a9a397;--cryo:#5cc6c6;--bank:#e8875c;--ctrl:#b4a676;--om:#4a4740;
+  --hot:#ef6b5c;--warm:#f2a95a;--cool:#78b2e0;--cold:#a9cdf0;
+  --win:#21391d;--win-ink:#b6e0aa;--close:#3a3420;--lose:#3f231d;--lose-ink:#f0b2a4;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#151515;--surface:#1d1d1c;--ink:#ecebe7;--muted:#a19e96;--line:#34332f;--accent:#7fb2e0;--warn-bg:#3a2e18;--warn-ink:#f3d08c;
+  --smes:#6fa3e3;--sc:#e8875c;--rack:#f0b955;--lfp:#9fb466;--lfp2:#c3d199;
+  --pcs:#6fa3e3;--tape:#9dbbe6;--steel:#a9a397;--cryo:#5cc6c6;--bank:#e8875c;--ctrl:#b4a676;--om:#4a4740;
+  --hot:#ef6b5c;--warm:#f2a95a;--cool:#78b2e0;--cold:#a9cdf0;
+  --win:#21391d;--win-ink:#b6e0aa;--close:#3a3420;--lose:#3f231d;--lose-ink:#f0b2a4;color-scheme:dark;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left)) 80px max(16px,env(safe-area-inset-right))}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .4em;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:2.6em 0 .6em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.8em 0 .4em}
+p,li{max-width:70ch}
+.lede{font-size:1.1rem;color:var(--muted)}
+.muted{color:var(--muted);font-weight:400}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:24px 0;font-size:.95rem}
+nav.toc ol{margin:.3em 0;padding-left:1.3em;columns:2;column-gap:28px}
+@media (max-width:620px){nav.toc ol{columns:1}}
+a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:18px 0}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 18px;margin:18px 0}
+.warn strong{color:inherit}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--muted);font-size:.82rem}
+table.grid-t td{text-align:center;font-size:.82rem;padding:5px 6px}
+table.grid-t th{text-align:center}
+td.win{background:var(--win);color:var(--win-ink);font-weight:600}
+td.close{background:var(--close)}
+td.lose{background:var(--lose);color:var(--lose-ink)}
+svg{width:100%;height:auto;display:block;margin:10px 0}
+svg text{fill:var(--ink);font-family:inherit}
+svg .tick{font-size:12px;fill:var(--muted)}
+svg .lab{font-size:14px;font-weight:600}
+svg .sub{font-size:12px;fill:var(--muted)}
+svg .lab-s{font-size:12.5px}
+svg .val{font-size:13px;font-weight:600}
+svg .inbar{font-size:12px;fill:#fff;font-weight:600}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .rng{opacity:.35}
+svg .mid{stroke-width:3.5}
+svg .rng.smes{fill:var(--smes)} svg .mid.smes{stroke:var(--smes)}
+svg .rng.sc{fill:var(--sc)} svg .mid.sc{stroke:var(--sc)}
+svg .rng.rack{fill:var(--rack)} svg .mid.rack{stroke:var(--rack)}
+svg .rng.lfp{fill:var(--lfp)} svg .mid.lfp{stroke:var(--lfp)}
+svg .rng.lfp2{fill:var(--lfp2)} svg .mid.lfp2{stroke:var(--lfp2)}
+.c-pcs{fill:var(--pcs);background:var(--pcs)} .c-tape{fill:var(--tape);background:var(--tape)} .c-steel{fill:var(--steel);background:var(--steel)}
+.c-cryo{fill:var(--cryo);background:var(--cryo)} .c-bank{fill:var(--bank);background:var(--bank)} .c-ctrl{fill:var(--ctrl);background:var(--ctrl)}
+.c-om{fill:var(--om);background:var(--om)}
+svg rect.c-om + text.inbar, svg rect.c-ctrl + text.inbar{fill:var(--ink)}
+svg .ln{fill:none;stroke-width:2.5} svg .dot{stroke:none}
+svg .ln.c-hot{stroke:var(--hot)} svg .dot.c-hot{fill:var(--hot)}
+svg .ln.c-warm{stroke:var(--warm)} svg .dot.c-warm{fill:var(--warm)}
+svg .ln.c-cool{stroke:var(--cool)} svg .dot.c-cool{fill:var(--cool)}
+svg .ln.c-cold{stroke:var(--cold)} svg .dot.c-cold{fill:var(--cold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+code,.eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
+.eq{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;overflow-x:auto;white-space:pre}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--muted);vertical-align:2px}
+dl.qa dt{font-weight:700;margin-top:1.4em}
+dl.qa dd{margin:.3em 0 0 0}
+ol.src li{margin:.25em 0;word-break:break-word}
+</style>
+</head>
+<body>
+<main>
+<h1>SMES economics: where it stands</h1>
+<p class="lede">A toroidal REBCO superconducting magnet (SMES) to smooth the power swings of a ~20 MW AI training cluster, compared over 20 years against supercapacitors and lithium-iron-phosphate (LFP) batteries. All figures here come from one reconciled engine (<code>integrated/economics</code>) run on the same synthetic training trace.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>${{smes}}M</b><span>SMES, 20-yr cost, re-optimised on the real duty</span></div>
+  <div class="kpi"><b>${{sc}}M</b><span>Substation supercap, central case</span></div>
+  <div class="kpi"><b>~${{rack}}M</b><span>Supercap on the rack DC bus (estimate)</span></div>
+  <div class="kpi"><b>{{nwin}} / {{ntot}}</b><span>bracket combinations where SMES is cheapest (not a probability)</span></div>
+</div>
+
+<div class="warn"><strong>A correction first.</strong> When you asked about Spinor Energy I said SMES had roughly a 1-in-5 to 1-in-2 chance (18–50 %) of being the cheapest option. Those numbers were stale: they came from runs before the fidelity audit. The current answers are a 0.05 % chance in the V17 Monte Carlo, 7 % against a supercap sized for its real life (lever L07), and a dead hybrid case (L09). The page below re-does all of it in one engine, and the conclusion is the same: on present prices SMES loses to supercaps for this job.</div>
+
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><ol>
+<li><a href="#bottom">Bottom line</a></li>
+<li><a href="#sims">What we simulate, and how</a></li>
+<li><a href="#duty">The duty, rack storage and power floors</a></li>
+<li><a href="#tco">Reconciled 20-year cost</a></li>
+<li><a href="#factors">What decides the winner</a></li>
+<li><a href="#deep">Each uncertainty, in depth</a></li>
+<li><a href="#rack">Rack-level storage and 800 V DC</a></li>
+<li><a href="#field">Why 25 T pancake coils fail this duty</a></li>
+<li><a href="#qa">Your questions, answered</a></li>
+<li><a href="#flip">What would change the verdict</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol></nav>
+
+<h2 id="bottom">1. Bottom line</h2>
+<ul>
+<li><strong>SMES costs about ${{gap}}M more than a substation supercap</strong> over 20 years in the central case (${{smes}}M vs ${{sc}}M). Across every bracket we ran, SMES spans ${{smin}}–{{smax}}M and the supercap ${{scmin}}–{{scmax}}M.</li>
+<li><strong>Even free tape does not save it.</strong> With tape at $0/m, SMES extrapolates to about ${{free}}M, which is still above the cheapest supercap cases. The power converter, steel and cryogenics alone cost more than a supercap bank.</li>
+<li><strong>The two incumbents we under-priced before are cheaper still.</strong> A supercap on the rack DC bus skips the 20 MW AC converter (~${{rack}}M). A site that already owns a Megapack-style battery pays only the added wear: ${{sh_k113}}M if shallow cycles wear LFP like the moderate law, ${{sh_k1}}M if every cycle counts fully.</li>
+<li><strong>Coupling time constant no longer matters.</strong> On the real trace the AC loss is tens of watts; sweeping τ from 0.3 ms to 1 s moves the SMES total only between ${{tau_lo}}M and ${{tau_hi}}M.</li>
+<li><strong>High-field (25 T) designs are worse, not better.</strong> Cycling loss rises about {{ratio}}× from 3 T to 25 T for plain tape, and no-insulation pancakes lose roughly the entire throughput in their turn-to-turn contacts.</li>
+</ul>
+
+<h2 id="sims">2. What we simulate, and how</h2>
+<p>The work is a chain of models. Each one replaces a guess in the previous one with physics or measured data, and each lever study had its kill criterion written down before it ran.</p>
+<div class="scroll"><table>
+<thead><tr><th>Layer</th><th style="text-align:left">What it does</th><th style="text-align:left">How</th></tr></thead>
+<tbody>
+<tr><td>Load trace</td><td style="text-align:left">Synthetic 20-min, 1 kHz GPU-cluster power trace</td><td style="text-align:left">~1.2 s iterations (compute 1.0 s, comm 0.35 s), stragglers, 5-min checkpoints, one 60 s restart, 20 ms slew; seed 42</td></tr>
+<tr><td>Controller</td><td style="text-align:left">Decides what the store must absorb</td><td style="text-align:left">0.2 Hz low-pass, 10 MW/s grid ramp limit, state-of-charge feedback; rainflow cycle count of the result</td></tr>
+<tr><td>Magnet model</td><td style="text-align:left">Sizes the coil for a given energy and power</td><td style="text-align:left"><code>integrated/model.py</code>: magpylib field surrogate, Kim fit for critical current, Brandt–Indenbom hysteresis + coupling loss, cryo (Strobridge), case stress fit to Code_Aster anchors, weld fatigue (IIW FAT 90), quench hot spot</td></tr>
+<tr><td>Optimiser</td><td style="text-align:left">Finds the cheapest feasible coil</td><td style="text-align:left">Differential evolution over 11 variables (current, field, shape, copper, case, sections, voltage, filaments) with penalty constraints; 0.3 ms per evaluation</td></tr>
+<tr><td>Structure FE</td><td style="text-align:left">Checks the steel</td><td style="text-align:left">Code_Aster runs B2–B7 (Docker): case stress, ring, seam and leg friction submodels</td></tr>
+<tr><td>Quench</td><td style="text-align:left">Protection and NI time constants</td><td style="text-align:left">FiQuS runs (phase C)</td></tr>
+<tr><td>Supercap model</td><td style="text-align:left">Sizes a supercap for 20 years</td><td style="text-align:left">Skeleton 51 V module data; voltage-time simulation, self-heating, Arrhenius calendar aging, cycle-aging law with exponent k; grid over oversize × voltage</td></tr>
+<tr><td>LFP model</td><td style="text-align:left">Dedicated or shared battery</td><td style="text-align:left">Equivalent-full-cycle life with micro-cycle exponent k, 15-yr calendar cap, round-trip loss</td></tr>
+<tr><td>Cost</td><td style="text-align:left">20-year total cost of ownership</td><td style="text-align:left">Hardware × 1.56 (install 1.3 × contingency 1.2), 2 %/yr O&amp;M, electricity $0.10/kWh, undiscounted, replacements included</td></tr>
+</tbody></table></div>
+<p>The engine <code>ai_smoothing.py</code> runs all of these on the same duty, with the same multipliers, and re-optimises the SMES for every duty variant instead of reusing one design.</p>
+
+<h2 id="duty">3. The duty, rack storage and power floors</h2>
+<p>After the controller, the facility-level store has to swing <strong>{{E}} MJ</strong> and deliver <strong>{{P}} MW</strong> peak, moving {{thru}} GWh a year. That is small energy and large power: a few seconds at full power, cycled thousands of times a day.</p>
+<h3>Rack-level storage barely shrinks the facility job</h3>
+<p>NVIDIA GB300 racks carry about 65 J of storage per GPU. For a cluster of about {{ngpu}} GPUs, and assuming half of that is usable, the racks can absorb only the fast edges: the best they can do is filter everything above about {{rack_fc}} Hz. That cuts the load's worst ramp from {{ramp0}} to {{ramp1}} MW/s, but the facility store's energy only drops from {{E0}} to {{E}} MJ and its peak power from {{P0}} to {{P}} MW. To take over the facility job entirely, each GPU would need about {{jgpu}} J, roughly {{jx}}× what GB300 carries.</p>
+<h3>Burning power to flatten the load never pays</h3>
+<p>One cheap alternative is a power floor: never let the cluster draw below some fraction of peak, by running dummy work. The wasted energy (with cooling overhead, PUE 1.2) is expensive:</p>
+<div class="scroll"><table>
+<thead><tr><th>Floor</th><th>Store energy</th><th>Store peak</th><th>Wasted power</th><th>Waste, 20 yr $M</th><th>Supercap $M</th><th>Total $M</th></tr></thead>
+<tbody>{{floor_table}}</tbody></table></div>
+<p>The floor shrinks the store a little but costs far more in electricity. A burner that switches on only during checkpoints and restarts was not modelled and could still be worth it.</p>
+
+<h2 id="tco">4. Reconciled 20-year cost</h2>
+<p>Bars show the range across every bracket we ran; the dark tick is the central case. Duty: no power floor, rack storage on.</p>
+{{chart_options}}
+<h3>Where the money goes</h3>
+{{chart_stacks}}
+<div class="legend">{{legend_stacks}}</div>
+<p>The central SMES design is {{sB}} T, {{sI}} kA, {{sfil}} filaments per tape and {{stape}} km of tape. Its AC loss is only {{sac}} W cold, about {{swall}} kW at the wall including cryocooler overhead, and the welds see about {{sneq}} fatigue-equivalent full swings a year (safety factor {{sweld}}). Its hardware costs ${{scapex}}M before O&amp;M. The supercap is {{sckwh}} kWh rated ({{scX}}× the energy it uses), held at {{scv}} V of 51 V to slow calendar aging.</p>
+<p><strong>The power converter is the largest line for both.</strong> It costs about the same per kW either way, so it cannot be where SMES wins. SMES then adds tape, steel and cryogenics on top; the supercap adds only its modules.</p>
+
+<h2 id="factors">5. What decides the winner</h2>
+<p>Four things move the answer, in this order of importance:</p>
+<ol>
+<li><strong>Tape price.</strong> Every $1/m adds about ${{slope}}M to SMES. It is the only SMES-side lever large enough to matter.</li>
+<li><strong>Supercap price</strong> per kWh of modules: ${{sc_7}}M at $7k/kWh up to ${{sc_25}}M at $25k/kWh (central aging law).</li>
+<li><strong>How shallow cycles age supercaps</strong> (exponent k): ${{sc_vonly}}–{{sc_k1}}M at $12k/kWh.</li>
+<li><strong>How shallow cycles age LFP</strong>, which decides whether a site battery can do the job for almost nothing.</li>
+</ol>
+<p>Coupling time constant, field and power floor turned out not to matter, or to matter only against SMES.</p>
+<h3>The winner grid</h3>
+<p>Each cell is SMES minus supercap, in $M, at τ = 3 ms. Green means SMES is cheaper; amber means within $2M.</p>
+<div class="scroll">{{winner_grid}}</div>
+<p>SMES wins only with $5/m tape, or with supercaps that are both expensive and wear on every cycle. Over all {{ntot}} combinations of τ, tape price, aging law and supercap price it wins {{nwin}} ({{pwin}} %). These are bracket corners, equally weighted, not probabilities. SMES never beats the rack-bus supercap, and never beats a shared site battery unless shallow cycles wear LFP at full weight.</p>
+
+<h2 id="deep">6. Each uncertainty, in depth</h2>
+
+<h3>6.1 Supercap aging under shallow cycling <span class="tag">largest open question on the supercap side</span></h3>
+<p>Supercap wear has two parts. <em>Calendar</em> aging depends on voltage and temperature: life roughly doubles for every 10 °C cooler and every 0.15 V lower per cell. <em>Cycle</em> aging is rated at about a million full-depth cycles, but nobody publishes how a cycle of 1–15 % depth counts. We model it as <code>N = N_full · D<sup>−k</sup></code>, where D is depth: k = 1 means every coulomb wears equally; higher k means shallow cycles are nearly free.</p>
+<div class="scroll"><table>
+<thead><tr><th>Aging law</th><th>Oversize</th><th>Hold voltage</th><th>Temp</th><th>Calendar share</th><th>Life</th><th>20-yr $M</th></tr></thead>
+<tbody>{{sc_table}}</tbody></table></div>
+<p>The optimiser answers the pessimistic law by oversizing and lowering voltage, which slows calendar aging too. Calendar damage is 40–70 % of the total, so even the worst law only moves the cost by about $2M. The voltage-and-heat part was simulated directly. The shallow-cycle exponent cannot be simulated predictively; it needs a cell test (see §9).</p>
+
+<h3>6.2 Supercap price</h3>
+<p>Published anchors range widely: the DOE storage assessment gives about $19.2k/kWh for the module block plus $7.6k/kWh balance of plant; Thunder Said puts systems near $10k/kWh; Eaton's list price for XVM modules is $54–75k/kWh at small volume. We bracket $7–25k/kWh. The real number for a multi-MW order is the single most useful fact we don't have; §9 says how to get it.</p>
+
+<h3>6.3 Coupling time constant τ</h3>
+<p>Striated tape (filaments split across the width) cuts hysteresis loss, but the filaments re-couple through the copper and substrate with time constant</p>
+<span class="eq">τ = (μ0 / 2ρ_t) · (L_p / 2π)²      ρ_t = transverse resistivity, L_p = twist pitch
+ρ_t = 1e-9 Ω·m:  L_p 0.01 m → 1.6 ms,  0.1 m → 0.16 s,  0.3 m → 1.4 s
+ρ_t = 1e-7 Ω·m:  L_p 0.1 m → 1.6 ms,  0.3 m → 14 ms</span>
+<p>Our earlier 0.3–30 ms band was optimistic for a long-pitch coil. It no longer matters: on the real trace the swings are slow and shallow enough that coupling loss is tiny.</p>
+<div class="scroll"><table style="max-width:420px"><thead><tr><th>τ</th><th>AC loss (cold)</th><th>SMES 20-yr $M</th></tr></thead><tbody>{{tau_table}}</tbody></table></div>
+<p>τ mattered in earlier runs only because they assumed millions of full sine swings a year.</p>
+
+<h3>6.4 Tape price</h3>
+<p>SMES 20-yr cost ≈ ${{free}}M + ${{slope}}M × (tape $/m). To match the central supercap, tape must fall to about <strong>${{cross_c}}/m</strong>; to match the most pessimistic supercap ($25k/kWh, every cycle wears), about ${{cross_w}}/m. Central forecasts are about $13/m by 2030 and $8.7/m by 2035 (lever L05), so the central case is out of reach and only the pessimistic one is in it.</p>
+
+<h3>6.5 Power converter</h3>
+<p>The converter is the biggest line for every option and costs much the same per kW. It cannot separate SMES from supercaps at the facility. It does separate facility storage from rack storage: putting the store on the 800 V DC bus removes the 20 MW AC converter entirely (§7).</p>
+
+<h3>6.6 LFP under micro-cycles</h3>
+<p>A dedicated LFP battery is sized by power, not energy, so it is mostly idle capacity: ${{lfp_k1}}M if every micro-cycle wears at full weight, ${{lfp_k125}}M if shallow cycles are discounted (k = 1.25). The more realistic case is the site that already owns a 2-hour battery, as xAI does at Memphis. Then smoothing costs only the added wear and losses: ${{sh_k1}}M at k = 1, ${{sh_k113}}M at k = 1.13, ${{sh_k125}}M at k = 1.25. That exponent is the decisive unknown for the incumbent, and published LFP data on sub-1 % depth cycles is thin.</p>
+
+<h2 id="rack">7. Rack-level storage and 800 V DC</h2>
+<p>NVIDIA's 800 V DC architecture moves power conversion out of the rack and puts a DC bus through the hall. Storage on that bus needs only a DC-DC stage, not a 20 MW medium-voltage inverter. Re-pricing the supercap that way (converter $250/kW → an assumed $50/kW, with the 1.56 multiplier) takes about ${{rackadj}}M off, for roughly <strong>${{rack}}M</strong>. That number is an estimate, not a design: the DC-DC cost and the bus layout are assumed.</p>
+<p>SMES cannot follow it there. A magnet is a facility-scale object with its own cryoplant, so it always pays for the big converter. The direction of the industry, distributed DC storage near the racks, runs against SMES.</p>
+
+<h2 id="field">8. Why 25 T pancake coils fail this duty</h2>
+<p>Compact high-field magnets (fusion, NMR, the "500,000 × Earth's field" class, about 25 T) are almost always stacks of <em>no-insulation pancakes</em>. Two separate effects make them bad at fast cycling.</p>
+<h3>8.1 Hysteresis loss grows steeply with field</h3>
+<p>For a coil of fixed shape storing energy E at field B:</p>
+<span class="eq">radius          r ∝ (E / B²)^(1/3)
+ampere-metres   A·m = 4E / (B r) ∝ E^(2/3) · B^(−1/3)        (less conductor at high field)
+tape length     ℓ = A·m / I_c(B)                            (I_c falls as B rises)
+loss per cycle, large swing (full penetration):   Q′ ≈ I_c · w · B_m   per metre
+  → total ∝ A·m · w · B_m ∝ E^(2/3) · B^(2/3)                  (I_c cancels)
+loss per cycle, small swing (below penetration):  Q′ ∝ I_c · w · B_m · (B_m / B_p)³,  B_p ∝ I_c / w
+  → total ∝ A·m · w⁴ · B_m⁴ / I_c³  ∝  B^(11/3) / I_c(B)³       (very steep)</span>
+<p>On the real trace most cycles are small. At 3 T they stay below penetration and lose almost nothing; at 25 T the same fractional swing is a much larger absolute field swing, crosses into full penetration and also faces a lower I_c. So the effective scaling is far steeper than either formula alone: about {{ratio}}× more cold loss going from 3 T to 25 T for plain 4 mm tape.</p>
+<p>Every cold watt at 20 K costs about 74 W at the wall (20 % of Carnot). So {{p25_cold}} kW of cold loss at 25 T becomes about {{p25_wall}} MW at the wall, ${{p25_usd}}M of electricity over 20 years. Striating to 0.1 mm filaments brings it down to about {{s25_wall}} kW, but at a tape and coupling cost the low-field design never pays.</p>
+{{chart_field}}
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Coil radius</th><th>Plain 4 mm, cold</th><th>Plain 4 mm, wall</th><th>Plain 12 mm, wall</th><th>Striated τ 3 ms, wall</th><th>Plain 4 mm, 20-yr elec $M</th></tr></thead>
+<tbody>{{ac_table}}</tbody></table></div>
+<p class="muted">Generic solenoid, h = 2r, sized for the same usable energy. Field on the tape face taken as 0.5 B and the winding-average swing as 0.25 B (both assumed); tape run at 0.7 I_c; I_c above 8 T extrapolated from the Kim fit. Treat the absolute values as ±3× and the trend as solid.</p>
+
+<h3>8.2 No-insulation pancakes leak the stored energy through their contacts</h3>
+<p>In an NI coil the current can take a shortcut radially between turns through contact resistance R_c. The coil behaves like its inductance L in parallel with R_c, with time constant τ_c = L / R_c. Charging or discharging at power P pushes part of the current through the shortcut, and</p>
+<span class="eq">loss / P ≈ P · τ_c / (2E)          (when τ_c is long compared with the swing)</span>
+<p>Large high-field NI coils have τ_c of tens to hundreds of seconds (our FiQuS runs gave 17–168 s). With P ≈ 6 MW rms, E ≈ 40 MJ and τ_c = 10 s the formula already exceeds 1, so the loss saturates at roughly everything that passes through. Simulating the trace confirms it:</p>
+<div class="scroll"><table style="max-width:420px"><thead><tr><th>τ_c</th><th>Loss / throughput</th><th>Average loss</th></tr></thead><tbody>{{ni_table}}</tbody></table></div>
+<p>NI is what lets compact high-field coils protect themselves in a quench; it is also what makes them useless as fast storage. An insulated 25 T coil avoids this loss but then faces a hard quench-protection problem at very high stored-energy density. Either way, high field is the wrong direction for this job, which is why lever L04 killed it.</p>
+
+<h2 id="qa">9. Your questions, answered</h2>
+<dl class="qa">
+<dt>Should we just drop the base model?</dt>
+<dd>Yes. <code>compare.py</code>, the pre-audit Monte Carlo and the 18–50 % figures are superseded. <code>ai_smoothing.py</code> plus the integrated magnet model is now the single reference. I removed the AI-smoothing case from <code>compare.py</code> and <code>uncertainty.py</code>, which now cover only the other applications; the old numbers live in git history.</dd>
+
+<dt>Can we simulate how fast supercaps age under shallow cycling?</dt>
+<dd>Partly. The voltage and temperature part is physics we can simulate, and did (the "voltage only" row in §6.1). The shallow-cycle part is electrochemistry nobody has a predictive model for; "voltage only" cannot even reproduce the datasheet's million full cycles, so it is a lower bound. The good news is that on our duty it moves the cost only from ${{sc_vonly}}M to ${{sc_k1}}M. The cheap way to settle it is a cell test: a few commercial cells cycled at 2 Hz, 1–15 % depth, at 80 % of rated voltage, for about two months, with capacitance and ESR tracked against calendar-only controls.</dd>
+
+<dt>How could we get a real multi-MW supercap quote? Can we guess?</dt>
+<dd>Ask the people already selling into data centres: Siemens Energy (its E-STATCOM uses supercaps, and it now owns a stake in Skeleton), Skeleton directly, Eaton (XLHV modules), and grid integrators. Give them the duty: {{E}} MJ usable, {{P}} MW peak, the rainflow histogram and a 20-year life. Until then we bracket $7–25k/kWh, with $12k/kWh as the central guess, between the Thunder Said system figure and the DOE module-plus-plant figure. A guess is defensible because, at today's tape price, the verdict flips only at the most pessimistic corner ($25k/kWh <em>and</em> every shallow cycle wearing at full weight).</dd>
+
+<dt>Same for the coupling time constant? Couldn't we just run more simulations on bracketed guesses?</dt>
+<dd>We did: τ from 0.3 ms to 1 s, tape $5–30/m, four aging laws and four supercap prices, with the SMES re-optimised at every point ({{ntot}} combinations). τ changes the SMES total by less than 2 %. Brackets are the right tool here precisely because they show which unknowns matter (tape price, supercap price, LFP micro-cycle wear) and which don't (τ).</dd>
+
+<dt>Rack-level storage?</dt>
+<dd>Now in the model (§3 and §7). At GB300's 65 J per GPU it trims the fastest edges but leaves the facility job nearly unchanged. The bigger effect is architectural: an 800 V DC bus makes distributed supercaps cheaper, which hurts SMES further.</dd>
+</dl>
+
+<h2 id="flip">10. What would change the verdict</h2>
+<ul>
+<li>Tape at or below about ${{cross_c}}/m delivered, with supercaps at their central price.</li>
+<li>A real quote showing multi-MW supercap systems well above $20k/kWh <em>and</em> cell tests showing shallow cycles wear them at full weight.</li>
+<li>A duty our trace doesn't capture: much deeper, slower swings (minutes) where supercaps get expensive per kWh, or a site that cannot have any batteries for safety reasons.</li>
+<li>A converter breakthrough that makes the SMES converter much cheaper than a supercap's. Today they cost about the same per kW.</li>
+</ul>
+<p>None of these looks likely on today's evidence. The ambitious and honest reading is: SMES for AI smoothing is not a business on present numbers, and the remaining open checks (a supercap quote, a cell test, LFP micro-cycle data) are worth doing mainly because they are cheap and would tell us for certain.</p>
+
+<h2 id="sources">11. Sources</h2>
+<ol class="src">
+<li><a href="https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai">NVIDIA: GB300 NVL72 power-smoothing features</a></li>
+<li><a href="https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories">NVIDIA: building the 800 VDC ecosystem</a> and <a href="https://www.nvidia.com/en-us/data-center/technologies/800-vdc-architecture/">800 VDC architecture</a></li>
+<li><a href="https://assets.siemens-energy.com/dam/59ee537b-fec7-4d97-b8a4-b2c000c4147c/2025_04_09_ST1835a-008_Broschuere-E-STATCOM_for_Data_Centers_A4_Screen-pdf_Original%20file.pdf">Siemens Energy: E-STATCOM for data centers (brochure)</a></li>
+<li><a href="https://www.ercot.com/files/docs/2025/08/13/Impact-of-AI-workload-and-E-Statcom-as-a-mitigation-measure.pdf">ERCOT: impact of AI workload and E-STATCOM mitigation</a></li>
+<li><a href="https://datacenterdynamics.com/en/news/siemens-makes-strategic-investment-in-energy-infrastructure-firm-skeleton-technologies-to-bolster-ai-data-center-offering">DCD: Siemens invests in Skeleton Technologies</a></li>
+<li><a href="https://spectrum.ieee.org/supercapacitor-2671883490">IEEE Spectrum: supercapacitors for AI power swings</a></li>
+<li><a href="https://www.datacenterknowledge.com/energy-power-supply/can-supercapacitors-smooth-ai-s-power-swings-">Data Center Knowledge: can supercapacitors smooth AI's power swings?</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2025-05-07/musk-s-xai-to-use-tesla-batteries-at-memphis-supercomputer">Bloomberg: xAI to use Tesla batteries at Memphis</a></li>
+<li><a href="https://newsletter.semianalysis.com/p/ai-training-load-fluctuations-at-gigawatt-scale-risk-of-power-grid-blackout">SemiAnalysis: AI training load fluctuations at gigawatt scale</a></li>
+<li><a href="https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/230567/1/1361-6668_aa9d24.pdf">Amemiya et al. 2018: coupling loss in striated coated conductors</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10343366/">Review of EDLC aging mechanisms</a></li>
+<li><a href="https://zenodo.org/records/3119479/files/A%20Platek%20et%20al%20Electrochimica%20Acta%20311%20(2019)%20211-220.pdf">Płatek et al. 2019, Electrochimica Acta 311: supercapacitor aging</a></li>
+<li>DOE Energy Storage Technology and Cost Characterization (supercapacitor chapter); Thunder Said Energy supercapacitor cost model.</li>
+<li>Repo documents: <code>FIDELITY-AUDIT.md</code> (V16/V17), <code>integrated/levers/SUMMARY.md</code> and lever results L04, L05, L07, L09; <code>integrated/economics/ai_smoothing.json</code>, <code>ac_scaling.json</code>.</li>
+</ol>
+</main>
+</body>
+</html>

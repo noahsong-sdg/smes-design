@@ -1,0 +1,249 @@
+"""Render the economics explainer page from ai_smoothing.json and ac_scaling.json.
+  .venv/bin/python integrated/economics/build_page.py <out.html>
+Every number on the page is read from those two files or from the repo documents cited on the page."""
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+O = json.loads((HERE / "ai_smoothing.json").read_text())
+ACS = json.loads((HERE / "ac_scaling.json").read_text())
+A = O["assumptions"]; MULT = A["MULT"]
+DU = {(d["floor"], d["rack"]): d for d in O["duties"]}
+R = DU[(0.0, True)]; R0 = DU[(0.0, False)]
+BR = O["brackets"]["floor0.0_rackTrue"]
+SC = R["supercap"]
+P_RATED = 1.12 * R["P_peak_MW"]
+RACK_ADJ = MULT * (250 - 50) * P_RATED * 1e3 / 1e6        # in-rack supercap: no 20 MW MV converter (ASSUMED $50/kW DC-DC)
+
+
+def f1(x):
+    return f"{x:.1f}"
+
+
+def money(x):
+    return f"${x:.1f}M"
+
+
+# ------------------------------------------------------------------ chart 1: cost range per option
+smes_vals = [v["tco_musd"] for v in BR.values()]
+sc_vals = [v["tco_musd"] for v in SC.values()]
+rack_vals = [v - RACK_ADJ for v in sc_vals]
+lfp_vals = [v["tco_musd"] for v in R["lfp"].values()]
+sh_vals = [v["tco_musd"] for v in R["lfp_shared_marginal"].values()]
+OPTS = [
+    ("SMES, re-optimised", R["smes"]["tco_musd"], min(smes_vals), max(smes_vals), "smes", "tape $5–30/m, coupling τ 0.3 ms–1 s"),
+    ("Supercap at the substation", SC["k1.5@12000"]["tco_musd"], min(sc_vals), max(sc_vals), "sc", "$7k–25k/kWh, four aging laws"),
+    ("Supercap on the rack DC bus", SC["k1.5@12000"]["tco_musd"] - RACK_ADJ, min(rack_vals), max(rack_vals), "rack", "estimate: no 20 MW AC converter"),
+    ("LFP battery, bought only for this", R["lfp"]["p200_efc6000_k1.0"]["tco_musd"], min(lfp_vals), max(lfp_vals), "lfp", "$150–280/kWh, micro-cycle exponent 1–1.25"),
+    ("LFP battery the site already owns", R["lfp_shared_marginal"]["k1.13"]["tco_musd"], min(sh_vals), max(sh_vals), "lfp2", "added wear + losses only"),
+]
+
+
+def chart_options():
+    W, H, L, top, rowh = 760, 40 + 58 * len(OPTS), 250, 34, 58
+    xmax = 90.0
+    sx = lambda v: L + (W - L - 30) * v / xmax
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="20-year cost of each smoothing option, central value and bracket range">']
+    for t in range(0, 91, 10):
+        x = sx(t)
+        g.append(f'<line x1="{x:.1f}" y1="{top-6}" x2="{x:.1f}" y2="{H-22}" class="grid"/>')
+        g.append(f'<text x="{x:.1f}" y="{H-6}" class="tick" text-anchor="middle">{t}</text>')
+    g.append(f'<text x="{W-30}" y="{top-14}" class="tick" text-anchor="end">20-year cost, $M</text>')
+    for i, (nm, c, lo, hi, cls, note) in enumerate(OPTS):
+        y = top + i * rowh + 18
+        g.append(f'<text x="0" y="{y-2}" class="lab">{nm}</text>')
+        g.append(f'<text x="0" y="{y+15}" class="sub">{note}</text>')
+        g.append(f'<rect x="{sx(lo):.1f}" y="{y-9}" width="{max(sx(hi)-sx(lo),2):.1f}" height="18" rx="3" class="rng {cls}"/>')
+        g.append(f'<line x1="{sx(c):.1f}" y1="{y-14}" x2="{sx(c):.1f}" y2="{y+14}" class="mid {cls}"/>')
+        g.append(f'<text x="{sx(hi)+6:.1f}" y="{y+4}" class="val">{c:.1f}</text>')
+    g.append("</svg>")
+    return "".join(g)
+
+
+# ------------------------------------------------------------------ chart 2: cost stacks, SMES vs substation supercap
+def stacks():
+    s = R["smes"]; cm = s["cost_musd"]
+    capex = s["capex_musd"]
+    smes = [("Power converter", MULT * cm["pcs"]), ("Tape + winding", MULT * cm["tape"]), ("Steel structure", MULT * cm["structure"]),
+            ("Cryocoolers + cryostat", MULT * (cm["cryo"] + cm["cryostat"])), ("Controls, protection", MULT * cm["controls"]),
+            ("20 yr O&M + electricity", s["tco_musd"] - capex)]
+    c = SC["k1.5@12000"]
+    bank = MULT * c["kWh_rated"] * 12000 * 1.15 / 1e6
+    pcs = MULT * 250 * P_RATED * 1e3 / 1e6
+    ctrl = MULT * 0.25
+    om = c["tco_musd"] - bank - pcs - ctrl
+    sc = [("Power converter", pcs), ("Supercap modules", bank), ("Controls", ctrl), ("20 yr O&M, losses, cooling", om)]
+    return smes, sc
+
+
+def chart_stacks():
+    smes, sc = stacks()
+    W, H, L = 760, 190, 150
+    xmax = 24.0
+    sx = lambda v: (W - L - 20) * v / xmax
+    cls = {"Power converter": "c-pcs", "Tape + winding": "c-tape", "Steel structure": "c-steel", "Cryocoolers + cryostat": "c-cryo",
+           "Controls, protection": "c-ctrl", "Controls": "c-ctrl", "20 yr O&M + electricity": "c-om", "20 yr O&M, losses, cooling": "c-om",
+           "Supercap modules": "c-bank"}
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Cost build-up of SMES and substation supercap">']
+    for t in range(0, 25, 4):
+        x = L + sx(t)
+        g.append(f'<line x1="{x:.1f}" y1="14" x2="{x:.1f}" y2="{H-40}" class="grid"/><text x="{x:.1f}" y="{H-26}" class="tick" text-anchor="middle">{t}</text>')
+    g.append(f'<text x="{W-20}" y="{H-8}" class="tick" text-anchor="end">$M over 20 years (central case)</text>')
+    for row, (nm, items) in enumerate((("SMES", smes), ("Supercap", sc))):
+        y = 22 + row * 64; x = L
+        g.append(f'<text x="0" y="{y+22}" class="lab">{nm}</text>')
+        for k, v in items:
+            w = sx(v)
+            g.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="34" class="{cls[k]}"><title>{k}: ${v:.1f}M</title></rect>')
+            if w > 34:
+                g.append(f'<text x="{x+w/2:.1f}" y="{y+22}" class="inbar" text-anchor="middle">{v:.1f}</text>')
+            x += w
+        g.append(f'<text x="{x+6:.1f}" y="{y+22}" class="val">{sum(v for _, v in items):.1f}</text>')
+    g.append("</svg>")
+    legend = "".join(f'<span class="key"><i class="{c}"></i>{k}</span>' for k, c in
+                     (("Power converter", "c-pcs"), ("Tape + winding", "c-tape"), ("Steel structure", "c-steel"), ("Cryocoolers + cryostat", "c-cryo"),
+                      ("Supercap modules", "c-bank"), ("Controls", "c-ctrl"), ("20 yr O&M, losses", "c-om")))
+    return "".join(g), legend
+
+
+# ------------------------------------------------------------------ chart 3: who wins, SMES tape price x supercap scenario
+def winner_grid():
+    hyps = [("k1", "k = 1"), ("k1.5", "k = 1.5"), ("k2", "k = 2"), ("Vonly", "voltage only")]
+    prices = (7000, 12000, 19200, 25000)
+    tapes = (5, 15, 24, 30)
+    head = "".join(f'<th scope="col">{lab}<br><span class="muted">${p//1000 if p % 1000 == 0 else p/1000:g}k</span></th>' for h, lab in hyps for p in prices)
+    rows = []
+    for tp in tapes:
+        s = BR[f"tau3ms_tape{tp}"]["tco_musd"]
+        cells = []
+        for h, _ in hyps:
+            for p in prices:
+                c = SC[f"{h}@{p}"]["tco_musd"]; gap = s - c
+                cls = "win" if gap < 0 else ("close" if gap < 2 else "lose")
+                cells.append(f'<td class="{cls}" title="SMES {s:.1f} vs supercap {c:.1f}">{gap:+.1f}</td>')
+        rows.append(f'<tr><th scope="row">${tp}/m <span class="muted">SMES {s:.1f}</span></th>{"".join(cells)}</tr>')
+    groups = "".join(f'<th colspan="4" scope="colgroup">{lab}</th>' for _, lab in hyps)
+    return (f'<table class="grid-t"><thead><tr><th rowspan="2">Tape price</th>{groups}</tr><tr>{head}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>')
+
+
+# ------------------------------------------------------------------ chart 4: cycling loss vs field
+def chart_field():
+    series = [("plain_12mm", "Plain 12 mm tape", "c-hot"), ("plain_4mm", "Plain 4 mm tape", "c-warm"),
+              ("striated_40x0.1mm_tau300ms", "Striated, τ 300 ms", "c-cool"), ("striated_40x0.1mm_tau3ms", "Striated, τ 3 ms", "c-cold")]
+    W, H, L, B_, T_ = 760, 330, 64, 40, 16
+    xs = lambda b: L + (W - L - 150) * (math.log(b) - math.log(3)) / (math.log(25) - math.log(3))
+    lo, hi = -1, 4    # 0.1 kW .. 10 MW wall-plug
+    ys = lambda v: T_ + (H - B_ - T_) * (hi - math.log10(max(v, 10**lo))) / (hi - lo)
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Wall-plug cooling power for cycling loss versus peak field">']
+    for e_ in range(lo, hi + 1):
+        y = ys(10**e_)
+        lab = {-1: "0.1 kW", 0: "1 kW", 1: "10 kW", 2: "100 kW", 3: "1 MW", 4: "10 MW"}[e_]
+        g.append(f'<line x1="{L}" y1="{y:.1f}" x2="{W-150}" y2="{y:.1f}" class="grid"/><text x="{L-6}" y="{y+4:.1f}" class="tick" text-anchor="end">{lab}</text>')
+    for b in (3, 5, 8, 12, 16, 20, 25):
+        x = xs(b)
+        g.append(f'<line x1="{x:.1f}" y1="{T_}" x2="{x:.1f}" y2="{H-B_}" class="grid"/><text x="{x:.1f}" y="{H-B_+16}" class="tick" text-anchor="middle">{b} T</text>')
+    g.append(f'<text x="{(L+W-150)/2:.0f}" y="{H-4}" class="tick" text-anchor="middle">central field of the coil</text>')
+    for key, lab, cls in series:
+        pts = [(xs(c["B"]), ys(c["wallplug_kW"])) for c in ACS[key]]
+        d = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f},{y:.1f}" for i, (x, y) in enumerate(pts))
+        g.append(f'<path d="{d}" class="ln {cls}"/>')
+        for x, y in pts:
+            g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" class="dot {cls}"/>')
+        g.append(f'<text x="{pts[-1][0]+8:.1f}" y="{pts[-1][1]+4:.1f}" class="lab-s">{lab}</text>')
+    g.append("</svg>")
+    return "".join(g)
+
+
+def ac_table():
+    rows = []
+    for i, b in enumerate((3, 8, 16, 25)):
+        j = [c["B"] for c in ACS["plain_4mm"]].index(b)
+        p4, p12, s3, s300 = (ACS[k][j] for k in ("plain_4mm", "plain_12mm", "striated_40x0.1mm_tau3ms", "striated_40x0.1mm_tau300ms"))
+        rows.append(f"<tr><td>{b} T</td><td>{p4['r_m']:.2f} m</td><td>{p4['cold_W']:,.0f} W</td><td>{p4['wallplug_kW']:,.0f} kW</td>"
+                    f"<td>{p12['wallplug_kW']:,.0f} kW</td><td>{s3['wallplug_kW']:,.1f} kW</td><td>{p4['elec_musd_20yr']:.1f}</td></tr>")
+    return "".join(rows)
+
+
+def ni_table():
+    return "".join(f"<tr><td>{n['tau_c_s']:g} s</td><td>{100*n['loss_frac_of_throughput']:.1f} %</td><td>{n['loss_MW_avg']:.2f} MW</td></tr>"
+                   for n in ACS["ni_contact"])
+
+
+def floor_table():
+    rows = []
+    for f in (0.0, 0.5, 0.7, 0.9):
+        d = DU[(f, True)]
+        rows.append(f"<tr><td>{'none' if f == 0 else f'{int(f*100)} %'}</td><td>{d['E_range_MJ']:.1f} MJ</td><td>{d['P_peak_MW']:.1f} MW</td>"
+                    f"<td>{d['waste_MW']:.2f} MW</td><td>{d['waste_musd_20yr']:.0f}</td><td>{d['supercap']['k1.5@12000']['tco_musd']:.1f}</td>"
+                    f"<td>{d['supercap']['k1.5@12000']['tco_musd'] + d['waste_musd_20yr']:.1f}</td></tr>")
+    return "".join(rows)
+
+
+def tau_table():
+    rows = []
+    for tau in ("0.3", "3", "30", "300", "1000"):
+        v = BR[f"tau{tau}ms_tape24"]
+        rows.append(f"<tr><td>{tau} ms</td><td>{v['ac_loss_W']:.0f} W</td><td>{v['tco_musd']:.2f}</td></tr>")
+    return "".join(rows)
+
+
+def sc_table():
+    rows = []
+    for h, lab in (("k1", "k = 1 (every coulomb wears)"), ("k1.5", "k = 1.5"), ("k2", "k = 2"), ("Vonly", "voltage and heat only (simulated)")):
+        c = SC[f"{h}@12000"]
+        rows.append(f"<tr><td>{lab}</td><td>{c['X']:.1f}×</td><td>{c['v']*51:.1f} V</td><td>{c['T_C']:.0f} °C</td>"
+                    f"<td>{100*c['cal_share']:.0f} %</td><td>{c['life_yr']:.0f} yr</td><td>{c['tco_musd']:.1f}</td></tr>")
+    return "".join(rows)
+
+
+smes_c = R["smes"]
+sc_c = SC["k1.5@12000"]
+smes_stack, sc_stack = stacks()
+chart2, legend2 = chart_stacks()
+n_win = sum(1 for b in BR.values() for c in SC.values() if b["tco_musd"] < c["tco_musd"])
+n_tot = len(BR) * len(SC)
+tape_fit_slope = (BR["tau3ms_tape30"]["tco_musd"] - BR["tau3ms_tape5"]["tco_musd"]) / 25
+smes_free_tape = BR["tau3ms_tape5"]["tco_musd"] - 5 * tape_fit_slope
+cross_central = (sc_c["tco_musd"] - smes_free_tape) / tape_fit_slope
+cross_worst = (SC["k1@25000"]["tco_musd"] - smes_free_tape) / tape_fit_slope
+J_GPU = 1.5 * R["E_range_MJ"] * 1e6 / A["N_GPU"]
+p4_3 = ACS["plain_4mm"][0]; p4_25 = ACS["plain_4mm"][-1]; s_25 = ACS["striated_40x0.1mm_tau3ms"][-1]
+
+V = dict(
+    smes=f1(smes_c["tco_musd"]), sc=f1(sc_c["tco_musd"]), gap=f1(smes_c["tco_musd"] - sc_c["tco_musd"]),
+    rack=f1(sc_c["tco_musd"] - RACK_ADJ), rackadj=f1(RACK_ADJ),
+    lfp_k1=f1(R["lfp"]["p200_efc6000_k1.0"]["tco_musd"]), lfp_k125=f1(R["lfp"]["p200_efc6000_k1.25"]["tco_musd"]),
+    sh_k1=f1(R["lfp_shared_marginal"]["k1.0"]["tco_musd"]), sh_k113=f1(R["lfp_shared_marginal"]["k1.13"]["tco_musd"]),
+    sh_k125=f1(R["lfp_shared_marginal"]["k1.25"]["tco_musd"]),
+    E=f1(R["E_range_MJ"]), E0=f1(R0["E_range_MJ"]), P=f1(R["P_peak_MW"]), P0=f1(R0["P_peak_MW"]),
+    thru=f1(R["thru_GWh_yr"]), ngpu=f"{A['N_GPU']:,.0f}", rack_fc=f1(R["rack_fc_hz"]), ramp0=f"{R0['load_max_ramp_MW_s']:,.0f}",
+    ramp1=f"{R['load_max_ramp_MW_s']:,.0f}", jgpu=f"{J_GPU:,.0f}", jx=f"{J_GPU/65:.0f}",
+    sB=f1(smes_c["B_peak_T"]), sI=f1(smes_c["I_kA"]), sfil=f"{smes_c['n_fil']:.0f}", stape=f"{smes_c['tape_km']:.0f}",
+    sac=f1(smes_c["ac_loss_W"]), swall=f1(smes_c["wallplug_kW"]), sneq=f"{smes_c['fatigue_eq_swings_yr']:,.0f}",
+    sweld=f"{smes_c['weld_sf']:.2f}", scapex=f1(smes_c["capex_musd"]),
+    scX=f1(sc_c["X"]), sckwh=f"{sc_c['kWh_rated']:.0f}", scv=f"{sc_c['v']*51:.1f}",
+    nwin=n_win, ntot=n_tot, pwin=f"{100*n_win/n_tot:.0f}",
+    slope=f"{tape_fit_slope:.2f}", free=f1(smes_free_tape), cross_c=f1(cross_central), cross_w=f1(cross_worst),
+    smin=f1(min(smes_vals)), smax=f1(max(smes_vals)), scmin=f1(min(sc_vals)), scmax=f1(max(sc_vals)),
+    tau_lo=f1(min(BR[f"tau{t}ms_tape24"]["tco_musd"] for t in ("0.3", "3", "30", "300", "1000"))),
+    tau_hi=f1(max(BR[f"tau{t}ms_tape24"]["tco_musd"] for t in ("0.3", "3", "30", "300", "1000"))),
+    p3_cold=f"{p4_3['cold_W']:.0f}", p25_cold=f"{p4_25['cold_W']/1e3:.0f}", p25_wall=f"{p4_25['wallplug_kW']/1e3:.1f}",
+    p25_usd=f"{p4_25['elec_musd_20yr']:.0f}", s25_wall=f"{s_25['wallplug_kW']:.0f}", ratio=f"{p4_25['cold_W']/p4_3['cold_W']:.0f}",
+    sc_k1=f1(SC["k1@12000"]["tco_musd"]), sc_vonly=f1(SC["Vonly@12000"]["tco_musd"]),
+    sc_7=f1(SC["k1.5@7000"]["tco_musd"]), sc_25=f1(SC["k1.5@25000"]["tco_musd"]),
+)
+
+TPL = (HERE / "page_template.html").read_text()
+html = TPL
+for k, v in V.items():
+    html = html.replace("{{" + k + "}}", str(v))
+html = (html.replace("{{chart_options}}", chart_options()).replace("{{chart_stacks}}", chart2).replace("{{legend_stacks}}", legend2)
+        .replace("{{winner_grid}}", winner_grid()).replace("{{chart_field}}", chart_field()).replace("{{ac_table}}", ac_table())
+        .replace("{{ni_table}}", ni_table()).replace("{{floor_table}}", floor_table()).replace("{{tau_table}}", tau_table())
+        .replace("{{sc_table}}", sc_table()))
+assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
+Path(sys.argv[1]).write_text(html)
+print("wrote", sys.argv[1], len(html), "bytes")

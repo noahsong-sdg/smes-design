@@ -79,13 +79,11 @@ The envelope now includes:
 - pr/pa 0.05–0.72
 - The existing a/t, pa/a and coil-count bounds
 
-The field surrogate was extended to pr/a 0.3 and 0.4 (`integrated/field_surrogate_extend.py`). The old grid is kept as `field_surrogate_pr02.npz`.
+The field surrogate was extended to pr/a 0.3 and 0.4 (`integrated/field_surrogate_extend.py`). The previous grid is in git history.
 
 ## Re-optimised with the five-anchor fit
 
-Results are the best feasible of the two detection options for each app. Files:
-- `integrated/optimize.json`: margin 1.15, the design basis.
-- `optimize_5anchor_nomargin.json`: margin 1.0.
+Results are the best feasible of the two detection options for each app. `integrated/optimize.json` holds the design basis (margin 1.15); the comparison runs are in git history.
 
 | App | 4-anchor (pr/a) | 5-anchor, no margin | **5-anchor, ×1.15 margin** |
 |---|---|---|---|

@@ -170,7 +170,7 @@ Reproduce: `python ss_mesh.py; ./run.sh /work/ss_mat.export; python ss_dual.py 0
   - Seam-edge pairing: 5 mm cover overhang.
   - Pack chatter: pack layers bonded.
   - Tie and symmetry on the same DOF: excluded those nodes from the tie.
-- `mu0_attempt1.mess` and `smoke_test.mess` are kept. The full sequence is in the session log.
+- `smoke_test.mess` is kept; the failed first attempt's log is in git history.
 - The duplicate-element alarms in `mu0.mess` come from the plug disks appearing in two physical groups, and from the spring points. They are harmless.
 - **Friction run (section 5): what failed, in order.**
   - **Full coil.** The Code_Aster friction run (`f_smoke`, `f_mu03`, `f_leg`) diverged in four setups. The fifth was stopped as too slow (> 1 day projected for stage 1).

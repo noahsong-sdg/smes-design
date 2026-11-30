@@ -1,9 +1,9 @@
-"""Narrow the estimates: Monte Carlo over every uncertain price/life input, for the two SMES niches.
+"""Narrow the estimates: Monte Carlo over every uncertain price/life input, for pulsed power.
+(AI-training smoothing lives in integrated/economics/ai_smoothing.py, which uses the integrated magnet model.)
 
 Each input is drawn from a triangular (low, mode, high) distribution with the band stated below.
 Competitors use compare.tco(); the SMES uses the power-optimized coil from power_design.design()
 (20 kA, 3 T, 40-filament striated tape), so the SMES now carries its AC loss.
-Shallow cycling: the AI-smoothing swings are partial, so competitor cycle life gets a 1-4x multiplier.
 Outputs P10/P50/P90 20-yr cost and the probability that each technology is cheapest, plus a
 tornado (rank correlation) of what drives the SMES-vs-best-alternative gap.
 Writes out/uncertainty.json, out/uncertainty.png.
@@ -30,9 +30,6 @@ import sys
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
 
-LP = json.loads((OUT / "load_profile.json").read_text())   # domain 4: real AI-training trace + controller
-SC_LIFE_K = sorted((float(k.split("=")[1]), v) for k, v in LP["supercap_life_multiplier_vs_sine"].items())
-E_TRACE_S = LP["smes"]["energy_used_MJ"] / 20.0 / 0.75 * 0.75  # seconds of full power actually needed (20 MJ / 20 MW)
 REL = json.loads((OUT / "reliability.json").read_text())   # domain 5a
 import os
 YEAR = int(os.environ.get("BUILD_YEAR", "2026"))           # domain 5b: learning curves
@@ -44,7 +41,6 @@ BANDS = {  # name: (low, mode, high)
     "supercap_V_cell": (2.3, 2.5, 2.7),       # operating cell voltage (derating)
     "flywheel_usd_per_kWh": (3_000, 6_000, 10_000),
     "flywheel_standby_pct_h": (1, 3, 5),
-    "shallow_cycle_life_mult": (1, 2, 4),     # flywheel/Li-ion only now
     "pcs_usd_per_kW": (150, 250, 350),
     "tape_usd_per_m": (15, 22, 30),            # 2025-26 street price for mass-produced PLD REBCO
     "hyst_field_mult": (0.7, 1.0, 1.4),       # winding-averaged field swing (Brandt hysteresis, validated V6)
@@ -59,13 +55,12 @@ BANDS = {  # name: (low, mode, high)
     "tape_doubling_yr": (1.5, 2.5, 4.0),       # fusion-driven capacity growth
     "sc_learning_rate": (0.05, 0.10, 0.15),
     "sc_doubling_yr": (3.0, 4.0, 6.0),
-    "trace_ac_mult": (0.5, 1.0, 3.0),          # x load_profile AC-loss multiplier (trace realism)
     "ic_derate": (0.75, 0.88, 0.95),          # strain/bending, Ic scatter, joints (audit #3)
     "lead_W_per_kA_60K": (38, 42, 50),        # optimum Cu lead to the intercept, per lead (audit #4)
     "smes_bop_frac": (0.12, 0.20, 0.35),      # building, install, commissioning (audit #5)
     "supercap_bop_frac": (0.08, 0.15, 0.25),  # containers, HVAC, fire suppression, install (audit #5)
 }
-APP_NAMES = ["AI training load smoothing", "Pulsed power (fusion/accelerator)"]
+APP_NAMES = ["Pulsed power (fusion/accelerator)"]
 COMP = ["Supercapacitor", "Flywheel (steel, high speed)", "Li-ion LTO (high power)"]
 base_tech = {k: dict(v) for k, v in compare.TECH.items()}
 
@@ -81,7 +76,7 @@ def draw():
 def smes_tco(app, s):
     pdz.TAPE_USD_PER_M, pdz.CRYO_USD_PER_W, pdz.CRYO_W_PER_W = s["tape_usd_per_m"], s["cryo_usd_per_W"], s["cryo_W_per_W"]
     pdz.HYST_MULT, pdz.TAU_COUPLING_S = s["hyst_field_mult"], s["tau_coupling_ms"] / 1e3
-    pdz.AC_DUTY_MULT = LP["smes"]["ac_loss_multiplier_vs_sine"] * s["trace_ac_mult"]
+    pdz.AC_DUTY_MULT = 1.0                       # pulses are full-depth: no trace discount
     pdz.IC_DERATE, pdz.LEAD_W_PER_KA_60K, pdz.BOP_FRAC = s["ic_derate"], s["lead_W_per_kA_60K"], s["smes_bop_frac"]
     pdz.APP.update(P_MW=app["P_MW"], E_usable_MJ=app["P_MW"] * app["t_s"], cycles_per_yr=app["cycles_yr"])
     compare.econ.COSTS["pcs_usd_per_kW"] = s["pcs_usd_per_kW"]
@@ -106,10 +101,8 @@ def comp_tco(app, name, s):
         best = None
         for D in (1.0, 0.7, 0.5, 0.35, 0.25, 0.15, 0.1):
             t["dod"] = base_tech[name]["dod"] * D
-            mult = float(np.interp(s["supercap_k_depth"], [k_ for k_, _ in SC_LIFE_K], [v for _, v in SC_LIFE_K])) \
-                if app is compare.APPS["AI training load smoothing"] else 1.0   # real trace vs 0.5 Hz sine
             L = aging.life_yr(app["cycles_yr"], D, T_C=s["supercap_T_C"], V_cell=s["supercap_V_cell"],
-                              k=s["supercap_k_depth"], N_full=s["supercap_Nfull_Mcyc"] * 1e6 * mult)
+                              k=s["supercap_k_depth"], N_full=s["supercap_Nfull_Mcyc"] * 1e6)
             t["cycles"], t["cal_years"] = app["cycles_yr"] * L, min(L, 20)
             v = compare.tco(app, name)["tco20_musd"]
             if best is None or v < best[0]:
@@ -118,14 +111,11 @@ def comp_tco(app, name, s):
         return best[0] + 20 * s["supercap_downtime_h_yr"] * s["downtime_usd_per_h"] / 1e6
     if name.startswith("Flywheel"):
         t["c_kWh"], t["standby_frac_per_h"] = s["flywheel_usd_per_kWh"], s["flywheel_standby_pct_h"] / 100
-    if app is compare.APPS["AI training load smoothing"] and name != "Supercapacitor":
-        t["cycles"] *= s["shallow_cycle_life_mult"]
     return compare.tco(app, name)["tco20_musd"]
 
 
 res = {}
 SC_CHOICE = []
-compare.APPS["AI training load smoothing"]["t_s"] = round(E_TRACE_S, 2)   # was 2.0 s (sized for the sine)
 for a in APP_NAMES:
     app = compare.APPS[a]
     samples, rows = [], []
@@ -152,7 +142,7 @@ if YEAR != 2026:
     (OUT / f"uncertainty_{YEAR}.json").write_text(json.dumps({"N": N, "results": res}, indent=2)); raise SystemExit
 (OUT / "uncertainty.json").write_text(json.dumps({"bands": BANDS, "N": N, "results": res}, indent=2))
 
-fig, axes = plt.subplots(2, 2, figsize=(12, 7))
+fig, axes = plt.subplots(2, 1, figsize=(7, 7), squeeze=False)
 for col, a in enumerate(APP_NAMES):
     r = res[a]
     ax = axes[0, col]

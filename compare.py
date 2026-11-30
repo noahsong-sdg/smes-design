@@ -39,8 +39,6 @@ APPS = {
     # power MW, duration s, cycles per year, required response ms
     "Fab voltage-sag ride-through": dict(P_MW=5, t_s=1.0, cycles_yr=30, resp_ms=4,
         note="SEMI F47 sags up to 1 s; ~$0.5-2M lost per event (EPRI)"),
-    "AI training load smoothing": dict(P_MW=20, t_s=2.0, cycles_yr=5_000_000, resp_ms=20,
-        note="0.1-20 Hz GPU power swings; continuous cycling"),
     "Pulsed power (fusion/accelerator)": dict(P_MW=100, t_s=1.0, cycles_yr=200_000, resp_ms=10,
         note="MW-scale pulses every few s to minutes; today flywheel M-G sets / grid"),
     "Grid fast frequency response": dict(P_MW=20, t_s=10.0, cycles_yr=2_000, resp_ms=200,

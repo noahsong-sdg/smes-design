@@ -1,116 +1,43 @@
 {
-  "N": 2000,
+  "N": 3000,
   "results": {
-    "AI training load smoothing": {
-      "pct": {
-        "SMES (power design)": [
-          28.575349116000737,
-          35.251256919772615,
-          44.57212528148956
-        ],
-        "Supercapacitor": [
-          15.759499889000342,
-          21.417533506113006,
-          30.106244506379248
-        ],
-        "Flywheel (steel, high speed)": [
-          21.004231197443882,
-          24.826608020589493,
-          30.063641296528083
-        ],
-        "Li-ion LTO (high power)": [
-          2196.8953569009896,
-          3112.2949982486252,
-          4479.471104419186
-        ]
-      },
-      "p_cheapest": {
-        "SMES (power design)": 0.0005,
-        "Supercapacitor": 0.708,
-        "Flywheel (steel, high speed)": 0.2915,
-        "Li-ion LTO (high power)": 0.0
-      },
-      "gap_smes_minus_best_alt_p10_p50_p90": [
-        8.664819017588737,
-        14.812015229494516,
-        22.348698497738106
-      ],
-      "supercap_chosen_depth_and_life_yr_median": [
-        0.15,
-        2.9685430345784587
-      ],
-      "p_smes_cheapest_by_k": {
-        "k 1.00-1.33": 0.0021598272138228943,
-        "k 1.33-1.67": 0.0,
-        "k 1.67-2.01": 0.0
-      },
-      "drivers_spearman": {
-        "smes_downtime_h_yr": 0.6397341354335339,
-        "downtime_usd_per_h": 0.38137302534325634,
-        "supercap_downtime_h_yr": -0.2853725108431277,
-        "supercap_k_depth": 0.2712670218167555,
-        "supercap_usd_per_kWh": -0.17438917209729302,
-        "smes_bop_frac": 0.16473971018492753,
-        "pcs_usd_per_kW": 0.15937599384399848,
-        "tape_usd_per_m": 0.14172435993108998,
-        "supercap_Nfull_Mcyc": 0.09830230857557715,
-        "shallow_cycle_life_mult": 0.09375360693840172,
-        "cryo_usd_per_W": 0.08728215232053807,
-        "flywheel_usd_per_kWh": -0.08543560385890096,
-        "tape_learning_rate": -0.06539898134974532,
-        "ic_derate": -0.06105290876322719,
-        "supercap_V_cell": -0.04034067408516852,
-        "sc_doubling_yr": -0.03666525016631254,
-        "supercap_bop_frac": -0.033385724346431084,
-        "cryo_W_per_W": 0.03281332570333142,
-        "flywheel_standby_pct_h": 0.03246297811574453,
-        "tape_doubling_yr": 0.0288390792097698,
-        "smes_structure_mult": -0.026871258717814678,
-        "lead_W_per_kA_60K": 0.020618460654615166,
-        "tau_coupling_ms": 0.0204213756053439,
-        "hyst_field_mult": 0.009077255269313817,
-        "sc_learning_rate": 0.007986358996589749,
-        "trace_ac_mult": -0.003554367888591972,
-        "supercap_T_C": -0.002621303155325789
-      }
-    },
     "Pulsed power (fusion/accelerator)": {
       "pct": {
         "SMES (power design)": [
-          87.8209146424632,
-          102.80610806892435,
-          118.5298807090092
+          88.46165841748616,
+          103.67731317387431,
+          119.68251506391324
         ],
         "Supercapacitor": [
-          29.779211214157627,
-          37.10259794771176,
-          45.67451789066076
+          29.984335425354452,
+          37.23819795612571,
+          46.70987923529527
         ],
         "Flywheel (steel, high speed)": [
-          48.977589166034754,
-          60.98344955628339,
-          73.53263020684794
+          48.79154380769287,
+          61.3054641108672,
+          73.52038915493694
         ],
         "Li-ion LTO (high power)": [
-          1428.9023644668412,
-          1435.9298350388774,
-          1443.1473371816537
+          1428.8622857168018,
+          1436.0574271708895,
+          1443.1605048761146
         ]
       },
       "p_cheapest": {
         "SMES (power design)": 0.0,
-        "Supercapacitor": 0.999,
-        "Flywheel (steel, high speed)": 0.001,
+        "Supercapacitor": 0.9966666666666667,
+        "Flywheel (steel, high speed)": 0.0033333333333333335,
         "Li-ion LTO (high power)": 0.0
       },
       "gap_smes_minus_best_alt_p10_p50_p90": [
-        54.036890953606246,
-        65.4711636143584,
-        77.03703879340945
+        54.1603250325862,
+        65.85814045545014,
+        77.85773207496527
       ],
       "supercap_chosen_depth_and_life_yr_median": [
         0.35,
-        7.724832270059057
+        7.781195874028835
       ],
       "p_smes_cheapest_by_k": {
         "k 1.00-1.33": 0.0,
@@ -118,33 +45,31 @@
         "k 1.67-2.01": 0.0
       },
       "drivers_spearman": {
-        "pcs_usd_per_kW": 0.6170980857745214,
-        "smes_downtime_h_yr": 0.3788987012246753,
-        "smes_bop_frac": 0.3533683003420751,
-        "tape_usd_per_m": 0.29262515365628844,
-        "supercap_downtime_h_yr": -0.2337409619352405,
-        "cryo_usd_per_W": 0.22887705171926293,
-        "supercap_usd_per_kWh": -0.17376143994035997,
-        "supercap_V_cell": -0.15330900682725168,
-        "tape_learning_rate": -0.1228542817135704,
-        "downtime_usd_per_h": 0.12013851453462861,
-        "supercap_bop_frac": -0.10515429378857345,
-        "supercap_T_C": -0.08589811547452886,
-        "tape_doubling_yr": 0.0667997611999403,
-        "cryo_W_per_W": 0.057118431779607945,
-        "ic_derate": -0.04899050424762606,
-        "sc_learning_rate": 0.03584277296069324,
-        "supercap_Nfull_Mcyc": 0.03389178997294749,
-        "trace_ac_mult": 0.02153085388271347,
-        "hyst_field_mult": -0.020738631684657918,
-        "shallow_cycle_life_mult": 0.01504219576054894,
-        "tau_coupling_ms": -0.014368199092049772,
-        "smes_structure_mult": 0.013721448430362108,
-        "flywheel_standby_pct_h": 0.011113654278413569,
-        "lead_W_per_kA_60K": 0.009629148907287227,
-        "sc_doubling_yr": 0.005494751873687968,
-        "flywheel_usd_per_kWh": 0.004039211509802878,
-        "supercap_k_depth": -0.0020764685191171296
+        "pcs_usd_per_kW": 0.60974131130459,
+        "smes_bop_frac": 0.3816577335175259,
+        "smes_downtime_h_yr": 0.36416951468550157,
+        "tape_usd_per_m": 0.2550482238942471,
+        "supercap_downtime_h_yr": -0.23936114437346045,
+        "cryo_usd_per_W": 0.20472709030300998,
+        "supercap_V_cell": -0.17132250259138912,
+        "downtime_usd_per_h": 0.13276608452956493,
+        "supercap_usd_per_kWh": -0.1323428635936515,
+        "supercap_T_C": -0.12161887129098568,
+        "supercap_bop_frac": -0.09740635748959525,
+        "tape_doubling_yr": 0.09557528795280976,
+        "ic_derate": -0.08645580471731161,
+        "tape_learning_rate": -0.08236814470757162,
+        "cryo_W_per_W": 0.07969709018856556,
+        "lead_W_per_kA_60K": 0.049098071233119024,
+        "flywheel_standby_pct_h": -0.04402193289132587,
+        "supercap_k_depth": 0.032578102730900296,
+        "supercap_Nfull_Mcyc": 0.027541010171223353,
+        "sc_doubling_yr": -0.02562281795809088,
+        "tau_coupling_ms": 0.010721604302400477,
+        "smes_structure_mult": 0.007596775955197328,
+        "hyst_field_mult": 0.005261257917917546,
+        "flywheel_usd_per_kWh": 0.0042478786942087435,
+        "sc_learning_rate": -0.001783979309331034
       }
     }
   }

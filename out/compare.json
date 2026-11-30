@@ -7,13 +7,6 @@
       "resp_ms": 4,
       "note": "SEMI F47 sags up to 1 s; ~$0.5-2M lost per event (EPRI)"
     },
-    "AI training load smoothing": {
-      "P_MW": 20,
-      "t_s": 2.0,
-      "cycles_yr": 5000000,
-      "resp_ms": 20,
-      "note": "0.1-20 Hz GPU power swings; continuous cycling"
-    },
     "Pulsed power (fusion/accelerator)": {
       "P_MW": 100,
       "t_s": 1.0,
@@ -119,48 +112,6 @@
         "E_installed_kWh": 1.8518518518518519,
         "opex_musd_per_yr": 0.09951633034638348,
         "tco20_musd": 6.884582636625244,
-        "response_ok": true
-      }
-    },
-    "AI training load smoothing": {
-      "Li-ion LFP": {
-        "capex_musd": 5.25,
-        "replacements": 16666,
-        "E_installed_kWh": 5000.0,
-        "opex_musd_per_yr": 0.6609935555555554,
-        "tco20_musd": 20850.969871111112,
-        "response_ok": false
-      },
-      "Li-ion LTO (high power)": {
-        "capex_musd": 5.4,
-        "replacements": 4999,
-        "E_installed_kWh": 2000.0,
-        "opex_musd_per_yr": 0.5526196444444442,
-        "tco20_musd": 7015.05239288889,
-        "response_ok": false
-      },
-      "Supercapacitor": {
-        "capex_musd": 3.277777777777778,
-        "replacements": 99,
-        "E_installed_kWh": 27.77777777777778,
-        "opex_musd_per_yr": 0.3107988888888891,
-        "tco20_musd": 36.99375555555558,
-        "response_ok": true
-      },
-      "Flywheel (steel, high speed)": {
-        "capex_musd": 6.333333333333333,
-        "replacements": 49,
-        "E_installed_kWh": 55.55555555555556,
-        "opex_musd_per_yr": 0.7470155555555554,
-        "tco20_musd": 37.606977777777765,
-        "response_ok": true
-      },
-      "SMES (REBCO 20 K)": {
-        "capex_musd": 16.765089723972956,
-        "replacements": 0,
-        "E_installed_kWh": 14.814814814814815,
-        "opex_musd_per_yr": 0.6161434420501971,
-        "tco20_musd": 29.0879585649769,
         "response_ok": true
       }
     },

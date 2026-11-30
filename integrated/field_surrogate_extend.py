@@ -1,6 +1,6 @@
 """Extend field_surrogate.npz to deeper packs (pr/a 0.3, 0.4) without recomputing the existing grid.
 Same method as field_surrogate.py: magpylib, Richardson from 18 and 36 filaments per side.
-  python integrated/field_surrogate_extend.py   (rewrites integrated/field_surrogate.npz; the old grid is kept as field_surrogate_pr02.npz)
+  python integrated/field_surrogate_extend.py   (rewrites integrated/field_surrogate.npz in place)
 """
 import itertools
 from multiprocessing import Pool
@@ -22,7 +22,6 @@ if __name__ == "__main__":
     S = dict(np.load(HERE / "field_surrogate.npz"))
     if S["PR"].max() >= max(NEW_PR):
         raise SystemExit("already extended")
-    np.savez(HERE / "field_surrogate_pr02.npz", **S)
     jobs = list(itertools.product(S["NS"].tolist(), S["KS"].tolist(), NEW_PR, S["PA"].tolist()))
     with Pool(5) as p:
         res = dict(p.imap_unordered(one, jobs))

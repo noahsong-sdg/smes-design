@@ -53,38 +53,28 @@
   },
   "V6_ac_loss": {
     "Bm_T": 0.1883566690921221,
-    "Bd_T": 0.18976520915364634,
-    "slab_J_per_m_per_filament": 0.0008935885676437676,
-    "brandt_J_per_m_per_filament": 9.313251529934198e-05,
-    "slab_over_brandt": 9.594807621931384,
+    "Bd_T": 0.1385922686424558,
+    "slab_J_per_m_per_filament": 0.0006526194520853385,
+    "brandt_J_per_m_per_filament": 0.00012911569889694258,
+    "slab_over_brandt": 5.054532157288213,
     "note": "x=Bm/Bd near 1-2: slab form is an upper bound"
   },
   "V7_mc_convergence": {
-    "AI training load smoothing": {
-      "p_smes_cheapest": [
-        0.041,
-        0.041
-      ],
-      "smes_p50": [
-        25.705501800456616,
-        25.651599096538288
-      ]
-    },
     "Pulsed power (fusion/accelerator)": {
       "p_smes_cheapest": [
         0.0,
         0.0
       ],
       "smes_p50": [
-        65.29535913764103,
-        65.45145072179909
+        109.23661043286316,
+        108.1296368441478
       ]
     }
   },
   "V8_power_geometry": {
     "R_3T_m": 2.8508818275299888,
     "R_8T_m": 1.4825182927194447,
-    "capex_3T": 16.684733248683827,
-    "capex_8T": 18.233123868937753
+    "capex_3T": 21.7221607657615,
+    "capex_8T": 19.6666799407122
   }
 }

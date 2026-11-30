@@ -2,7 +2,7 @@
 
 **Purpose.** This is a blind test of the three-anchor stress fit, σ = C·p·(a/t)^β·(pa/a)^γ, which passed exactly through B2, B3 and B4. The fit's prediction was written into `design.json` before the run.
 
-**Geometry.** This is the orbital_dc/cowound optimum of the three-anchor fit, saved as `x_orbital_3anchor.json`, with n rounded from 23.8 to 24:
+**Geometry.** This is the orbital_dc/cowound optimum of the three-anchor fit, saved as `x.json`, with n rounded from 23.8 to 24:
 - R 1.567 m, a 0.442 m (k = 3.55)
 - Pack: 86.3 mm radial × 146.0 mm axial
 - 3792 turns at 9.66 kA, with 13 tapes per turn
@@ -14,7 +14,7 @@ Against the anchors, this point is new in several ways: n = 24 (the anchors have
 - Mesh: TETRA10 at h = 16 mm, giving 142.5k nodes and about 4 elements through the case wall.
 - Contact: frictionless (μ = 0). The load path is the same as B3/B4: cool-down plus I0, then 0.5 I0, I0, 0.5 I0.
 - Run time: 3.2 h wall.
-- A first attempt stopped at the CPU-time limit (`mu0_attempt1.mess`). Code_Aster reported 6.3 h for one Newton iteration, against 1187 s elapsed as the container measured it. The host most likely slept and the time was charged to the run. The rerun used `caffeinate`.
+- A first attempt stopped at the CPU-time limit (its log is in git history). Code_Aster reported 6.3 h for one Newton iteration, against 1187 s elapsed as the container measured it. The host most likely slept and the time was charged to the run. The rerun used `caffeinate`.
 
 Reproduce:
 `python mesh_b3.py 0.016; python lorentz3.py; python make_cases.py; ./run.sh /work/mu0.export; python post3.py mu0; python summarize.py`
@@ -89,7 +89,7 @@ What this does not cover:
 
 ## Re-optimised with the four-anchor fit (`integrated/optimize.json`)
 
-A first pass bounded only a/t, pr/a and pa/a. It moved navy to n = 12, outside the 17–24 coils the anchors span (`optimize_4anchor_unbounded_n.json`). I added `stress_fit_n` (17–24 coils) and re-ran. Results below are the better of the two detection options for each app.
+A first pass bounded only a/t, pr/a and pa/a. It moved navy to n = 12, outside the 17–24 coils the anchors span. I added `stress_fit_n` (17–24 coils) and re-ran. Results below are the better of the two detection options for each app.
 
 | App | 3-anchor fit | 4-anchor fit | Now binding |
 |---|---|---|---|
