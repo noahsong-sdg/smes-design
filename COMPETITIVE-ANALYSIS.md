@@ -34,6 +34,8 @@ Engine: `integrated/economics/ai_smoothing.py` → `ai_smoothing.json`. Readable
 3. **Supercap shallow-cycle aging (k).** Only $14.8–17.0M at $12k/kWh, because calendar aging is 40–70 % of the damage on this trace. The voltage/heat part is simulated; the shallow-cycle exponent needs a ~2-month cell test (2 Hz, 1–15 % depth, 0.8 V_R).
 4. **LFP micro-cycle wear.** Decides whether an existing site battery (the xAI Megapack pattern) does the job almost free.
 
+**Downtime** (`reliability.py`, priced per fallback mode): SMES is down ~20 h/yr vs ~17 h/yr for supercaps (quench recovery, false trips). If the GPUs fall back to firmware power smoothing (~$600/h of wasted power) the difference is $0.04M over 20 yr; if the cluster must curtail instead ($5–50k/h), it adds ~$1.4M against SMES at $20k/h. Valuing uptime widens the gap.
+
 Not decisive: coupling time constant (τ 0.3 ms–1 s moves SMES < 2 %), power floors (burning power never pays: a 50 % floor wastes 1.6 MW, $34M over 20 yr), and higher field (worse; see below).
 
 Across 320 bracket corners (τ × tape × aging law × supercap price) SMES is cheapest in 52, almost all needing $5/m tape or a supercap that is both expensive and wears on every cycle. These are equally weighted corners, not probabilities. SMES never beats the rack-bus supercap.

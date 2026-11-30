@@ -35,7 +35,7 @@ sh_vals = [v["tco_musd"] for v in R["lfp_shared_marginal"].values()]
 OPTS = [
     ("SMES, re-optimised", R["smes"]["tco_musd"], min(smes_vals), max(smes_vals), "smes", "tape $5–30/m, coupling τ 0.3 ms–1 s"),
     ("Supercap at the substation", SC["k1.5@12000"]["tco_musd"], min(sc_vals), max(sc_vals), "sc", "$7k–25k/kWh, four aging laws"),
-    ("Supercap on the rack DC bus", SC["k1.5@12000"]["tco_musd"] - RACK_ADJ, min(rack_vals), max(rack_vals), "rack", "estimate: no 20 MW AC converter"),
+    ("Supercap on the 800 V DC bus", SC["k1.5@12000"]["tco_musd"] - RACK_ADJ, min(rack_vals), max(rack_vals), "rack", "estimate: no 20 MW AC converter"),
     ("LFP battery, bought only for this", R["lfp"]["p200_efc6000_k1.0"]["tco_musd"], min(lfp_vals), max(lfp_vals), "lfp", "$150–280/kWh, micro-cycle exponent 1–1.25"),
     ("LFP battery the site already owns", R["lfp_shared_marginal"]["k1.13"]["tco_musd"], min(sh_vals), max(sh_vals), "lfp2", "added wear + losses only"),
 ]
@@ -199,6 +199,18 @@ def sc_table():
     return "".join(rows)
 
 
+def downtime_table():
+    DT = R["downtime"]
+    base = {"smes": smes_c["tco_musd"], "supercap": sc_c["tco_musd"], "lfp": R["lfp_shared_marginal"]["k1.13"]["tco_musd"]}
+    names = {"smes": "SMES", "supercap": "Supercap (central)", "lfp": "Site battery (k 1.13)"}
+    rows = []
+    for k in ("smes", "supercap", "lfp"):
+        t = DT[k]; h = t["hours_yr"]; c = t["curtail_musd"]
+        rows.append(f"<tr><td>{names[k]}</td><td>{h[1]:.0f} h <span class='muted'>({h[0]:.0f}–{h[2]:.0f})</span></td><td>{t['burn_musd']:.2f}</td>"
+                    f"<td>{c['5k']:.1f} / {c['20k']:.1f} / {c['50k']:.1f}</td><td>{base[k] + t['burn_musd']:.1f}</td><td>{base[k] + c['20k']:.1f}</td></tr>")
+    return "".join(rows)
+
+
 smes_c = R["smes"]
 sc_c = SC["k1.5@12000"]
 smes_stack, sc_stack = stacks()
@@ -211,6 +223,46 @@ cross_central = (sc_c["tco_musd"] - smes_free_tape) / tape_fit_slope
 cross_worst = (SC["k1@25000"]["tco_musd"] - smes_free_tape) / tape_fit_slope
 J_GPU = 1.5 * R["E_range_MJ"] * 1e6 / A["N_GPU"]
 p4_3 = ACS["plain_4mm"][0]; p4_25 = ACS["plain_4mm"][-1]; s_25 = ACS["striated_40x0.1mm_tau3ms"][-1]
+
+
+# ------------------------------------------------------------------ chart 5: would a better magnet fix it?
+OM20 = 1 + 0.02 * A["YEARS"]                                   # 2 %/yr O&M on capex, both technologies
+CONV = (smes_c["cost_musd"]["pcs"] + smes_c["cost_musd"]["controls"]) * MULT * OM20
+MAG = smes_c["tco_musd"] - CONV
+SC_CONV = MULT * (250 * P_RATED * 1e3 + 0.25e6) / 1e6 * OM20
+SC_STORE = {k: SC[k]["tco_musd"] - SC_CONV for k in ("Vonly@7000", "k1.5@12000", "k1@25000")}
+cm = smes_c["cost_musd"]
+STRUCT = cm["structure"] * MULT * OM20; CRYO = (cm["cryo"] + cm["cryostat"]) * MULT * OM20
+MAG_2035 = MAG - tape_fit_slope * (24 - 8.7)
+SCEN = [("Today: tape $24/m", MAG), ("Tape at the 2035 forecast ($8.7/m)", MAG_2035),
+        ("2035 tape, steel and cryogenics halved", MAG_2035 - STRUCT / 2 - CRYO / 2), ("Free tape", MAG - tape_fit_slope * 24),
+        ("Perfect magnet: costs nothing", 0.0)]
+
+
+def chart_magnet():
+    W, rowh, L, top = 760, 44, 290, 62
+    H = top + rowh * len(SCEN) + 40
+    xmax = 24.0
+    sx = lambda v: L + (W - L - 40) * v / xmax
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="SMES 20-year cost as the magnet gets cheaper, against supercap and site-battery costs">']
+    for t in range(0, 25, 4):
+        g.append(f'<line x1="{sx(t):.1f}" y1="{top-8}" x2="{sx(t):.1f}" y2="{H-30}" class="grid"/><text x="{sx(t):.1f}" y="{H-14}" class="tick" text-anchor="middle">{t}</text>')
+    g.append(f'<text x="{W-40}" y="{H-0}" class="tick" text-anchor="end">20-year cost, $M</text>')
+    refs = [(SC["k1.5@12000"]["tco_musd"], "supercap, central", "ref-sc"), (SC["Vonly@7000"]["tco_musd"], "supercap, cheap", "ref-sc2"),
+            (R["lfp_shared_marginal"]["k1.13"]["tco_musd"], "site battery, k 1.13", "ref-lfp")]
+    for j, (v, lab, cls) in enumerate(refs):
+        ly = top - 12 - 16 * j
+        g.append(f'<line x1="{sx(v):.1f}" y1="{ly+4}" x2="{sx(v):.1f}" y2="{H-30}" class="{cls}"/>')
+        g.append(f'<text x="{sx(v)+5:.1f}" y="{ly}" class="tick">{lab} {v:.1f}</text>')
+    for i, (lab, m) in enumerate(SCEN):
+        y = top + i * rowh + 6
+        g.append(f'<text x="0" y="{y+19}" class="lab-s">{lab}</text>')
+        g.append(f'<rect x="{sx(0):.1f}" y="{y}" width="{sx(CONV)-sx(0):.1f}" height="28" class="c-pcs"><title>converter + controls ${CONV:.1f}M</title></rect>')
+        if m > 0:
+            g.append(f'<rect x="{sx(CONV):.1f}" y="{y}" width="{sx(CONV+m)-sx(CONV):.1f}" height="28" class="c-tape"><title>magnet ${m:.1f}M</title></rect>')
+        g.append(f'<text x="{sx(CONV+m)+6:.1f}" y="{y+19}" class="val">{CONV+m:.1f}</text>')
+    g.append("</svg>")
+    return "".join(g)
 
 V = dict(
     smes=f1(smes_c["tco_musd"]), sc=f1(sc_c["tco_musd"]), gap=f1(smes_c["tco_musd"] - sc_c["tco_musd"]),
@@ -234,6 +286,13 @@ V = dict(
     p25_usd=f"{p4_25['elec_musd_20yr']:.0f}", s25_wall=f"{s_25['wallplug_kW']:.0f}", ratio=f"{p4_25['cold_W']/p4_3['cold_W']:.0f}",
     sc_k1=f1(SC["k1@12000"]["tco_musd"]), sc_vonly=f1(SC["Vonly@12000"]["tco_musd"]),
     sc_7=f1(SC["k1.5@7000"]["tco_musd"]), sc_25=f1(SC["k1.5@25000"]["tco_musd"]),
+    conv=f1(CONV), mag=f1(MAG), scconv=f1(SC_CONV), scstore=f1(SC_STORE["k1.5@12000"]), scstore_lo=f1(SC_STORE["Vonly@7000"]),
+    scstore_hi=f1(SC_STORE["k1@25000"]), magx=f"{MAG / SC_STORE['k1.5@12000']:.1f}", mag35=f1(MAG_2035),
+    mag35b=f1(MAG_2035 - STRUCT / 2 - CRYO / 2), magfree=f1(MAG - tape_fit_slope * 24), tapeall=f1(tape_fit_slope * 24),
+    struct=f1(STRUCT), cryo=f1(CRYO), smes_dc=f1(smes_c["tco_musd"] - RACK_ADJ),
+    burn_h=f"{A['burn_usd_per_h']:.0f}", n_cc=R["downtime"]["smes"]["n_cryocoolers"],
+    dt_gap=f1(R["downtime"]["smes"]["curtail_musd"]["20k"] - R["downtime"]["supercap"]["curtail_musd"]["20k"]),
+    dt_gap_burn=f"{R['downtime']['smes']['burn_musd'] - R['downtime']['supercap']['burn_musd']:.2f}",
 )
 
 TPL = (HERE / "page_template.html").read_text()
@@ -243,7 +302,7 @@ for k, v in V.items():
 html = (html.replace("{{chart_options}}", chart_options()).replace("{{chart_stacks}}", chart2).replace("{{legend_stacks}}", legend2)
         .replace("{{winner_grid}}", winner_grid()).replace("{{chart_field}}", chart_field()).replace("{{ac_table}}", ac_table())
         .replace("{{ni_table}}", ni_table()).replace("{{floor_table}}", floor_table()).replace("{{tau_table}}", tau_table())
-        .replace("{{sc_table}}", sc_table()))
+        .replace("{{sc_table}}", sc_table()).replace("{{chart_magnet}}", chart_magnet()).replace("{{downtime_table}}", downtime_table()))
 assert "{{" not in html, html[html.index("{{"):html.index("{{") + 40]
 Path(sys.argv[1]).write_text(html)
 print("wrote", sys.argv[1], len(html), "bytes")

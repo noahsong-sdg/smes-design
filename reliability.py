@@ -8,7 +8,8 @@ downtime when a second unit fails during the first one's repair window. Rates ar
 - real quench: 0.02-0.2 / yr; hot spot / partial warm-up and re-cool (thermal_network: 30 t cold mass)
 - supercap: cell failures in large strings; module swap; balancing / BMS faults
 Downtime is priced as the cost of throttling the cluster or paying grid ramp penalties (band, $/h).
-Writes out/reliability.json (bands consumed by uncertainty.py).
+Writes out/reliability.json (bands consumed by uncertainty.py); downtime_h_yr() is also used by
+integrated/economics/ai_smoothing.py with the cryocooler count of each optimised design.
 """
 import json
 import random
@@ -17,7 +18,6 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(__file__).with_name("out")
-random.seed(5)
 H = 8760.0
 
 
@@ -25,8 +25,7 @@ def tri(lo, md, hi):
     return random.triangular(lo, hi, md)
 
 
-def smes():
-    n_cc = 6                                             # 5 + 1 cryocoolers (power design, thermal_network)
+def smes(n_cc=6):                                        # 5 + 1 cryocoolers (power design, thermal_network)
     lam_cc = H / tri(20e3, 35e3, 50e3)                   # per unit per yr
     repair_h = tri(8, 24, 72)
     # second failure within the repair window; ride-through 3.7 h (thermal_network) does not cover a 24 h repair
@@ -49,10 +48,19 @@ def supercap():
     return dt_conv + dt_cells + dt_bms
 
 
-S = np.array([smes() for _ in range(20000)]); C = np.array([supercap() for _ in range(20000)])
-res = {"smes_downtime_h_yr": np.percentile(S, [10, 50, 90]).tolist(),
-       "supercap_downtime_h_yr": np.percentile(C, [10, 50, 90]).tolist(),
-       "downtime_cost_usd_per_h": [5_000, 20_000, 50_000],
-       "note": "20 MW of GPUs ~ 15k accelerators; throttling costs roughly their hourly rental"}
-(OUT / "reliability.json").write_text(json.dumps(res, indent=2))
-print(json.dumps(res, indent=1))
+def downtime_h_yr(kind, n_cc=6, n=20000, seed=5):
+    """P10 / P50 / P90 downtime hours per year for kind 'smes' or 'supercap'."""
+    random.seed(seed)
+    f = (lambda: smes(n_cc)) if kind == "smes" else supercap
+    return np.percentile([f() for _ in range(n)], [10, 50, 90]).tolist()
+
+
+if __name__ == "__main__":
+    random.seed(5)
+    S = np.array([smes() for _ in range(20000)]); C = np.array([supercap() for _ in range(20000)])
+    res = {"smes_downtime_h_yr": np.percentile(S, [10, 50, 90]).tolist(),
+           "supercap_downtime_h_yr": np.percentile(C, [10, 50, 90]).tolist(),
+           "downtime_cost_usd_per_h": [5_000, 20_000, 50_000],
+           "note": "20 MW of GPUs ~ 15k accelerators; throttling costs roughly their hourly rental"}
+    (OUT / "reliability.json").write_text(json.dumps(res, indent=2))
+    print(json.dumps(res, indent=1))

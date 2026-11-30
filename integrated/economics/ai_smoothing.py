@@ -7,7 +7,7 @@ capped battery oversizing at 200x (so a Megapack-sized LFP bank was never tried)
     rack-level storage (GB300-class PSU capacitors, 65 J/GPU) and a GPU power floor ("burn"), then the same grid
     controller (0.2 Hz low-pass, 10 MW/s ramp limit, SoC feedback) acting on an ideal store;
   - the SAME margins (energy x1.5, power x1.12, ASSUMED) and accounting: capex x (1+0.30)(1+0.20) as model.py,
-    2 %/yr O&M, 20 yr undiscounted, $0.10/kWh, downtime excluded for all (the reliability model favoured supercaps);
+    2 %/yr O&M, 20 yr undiscounted, $0.10/kWh; headline TCO excludes downtime, which is reported per fallback mode;
   - SMES: integrated/model.py re-optimised by DE for that duty, with weld fatigue on the rainflow-equivalent full
     swings (Basquin m = 3) and AC loss from the rainflow of the actual current history at the bracketed tau.
 Aging hypotheses for the supercap (the question "can we simulate shallow-cycle aging?"):
@@ -15,6 +15,12 @@ Aging hypotheses for the supercap (the question "can we simulate shallow-cycle a
   Vonly        : no cycle term at all; damage only from simulated time-at-voltage and self-heating along the trace.
                  This is a LOWER bound on damage: it cannot reproduce the datasheet's 1 M full-depth cycles.
 All four share the simulated calendar term: cell voltage V(t) and temperature from ESR heating, integrated over the trace.
+Downtime (store unavailable): hours/yr from reliability.py (SMES with this design's cryocooler count; LFP ASSUMED equal to
+the supercap plant: converter modules + cell/BMS faults), priced three ways:
+  none     : excluded (headline TCO)
+  burn     : GPUs fall back to firmware power smoothing (floor 0.9 + ramp limit): wasted power x PUE x $/kWh
+  curtail  : no fallback allowed (or the interconnection contract forbids unsmoothed load): throttle the cluster,
+             $5k / 20k / 50k per hour (~ hourly rental of 12k GPUs, reliability.py band)
 
   .venv/bin/python integrated/economics/ai_smoothing.py   -> ai_smoothing.json
 """
@@ -34,6 +40,8 @@ HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "integrated"))
 import model as M  # noqa: E402
+sys.path.insert(0, str(ROOT))
+import reliability  # noqa: E402
 
 FS, T_END = 1000, 1200.0
 dt = 1 / FS
@@ -45,6 +53,9 @@ PUE_WASTE = 1.2                     # ASSUMED: burned GPU energy must also be co
 GPU_KW_ALLIN = 1.8                  # ASSUMED facility IT kW per GPU at full load (GB300 ~1.4 kW GPU + CPU/network share)
 RACK_J_PER_GPU = 65.0               # NVIDIA GB300 NVL72 power shelf (developer.nvidia.com blog, 2025)
 RACK_USABLE = 0.5                   # ASSUMED usable fraction of the PSU capacitor energy
+CRYO_UNIT_KW = 11.0                 # ASSUMED wall-plug kW per 20 K cryocooler unit (AL600 class); N+1 redundancy
+CURTAIL_USD_H = (5_000.0, 20_000.0, 50_000.0)
+BURN_FLOOR = 0.9                    # ASSUMED GPU power floor of the firmware fallback
 
 
 # ------------------------------------------------------------------ load trace (verbatim generator of load_profile.py)
@@ -250,6 +261,13 @@ def lfp_shared_marginal(d, E_site_MWh=40.0, usd_kwh=200.0, efc=6000.0, k=1.0, rt
     return dict(tco_musd=(wear + loss) / 1e6, extra_life_fraction_used_20yr=dmg_yr * YEARS)
 
 
+def downtime(hours, burn_usd_h):
+    """hours = P10/P50/P90 per yr. 20-yr cost ($M) of the store being down, per fallback mode (median hours)."""
+    h = hours[1]
+    return dict(hours_yr=hours, burn_musd=h * burn_usd_h * YEARS / 1e6,
+                curtail_musd={f"{int(c / 1e3)}k": h * c * YEARS / 1e6 for c in CURTAIL_USD_H})
+
+
 def strip(d):
     return {k: v for k, v in d.items() if not k.startswith("_")}
 
@@ -278,12 +296,19 @@ if __name__ == "__main__":
     out = {"assumptions": dict(ME=ME, MP=MP, MULT=MULT, YEARS=YEARS, ELEC=ELEC, PUE_WASTE=PUE_WASTE, N_GPU=N_GPU,
                                rack_J_per_gpu=RACK_J_PER_GPU, rack_usable=RACK_USABLE, lfp_pcs_frac=LFP_PCS_FRAC),
            "duties": [], "brackets": {}}
+    burn_usd_h = duties[(BURN_FLOOR, True)]["waste_MW"] * 1e3 * PUE_WASTE * ELEC
+    dt_sc = reliability.downtime_h_yr("supercap")
+    out["assumptions"].update(burn_usd_per_h=burn_usd_h, curtail_usd_per_h=CURTAIL_USD_H, cryo_unit_kW=CRYO_UNIT_KW,
+                              supercap_lfp_downtime_h_yr=dt_sc)
     for key, d in duties.items():
         row = dict(strip(d))
         row["smes"] = SMES[(key, 3e-3, 24.0)]
         row["supercap"] = {f"{h}@{int(p)}": supercap(d, p, h) for h in SC_HYP for p in SC_PRICES}
         row["lfp"] = {f"p{int(p)}_efc{int(n)}_k{k}": lfp(d, p, n, k) for p in LFP_BR["price"] for n in LFP_BR["efc"] for k in LFP_BR["k"]}
         row["lfp_shared_marginal"] = {f"k{k}": lfp_shared_marginal(d, k=k) for k in LFP_BR["k"]}
+        n_cc = math.ceil(row["smes"]["wallplug_kW"] / CRYO_UNIT_KW) + 1
+        row["downtime"] = {"smes": {**downtime(reliability.downtime_h_yr("smes", n_cc), burn_usd_h), "n_cryocoolers": n_cc},
+                           "supercap": downtime(dt_sc, burn_usd_h), "lfp": downtime(dt_sc, burn_usd_h)}
         out["duties"].append(row)
         c = row["supercap"]["k1.5@12000"]["tco_musd"]; l = row["lfp"]["p200_efc6000_k1.0"]["tco_musd"]
         print(f"floor {key[0]:.1f} rack {key[1]!s:5}  waste ${row['waste_musd_20yr']:5.1f}M  E {row['E_range_MJ']:5.1f} MJ "

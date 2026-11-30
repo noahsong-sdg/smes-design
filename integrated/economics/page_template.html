@@ -88,6 +88,7 @@ code,.eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em
 .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--muted);vertical-align:2px}
 dl.qa dt{font-weight:700;margin-top:1.4em}
 dl.qa dd{margin:.3em 0 0 0}
+svg .ref-sc{stroke:var(--sc);stroke-width:2;stroke-dasharray:5 4} svg .ref-sc2{stroke:var(--sc);stroke-width:1.5;stroke-dasharray:2 3} svg .ref-lfp{stroke:var(--lfp);stroke-width:2;stroke-dasharray:5 4}
 ol.src li{margin:.25em 0;word-break:break-word}
 </style>
 </head>
@@ -99,7 +100,7 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <div class="kpis">
   <div class="kpi"><b>${{smes}}M</b><span>SMES, 20-yr cost, re-optimised on the real duty</span></div>
   <div class="kpi"><b>${{sc}}M</b><span>Substation supercap, central case</span></div>
-  <div class="kpi"><b>~${{rack}}M</b><span>Supercap on the rack DC bus (estimate)</span></div>
+  <div class="kpi"><b>~${{rack}}M</b><span>Supercap on the 800 V DC bus (estimate)</span></div>
   <div class="kpi"><b>{{nwin}} / {{ntot}}</b><span>bracket combinations where SMES is cheapest (not a probability)</span></div>
 </div>
 
@@ -114,6 +115,7 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <li><a href="#deep">Each uncertainty, in depth</a></li>
 <li><a href="#rack">Rack-level storage and 800 V DC</a></li>
 <li><a href="#field">Why 25 T pancake coils fail this duty</a></li>
+<li><a href="#magnet">Would a better magnet fix it?</a></li>
 <li><a href="#qa">Your questions, answered</a></li>
 <li><a href="#flip">What would change the verdict</a></li>
 <li><a href="#sources">Sources</a></li>
@@ -123,7 +125,8 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <ul>
 <li><strong>SMES costs about ${{gap}}M more than a substation supercap</strong> over 20 years in the central case (${{smes}}M vs ${{sc}}M). Across every bracket we ran, SMES spans ${{smin}}–{{smax}}M and the supercap ${{scmin}}–{{scmax}}M.</li>
 <li><strong>Even free tape does not save it.</strong> With tape at $0/m, SMES extrapolates to about ${{free}}M, which is still above the cheapest supercap cases. The power converter, steel and cryogenics alone cost more than a supercap bank.</li>
-<li><strong>The two incumbents we under-priced before are cheaper still.</strong> A supercap on the rack DC bus skips the 20 MW AC converter (~${{rack}}M). A site that already owns a Megapack-style battery pays only the added wear: ${{sh_k113}}M if shallow cycles wear LFP like the moderate law, ${{sh_k1}}M if every cycle counts fully.</li>
+<li><strong>The two incumbents we under-priced before are cheaper still.</strong> A supercap on the facility DC bus skips the 20 MW AC converter (~${{rack}}M); an SMES on the same bus would be ~${{smes_dc}}M, so the gap stays. A site that already owns a Megapack-style battery pays only the added wear: ${{sh_k113}}M if shallow cycles wear LFP like the moderate law, ${{sh_k1}}M if every cycle counts fully.</li>
+<li><strong>Paying for uptime does not help SMES.</strong> It is down slightly more often (quench recovery, false trips). With the GPUs' firmware fallback the cost is negligible; without one, downtime adds about ${{dt_gap}}M more against SMES (§6.7).</li>
 <li><strong>Coupling time constant no longer matters.</strong> On the real trace the AC loss is tens of watts; sweeping τ from 0.3 ms to 1 s moves the SMES total only between ${{tau_lo}}M and ${{tau_hi}}M.</li>
 <li><strong>High-field (25 T) designs are worse, not better.</strong> Cycling loss rises about {{ratio}}× from 3 T to 25 T for plain tape, and no-insulation pancakes lose roughly the entire throughput in their turn-to-turn contacts.</li>
 </ul>
@@ -209,9 +212,23 @@ ol.src li{margin:.25em 0;word-break:break-word}
 <h3>6.6 LFP under micro-cycles</h3>
 <p>A dedicated LFP battery is sized by power, not energy, so it is mostly idle capacity: ${{lfp_k1}}M if every micro-cycle wears at full weight, ${{lfp_k125}}M if shallow cycles are discounted (k = 1.25). The more realistic case is the site that already owns a 2-hour battery, as xAI does at Memphis. Then smoothing costs only the added wear and losses: ${{sh_k1}}M at k = 1, ${{sh_k113}}M at k = 1.13, ${{sh_k125}}M at k = 1.25. That exponent is the decisive unknown for the incumbent, and published LFP data on sub-1 % depth cycles is thin.</p>
 
+<h3>6.7 Downtime and the value of uptime</h3>
+<p>When the store is down, the cluster still has to keep its grid draw smooth. What that costs depends on the fallback. We price three cases:</p>
+<ul>
+<li><strong>Excluded.</strong> The headline numbers on this page leave downtime out.</li>
+<li><strong>Firmware fallback.</strong> The GPUs switch to their built-in power smoothing: a 90 % power floor plus a ramp limit. That wastes power, about ${{burn_h}} per hour including cooling.</li>
+<li><strong>Curtail.</strong> If there is no fallback, or the interconnection contract forbids unsmoothed load, the cluster is throttled. We price that at $5k / 20k / 50k per hour, roughly the hourly rental of 12k GPUs.</li>
+</ul>
+<p>Downtime hours come from <code>reliability.py</code>: failure rates times repair times, with N+1 converter modules and, for SMES, N+1 cryocoolers ({{n_cc}} units for this design). The LFP figure is assumed equal to the supercap's.</p>
+<div class="scroll"><table>
+<thead><tr><th>Option</th><th>Downtime per yr, median (P10–P90)</th><th>Firmware fallback, 20 yr $M</th><th>Curtail at $5k / 20k / 50k per h, 20 yr $M</th><th>Total with fallback</th><th>Total, curtail at $20k/h</th></tr></thead>
+<tbody>{{downtime_table}}</tbody></table></div>
+<p>SMES is down more: quench recovery and false trips add to the converter faults both options share. With the firmware fallback the difference is negligible (${{dt_gap_burn}}M over 20 years). Without one, it adds about ${{dt_gap}}M more against SMES at $20k/h. So a buyer who pays for uptime widens the gap rather than closing it. That buyer's better move is a fallback or a little extra redundancy: with no fallback, downtime costs every option $7–8M over 20 years, nearly half the supercap's whole 20-year cost.</p>
+<p class="muted">The downtime rates are literature and vendor ranges, not field data for MW-class SMES (there is none). The per-hour prices are assumptions.</p>
+
 <h2 id="rack">7. Rack-level storage and 800 V DC</h2>
 <p>NVIDIA's 800 V DC architecture moves power conversion out of the rack and puts a DC bus through the hall. Storage on that bus needs only a DC-DC stage, not a 20 MW medium-voltage inverter. Re-pricing the supercap that way (converter $250/kW → an assumed $50/kW, with the 1.56 multiplier) takes about ${{rackadj}}M off, for roughly <strong>${{rack}}M</strong>. That number is an estimate, not a design: the DC-DC cost and the bus layout are assumed.</p>
-<p>SMES cannot follow it there. A magnet is a facility-scale object with its own cryoplant, so it always pays for the big converter. The direction of the industry, distributed DC storage near the racks, runs against SMES.</p>
+<p><strong>Correction.</strong> An earlier version of this page said SMES cannot follow the supercap onto the DC bus. That was wrong. An SMES is a current source, and a DC chopper can tie it to a facility 800 V DC bus just as a supercap's DC-DC stage does. Priced the same way it would cost about ${{smes_dc}}M, so the DC bus lowers both options by the same ${{rackadj}}M and does not change the gap between them. What only batteries and capacitors can do is go <em>inside</em> the rack, as GB300 already does, and every joule stored there is a joule the facility store no longer has to supply.</p>
 
 <h2 id="field">8. Why 25 T pancake coils fail this duty</h2>
 <p>Compact high-field magnets (fusion, NMR, the "500,000 × Earth's field" class, about 25 T) are almost always stacks of <em>no-insulation pancakes</em>. Two separate effects make them bad at fast cycling.</p>
@@ -239,7 +256,27 @@ loss per cycle, small swing (below penetration):  Q′ ∝ I_c · w · B_m · (B
 <div class="scroll"><table style="max-width:420px"><thead><tr><th>τ_c</th><th>Loss / throughput</th><th>Average loss</th></tr></thead><tbody>{{ni_table}}</tbody></table></div>
 <p>NI is what lets compact high-field coils protect themselves in a quench; it is also what makes them useless as fast storage. An insulated 25 T coil avoids this loss but then faces a hard quench-protection problem at very high stored-energy density. Either way, high field is the wrong direction for this job, which is why lever L04 killed it.</p>
 
-<h2 id="qa">9. Your questions, answered</h2>
+<h2 id="magnet">9. Would a better magnet fix it?</h2>
+<p>No, not by itself. Split each option's 20-year cost into the part that converts power and the part that stores energy:</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Converter + controls, 20 yr</th><th>Storage element, 20 yr</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>SMES</td><td>{{conv}}</td><td>magnet {{mag}}</td><td>{{smes}}</td></tr>
+<tr><td>Supercap, central</td><td>{{scconv}}</td><td>bank {{scstore}}</td><td>{{sc}}</td></tr>
+</tbody></table></div>
+<p>Converter costs are the same for both, so the contest is a ${{mag}}M magnet against a ${{scstore}}M supercap bank. Across our supercap brackets the bank costs ${{scstore_lo}}–{{scstore_hi}}M. A better magnet therefore has to be about <strong>{{magx}}× cheaper</strong> over its life just to tie the central case. The bars show SMES total cost as the magnet improves; the dashed lines are what it has to beat.</p>
+{{chart_magnet}}
+<div class="legend"><span class="key"><i class="c-pcs"></i>Converter + controls (same as a supercap's)</span><span class="key"><i class="c-tape"></i>Magnet: tape, steel, cryostat, cryocoolers, their O&amp;M and power</span></div>
+<p>Of the ${{mag}}M magnet, tape is about ${{tapeall}}M, steel ${{struct}}M and cryogenics ${{cryo}}M. Tape at the 2035 forecast brings the magnet to ${{mag35}}M; also halving steel and cryogenics brings it to ${{mag35b}}M. That roughly ties the central supercap of today, but supercaps also get cheaper by 2035. Free tape (${{magfree}}M magnet) would beat the central case, but not the cheap one.</p>
+<p><strong>What a better magnet cannot fix:</strong></p>
+<ul>
+<li><strong>The converter.</strong> Even a magnet that costs nothing leaves SMES at ${{conv}}M. A site that already owns a 2-hour battery has already paid for its converter, and it smooths for ${{sh_k113}}M if shallow cycles wear LFP at k = 1.13. If that holds, a free magnet still loses.</li>
+<li><strong>A shrinking job.</strong> Each generation of GPU racks carries more of its own smoothing (GB300's 65 J per GPU today). The facility store's job gets smaller, and SMES's fixed costs don't shrink with it.</li>
+<li><strong>Risk nobody prices in.</strong> A first-of-a-kind cryogenic magnet carries quench, downtime and weld-fatigue uncertainty (no cryogenic weld data past 10⁴ cycles; we need 10⁸). Financiers will charge for that, and supercaps are a catalogue item.</li>
+</ul>
+<p>For a better magnet to matter, SMES has to stop needing its own converter, for example by sharing the DC link of a solid-state transformer the site buys anyway. Or it has to move to a duty where the supercap bank, not the converter, dominates cost: longer swings of tens of seconds. But that is where batteries start to win.</p>
+
+<h2 id="qa">10. Your questions, answered</h2>
 <dl class="qa">
 <dt>Should we just drop the base model?</dt>
 <dd>Yes. <code>compare.py</code>, the pre-audit Monte Carlo and the 18–50 % figures are superseded. <code>ai_smoothing.py</code> plus the integrated magnet model is now the single reference. I removed the AI-smoothing case from <code>compare.py</code> and <code>uncertainty.py</code>, which now cover only the other applications; the old numbers live in git history.</dd>
@@ -254,10 +291,10 @@ loss per cycle, small swing (below penetration):  Q′ ∝ I_c · w · B_m · (B
 <dd>We did: τ from 0.3 ms to 1 s, tape $5–30/m, four aging laws and four supercap prices, with the SMES re-optimised at every point ({{ntot}} combinations). τ changes the SMES total by less than 2 %. Brackets are the right tool here precisely because they show which unknowns matter (tape price, supercap price, LFP micro-cycle wear) and which don't (τ).</dd>
 
 <dt>Rack-level storage?</dt>
-<dd>Now in the model (§3 and §7). At GB300's 65 J per GPU it trims the fastest edges but leaves the facility job nearly unchanged. The bigger effect is architectural: an 800 V DC bus makes distributed supercaps cheaper, which hurts SMES further.</dd>
+<dd>Now in the model (§3 and §7). At GB300's 65 J per GPU it trims the fastest edges but leaves the facility job nearly unchanged. An 800 V DC bus cuts the converter cost, but equally for SMES and supercaps (§7), so it does not close the gap. In-rack storage growing with each GPU generation is what keeps shrinking the facility job.</dd>
 </dl>
 
-<h2 id="flip">10. What would change the verdict</h2>
+<h2 id="flip">11. What would change the verdict</h2>
 <ul>
 <li>Tape at or below about ${{cross_c}}/m delivered, with supercaps at their central price.</li>
 <li>A real quote showing multi-MW supercap systems well above $20k/kWh <em>and</em> cell tests showing shallow cycles wear them at full weight.</li>
@@ -266,7 +303,7 @@ loss per cycle, small swing (below penetration):  Q′ ∝ I_c · w · B_m · (B
 </ul>
 <p>None of these looks likely on today's evidence. The ambitious and honest reading is: SMES for AI smoothing is not a business on present numbers, and the remaining open checks (a supercap quote, a cell test, LFP micro-cycle data) are worth doing mainly because they are cheap and would tell us for certain.</p>
 
-<h2 id="sources">11. Sources</h2>
+<h2 id="sources">12. Sources</h2>
 <ol class="src">
 <li><a href="https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai">NVIDIA: GB300 NVL72 power-smoothing features</a></li>
 <li><a href="https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories">NVIDIA: building the 800 VDC ecosystem</a> and <a href="https://www.nvidia.com/en-us/data-center/technologies/800-vdc-architecture/">800 VDC architecture</a></li>
