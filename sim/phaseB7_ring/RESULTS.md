@@ -1,52 +1,54 @@
-# Phase B7: the forged-ring case itself (Code_Aster 17.4)
+# Phase B7: the forged-ring case (Code_Aster 17.4)
 
-**Purpose.** L11's headline (weld-free ring_rt SMES, 35.9 t, 1.46× lighter than the life-sized supercap) rested on the welded-case stress fit plus three L01 assumptions about the ring architecture:
+This file uses the ASD-STE100 rules. Code, file names and commands are not changed.
+
+**Purpose.** The L11 lever study gave a weld-free ring_rt SMES of 35.9 t. That result used the welded-case stress fit and three L01 assumptions about the ring architecture:
 - Kf 1.5 on the fitted p99 stress (machined fillet).
-- 10 % of the case cyclic force leaking into the bolted cover seam.
+- 10 % of the cyclic force of the case goes into the bolted cover seam.
 - No check of the wedged legs.
 
-This run models the ring architecture at the L11 ring_rt optimum and tests those assumptions. Blind predictions are in `design.json` (`fit_prediction`), written before the run.
+This run is a model of the ring architecture at the L11 ring_rt optimum. It tests those assumptions. The blind predictions are in `design.json` (`fit_prediction`). They were written before the run.
 
-**Kill criterion (fixed before the run).** If the FE local base-metal SF < 1 in the body, or the bolts fail with the FE seam load, the 35.9 t result loses support and ring_rt is re-optimised with the measured values (`integrated/levers/L11_combined_orbital/fe_update.py`).
+**Stop criterion (set before the run).** If the local base-metal SF from FE is less than 1 in the body, or if the bolts fail with the FE seam load, the 35.9 t result is not supported. Then ring_rt must be optimised again with the FE values (`integrated/levers/L11_combined_orbital/fe_update.py`).
 
 ## Model
-**Geometry.** L11 ring_rt optimum with n rounded to 18:
+**Geometry.** L11 ring_rt optimum, with n rounded to 18:
 - R 1.454 m, a 0.367 m (k = 3.97)
 - Pack 64.6 × 256.0 mm, 4806 turns at 8.88 kA
 - Case 39.2 mm, a/t 9.34, pr/pa 0.25
 
 **Architecture.**
-- **Channel.** U-channel (web + two walls) machined from one ring, with 10 mm fillets at the web corners.
-- **Cover.** A separate cover across the open face, in three strips, overhanging 5 mm. It contacts the wall tops (the seam) and the pack.
-- **Bolts.** 19 bolts per half-coil on each seam line (M23.5 at 5 d pitch, the L01 rule). Each is a steel plug bonded through the cover and into the wall, with the two halves tied across the seam plane.
-- **Inner leg.** A forged nose wedged on a bucking-cylinder sector (frictionless contact).
+- **Channel.** A U-channel (web and two walls), machined from one ring, with 10 mm fillets at the web corners.
+- **Cover.** A separate cover across the open face, in three strips, with 5 mm overhang. It touches the wall tops (the seam) and the pack.
+- **Bolts.** 19 bolts per half-coil on each seam line (M23.5 at 5 d pitch, the L01 rule). Each bolt is a steel plug bonded through the cover and into the wall. The two halves are tied across the seam plane.
+- **Inner leg.** A forged nose, wedged on a sector of the bucking cylinder (frictionless contact).
 
-**Pack.** The two radial pack layers are bonded, not in contact as in B3–B6. A free outer layer chattered between the web and the cover, which made the run fail to converge.
+**Pack.** The two radial pack layers are bonded. In B3–B6 they had contact. A free outer layer moved between the web and the cover, and the run did not converge.
 
 **Mesh and load.**
-- Mesh: TETRA10, h 24 mm, refined to 12 mm at contacts, 4 mm at the fillets and about 9 mm at the plugs. 179k nodes.
-- Model extent: the z ≥ 0 half, the full axial (y) height, and a ±5° bucking-cylinder sector.
-- Contact: four frictionless zones. All contact is frictionless and elastic, so only two states are solved: I0 and 0.5 I0 (orbital_dc s_min 0.5, so force × 0.25).
+- Mesh: TETRA10, h 24 mm. Finer at contacts (12 mm), at the fillets (4 mm) and at the plugs (approximately 9 mm). 179k nodes.
+- Model extent: the z ≥ 0 half, the full axial (y) height, and a ±5° sector of the bucking cylinder.
+- Contact: four frictionless zones. All contact is frictionless and elastic. Thus, the model solves only two states: I0 and 0.5 I0 (orbital_dc s_min 0.5, thus force × 0.25).
 - Field: B_max 9.08 T (the model predicted 9.07 T).
 
-**Run.** RESI 1e-5, 34 Newton iterations, 1.75 h wall. It took six attempts; the model changes they forced are listed in the Log section.
+**Run.** RESI 1e-5, 34 Newton iterations, 1.75 h. It needed six attempts. The Log section gives the model changes.
 
-Reproduce: `python mesh_b7.py 0.024 b7.msh; python lorentz3.py; python make_cases.py; ./run.sh /work/mu0.export; python post7.py mu0; python seam_nominal.py; python calib.py`
+To do the run again: `python mesh_b7.py 0.024 b7.msh; python lorentz3.py; python make_cases.py; ./run.sh /work/mu0.export; python post7.py mu0; python seam_nominal.py; python calib.py`
 
-## 1. Does the welded-case stress fit hold for the ring? **Yes, in the body.**
+## 1. Is the welded-case stress fit correct for the ring? **Yes, in the body.**
 
 | Region (von Mises at I0) | p99 MPa | max MPa |
 |---|---|---|
-| Channel + cover, excluding the bolt zones and nose end | **132.8** | 297 |
-| Fit, bare / with ×1.15 margin (blind) | 137.9 / 158.6 | |
-| Channel + cover + plugs, all | 208 | 713 |
+| Channel and cover, without the bolt zones and the nose end | **132.8** | 297 |
+| Fit, no margin / with ×1.15 margin (blind) | 137.9 / 158.6 | |
+| Channel, cover and plugs, all | 208 | 713 |
 | Nose / bucking cylinder | 169 / 105 | 223 / 124 |
 | Pack layers | 43–48 | 90–134 |
 
-The body comes in at 0.96 × the bare fit. The 208 MPa all-in p99 comes from the bolt plugs, which in this model act as shear pins (section 3). Max displacement is 6.1 mm.
+The body stress is 0.96 × the fit with no margin. The p99 of 208 MPa for all parts comes from the bolt plugs. In this model, they are shear pins (section 3). The maximum displacement is 6.1 mm.
 
-## 2. Notch factor: the fillet is not where it fails
-The local Goodman SF uses the L01 rule: the RT ANL design curve (112.7 MPa amplitude at 5e7 cycles), UTS 715 MPa, cycle I0 ↔ 0.5 I0, and no notch factor, because the FE stress is already local.
+## 2. Notch factor: the fillet is not the weakest point
+The local Goodman SF uses the L01 rule: the RT ANL design curve (112.7 MPa amplitude at 5e7 cycles), UTS 715 MPa, cycle I0 ↔ 0.5 I0, and no notch factor. The FE stress is already local.
 
 | Zone | SF min | SF 1st pct |
 |---|---|---|
@@ -58,129 +60,129 @@ The local Goodman SF uses the L01 rule: the RT ANL design curve (112.7 MPa ampli
 | Bucking cylinder | 1.99 | 2.62 |
 | **L01 design basis** (fit × 1.15, Kf 1.5) | **1.00** | |
 
-The body's worst point is mid-height on the inner wall, backed by the nose. It is not the fillet. On the bare fit, the effective Kf is **1.29** in the body (`calib.json`). The L01 basis applied 1.15 × 1.5 = 1.73, so the body was conservatively rated.
+The weakest point of the body is at mid-height on the inner wall, where the nose supports it. It is not the fillet. With the fit with no margin, the effective Kf in the body is **1.29** (`calib.json`). The L01 basis used 1.15 × 1.5 = 1.73. Thus, the L01 rating of the body was conservative.
 
 ## 3. The cover seam is the real problem
-**Axial load into the bolts.** The FE confirms the L01 assumption:
-- Bolt axial range is 19.6 kN at worst, 7.9 kN mean. L01 assumed 19.0 kN, so the implied leak is **10.3 %** against the assumed 10 %.
+**Axial load into the bolts.** The FE result agrees with the L01 assumption:
+- The worst bolt axial range is 19.6 kN. The mean is 7.9 kN. L01 assumed 19.0 kN. Thus, the load into the seam is **10.3 %**. The assumption was 10 %.
 - Bolt SF is 1.40 (model 1.66). This passes.
 
-**Longitudinal shear, which L01 did not model.** The cover acts as the flange of a box beam, so the seam must carry shear flow.
+**Longitudinal shear. L01 did not include it.** The cover is the flange of a box beam. Thus, the seam must carry a shear flow.
 - The peak shear flow is **q = 866 kN/m = 0.160 · σ_fit · t**.
-- Per bolt at 5 d pitch, that is 102 kN at I0, with a 72 kN range per cycle. In total, 1.2 MN per half-coil.
-- Friction at μ 0.2 under 0.7 Rp02 preload holds 49 kN. The L01 seam would therefore slip every cycle.
-- In this frictionless run the cover slides 40 µm per cycle against the wall tops. At 5e7 cycles that is the classic fretting-fatigue regime.
+- For each bolt at 5 d pitch, this is 102 kN at I0, with a range of 72 kN in each cycle. The total is 1.2 MN per half-coil.
+- Friction at μ 0.2 with 0.7 Rp02 preload holds 49 kN. Thus, the L01 seam slips in each cycle.
+- In this frictionless run, the cover slides 40 µm in each cycle on the wall tops. At 5e7 cycles, this is the usual fretting-fatigue regime.
 
-**If the bolts carry the shear in bearing** (what this model does), local SF at the holes is 0.37 min and 0.79 at the 1st percentile. That fails. The plugs here are bonded with no clearance, which makes this optimistic for real fitted bolts.
+**If the bolts carry the shear in bearing** (as in this model), the local SF at the holes is 0.37 min and 0.79 at the 1st percentile. This fails. The plugs here are bonded with no clearance. Thus, this result is optimistic for real fitted bolts.
 
-**If the seam is made slip-critical** (μ·(1 − 15 % cold preload loss)·Fp ≥ 1.25 V):
-- At μ 0.3 the bolt rows need about 2.5× the L01 bolt density.
-- With KJ 1.43 on the gross section, the seam SF is **0.98**. The seam then governs, at an effective Kf of **1.77** on the bare fit.
-- KJ = 1.43 is ASSUMED: it is the EN 1993-1-9 ratio of plain rolled plate (detail 160) to a preloaded slip-resistant joint (detail 112), transferred to forged 316LN.
+**If the seam is slip-critical** (μ·(1 − 15 % cold preload loss)·Fp ≥ 1.25 V):
+- At μ 0.3, the bolt rows need approximately 2.5 times the L01 bolt density.
+- With KJ 1.43 on the gross section, the seam SF is **0.98**. The seam then sets the design, at an effective Kf of **1.77** on the fit with no margin.
+- KJ = 1.43 is ASSUMED. It is the EN 1993-1-9 ratio of plain rolled plate (detail 160) to a preloaded slip-resistant joint (detail 112). The study applies it to forged 316LN.
 
-## 4. Wedged leg: fretting risk, unquantified (still: the full-coil friction run was stopped, section 5)
-- **Slip.** The nose slides on the bucking cylinder by 81 µm per cycle at most (67 µm p95), with up to 54 µm of local opening at I0. These are frictionless upper bounds.
-- **Fatigue.** The nose is in compressive mean stress, with local SF 1.39 before any fretting knockdown.
-- **Not tested here.** Fretting-fatigue knockdowns of about 2 at long life are typical for steels. Applied to the nose, that would make it critical. This needs a friction run (μ 0.2–0.3, several load cycles) to get the real slip, and a fretting test.
+## 4. Wedged leg: fretting risk, not calculated (the full-coil friction run was stopped, section 5)
+- **Slip.** The nose slides on the bucking cylinder by a maximum of 81 µm in each cycle (67 µm p95). The local opening at I0 is up to 54 µm. These are frictionless upper limits.
+- **Fatigue.** The nose has a compressive mean stress. Its local SF is 1.39 before a fretting decrease.
+- **Not tested here.** For steels at long life, fretting usually decreases fatigue strength by a factor of approximately 2. If this applies to the nose, the nose becomes critical. A friction run (μ 0.2–0.3, some load cycles) can give the real slip. A fretting test is also necessary.
 
-## 5. Friction run: the slip-critical seam holds at μ 0.3, with less margin than the rule says, and fails at μ 0.2
-**What was run.** A global-local strip of the actual `fe_update` slip-critical joint at the B7 geometry:
-- 2 bolt rows across a 117.7 mm flange/lip, pitch 115.8 mm (4.92 d), 3 pitches, centre pitch evaluated.
-- M23.5 Inconel 718 at 0.7 Rp02 less 15 % cold loss, 208.9 kN per bolt, clearance holes (no bearing).
+## 5. Friction run: the slip-critical seam holds at μ 0.3 with less margin than the rule says, and slips at μ 0.2
+**The run.** A global-local strip of the `fe_update` slip-critical joint, at the B7 geometry:
+- 2 bolt rows across a 117.7 mm flange/lip, pitch 115.8 mm (4.92 d), 3 pitches. The study examines the centre pitch.
+- M23.5 Inconel 718 at 0.7 Rp02, minus 15 % cold loss: 208.9 kN per bolt. Clearance holes (no bearing).
 - Loads from B7 at the worst bolt: shear flow 866 / 255 kN/m and prying 219 / 53 kN/m at I0 / 0.5 I0.
 - Periodic in x. Friction is active from the first preload increment.
-- Load path: preload, then load to I0, then 3 cycles I0 → 0.5 I0 → I0.
-- The blind prediction and kill rule are in `design.json` (`seam_submodel_prediction`), written before the strip was built.
+- Load sequence: preload, then load to I0, then 3 cycles I0 → 0.5 I0 → I0.
+- The blind prediction and the stop rule are in `design.json` (`seam_submodel_prediction`). They were written before the strip was built.
 
-**How it was solved: not in Code_Aster.** The Code_Aster friction attempts all failed (Log). The bodies still come from Code_Aster:
+**Solver: not Code_Aster.** All Code_Aster friction attempts failed (Log). The bodies still come from Code_Aster:
 - `ss_mat.comm` exports K (114,480 DOF, bottom fixed, periodic ties) and the three load vectors.
-- `ss_dual.py` condenses K exactly onto the 3,213 seam slave nodes: H = B K⁻¹ Bᵀ, with B built from isoparametric TRIA6 interpolation.
-- It then solves Signorini + incremental Coulomb per load step with an Alart–Curnier semismooth Newton method (dense exact Jacobian, line search).
-- Every step converged to a max nodal residual < 1 N (max 77 iterations).
+- `ss_dual.py` condenses K exactly onto the 3,213 seam slave nodes: H = B K⁻¹ Bᵀ. B comes from isoparametric TRIA6 interpolation.
+- Then it solves Signorini and incremental Coulomb for each load step with an Alart–Curnier semismooth Newton method (dense exact Jacobian, line search).
+- Each step converged to a maximum nodal residual of less than 1 N (maximum 77 iterations).
 
-**Validation at μ 0.** The same model solved frictionless in Code_Aster and in `ss_dual.py` gives:
-- total contact force 1,252,962 vs 1,253,369 N;
-- 2,524 closed nodes in common (70 Code_Aster-only, 226 dual-only);
+**Validation at μ 0.** The same model, solved frictionless in Code_Aster and in `ss_dual.py`, gives:
+- total contact force 1,252,962 against 1,253,369 N;
+- 2,524 closed nodes in common (70 only in Code_Aster, 226 only in the dual solve);
 - nodal force correlation 0.965;
-- penetration ~1e-16 m (exact Signorini; Code_Aster is penalised).
+- penetration approximately 1e-16 m (exact Signorini; Code_Aster uses a penalty).
 
-**Results** (`results_ss_dual_mu03.json`, `results_ss_dual_mu02.json`; centre pitch, area-weighted, counted only where in contact at both states):
+**Results** (`results_ss_dual_mu03.json`, `results_ss_dual_mu02.json`; centre pitch, area-weighted, only where in contact at the two states):
 
 | | Predicted (μ 0.3) | **μ 0.3** | μ 0.2 (same 2-row joint) |
 |---|---|---|---|
-| Gross slip? | no | **no**: seam carries 296 kN against μΣP = 353 kN (utilisation 0.84) | **yes**: friction caps at 235 kN; 0 nodes stick at I0 |
-| Slip range per cycle, p95 / max triangle / max node, µm | < 5 / < 15 | **0.65 / 1.53 / 2.28** | 6.7 / 7.8 / 9.4 (spring-governed, see below) |
-| Area with range > 10 µm (kill at 5 %) | < 5 % | **0 %** | 0 % (meaningless; see below) |
+| Gross slip? | no | **no**: the seam carries 296 kN against μΣP = 353 kN (utilisation 0.84) | **yes**: friction limit 235 kN; 0 nodes stick at I0 |
+| Slip range in each cycle, p95 / max triangle / max node, µm | < 5 / < 15 | **0.65 / 1.53 / 2.28** | 6.7 / 7.8 / 9.4 (set by the springs, see below) |
+| Area with range > 10 µm (stop at 5 %) | < 5 % | **0 %** | 0 % (no meaning; see below) |
 | Stick area at I0 | > 70 % | **8.6 %** ✗ | 0 % |
-| Ratchet, cycle 2 → 3 at I0, p95 / max node | | 0.04 / 0.16 µm | 5.4 µm per cycle, uniform |
+| Ratchet, cycle 2 → 3 at I0, p95 / max node | | 0.04 / 0.16 µm | 5.4 µm in each cycle, uniform |
 | First load 0 → I0 (one-time bedding), p95 / max node | | 11.5 / 19.6 µm (9.6 % of area > 10 µm) | 20.5 mm |
 | Contact area preload → I0; mean pressure at I0 | | 86 % → 72 %; 43 MPa | same |
 | Max fretting product τ·δ (cycle 3) | | 6.9 MPa·µm | 122 MPa·µm |
 
-**Reading it.**
-- **Kill criterion (μ 0.3): not triggered.** The cyclic slip range is sub-micron over 95 % of the faying area and 2.3 µm at the worst node. The amplitude is half of that.
-- **Not stuck, but not sliding either.** The stick-area prediction is falsified. At I0, 91 % of the faying area is at the Coulomb limit, yet the cyclic slip is tiny. Most of the interface slips once on first load (one-time bedding, up to ~20 µm) and then cycles elastically inside a shaken-down slip field. The cycle-1, 2 and 3 ranges are the same (2.30 → 2.28 → 2.28 µm max) and the ratchet is 0.04 µm p95.
-- **The rule's margin is smaller than it looks.** Prying lifts 14 % of the contact area and takes 6 % off the clamp: 1,253 → 1,175 kN at I0. The slip-critical rule (capacity / V = 1.25) does not count prying. The FE's real margin is 0.3 × 1,175 / 296 = **1.19**. The friction coefficient needed to avoid gross slip is **μ ≥ 0.252**.
-- **μ 0.2 on the μ 0.3 design: gross slip.** This is exactly what the hand rule predicts (0.2 × 1,175 = 235 kN < 296 kN), so the FE confirms the rule's arithmetic rather than finding something new.
-  - The submodel has clearance holes and no bolt bearing. Once friction saturates, only the three weak stabilising springs resist, so the 20 mm first-load slide and the μ 0.2 cycle ranges are set by the springs and are not physical.
-  - A real joint would slide through its hole clearance (~1–2 mm) and go into bearing. That is the case section 3 showed fails at the holes (SF 0.37 min, 0.79 1st pct).
-- **Fretting.** At μ 0.3 the slip amplitude is ≤ 1.2 µm. The commonly cited onset of fretting-fatigue damage in steels is several µm to tens of µm of amplitude (literature range, not checked against 316LN at 20 K). So this joint sits below the fretting regime, provided it never loses its clamp. τ·δ is reported for reference only; no threshold is fixed for it here.
+**Meaning of the results.**
+- **Stop criterion (μ 0.3): not triggered.** The cyclic slip range is less than 1 µm over 95 % of the faying area, and 2.3 µm at the worst node. The amplitude is half of that.
+- **Not stuck, but also not sliding.** The stick-area prediction is wrong. At I0, 91 % of the faying area is at the Coulomb limit, but the cyclic slip is very small. Most of the interface slips one time at the first load (one-time bedding, up to approximately 20 µm). Then it cycles elastically in a shaken-down slip field. The ranges of cycles 1, 2 and 3 are the same (2.30 → 2.28 → 2.28 µm max). The ratchet is 0.04 µm p95.
+- **The margin of the rule is smaller than it looks.** Prying lifts 14 % of the contact area and decreases the clamp force by 6 %: 1,253 → 1,175 kN at I0. The slip-critical rule (capacity / V = 1.25) does not include prying. The real FE margin is 0.3 × 1,175 / 296 = **1.19**. To prevent gross slip, the friction coefficient must be **μ ≥ 0.252**.
+- **μ 0.2 on the μ 0.3 design: gross slip.** The hand rule gives the same result (0.2 × 1,175 = 235 kN < 296 kN). Thus, the FE confirms the arithmetic of the rule. It does not find a new effect.
+  - The submodel has clearance holes and no bolt bearing. When friction is at its limit, only the three weak stabilising springs resist. Thus, the springs set the 20 mm first-load slide and the μ 0.2 cycle ranges. These values are not physical.
+  - A real joint slides through its hole clearance (approximately 1–2 mm) and then goes into bearing. Section 3 shows that the holes then fail (SF 0.37 min, 0.79 1st pct).
+- **Fretting.** At μ 0.3, the slip amplitude is 1.2 µm or less. In published data, fretting-fatigue damage in steels usually starts at some µm to tens of µm of amplitude. This range was not checked for 316LN at 20 K. Thus, this joint is below the fretting regime if it always keeps its clamp force. τ·δ is for reference only. This study sets no limit for it.
 
-**Consequence for the design basis.** The 42.6 t basis (2 rows at μ 0.3) holds, but only if the faying surface is **certified at μ ≥ 0.3, cold**, which already includes the 0.25 floor plus some margin.
-- An as-machined 316LN surface (μ ~0.2 class) would not meet that. The seam needs a specified surface treatment (grit-blasted or coated, slip class A/B in EN 1090 terms, ASSUMED to transfer to 316LN at 20 K) and a slip-factor test at temperature.
-- If only μ 0.2 can be certified, the `fe_update` μ 0.2 variant (more bolt rows, 42.9 t) applies. That costs +0.3 t, so the mass verdict is unchanged.
-- **Add to the test list:** the slip factor of the chosen 316LN faying surface at 20 K, and its stability under 5e7 sub-micron cycles.
+**Effect on the design basis.** The 42.6 t basis (2 rows at μ 0.3) is correct only if the faying surface is **certified at μ ≥ 0.3, cold**. This includes the 0.25 minimum and some margin.
+- An as-machined 316LN surface (μ approximately 0.2) does not meet that. The seam needs a specified surface treatment (grit-blasted or coated, slip class A/B in EN 1090). The transfer of these classes to 316LN at 20 K is ASSUMED. A slip-factor test at temperature is necessary.
+- If only μ 0.2 can be certified, the `fe_update` μ 0.2 variant applies (more bolt rows, 42.9 t). This adds 0.3 t.
+- **Add to the test list:** the slip factor of the selected 316LN faying surface at 20 K, and its stability during 5e7 cycles of less than 1 µm.
 
 **Idealisations.**
-- Seam shear is applied as a body force in the cover, and prying as a cantilever pressure. There is no global seam-direction strain mismatch beyond that.
-- The strip is isothermal; the cold loss is carried in Fp.
-- There is no bolt bearing, and preload is nominal (no scatter).
+- The seam shear is a body force in the cover. The prying is a cantilever pressure. There is no other strain mismatch along the seam.
+- The strip has one temperature. Fp includes the cold loss.
+- There is no bolt bearing. The preload is nominal (no scatter).
 - The strip is 3 pitches with periodic ends.
-- Each load step is one increment of incremental Coulomb, so the path within a step is not resolved. With 4 steps per ramp and converged ranges, this is not expected to matter.
+- Each load step is one increment of incremental Coulomb. Thus, the model does not resolve the path in a step. With 4 steps per ramp and converged ranges, this is probably not important.
 
-**Still open: the wedged leg.**
-- The full-coil Code_Aster friction run (`f_mu03`) was stopped. After four divergent setups, the fifth advanced about 6 % through its first stage at ~1.8 h per increment, which projects to more than a day for the first stage alone.
-- The nose / bucking-cylinder slip under friction is therefore **not measured**. Section 4's frictionless 81 µm upper bound and its unpriced fretting risk stand.
-- The same condensed dual method (`ss_dual.py`) applied to the nose contact zone is the obvious next step.
+**Not resolved: the wedged leg.**
+- The full-coil Code_Aster friction run (`f_mu03`) was stopped. After four setups that diverged, the fifth setup completed approximately 6 % of its first stage at approximately 1.8 h per increment. Thus, the first stage alone would need more than one day.
+- Thus, the nose / bucking-cylinder slip with friction is **not known**. The frictionless upper limit of 81 µm and the fretting risk of section 4 stay open.
+- The next step is the same condensed dual method (`ss_dual.py`) on the nose contact zone.
 
-Reproduce: `python ss_mesh.py; ./run.sh /work/ss_mat.export; python ss_dual.py 0 0.3 0.2; python ss_dual_post.py 03; python ss_dual_post.py 02`. The H matrix takes ~9 min (SuperLU), and the μ 0.3 and μ 0.2 solves take ~20 min each.
+To do the run again: `python ss_mesh.py; ./run.sh /work/ss_mat.export; python ss_dual.py 0 0.3 0.2; python ss_dual_post.py 03; python ss_dual_post.py 02`. The H matrix takes approximately 9 min (SuperLU). The μ 0.3 and μ 0.2 solves take approximately 20 min each.
 
-## Kill criterion: **partly triggered**
-- **Body: passes.** SF 1.34 against the 1.00 assumed. The body survives.
+## Stop criterion: **partly triggered**
+- **Body: passes.** SF 1.34 against the assumed 1.00.
 - **Bolts in tension: pass.** SF 1.40.
-- **Seam friction (section 5): the slip-critical replacement holds at μ 0.3** (cyclic slip ≤ 2.3 µm, no gross slip, utilisation 0.84). It needs a certified cold slip factor ≥ 0.3 (0.252 is the floor). At μ 0.2 the 2-row joint slips grossly.
-- **Seam: fails as L01 laid it out.** At 5 d pitch with μ 0.2 it slips every cycle, and in bearing the holes fail (SF 0.37). The 35.9 t result loses support in this form, so ring_rt is re-optimised with:
+- **Seam friction (section 5): the slip-critical replacement holds at μ 0.3** (cyclic slip 2.3 µm or less, no gross slip, utilisation 0.84). It needs a certified cold slip factor of 0.3 or more (the minimum is 0.252). At μ 0.2, the 2-row joint has gross slip.
+- **Seam: fails in the L01 layout.** At 5 d pitch with μ 0.2, it slips in each cycle. In bearing, the holes fail (SF 0.37). Thus, the 35.9 t result is not supported in this form. ring_rt was optimised again with:
   - a slip-critical seam
   - Kf_eff 1.77 (seam)
   - the FE shear flow
 
-  Result: **42.6 t, supercap/SMES 1.23×, P(win) 97 %** (was 35.9 t, 1.46×). Fitted bolts in bearing give 1.11×. The adverse corner gives 1.02× (P 39 %). See `integrated/levers/L11_combined_orbital/RESULTS.md` (FE update section).
+  Result: **42.6 t** (before: 35.9 t). With fitted bolts in bearing, the mass is higher. `integrated/levers/L11_combined_orbital/RESULTS.md` (FE update section) gives the details.
 
-## Modelling caveats
-- **Pack layers bonded.** This stiffens the pack slightly compared with the B-series anchors, which may shift case stress by a few per cent.
-- **No preload.** Bolts are bonded plugs with no preload, and contact is frictionless. Seam shear therefore goes entirely through the plugs. That is right for the bearing case and an upper bound on slip.
-- **Two states only.** Two load states, RESI 1e-5. Cool-down to 20 K is applied (as in B3–B6), but the plugs are modelled as 316LN, so there is no differential contraction between real Inconel 718 bolts and the case. The slip-critical rule covers this with a 15 % cold preload loss.
-- **Mesh.** h 24 mm gives about 2 elements through the 39 mm wall in the body. B6 used 14 mm, so the body p99 is likely a few per cent low. The hole edges are singular-ish (re-entrant plug corners), so the min SF at the holes is mesh-dependent. Read the 1st-percentile column there.
-- **Lip.** The seam lip is not modelled: the 23.5 mm bolts sit in the 39 mm wall top, leaving 8 mm of ligament. The L01 mass rule includes a 2.5 d lip that would carry them. That makes the hole stresses here pessimistic.
+## Model limits
+- **Pack layers bonded.** This makes the pack a little stiffer than in the B-series anchors. The case stress can change by some per cent.
+- **No preload.** The bolts are bonded plugs with no preload, and the contact is frictionless. Thus, all the seam shear goes through the plugs. This is correct for the bearing case and an upper limit for slip.
+- **Two states only.** Two load states, RESI 1e-5. The model applies cool-down to 20 K (as in B3–B6). But the plugs are 316LN in the model. Thus, there is no differential contraction between real Inconel 718 bolts and the case. The slip-critical rule includes this with a 15 % cold preload loss.
+- **Mesh.** h 24 mm gives approximately 2 elements through the 39 mm wall in the body. B6 used 14 mm. Thus, the body p99 is probably some per cent too low. The hole edges are almost singular (re-entrant plug corners). Thus, the minimum SF at the holes depends on the mesh. Use the 1st-percentile column there.
+- **Lip.** The model does not include the seam lip. The 23.5 mm bolts are in the 39 mm wall top, with 8 mm of ligament. The L01 mass rule includes a 2.5 d lip that carries them. Thus, the hole stresses here are pessimistic.
 
 ## Log
-- Attempts 1–5 failed. Each failure and fix:
-  - Seam pairing holes at the plugs: added the plug disks to the master surface.
+- Attempts 1–5 failed. The failures and the corrections:
+  - Seam pairing holes at the plugs: the plug disks were added to the master surface.
   - Rigid y drift: DY = 0 at two points.
   - Seam-edge pairing: 5 mm cover overhang.
-  - Pack chatter: pack layers bonded.
-  - Tie and symmetry on the same DOF: excluded those nodes from the tie.
-- `smoke_test.mess` is kept; the failed first attempt's log is in git history.
-- The duplicate-element alarms in `mu0.mess` come from the plug disks appearing in two physical groups, and from the spring points. They are harmless.
-- **Friction run (section 5): what failed, in order.**
-  - **Full coil.** The Code_Aster friction run (`f_smoke`, `f_mu03`, `f_leg`) diverged in four setups. The fifth was stopped as too slow (> 1 day projected for stage 1).
-  - **Strip in Code_Aster.** On the seam strip, CONTINUE friction failed with penalty 1e13–1e14, CONTACT_INIT OUI or INTERPENETRE, and μ 0.2 / 0.3 / 10 (stick). It diverged or went singular at the friction stage (`ss_mu03*`, `ss_mu02`, `ss_stick`).
-    - DISCRETE frictionless preload stalled at residual 4e-3.
+  - Pack movement: pack layers bonded.
+  - Tie and symmetry on the same DOF: those nodes were removed from the tie.
+- `smoke_test.mess` stays in the folder. The log of the failed first attempt is in the git history.
+- The duplicate-element alarms in `mu0.mess` come from the plug disks, which are in two physical groups, and from the spring points. They cause no problem.
+- **Friction run (section 5): the failures, in sequence.**
+  - **Full coil.** The Code_Aster friction run (`f_smoke`, `f_mu03`, `f_leg`) diverged in four setups. The fifth setup was stopped because it was too slow (more than one day for stage 1).
+  - **Strip in Code_Aster.** On the seam strip, CONTINUE friction failed with penalty 1e13–1e14, CONTACT_INIT OUI or INTERPENETRE, and μ 0.2 / 0.3 / 10 (stick). It diverged or became singular at the friction stage (`ss_mu03*`, `ss_mu02`, `ss_stick`).
+    - DISCRETE frictionless preload stopped at residual 4e-3.
     - STANDARD failed in preload.
-    - The first DISCRETE attempt was singular because the two stabilising springs were collinear, leaving a free rigid rotation. A third non-collinear spring point fixed that.
-  - **Manual primal active set** (`ss_as*`): it oscillated and never converged (`out_ss_as_v1_unconverged.npz`). Abandoned.
-  - **Linearised check** (`ss_lin*`): contact preload, then the closed set bonded, then the shear and pry cases. Coulomb was violated over 42 % of the faying area at I0, so a real friction solve was required.
-    - Its first version had free strip ends. That gave a nonphysical parabolic shear transfer: 7 kN at the ends against 36 kN in the centre, and the centre pitch carried 140 kN against q·P = 100 kN. Fixed with periodic ties (`ss_lin_freeends.*` kept).
-    - Its post-processor also had an inverted sign on the pressure reference. Fixed.
-  - **Dual solve, first version.** It used straight-sided barycentric interpolation on the curved TRIA6 seam elements, which was off by up to 0.38 mm. Replaced by isoparametric Newton inversion (reproduces node positions to 2e-16 m).
-- **Earlier mistake, disclosed.** In the full-coil friction setup I cut the friction penalty (COEF_PENA_FROT) from 1e14 to 1e12 Pa/m to cure a singularity, and claimed it added only ~0.1 µm of stick compliance. That was wrong: τ/k at 30 MPa is ~30 µm, three times the 10 µm kill threshold. I caught it, said so at the time, and restored 1e14. That is part of why the penalised Code_Aster route was dropped for an exact (non-penalised) interface solve.
+    - The first DISCRETE attempt was singular because the two stabilising springs were collinear. Thus, a free rigid rotation stayed. A third spring point, not collinear, corrected this.
+  - **Manual primal active set** (`ss_as*`): it oscillated and did not converge (`out_ss_as_v1_unconverged.npz`). The study stopped this method.
+  - **Linearised check** (`ss_lin*`): contact preload, then the closed set bonded, then the shear and pry cases. Coulomb was violated over 42 % of the faying area at I0. Thus, a real friction solve was necessary.
+    - Its first version had free strip ends. This gave a shear transfer that is not physical: 7 kN at the ends against 36 kN at the centre. The centre pitch carried 140 kN against q·P = 100 kN. Periodic ties corrected this (`ss_lin_freeends.*` stays).
+    - Its post-processor also had an incorrect sign on the pressure reference. This is corrected.
+  - **Dual solve, first version.** It used straight-sided barycentric interpolation on the curved TRIA6 seam elements. The error was up to 0.38 mm. Isoparametric Newton inversion replaced it (node positions correct to 2e-16 m).
+- **Earlier error, disclosed.** In the full-coil friction setup, the friction penalty (COEF_PENA_FROT) was decreased from 1e14 to 1e12 Pa/m to remove a singularity. The claim at that time was that this added only approximately 0.1 µm of stick compliance. That claim was wrong: τ/k at 30 MPa is approximately 30 µm, three times the 10 µm stop limit. The error was found and reported at that time, and the value 1e14 was put back. This is one of the reasons why the study stopped the penalty method in Code_Aster and used an exact (no penalty) interface solve.

@@ -1,10 +1,12 @@
 # Phase C: FiQuS Pancake3D quench model of one SMES pancake (reduced)
 
-## What was run
+This file uses the ASD-STE100 rules. Code, file names and commands are not changed.
+
+## Runs
 - **Tools:** FiQuS 2026.11.0 and CERNGetDP 4.0.0 in Docker image `smes/fiqus`.
 - **Generate inputs:** `python3 make_inputs.py` writes `inputs/*.yaml`. The final per-run YAMLs are `runs/*_m200.yaml`.
 - **Run a case:** `./run_case.sh <case> runs/<case>_m200.yaml`. `./run_all.sh` regenerates the inputs and runs all three.
-- **Post-process on the host:** `python analyze_hybrid.py m200` writes `results_m200.json` and `quench_m200.png`.
+- **Post-processing on the host:** `python analyze_hybrid.py m200` writes `results_m200.json` and `quench_m200.png`.
 
 ## Model reduction
 | Item | Setting |
@@ -22,7 +24,7 @@
 | Mesh | NAZ 60, hexahedra, about 4–5k nodes |
 
 ## Results
-"Detected" is the time after heater start, including the 10 ms discrimination window. "Peak T, no dump" is the FiQuS value; the dump never fired in the model (see Limitations). "MIITs" counts from heater start to the end of the dump.
+"Detected" is the time after the heater starts, with the 10 ms discrimination window. "Peak T, no dump" is the FiQuS value. The dump did not operate in the model (see Limits). "MIITs" is from the heater start to the end of the dump.
 
 | Case | Quench | 0.1 V crossed / detected (ms) | T at detection (K) | Peak T, no dump, FiQuS (K) | Hybrid hot spot with dump (K) | Adiabatic T at the same MIITs (K) | B3 estimate (K) | MIITs (A²s) | Wall time (s) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -30,24 +32,24 @@
 | b: insulated, ~1 mm² | yes | 9 / 19 | 104 | 413 (at +64 ms) | **burnout (∞)** | ∞ | ∞ | 6.13e5 | 5754 |
 | c: metal-insulated, 3.2 mm² | no; peak 56 K, recovers to 20.3 K | none | – | 56 | – | – | – | – | 4701 |
 
-The hybrid hot spot uses Z(T_hot) = Z(T_det) + I0²·τ/2 / A². Here T_det is the FiQuS temperature at detection. Cu properties are NIST with RRR 50, the same as b3_protection.py.
+The hybrid hot spot uses Z(T_hot) = Z(T_det) + I0²·τ/2 / A². T_det is the FiQuS temperature at detection. The Cu properties are NIST with RRR 50, as in b3_protection.py.
 
-## Verdict
-- **Case a (3.2 mm²):** the B3 MIITs bookkeeping matches.
-  - The real budget to detection is 312k A²s (88 ms), close to B3's allowance of 400k A²s (0.1 s).
-  - The adiabatic temperature at the same MIITs is 135 K, under the 150 K limit.
-  - The hot spot is still too hot. At detection it is already at 96 K, because the heater dumps energy into a very small volume. Continuing adiabatically from there gives about 240 K.
-  - Conclusion: B3's uniform-adiabatic assumption is optimistic when the normal zone is local and slow. The 150 K limit needs one of: more Cu (about 4–5 mm²), faster detection (a lower threshold or a shorter discrimination time), or a heater-type spreading action.
-  - This is pessimistic for a natural quench. The 200 W heater sits on top of joule heating, and real disturbances are smaller.
-- **Case b (tapes-only, ~1 mm²):** burnout, as expected. The hot spot reaches 400 K within 64 ms, even before any dump.
+## Result
+- **Case a (3.2 mm²):** the B3 MIITs calculation agrees.
+  - The real budget to detection is 312k A²s (88 ms). B3 permits 400k A²s (0.1 s).
+  - The adiabatic temperature at the same MIITs is 135 K. This is less than the 150 K limit.
+  - But the hot spot is too hot. At detection, it is already at 96 K, because the heater puts energy into a very small volume. An adiabatic calculation from that point gives approximately 240 K.
+  - Conclusion: the uniform-adiabatic assumption of B3 is optimistic when the normal zone is local and slow. To stay at 150 K, the design needs one of these: more Cu (approximately 4–5 mm²), faster detection (a lower threshold or a shorter discrimination time), or a heater that spreads the normal zone.
+  - This result is pessimistic for a natural quench. The 200 W heater adds to the joule heat, and real disturbances are smaller.
+- **Case b (tapes only, approximately 1 mm²):** burnout, as expected. The hot spot gets to 400 K in 64 ms, before a dump.
 - **Case c (metal-insulated):**
-  - The same 200 W × 50 ms disturbance that quenches the insulated coil is shared radially through the 1e-3 Ω·m layer. The coil recovers (peak 56 K).
-  - The coil current tracked the source with no visible lag.
-  - The analytic charge-delay estimate τ = L_pancake / R_radial was not computed from the model output.
+  - The same 200 W × 50 ms disturbance quenches the insulated coil. In this coil, the current goes radially through the 1e-3 Ω·m layer. The coil recovers (peak 56 K).
+  - The coil current followed the source with no visible delay.
+  - The study did not calculate the analytic charge delay τ = L_pancake / R_radial from the model output.
 
-## Limitations
-- **Built-in detection doesn't fire.** The FiQuS resistive-voltage signal (`resistiveVoltage_0`) stayed near 3e-5 V while the hot spot reached 400 K, so the dump switch never opened and the runs heated to the 400 K stop. Detection and the dump were therefore applied after the run, from `VoltageBetweenTerminals`. The dump phase is adiabatic and has no 3D current-sharing or propagation.
-- **NZPV not extracted.** `nz_length.py`, a manual MSH 4.2 parser of `Temperature-DefaultFormat.pos`, fails because the file's `$ElementNodeData` layout doesn't match the expected per-element lines, so it needs more work. From the voltage-rise times, NZ growth is of order cm/s, but that is not quantified.
-- **Defect trigger unusable.** `localDefects` `startTime` is overwritten by the validator, so defects start at t = 0. The heater was used instead.
-- **Reduced model.** 6 turns rather than the full coil, one pancake, a coarse azimuthal mesh, homogenized cable, an imposed uniform 8 T field, and L lumped into the circuit.
-- **Superseded runs.** Earlier solutions (`Solution_1`, `heater30W`, `h200`, `h1000`) had the heater at the terminal joint or underpowered.
+## Limits
+- **The built-in detection does not operate.** The FiQuS resistive-voltage signal (`resistiveVoltage_0`) stayed near 3e-5 V while the hot spot increased to 400 K. Thus, the dump switch did not open, and the runs continued to the 400 K stop. Thus, a post-processing script applied detection and dump from `VoltageBetweenTerminals`. The dump phase is adiabatic. It has no 3D current sharing or propagation.
+- **No NZPV.** `nz_length.py` is a manual MSH 4.2 parser of `Temperature-DefaultFormat.pos`. It fails, because the `$ElementNodeData` layout of the file is different from the expected lines for each element. It needs more work. The voltage-rise times show a normal-zone growth of the order of cm/s. This value is not calculated.
+- **The defect trigger cannot be used.** The validator overwrites the `startTime` of `localDefects`. Thus, the defects start at t = 0. The study used the heater.
+- **Reduced model.** 6 turns, not the full coil. One pancake, a coarse azimuthal mesh, a homogenized cable, an imposed uniform 8 T field, and L lumped into the circuit.
+- **Old runs.** The earlier solutions (`Solution_1`, `heater30W`, `h200`, `h1000`) had the heater at the terminal joint or had too little heater power. Do not use them.

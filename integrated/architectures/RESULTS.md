@@ -1,19 +1,21 @@
 # Architecture competition: results
 
-Source data: `compete.json` (run `compete.py`, then `compete.py --check`). Wall time: 46 min on 8 cores.
+This file uses the ASD-STE100 rules. Code, file names and commands are not changed.
+
+Source data: `compete.json` (run `compete.py`, then `compete.py --check`). Run time: 46 min on 8 cores.
 
 ## Method
 
-Each architecture has its own physics model (`archs.py`); all share the accounting in `common.py`.
+Each architecture has its own physics model (`archs.py`). All architectures use the cost rules in `common.py`.
 
-**Same as the integrated toroid model:**
+**The same as the integrated toroid model:**
 - Converter $/kW, controls, contingency × BOP.
 - Cryostat $/m² and cryocooler cost.
-- Opex.
+- Operating cost.
 - Hot-spot law.
 - Rainflow-normalised AC duty.
 
-**Optimiser:** the same differential-evolution budget for every architecture: 150 generations, population 15 per variable, 2 seeds.
+**Optimiser:** the same differential-evolution budget for each architecture: 150 generations, population 15 per variable, 2 seeds.
 
 **Duties** (rack capacitors on, 10 MW/s ramp limit):
 
@@ -22,21 +24,21 @@ Each architecture has its own physics model (`archs.py`); all share the accounti
 | Central | 0.2 Hz | 29.6 MJ | 18.9 MW | 14.8 MW |
 | ERCOT-compliant | 0.05 Hz | 77.0 MJ | 19.9 MW | 7.7 MW |
 
-**Filament engine checks** (`axisym.py`):
-- Thick-solenoid centre field matches analytic to 7e-5.
-- Short-coil inductance matches Nagaoka to −0.12 %.
-- On a thin tall coil at 144 filaments, stored energy converges to −0.4 % and winding peak field to −13 %. Peak quantities are therefore Richardson-extrapolated from 144 and 36 filaments; on that coil this reads about 6 % high, which is conservative.
-- Every winner was re-evaluated at 576 filaments. Its TCO moved by less than 0.7 %.
+**Checks of the filament model** (`axisym.py`):
+- The centre field of a thick solenoid agrees with the analytic value in 7e-5.
+- The inductance of a short coil agrees with Nagaoka in −0.12 %.
+- On a thin tall coil at 144 filaments, the stored energy converges to −0.4 % and the peak field in the winding to −13 %. Thus, peak values are Richardson-extrapolated from 144 and 36 filaments. On that coil, this gives approximately 6 % too high. This is conservative.
+- Each lowest-cost design was calculated again at 576 filaments. Its TCO changed by less than 0.7 %.
 
 ### First run withdrawn
 
-The first run used a fixed 6×6 filament grid per coil. The optimiser drove every solenoid to a very thin, very tall winding, where each "filament" stood for a cell 20 mm wide and 0.76 m tall. That overstated the energy per ampere-turn and under-sampled the field. All of that run's winners failed pack fill (2–200×) and axial compression (5–24×) when re-evaluated on a fine grid. Those numbers ($13.8M NbTi, and others) are void.
+The first run used a fixed grid of 6×6 filaments per coil. The optimiser moved all solenoids to very thin, very tall windings. In these, each "filament" was a cell 20 mm wide and 0.76 m tall. Thus, the model gave too much energy per ampere-turn and too few field samples. On a fine grid, all the best designs of that run failed pack fill (2–200 times) and axial compression (5–24 times). The values of that run ($13.8M NbTi, and others) are not valid.
 
-The engine now uses near-square adaptive cells. It also fixes the self-inductance constant (−2, the rectangular-section GMD form, in place of −1.75).
+The model now uses adaptive cells that are almost square. It also uses the correct self-inductance constant (−2, the GMD form for a rectangular section, not −1.75).
 
-## Result (20-year TCO, $M)
+## Results (20-year TCO, $M)
 
-Each cell is the best design that is feasible at 144 filaments **and** at the 576-filament re-check. Some optima pass at 144 but overshoot an active constraint by 0.05–2.4 % at 576. That is a resolution effect at the constraint boundary, worth under $0.1M. Those optima are listed separately, not used as winners.
+Each cell is the best design that is feasible at 144 filaments **and** at the 576-filament check. Some optima pass at 144 filaments, but exceed an active constraint by 0.05–2.4 % at 576. This is a resolution effect at the constraint limit. Its cost effect is less than $0.1M. The table shows these optima separately and does not use them as results.
 
 | # | Architecture | Central | Compliant | B peak | Notes |
 |---|---|---|---|---|---|
@@ -46,31 +48,31 @@ Each cell is the best design that is feasible at 144 filaments **and** at the 57
 | B | MgB2 10 K solenoid | 15.55 | 18.82 | 1.9 T | |
 | B | REBCO 20 K solenoid | 16.52 | 20.44 | 5.8 / 4.6 T | |
 | B | MgB2 20 K solenoid | 17.58 | 22.88 | 1.3 T | |
-| B | REBCO 65 K solenoid | 82.6 | 145.7 | 0.7 T | conductor ~20× $/kA·m |
+| B | REBCO 65 K solenoid | 82.6 | 145.7 | 0.7 T | conductor approximately 20 times the $/kA·m |
 | C | NbTi shielded pair | 14.77 | 16.26 | 6.3 T | fence 5–8 m |
 | C | REBCO 20 K shielded pair | 17.94 | 23.18 | 12 / 10 T | |
 | D | NbTi shielded, 2 / 4 / 8 modules | 15.35 / 16.7 / 21.0 | 17.3 / 18.8 / 23.4 | | learning curve 0.85 |
-| E | iron gap, NbTi coil (2,600 / 6,700 t iron) | 31.2 | 59.6 | gap 2.2 T (at bound) | iron is 7.8 / 20 M$ |
+| E | iron gap, NbTi coil (2,600 / 6,700 t iron) | 31.2 | 59.6 | gap 2.2 T (at limit) | iron is 7.8 / 20 M$ |
 | E′ | iron gap, warm copper coil | 84.7 | 167.0 | | |
 | F | force-balanced (toroid × 1.75 conductor, × 0.4 structure) | 25.4 | 35.5 | | |
-| — | Substation supercap (reference) | 15.5 | 16.1 | | |
-| — | Supercap on the 800 V DC bus | ~9.6 | | | |
+| — | Substation supercapacitor (reference) | 15.5 | 16.1 | | |
+| — | Supercapacitor on the 800 V DC bus | approximately 9.6 | | | |
 
-**Seed spread:** the two seeds agree within $0.01M for the winners. The steel and CFRP variants differ by about $0.2M.
+**Seed spread:** for the best designs, the two seeds agree in $0.01M. The steel and CFRP variants are different by approximately $0.2M.
 
-### Price brackets on the winning solenoid (re-optimised)
+### Sensitivity scenarios for the lowest-cost solenoid (optimised again)
 
-| Bracket | Central | Compliant |
+| Scenario | Central | Compliant |
 |---|---|---|
 | NbTi $0.8–3.0 per m·mm² | 13.9–14.4 | 15.2–16.0 |
-
-Brackets are run on the CFRP variant. A few bracket optima overshoot an active constraint by ≤ 2.4 % at 576 filaments, the same boundary effect as above.
-| Land $500/m² (vs $50) | 14.75 | 16.72 |
+| Land $500/m² (not $50) | 14.75 | 16.72 |
 | Steel $40/kg, CFRP $80/kg | ≤ 14.16 | ≤ 15.66 |
 
-### Why the solenoid wins inside this model
+The scenarios use the CFRP variant. Some scenario optima exceed an active constraint by 2.4 % or less at 576 filaments. This is the same limit effect as above.
 
-Look at the cost breakdown of the winner, NbTi unshielded on the central duty, before contingency and BOP (structure: $0.04M for CFRP, $0.12M for steel):
+### Why the solenoid has the lowest cost in this model
+
+The cost of the lowest-cost design (NbTi unshielded, central duty), before contingency and BOP (structure: $0.04M for CFRP, $0.12M for steel):
 
 | Item | $M |
 |---|---|
@@ -82,18 +84,18 @@ Look at the cost breakdown of the winner, NbTi unshielded on the central duty, b
 | Cryostat | 0.11 |
 | Land | 0.04 |
 
-- The magnet hardware has become a rounding error next to the converter.
-- A compact ~6 T NbTi coil (r ≈ 0.8–1.0 m, 0.8–1.0 m tall) needs very little conductor at $1–2/kA·m.
-- The hoop load is small at this size, and there are no welds.
-- The 4.2 K refrigeration penalty (28 kW wall-plug) is real but small.
+- The magnet hardware cost is now very small compared with the converter.
+- A compact NbTi coil of approximately 6 T (r ≈ 0.8–1.0 m, 0.8–1.0 m high) needs very little conductor at $1–2/kA·m.
+- At this size, the hoop load is small, and there are no welds.
+- The 4.2 K refrigeration (28 kW wall power) is a real cost, but small.
 
-## Empirical magnet-cost check (decides the survivor question)
+## Empirical magnet-cost check
 
-Bottom-up material models leave out engineering, tooling, cold-mass supports, test and assembly. I checked every winner against the Green & St. Lorant (LBL-35002, 1993) scaling for superconducting solenoids, magnet plus cryostat, escalated by CPI ×2.2. Two forms:
+A bottom-up material model does not include engineering, tooling, cold-mass supports, tests and assembly. Thus, each lowest-cost design was compared with the Green & St. Lorant cost fit (LBL-35002, 1993) for superconducting solenoids (magnet and cryostat), multiplied by CPI ×2.2. The fit has two forms:
 - C = 0.5·E^0.662 M$ (E in MJ).
 - C = 0.4·(B·V_bore)^0.635 M$.
 
-For calibration, on CMS the energy form gives $93M and the B·V form $41M, against about $55M as built.
+For calibration: for CMS, the energy form gives $93M and the B·V form gives $41M. The built cost was approximately $55M.
 
 | Design | Bottom-up magnet (installed) | Green E-form → TCO | Green BV-form → TCO |
 |---|---|---|---|
@@ -102,35 +104,35 @@ For calibration, on CMS the energy form gives $93M and the B·V form $41M, again
 | C NbTi shielded, central | 0.93 | 12.5 → 31.0 | 3.50 → 18.4 |
 | B NbTi, compliant | 0.94 | 23.6 → 47.2 | 7.42 → 24.5 |
 
-**Break-even magnet cost** against the substation supercap is about $1.5M installed for 39 MJ, or about $1.4M for 103 MJ (compliant). That is:
-- 2–8× below either empirical scaling;
-- below an MRI-volume extrapolation (~$0.5M for a ~4 MJ MRI magnet, scaled by E^0.66 to ~$2.3M at 39 MJ; ASSUMED).
+**Break-even magnet cost** against the substation supercapacitor: approximately $1.5M installed for 39 MJ, or approximately $1.4M for 103 MJ (compliant). This is:
+- 2–8 times less than the two empirical fits;
+- less than an extrapolation from MRI volume production (approximately $0.5M for an MRI magnet of approximately 4 MJ, scaled by E^0.66 to approximately $2.3M at 39 MJ; ASSUMED).
 
-The same check says the calibrated toroid's magnet is also about 2× under-costed bottom-up. So the project's SMES numbers have been optimistic throughout, not just this one.
+The same check gives a bottom-up cost for the calibrated toroid magnet that is approximately 2 times too low. Thus, all the SMES values of the project are optimistic, not only this one.
 
-## Scored against the pre-registered predictions (README)
+## Comparison with the predictions written before the run (README)
 
-| Prediction | Outcome |
+| Prediction | Result |
 |---|---|
-| B REBCO solenoid $17–19M | **$16.5M**, slightly better than predicted |
-| C shielded $19–22M | REBCO $17.9M; NbTi $14.8M. Better than predicted |
-| D worse than C for N > 4 | worse than C for **every** N ≥ 2 |
-| E iron gap $18–30M | **$31.2M**, worse than predicted, even with the gap field at its 2.2 T bound |
+| B REBCO solenoid $17–19M | **$16.5M**, a little better than the prediction |
+| C shielded $19–22M | REBCO $17.9M; NbTi $14.8M. Better than the prediction |
+| D worse than C for N > 4 | worse than C for **each** N ≥ 2 |
+| E iron gap $18–30M | **$31.2M**, worse than the prediction, also with the gap field at its 2.2 T limit |
 | E′ copper > $40M | $84.7M ✓ |
-| F worse than A | $25.4M vs $21.7M ✓ |
-| NbTi/MgB2 beat REBCO by $1–3M | NbTi by $2.4M ✓; MgB2 10 K by $1.0M ✓; MgB2 20 K is *worse* than REBCO ✗ |
-| Best architecture $16–18.5M, not below the substation supercap | **Wrong on bottom-up costs:** $14.3M, below the supercap on both duties |
+| F worse than A | $25.4M against $21.7M ✓ |
+| NbTi/MgB2 cost $1–3M less than REBCO | NbTi by $2.4M ✓; MgB2 10 K by $1.0M ✓; MgB2 20 K costs *more* than REBCO ✗ |
+| Best architecture $16–18.5M, not below the substation supercapacitor | **Wrong with bottom-up costs:** $14.3M, below the supercapacitor on the two duties |
 
-**Kill criterion as written:** an architecture beats the substation supercap on both duties under central prices, so NbTi solenoids are flagged as a survivor. The criterion requires an FE check before any claim. The empirical cost check above comes first, though, because it removes the margin at any magnet cost within 2× of the published scalings. Status: **survivor on paper only.** The case rests on a ~$1M installed 40 MJ magnet, which nobody has demonstrated. The DC-bus supercap at about $9.6M is out of reach for any SMES whatever the magnet costs: the converter plus controls alone come to about $10.6M over 20 years.
+**Stop criterion as written:** an architecture costs less than the substation supercapacitor on the two duties at central prices. Thus, the NbTi solenoids continue to the next check. The criterion needs an FE check before a claim. But the empirical cost check above must come first, because a magnet cost in 2 times of the published fits removes the margin. Status: **lower cost in the bottom-up model only.** The result needs an installed 40 MJ magnet at approximately $1M. Nobody has shown this. No SMES can cost less than the DC-bus supercapacitor (approximately $9.6M), for any magnet cost: the converter and controls alone cost approximately $10.6M in 20 years.
 
-## Fidelity and what would change the answer
+## Fidelity, and what can change the result
 
-- **Not modelled:**
+- **Not in the model:**
   - FE of the solenoid structure;
-  - quench propagation in NbTi under cycling;
-  - conductor training and degradation over about 1.6 billion cycles;
+  - quench propagation in NbTi during cycles;
+  - conductor training and degradation over approximately 1.6 billion cycles;
   - cold-mass supports;
   - eddy currents in the cryostat;
-  - fringe-field effects on adjacent equipment beyond the fence.
-- **One thing would revive the case:** a quoted 40 MJ NbTi magnet plus cryostat at ≤ $1.5M installed. If someone wants to pursue this, the next step is a vendor quote (MRI-magnet manufacturers), not more simulation.
-- **One thing would kill the paper survivor outright:** a magnet cost anywhere near the empirical scalings.
+  - effects of the fringe field on equipment outside the fence.
+- **One item can make the case real:** a quote for a 40 MJ NbTi magnet and cryostat at $1.5M installed or less. The next step is a vendor quote (MRI-magnet manufacturers), not more simulation.
+- **One item stops the case:** a magnet cost near the empirical fits.
