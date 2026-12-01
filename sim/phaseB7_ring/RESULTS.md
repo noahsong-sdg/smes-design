@@ -143,7 +143,10 @@ The weakest point of the body is at mid-height on the inner wall, where the nose
 **Not resolved: the wedged leg.**
 - The full-coil Code_Aster friction run (`f_mu03`) was stopped. After four setups that diverged, the fifth setup completed approximately 6 % of its first stage at approximately 1.8 h per increment. Thus, the first stage alone would need more than one day.
 - Thus, the nose / bucking-cylinder slip with friction is **not known**. The frictionless upper limit of 81 µm and the fretting risk of section 4 stay open.
-- The next step is the same condensed dual method (`ss_dual.py`) on the nose contact zone.
+- The same condensed dual method was then tried on the nose contact zone (`leg_mat`, 5,691 unit solves). **It has no result.**
+  - The first run stopped because the MUMPS relative residual was 1.0108e-6. The limit is 1e-6. The limit was not increased.
+  - The second run used forced iterative refinement. It stopped between columns 200 and 400 with a residual of 1.03192e-6. The rate was 27 s for each solve. Thus, a full run needs approximately 42 h.
+  - The next step is a solve that calculates its own residual and refines it below the limit, with a saved restart point.
 
 To do the run again: `python ss_mesh.py; ./run.sh /work/ss_mat.export; python ss_dual.py 0 0.3 0.2; python ss_dual_post.py 03; python ss_dual_post.py 02`. The H matrix takes approximately 9 min (SuperLU). The μ 0.3 and μ 0.2 solves take approximately 20 min each.
 
