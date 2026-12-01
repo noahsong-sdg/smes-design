@@ -3,7 +3,7 @@ import shutil, subprocess, sys, tempfile
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 COPY_ITEMS = (
-    "integrated", "tests", "reliability.py", "out/tape_band.json",
+    "integrated", "tests", "reliability.py", "out/tape_band.json", "out/quench_force_matrix.json",
     "sim/phaseD_solenoid/delamination.py", "sim/phaseC_quench/nz_length.py",
 )
 MUT = [
@@ -20,6 +20,10 @@ MUT = [
     ("integrated/architectures/archs.py", "NI = math.sqrt(E_inst / E1)", "NI = E_inst / E1"),
     ("integrated/economics/ai_smoothing.py", "E -= Ps[n] * dt", "E -= 0.5 * Ps[n] * dt"),
     ("integrated/economics/ai_smoothing.py", "e = -np.cumsum(Ps) * dt", "e = -2 * np.cumsum(Ps) * dt"),
+    ("integrated/economics/wide_band.py", "l_b + math.log(p[\"ac_loss\"])", "l_b"),
+    ("integrated/model.py", 'inv = 0.0 if PCS_BASIS == "dcbus" else', 'inv = 0.0 if PCS_BASIS in ("dcbus", "whole") else'),
+    ("integrated/architectures/archs.py", "n_joints=len(coils) * (ns + 1)", "n_joints=2 * len(coils)"),
+    ("integrated/architectures/common.py", "(x * x if x < 1 else 1.0)", "(x if x < 1 else 1.0)"),
 ]
 
 

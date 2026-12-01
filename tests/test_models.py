@@ -66,7 +66,7 @@ class Physics(unittest.TestCase):
         s.near(M.pcs_usd(20e6, 20e6), 250 * 20e3, 1e-9); s.near(M.pcs_usd(20e6, 40e6), 175 * 20e3 + 75 * 40e3, 1e-9)
 
     def test_coil_energy_matches_request(s):   # the solenoid evaluator must store E_u / (1 - s^2)
-        d = dict(E_u=20e6, P=10e6, app=dict(M.APPS["ai_smoothing"], thru_kWh_yr=0), share=1)
+        d = dict(E_u=20e6, P=10e6, app=dict(M.APPS["ai_smoothing"], thru_kWh_yr=0, s_table_bean=(np.array([.3, .95]), np.zeros(2))), share=1)
         x = dict(r1=.9, alpha=1.3, beta=.5, I_kA=8, A_cu_mm2=20, n_sect=2, V_kV=5, n_fil=10, s_min=.6)
         r = AR.evaluate_solenoid(x, d, "NbTi_4K", "steel"); s.near(r["E_MJ"], 20 / (1 - .36), 1e-9)
         c = AR._geometry(x, False); c[0]["w"] *= r["NI_MA"] * 1e6; s.near(X.energy(c) / 1e6, r["E_MJ"], 1e-9)

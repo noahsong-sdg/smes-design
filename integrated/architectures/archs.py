@@ -29,7 +29,7 @@ STRUCT = {
 }
 NF = 144                            # filaments per coil; peaks Richardson-extrapolated with NF/4 (axisym.selftest)
 V_MAX_V = 5e3                       # default dump voltage ceiling (V); wide_band.py widens to 10e3
-FENCE_MAX_M = 150.0                 # default 0.5 mT fence ceiling (m); wide_band.py widens for 100-200 MW
+FENCE_MAX_M = 150.0                 # 0.5 mT fence ceiling (m)
 
 
 def _lims(names):
@@ -112,7 +112,7 @@ def evaluate_solenoid(x, duty, cond="REBCO20", struct="steel", shielded=False, n
     r_in = max(coils[0]["box"][0] - 0.15, 0.0); r_out = max(c["box"][1] for c in coils) + 0.15
     H = 2 * max(c["box"][3] for c in coils) + 0.3
     A_cryo = 2 * math.pi * (r_in + r_out) * H + 2 * math.pi * (r_out**2 - r_in**2)
-    cr = C.cryo(ac_W, cd["T"], I, A_cryo, n_joints=2 * len(coils))
+    cr = C.cryo(ac_W, cd["T"], I, A_cryo, n_joints=len(coils) * (ns + 1))   # two terminals, and one joint between sections
     T_hot, tau = C.hot_spot(I, E_inst, ns, V, A_cu_turn)
     R_ax, R_eq = X.stray_radius(coils) if stray else (0.0, 0.0)
     nf = max(1, int(round(x["n_fil"])))
@@ -191,9 +191,9 @@ def evaluate_irongap(x, duty, cond="NbTi_4K"):
     else:
         V_cond = (NI / I) * A_c * turn_len
         q = C.ac_loss_per_m3_cycle(cond, 0.5 * (1 - S_MIN) * Bg * 0.5, 0.5 * (1 - S_MIN) * Bg, Bg, 20) * V_cond
-        ac_W = C.ac_watts(q, 1.0, app)
+        ac_W = C.ac_watts(q, 1.0, app, round_wire=(cd["df"] is not None), s_min=S_MIN)
         A_cryo = 2 * 2 * turn_len * (s_c + 0.3) * 2                    # two pole coils, rectangular annular vessels
-        cr = C.cryo(ac_W, cd["T"], I, A_cryo)
+        cr = C.cryo(ac_W, cd["T"], I, A_cryo, n_joints=ns + 1)
         Thot, tau = C.hot_spot(I, E_inst, ns, V, A_c * cd["cu"] + A_x)
         parts = dict(conductor=V_cond * cd["usd"]() * (1 + M.WIND_FAB), copper=(NI / I) * A_x * turn_len * 8960 * P["cu_usd_kg"],
                      iron=m_fe * P["iron_usd_kg"], cryostat=A_cryo * M.CRYOSTAT_USD_PER_M2,

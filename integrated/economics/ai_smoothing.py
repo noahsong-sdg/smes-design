@@ -177,9 +177,9 @@ def smes_app(E_u_MJ, P_MW, e, tau, thru_kWh_yr):
     tab = [smes_duty(e, E_u_MJ * 1e6, tau, float(s)) for s in S_TAB]
     s_table = (S_TAB, np.log([m for m, _, _ in tab]), np.log([n for _, n, _ in tab]))
     s_table_bean = (S_TAB, np.log([max(mb, 1e-9) for _, _, mb in tab]))
-    mult, neq, mult_bean = smes_duty(e, E_u_MJ * 1e6, tau)
+    mult, neq, _ = smes_duty(e, E_u_MJ * 1e6, tau)
     return {**M.APPS["ai_smoothing"], "E_usable_MJ": E_u_MJ, "P_MW": P_MW, "cycles_per_yr": neq,
-            "duty_mult": mult * 5e6 / neq, "duty_mult_bean": mult_bean * 5e6 / neq, "years": YEARS,
+            "duty_mult": mult * 5e6 / neq, "years": YEARS,
             "s_table": s_table, "s_table_bean": s_table_bean, "thru_kWh_yr": thru_kWh_yr}, mult, neq
 
 

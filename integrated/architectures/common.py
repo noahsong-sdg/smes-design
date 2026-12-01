@@ -102,13 +102,11 @@ def duty(fc):
 
 
 def ac_watts(q_per_m3_cycle, V_cond, app, round_wire=False, s_min=None):
-    """Average AC loss (W). Round-wire conductors use linear Bean rainflow (duty_mult_bean), not REBCO Bm^4 scaling."""
-    if round_wire and "s_table_bean" in app:
-        if s_min is not None:
-            S_tab, log_mb = app["s_table_bean"]
-            mult_b = float(math.exp(np.interp(s_min, S_tab, log_mb)))
-            return q_per_m3_cycle * V_cond * (mult_b * 5e6) / 3.156e7
-        return q_per_m3_cycle * V_cond * app["cycles_per_yr"] / 3.156e7 * app["duty_mult_bean"]
+    """Average AC loss (W). Round-wire conductors use the linear Bean rainflow table, not REBCO Bm^4 scaling.
+    An app without the table is an error: a silent change of the scaling law would change the result."""
+    if round_wire:
+        S_tab, log_mb = app["s_table_bean"]
+        return q_per_m3_cycle * V_cond * math.exp(float(np.interp(s_min, S_tab, log_mb))) * 5e6 / 3.156e7
     return q_per_m3_cycle * V_cond * app["cycles_per_yr"] / 3.156e7 * app["duty_mult"]
 
 

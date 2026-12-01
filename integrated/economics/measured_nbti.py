@@ -105,7 +105,7 @@ def optimise_one(job: tuple) -> dict:
     life = 1.0 + C.YEARS * 0.02
     mag_tco = life * emp["bottom_up_musd"]
     non_mag_tco = row["tco_musd"] - mag_tco
-    sc_ref = sc_k15 if basis == "split" else None
+    sc_ref = sc_k15                                   # the supercapacitor on the same trace and the same converter basis
     be_mult = ((sc_ref - non_mag_tco) / mag_tco) if (sc_ref is not None and mag_tco > 0) else None
     row["comparison"] = dict(
         supercap_k1_5_musd=sc_k15,
@@ -133,19 +133,14 @@ def main(paths: list[str]) -> None:
             d = AS.make_duty(rack=True, trace=MS.scale(u, how))
             ad = build_arch_duty(d)
             mr = meas_by_key[(fname, how)]
-            jobs.append((
-                fname, how, ad, "split", "cfrp",
-                mr["supercap_k1_5"], mr["supercap_Vonly"], mr["smes_toroid_musd"], mr["lfp_shared_k1_13"],
-            ))
-            # Also evaluate shared DC bus on the sync cases for direct apples-to-apples comparison
-            if how == "sync":
-                jobs.append((
-                    fname, how, ad, "dcbus", "cfrp",
-                    mr["supercap_k1_5"], mr["supercap_Vonly"], mr["smes_toroid_musd"], mr["lfp_shared_k1_13"],
-                ))
+            for basis in ("split", "dcbus") if how == "sync" else ("split",):
+                C.M.PCS_BASIS = basis
+                jobs.append((fname, how, ad, basis, "cfrp", AS.supercap(d, 12000.0, "k1.5")["tco_musd"], AS.supercap(d, 12000.0, "Vonly")["tco_musd"],
+                             mr["smes_toroid_musd"] if basis == "split" else None, mr["lfp_shared_k1_13"]))
+            C.M.PCS_BASIS = "split"
 
     print(f"Prepared {len(jobs)} NbTi solenoid optimisations in {time.time() - t0:.1f} s", flush=True)
-    with Pool(6) as pool:
+    with Pool(8) as pool:
         rows = []
         for r in pool.imap(optimise_one, jobs, chunksize=1):
             rows.append(r)

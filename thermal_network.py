@@ -68,16 +68,16 @@ m_struct = max(float(D.get("struct_t", 2.0)) * 1e3, 2000.0)
 m_tape = D["tape_km"] * 1e3 * 4e-3 * 95e-6 * 8000
 
 
-def cp_ss(T):   # 316LN stainless steel, J/(kg K) (NIST cryogenic interpolation, 10-100 K)
-    T_pts = (10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0)
-    cp_pts = (5.0, 17.0, 38.0, 67.0, 100.0, 134.0, 205.0, 265.0)
-    return float(np.interp(T, T_pts, cp_pts))
+def _nist(T, c):
+    return 10 ** sum(k * math.log10(T) ** i for i, k in enumerate(c))
 
 
-def cp_cu(T):   # OFHC copper, J/(kg K) (NIST cryogenic interpolation, 10-100 K)
-    T_pts = (10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0)
-    cp_pts = (0.86, 7.5, 27.0, 60.0, 96.0, 137.0, 205.0, 254.0)
-    return float(np.interp(T, T_pts, cp_pts))
+def cp_ss(T):   # 304 stainless steel (used for 316LN), J/(kg K), NIST cryogenic polynomial, 4-300 K
+    return _nist(T, (22.0061, -127.5528, 303.647, -381.0098, 274.0328, -112.9212, 24.7593, -2.239153))
+
+
+def cp_cu(T):   # OFHC copper, J/(kg K), NIST cryogenic polynomial, 4-300 K
+    return _nist(T, (-1.91844, -0.15973, 8.61013, -18.996, 21.9661, -12.7328, 3.54322, -0.3797))
 
 
 def cp_tape(T):  # mostly Cu stabiliser + Hastelloy/SS substrate

@@ -6,7 +6,7 @@ stored energy (magnet_cost/fit.py; that cost is one magnet and cryostat, install
 A share of the samples is not a probability: the ranges are judgement.
   python wide_band.py [n]      duties -> wide_band_duties.pkl (cache, not in git), rows -> wide_band.jsonl (restarts), summary -> wide_band.json
 """
-import json, math, os, pickle, sys, time, warnings
+import hashlib, json, math, os, pickle, sys, time, warnings
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
@@ -19,6 +19,10 @@ import global_sensitivity as G      # noqa: E402
 import sensitivity as S             # noqa: E402
 import fit                          # noqa: E402
 A, C, AS, M = G.A, G.C, G.AS, G.M
+I_ = HERE.parent
+SRC = [HERE / "wide_band.py", HERE / "global_sensitivity.py", HERE / "sensitivity.py", HERE / "ai_smoothing.py", I_ / "model.py", I_ / "architectures/archs.py",
+       I_ / "architectures/common.py", I_ / "architectures/axisym.py", I_ / "magnet_cost/fit.py", I_ / "magnet_cost/data.csv"]
+CODE = hashlib.sha256(b"".join(f.read_bytes() for f in SRC)).hexdigest()[:12]      # the cache and each row carry it: no mixture of code versions
 
 
 LIMITS = dict(r1=(0.1, 20.0), alpha=(1.01, 10.0), beta=(0.02, 8.0), n_sect=(1, 200), V_kV=(0.5, 10.0), s_min=(0.15, 0.98))
@@ -78,7 +82,9 @@ def full(job):
 def build_duties(pool):
     f = HERE / "wide_band_duties.pkl"
     if f.exists():
-        return pickle.loads(f.read_bytes())
+        code, pick, D = pickle.loads(f.read_bytes())
+        if code == CODE:
+            return pick, D
     jobs = [(i, tr, fc, r) for i in range(N_TRACE) for tr in (0, 1) for fc in FC for r in RAMP]
     m = dict(pool.map(metrics, jobs, chunksize=4)); pick = {}
     for i in range(N_TRACE):
@@ -90,7 +96,7 @@ def build_duties(pool):
                 ok = [(v["E_range_MJ"] * (1 + v["P_peak_MW"] / 1e3), j) for j, v in m.items() if j[0] == i and j[1] == trip and v[key] * mw / 20 <= AS.GRID_PP_LIMIT_MW]
                 pick[(i, rule, mw)] = min(ok)[1] if ok else None          # lowest energy; peak power breaks a tie
     need = sorted({j for j in pick.values() if j}); D = dict(pool.map(full, need, chunksize=2))
-    f.write_bytes(pickle.dumps((pick, D)))
+    f.write_bytes(pickle.dumps((CODE, pick, D)))
     return pick, D
 
 
@@ -98,7 +104,6 @@ def build_duties(pool):
 def setup(p):
     G.apply({**p, "magnet_factor": 1.0}); M.PCS_BASIS = p["basis"]
     A.V_MAX_V = LIMITS["V_kV"][1] * 1e3
-    A.FENCE_MAX_M = 150.0 * max(1.0, (p["mw"] / 20.0) ** (1.0 / 3.0))
 
 
 def optimise(p, dd, price, maxiter, grid=A.NF):
@@ -133,7 +138,7 @@ def optimise(p, dd, price, maxiter, grid=A.NF):
 
 def one(job, maxiter=120):
     k, p = job; pick, D = DUTY; j = pick[(p["trace"], p["rule"], p["mw"])]
-    out = dict(k=k, p=p)
+    out = dict(k=k, p=p, code=CODE)
     if j is None:
         return {**out, "no_controller": True}
     t0 = time.time(); setup(p); d = D[j]; sc_ = p["mw"] / 20
@@ -142,6 +147,7 @@ def one(job, maxiter=120):
     E_u, Pw = AS.ME * ds["E_range_MJ"], AS.MP * ds["P_peak_MW"]
     app = {**d["app"], "E_usable_MJ": E_u, "P_MW": Pw, "thru_kWh_yr": AS.MP * ds["thru_GWh_yr"] * 1e6}
     tab = app["s_table"]; app["s_table"] = (tab[0], tab[1] + math.log(p["ac_loss"]), tab[2] + math.log(p["fatigue_cycles"]))
+    S_b, l_b = app["s_table_bean"]; app["s_table_bean"] = (S_b, l_b + math.log(p["ac_loss"]))          # the NbTi loss uses this table
     dd = dict(E_u=E_u * 1e6, P=Pw * 1e6, app=app)
     sc = AS.supercap(ds, p["sc_usd_kwh"], f"k{p['sc_k']}")
     bu, bt = optimise(p, dd, "bottom_up", maxiter), optimise(p, dd, "built", maxiter)
@@ -188,7 +194,10 @@ def init(d):
 
 
 def main(n):
-    f = HERE / "wide_band.jsonl"; done = {json.loads(l)["k"] for l in f.read_text().splitlines()} if f.exists() else set(); t0 = time.time()
+    f = HERE / "wide_band.jsonl"
+    if f.exists() and {json.loads(l).get("code") for l in f.read_text().splitlines()} - {CODE}:
+        sys.exit("wide_band.jsonl has rows from other code: delete it first")
+    done = {json.loads(l)["k"] for l in f.read_text().splitlines()} if f.exists() else set(); t0 = time.time()
     nw = int(os.environ.get("SMES_WORKERS", 4))
     with Pool(nw) as pool:
         duties = build_duties(pool)

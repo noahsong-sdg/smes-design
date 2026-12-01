@@ -11,7 +11,7 @@ Loads (applied as xfrc each step):
   - earthquake 6-16 s: Kanai-Tajimi filtered noise, PGA 0.3 g horizontal + 0.2 g vertical, applied as
     -m a_g on every body (relative coordinates, exact for this linear system)
   - t = 12 s: coil 0's section dumps (tau = 0.28 s, the B3 18-section case) while the rest keep current:
-    the centering forces no longer cancel -> net F0 (1 - s^2) on the cold mass toward coil 0
+    the forces between the coils change, but their sum on the cold mass stays zero
 Writes out/mujoco.json (peaks, frequencies) and out/mujoco_track.json (24 fps poses for Blender),
 out/mujoco_response.png.
 """
@@ -116,6 +116,7 @@ def coil_scales(tt):
 def quench_scale(tt):
     return float(coil_scales(tt)[0])
 
+FK = np.array(json.loads((OUT / "quench_force_matrix.json").read_text()))
 coil_ids = [m.body(f"coil{i}").id for i in range(n)]
 cold_id = m.body("cold").id
 masses = m.body_mass.copy()
@@ -125,12 +126,10 @@ fps_every = int(round(1 / 24 / DT))
 for k, tt in enumerate(t):
     s = current(tt)
     d.xfrc_applied[:] = 0
-    cs = coil_scales(tt); sbar = s * cs.mean()
-    # Apply centering forces and subtract any spurious net vector sum so Newton's 3rd Law holds on the isolated air-core toroid
-    raw_f = np.array([-F0 * s * cs[i] * sbar * dirs[i] for i in range(n)])
-    net_bias = raw_f.mean(axis=0)
+    # Coil forces from the Biot-Savart matrix of quench_circuit.py: they include the forces between the coils, and their sum is zero.
+    cs = s * coil_scales(tt); Fc = np.einsum("i,j,ijk->ik", cs, cs, FK)
     for i, bid in enumerate(coil_ids):
-        d.xfrc_applied[bid, :3] = raw_f[i] - net_bias
+        d.xfrc_applied[bid, :3] = Fc[i]
     for bid in range(1, m.nbody):
         d.xfrc_applied[bid, :3] += -masses[bid] * ag[k]
     mujoco.mj_step(m, d)

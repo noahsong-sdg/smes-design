@@ -64,6 +64,29 @@ The limits are the same as before: 3 % of the winners, 2 % of the median cost, a
 
 Nine built-cost designs fail a constraint at 2304 filaments. The largest failure is 24 %. The cause is the steep fall of the NbTi critical current near 10 T. None of the nine changes a winner.
 
+## Fourth run: corrections to the model (written and committed before the run)
+An independent check of the code found errors in the model of the third run and in later changes to it. The fourth run uses these corrections:
+
+| Item | Third run | Fourth run | Direction |
+|---|---|---|---|
+| NbTi hysteresis loss on the trace | REBCO law (small cycles give almost no loss) | Bean law for round wire: linear above penetration, cubic below. Compared with a direct critical-state calculation (exact at high field, 2 times too high near penetration) | against SMES |
+| `ac_loss` factor | REBCO table only | also the NbTi table | spreads the result |
+| Inverter loss, `whole` basis | no technology | the two technologies, as `CONVERTER.md` says | almost none |
+| Cold joints | 36 for each design | sections + 1 | for SMES below 35 sections, against SMES above |
+| NbTi current above 10.5 T | very small, not zero | zero | against SMES |
+| Dump voltage | limit variable 10 kV, constraint 5 kV | 10 kV for the two | for SMES |
+| Fence | 150 m | 150 m | none |
+
+The duty cache and each row carry a code number. Rows from different code cannot mix.
+
+**Predictions.** The results of the third run were visible.
+1. Bottom-up share between 10 % and 24 %, less than the 26.2 % of the third run.
+2. Built-magnet 5 % quantile share between 2 % and 6 %.
+3. Built-magnet median share 0 %.
+4. The AC loss factor becomes one of the five largest drivers of the bottom-up ratio.
+
+**Rule.** The checks and limits are the same as for the third run: winner changes 3 %, median cost 2 %, infeasible designs 5 %. The results of the third run are replaced and not kept, whatever the result of this run.
+
 ## Results (third run, 600 samples)
 The table gives the share of the samples in which the NbTi solenoid costs less than the supercapacitor. A share is not a probability.
 

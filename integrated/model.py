@@ -79,7 +79,7 @@ def pcs_usd(P_W, rating_VA):
 
 def smes_conv_loss_W(P_W, s, thru_kWh_yr=0.0):
     """Mean chopper conduction loss (magnet current always flows) plus the inverter loss on the throughput."""
-    inv = 0.0 if PCS_BASIS in ("dcbus", "whole") else INV_LOSS * 2 * thru_kWh_yr / 8.76
+    inv = 0.0 if PCS_BASIS == "dcbus" else INV_LOSS * 2 * thru_kWh_yr / 8.76
     return CHOP_LOSS * P_W / s * math.sqrt(0.5 * (1 + s * s)) + inv
 
 
