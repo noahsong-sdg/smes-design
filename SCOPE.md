@@ -13,7 +13,7 @@ The physics in this project is at graduate level. Some topics touch research lev
 
 The decision that the work can support: "Does SMES smooth AI-cluster power at lower 20-year cost than supercapacitors?" The answers:
 - **REBCO toroid:** no. It costs more on each controller case and on each synthetic trace.
-- **NbTi solenoid:** the project cannot decide. With its bottom-up magnet cost, it is near the supercapacitor. With the median cost of built magnets, it costs more. The converter basis also changes the difference. The economics page gives the values.
+- **NbTi solenoid:** the project cannot decide. With its bottom-up magnet cost, it is near the supercapacitor. With the median cost of built magnets, it costs more. The duty changes the sign of the difference, and the converter basis changes its size. The economics page gives the values.
 
 Physical validation and design authority are not available for these answers.
 

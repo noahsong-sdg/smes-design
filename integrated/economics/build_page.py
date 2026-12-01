@@ -452,16 +452,24 @@ CMP = {(d, b): (arc_best("B", "NbTi_4K", d, b), a["supercap"]) for d in ("centra
 assert len(CMP) == 4
 lower = {k: (n is not None and n["tco_musd"] < c) for k, (n, c) in CMP.items()}
 diffs = [n["tco_musd"] - c for n, c in CMP.values() if n]
+_dc = []
+for _d in ("central", "compliant"):
+    _n, _a = arc_best("B", "NbTi_4K", _d, "dcbus"), app_row(_d, "dcbus")
+    _dc.append(f"${_n['tco_musd']:.1f}M against ${_a['supercap']:.1f}M on the {'central' if _d == 'central' else 'compliant'} duty")
+dc_note = "With the two on a DC bus, the costs of NbTi and supercapacitor are " + " and ".join(_dc) + "."
+_per = {d: [arc_best("B", "NbTi_4K", d, b)["tco_musd"] - app_row(d, b)["supercap"] for b in ("split", "whole", "dcbus")] for d in ("central", "compliant")}
+conv_note = ("The converter bases " + ("change" if any(min(v) < 0 < max(v) for v in _per.values()) else "do not change") + " the sign of the NbTi difference on a duty. They change its size: "
+             + " and ".join(f"{min(v):+.1f} to {max(v):+.1f} $M on the {d} duty" for d, v in _per.items()) + ".")
 KEEP = all(lower.values())                                    # decision rule of CONVERTER.md
 rng = f"from −${-min(diffs):.1f}M to +${max(diffs):.1f}M" if min(diffs) < 0 < max(diffs) else f"from ${min(diffs):.1f}M to ${max(diffs):.1f}M"
 verdict = ("The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has a lower cost than the substation supercapacitor, but only with its bottom-up magnet cost."
            if KEEP else "The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has approximately the cost of the substation supercapacitor, but only with its bottom-up magnet cost.")
 arc_rule = ("It has the lower cost on each duty and converter basis that the project compared." if KEEP else
-            f"The NbTi cost minus the supercapacitor cost is {rng}, over the duties and the converter bases. The sign changes. Thus, the difference is less than the converter uncertainty.")
+            f"The NbTi cost minus the supercapacitor cost is {rng}, over the duties and the converter bases. The sign changes with the duty and not with the converter basis. Thus, the project does not say which one costs less.")
 if not KEEP and not (min(diffs) < 0 < max(diffs)):
     arc_rule = f"On each compared duty and basis, the NbTi solenoid costs more ({rng})."
 arc_head = ("In the bottom-up model, a compact NbTi solenoid at 4.2 K costs less than the supercapacitor." if KEEP else
-            "In the bottom-up model, the difference between a compact NbTi solenoid at 4.2 K and the supercapacitor is less than the converter uncertainty.")
+            "In the bottom-up model, a compact NbTi solenoid at 4.2 K costs less than the supercapacitor on one duty and more on the other.")
 a0 = app_row("central", "split"); a1 = app_row("compliant", "split")
 n_below = sum(1 for a in APP if a["cond"] == "NbTi_4K" and a["break_even"] >= a["built_median"]); n_nb = sum(a["cond"] == "NbTi_4K" for a in APP)
 break_note = (f"In {n_nb - n_below} of the {n_nb} NbTi cases, the break-even is less than the median of the built magnets. "
@@ -488,7 +496,7 @@ NM = {"magnet_factor": "the magnet cost factor", "sc_usd_kwh": "the supercapacit
 def gs_sentence(t):
     g = GS[t]; lo, md, hi = g["diff_p5_p50_p95"]
     return (f"On the {'central' if t == 'central' else 'compliant'} duty, NbTi minus supercapacitor has a 5 %–95 % range of {lo:+.1f} to {hi:+.1f} $M, with a median of {md:+.1f}. "
-            f"NbTi costs less in {100 * g['share_smes_lower']:.0f} % of {g['n']} samples.")
+            f"NbTi costs less in {100 * g['share_smes_lower']:.1f} % of {g['n']} samples.")
 
 
 gs_text = gs_sentence("central") + " " + gs_sentence("compliant") + " The ranges are assumptions. Thus, a share of the samples is not a probability."
@@ -498,7 +506,7 @@ V.update(arc_nb=f1(_nb["tco_musd"]), arc_nbk=f1(_nbk["tco_musd"]), arc_mag=f"{_n
          arc_km=f"{_nb['info']['cond_km_equiv']:.0f}", arc_struct={"steel": "co-wound steel", "cfrp": "a CFRP band"}[_nb["struct"]],
          bm_lo=f1(a0["built_p5"]), bm_md=f1(a0["built_median"]), bm_hi=f1(a0["built_p95"]), bm_tco=f1(_nb["tco_musd"] + 1.4 * (a0["built_median"] - a0["bottom_up"])),
          arc_tlo=f"{_nb['tco_musd'] + 1.4 * (a0['built_p5'] - a0['bottom_up']):.0f}", arc_thi=f"{_nb['tco_musd'] + 1.4 * (a0['built_p95'] - a0['bottom_up']):.0f}",
-         be_c=f1(a0["break_even"]), be_k=f1(a1["break_even"]), verdict=verdict, arc_rule=arc_rule, arc_head=arc_head, break_note=break_note, ens_win=ens_win, ctl_win=ctl_win,
+         be_c=f1(a0["break_even"]), be_k=f1(a1["break_even"]), dc_note=dc_note, conv_note=conv_note, verdict=verdict, arc_rule=arc_rule, arc_head=arc_head, break_note=break_note, ens_win=ens_win, ctl_win=ctl_win,
          rule_note=rule_note, win_note=win_note, tape_note=tape_note, perfect_note=perfect_note, gs_text=gs_text,
          gu_smes=f1(gu["smes"]["tco_musd"]), gu_sc=f1(gu["supercap_k1_5"]), gu_dsmes=f1(gu["smes"]["tco_musd"] - smes_c["tco_musd"]), gu_dsc=f1(gu["supercap_k1_5"] - sc_c["tco_musd"]),
          c_E=f"{C_BEST['E_range_MJ']:.0f}", c_pp=f1(C_BEST["grid_pp5_MW"]), slab=f1(smes_c["B_peak_T"] ** 2 / (2 * 4e-7 * math.pi) / 1e6), sc_spread=f"{100 * (sc_c['cal_share']):.0f}",

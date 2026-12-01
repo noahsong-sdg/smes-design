@@ -133,7 +133,7 @@ math{font-size:1.08em}
 <li><strong>A DC bus or a site battery costs less.</strong> On an 800 V DC bus, the supercapacitor costs ${{rack}}M and the toroid ${{smes_dc}}M. A site that already has a large battery pays only for the added wear: ${{sh_k113}}–{{sh_k1}}M.</li>
 <li><strong>The proposed ERCOT rule increases the difference.</strong> With the central controller, the grid sees {{g_pp}} MW peak-to-peak. The limit is 10 MW. To comply, the store needs {{c_ex}} times more energy: toroid ${{c_smes}}M, supercapacitor ${{c_sc}}M. If the rule has no filter, the toroid costs ${{gu_smes}}M and the supercapacitor ${{gu_sc}}M. {{ens_win}}</li>
 <li><strong>The other factors do not help the toroid.</strong> Over the range of the coupling time constant, the toroid costs ${{tau_lo}}–{{tau_hi}}M. If there is no fallback, downtime adds ${{dt_gap}}M to the difference. A safe weld margin adds ${{w15}}–{{w20}}M. A 25 T field increases the cycling loss by {{hs_min}}–{{hs_max}} times.</li>
-<li><strong>A compact NbTi solenoid is near the supercapacitor, if the magnet has its bottom-up cost.</strong> It costs ${{arc_nb}}M on the central duty and ${{arc_nbk}}M on the compliant duty. {{arc_rule}} Its bottom-up magnet cost is ${{arc_mag}}M. The built magnets of the same energy cost ${{bm_lo}}–{{bm_hi}}M (90 % interval, median ${{bm_md}}M). At the median, the total is ${{bm_tco}}M.</li>
+<li><strong>A compact NbTi solenoid is near the supercapacitor, if the magnet has its bottom-up cost.</strong> It costs ${{arc_nb}}M on the central duty and ${{arc_nbk}}M on the compliant duty. {{arc_rule}} Its bottom-up magnet cost is ${{arc_mag}}M. The built magnets of the same energy cost ${{bm_lo}}–{{bm_hi}}M (90 % interval, median ${{bm_md}}M). At the median, the total of this same design is ${{bm_tco}}M.</li>
 </ul>
 
 <h2 id="sims">2. Method</h2>
@@ -167,7 +167,7 @@ math{font-size:1.08em}
 <thead><tr><th>Corner</th><th>Store energy</th><th>Store peak</th><th>Grid p-p</th><th>Largest compliant site</th><th>Toroid $M</th><th>Supercapacitor $M</th><th>Site LFP $M</th></tr></thead>
 <tbody>{{ctl_table}}</tbody></table></div>
 <p>The lowest-cost compliant corner is approximately {{c_fc}} Hz. At that corner, the difference increases from ${{gap}}M to ${{c_gap}}M. The toroid cost follows energy. The supercapacitor size follows mostly power. A tighter ramp limit (2 MW/s) needs {{r2_E}} MJ: toroid ${{r2_smes}}M, supercapacitor ${{r2_sc}}M. {{ctl_win}}</p>
-<p><strong>The text of the rule does not define the filter.</strong> The result depends on it. The table gives the lowest-energy controller that complies with each reading. A trip is an infrequent full-load step: all jobs stop, then start again. One draft permits infrequent steps. The rows with a trip apply the limit to them also.</p>
+<p><strong>The text of the rule does not define the filter.</strong> The result depends on it. The table gives the lowest-energy controller that complies with each reading. A trip is an infrequent full-load step: all jobs stop, then start again. A search summary of a February 2026 ERCOT slide says that infrequent steps are permitted. The project did not read that slide. The <a href="https://www.ercot.com/files/docs/2026/09/17/10-Interconnection-and-Grid-Analysis-Update-REVISED.pdf">September 2026 board update</a> says that the draft rule will recommend 10 MW in 5 s. The rows with a trip apply the limit to them also.</p>
 <div class="scroll"><table>
 <thead><tr><th>Reading of the rule</th><th>Corner</th><th>Ramp limit</th><th>Store energy</th><th>Toroid $M</th><th>Supercapacitor $M</th></tr></thead>
 <tbody>{{rule_table}}</tbody></table></div>
@@ -282,7 +282,7 @@ math{font-size:1.08em}
 <thead><tr><th>Duty</th><th>Basis</th><th>Magnet</th><th>Energy</th><th>Bottom-up $M</th><th>Break-even $M</th><th>Built magnets: 5 % / median / 95 % $M</th></tr></thead>
 <tbody>{{break_table}}</tbody></table></div>
 <p>The break-even is the magnet cost at which SMES and the supercapacitor (k 1.5, $12k/kWh) have the same total. {{break_note}} Most of the 34 magnets are single detector magnets. A magnet made in series can cost less. Only a vendor quote gives a real cost. <code>integrated/magnet_cost/RESULTS.md</code> gives the data, the fit and its limits.</p>
-<p><strong>The stress.</strong> An axisymmetric finite-element run of each lowest-cost solenoid gives a hoop stress and an axial stress below the limits of the cost model (<code>sim/phaseD_solenoid</code>). The run has no cool-down stress and uses assumed winding moduli.</p>
+<p><strong>The stress.</strong> An axisymmetric finite-element run of each lowest-cost solenoid gives a hoop stress and an axial stress below the limits of the cost model (<code>sim/phaseD_solenoid</code>). For some REBCO and MgB<sub>2</sub> coils, the axial formula of the cost model is up to 9 % too low. Their stress is much less than the limit. The run has no cool-down stress and uses assumed winding moduli.</p>
 <p>The other architectures cost more with each cost method:</p>
 <ul>
 <li><strong>Iron gap:</strong> needs {{arc_iron}} t of laminated iron. A gap in iron holds a maximum of approximately 1.6 MJ/m³.</li>
@@ -323,9 +323,9 @@ math{font-size:1.08em}
 
 <h2 id="flip">8. What can change the result</h2>
 <ul>
-<li><strong>A quote for an NbTi magnet and cryostat of {{arc_E}} MJ.</strong> Below ${{be_c}}M installed, the NbTi solenoid costs less than the substation supercapacitor on the central duty. It does not cost less than a DC-bus supercapacitor on an equal basis unless the basis table shows it.</li>
+<li><strong>A quote for an NbTi magnet and cryostat of {{arc_E}} MJ.</strong> Below ${{be_c}}M installed, the NbTi solenoid costs less than the substation supercapacitor on the central duty. {{dc_note}}</li>
 <li><strong>A quote for a multi-MW supercapacitor.</strong> At $7k/kWh it costs ${{sc_7}}M. At $25k/kWh it costs ${{sc_25}}M.</li>
-<li><strong>A quote for the converter.</strong> The two bases of the same converter change the sign of the NbTi difference or its size.</li>
+<li><strong>A quote for the converter.</strong> {{conv_note}}</li>
 <li><strong>A cell test.</strong> If shallow cycles cause full wear, the supercapacitor cost increases to ${{sc_k1}}M at $12k/kWh.</li>
 <li><strong>The text of the grid rule.</strong> A rule with no filter needs more energy. This makes SMES worse.</li>
 <li><strong>A measured load trace.</strong> <code>measured.py</code> is ready to calculate the duty from a measured trace.</li>

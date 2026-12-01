@@ -1,8 +1,6 @@
-"""One reconciled AI-smoothing economics engine (replaces compare.py / uncertainty.py for this app).
+"""AI-smoothing economics engine: SMES, supercapacitor and LFP on one duty, with one set of margins and accounting.
 
-Why: four earlier supercap numbers disagreed ($8.1M L09, $20.4M L07, $23M L05, $21.4M uncertainty.py) because they
-used different duties (5e6 full swings vs the real rainflow trace), different PCS / contingency accounting, and L09
-capped battery oversizing at 200x (so a Megapack-sized LFP bank was never tried). Here every technology gets:
+Every technology gets:
   - the SAME duty: the synthetic training trace of load_profile.py (seed 42), optionally pre-filtered by
     rack-level storage (GB300-class PSU capacitors, 65 J/GPU) and a GPU power floor ("burn"), then the same grid
     controller (0.2 Hz low-pass, 10 MW/s ramp limit, SoC feedback) acting on an ideal store;

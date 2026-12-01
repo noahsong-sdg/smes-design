@@ -49,7 +49,7 @@ const machine = `
 <div class="found">
 <div><output>$${V.smes}M</output><span>REBCO toroid, 20-year cost on the synthetic duty</span></div>
 <div><output>$${V.sc}M</output><span>Substation supercapacitor, central case</span></div>
-<div><output>$${V.arc_nb}M</output><span>NbTi solenoid with its bottom-up magnet cost. With the median cost of built magnets: $${V.bm_tco}M.</span></div>
+<div><output>$${V.arc_nb}M</output><span>NbTi solenoid with its bottom-up magnet cost. The same design with the median cost of built magnets: $${V.bm_tco}M.</span></div>
 <div><output>${V.hs_min}–${V.hs_max}×</output><span>Increase in cycling loss from 3 T to 25 T, over the sensitivity scenarios</span></div>
 </div>
 <p style="max-width:720px">${V.verdict} ${V.arc_rule} A magnet quote, a converter quote, a supercapacitor quote and a cell test can decide the result.</p>
