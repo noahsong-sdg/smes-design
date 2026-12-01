@@ -98,3 +98,39 @@ Below the central price: 9 before, 5 after (4 with 0.8 kW/m²). Below the low pr
 - A leak-tight G10 vessel of 2.5–5 m diameter for helium at 4 K, and the pulsed loss in the other metal parts.
 - Training, joints, leads, seismic load, helium hydraulics and fatigue tests.
 - The heat source in the fast 3D network is ideal, and the network block is 7×7 or 3×3 turns. From a 7×7 to a 9×9 block, the as-drawn detection time changes 10 %, the hot spot 1 %, and the resistive voltage approximately 55–60 % (more turns become normal).
+
+## Winding cost and dump of one winding: rules and predictions before the runs
+
+**Anchor.** The Los Alamos report LA-7885-MS, volume II (1979, pages 23–24) plans the winding of a 1 GWh coil: 1 m/min, a crew of three plus 50 %, 135,000 man-hours. This is 0.075 man-hours per metre for a conductor of 1.6 kg/m (3.32 t in 2.1 km). The report is a plan and not a measured rate. Searches found no measured rate.
+
+**Cost per metre** = (h0 + h1 × kg/m) × labor rate + conductor fabrication. Joints: one for each 5 km and two for each winding. Setup: hours for each winding. All values except the anchor are ASSUMED.
+
+| | h0, h/m | h1, h/kg | $/h | Fabrication, $/m | Joint, h | Setup for each winding, h |
+|---|---|---|---|---|---|---|
+| Low | 0.003 | 0.0234 | 90 | 0.2 | 4 | 40 |
+| Central (agrees with the anchor at 1.6 kg/m) | 0.015 | 0.0375 | 130 | 0.5 | 8 | 80 |
+| High (above the anchor) | 0.075 | 0.0375 | 180 | 1.5 | 16 | 160 |
+
+The low and high h1 and h0 values give 0.04 and 0.135 h/m at 1.6 kg/m. The cost goes through the same overhead factors as the material.
+
+**Rule.** The win of A is kept only with the central winding cost, with the 0.8 kW/m² recovery limit, and with all dump limits below. If the win needs the low winding cost, or the 3 kW/m² limit, it is withdrawn.
+
+**Prediction.** The central cost adds $4–8M at 0.8 kW/m², thus A is above the low price (withdrawn). The optimizer uses fewer windings of higher current. The low cost keeps the win, and the high cost does not.
+
+**Dump model (`best_dump.py`).** The windings are equal parts of the coil, one above the other (not interleaved, because of the 10 kV). Filament inductance matrix, circuit, force and field by winding. Cases for the end, the middle and each other winding:
+1. One winding dumps in its resistor, and the converters hold the other currents.
+2. One winding dumps, and the other windings are short-circuited (converters trip to freewheel).
+3. All windings dump together.
+4. All windings dump, and the switch of one winding fails, thus it stays short-circuited.
+
+| Limit | Value |
+|---|---|
+| Load of any winding on its critical current at the local field (cases 1–3) | 0.90 or less |
+| Voltage on any winding | 10 kV or less |
+| Axial compression in the pack | 60 MPa or less |
+| Axial tension between windings without preload | 5 MPa or less |
+| Copper stress (cool-down plus current) | 200 MPa or less |
+| Heat flux from loss in the windings that stay cold | 0.8 kW/m² or less |
+| Hot spot of the quenched winding (detection as before) and, in case 4, of the winding with the failed switch | 150 K or less |
+
+**Prediction.** Case 1: the neighbor voltage is above 5 kV and passes. Case 2: the neighbor current increases by 30–60 %, and the load limit fails. Case 3 passes. Case 4 fails: the current of the failed winding increases many times and it quenches.
