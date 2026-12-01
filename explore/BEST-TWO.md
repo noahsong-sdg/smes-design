@@ -33,3 +33,68 @@ The design values come from the JSON file. The scripts do not contain copies of 
 **Repair rule.** If a check fails, the missing loss or part goes into the cost model, and the two cells are optimized again. The cell stays a "win" only if the repaired design passes all checks and costs less than the low competitor prices. If no repaired design does this, the result for that cell is withdrawn.
 
 **Not in this study:** training, joints, leads, seismic load, helium hydraulics, fatigue tests of the cable.
+
+## Results
+
+Scripts: `best.py`, `best_structure.py`, `best_loss.py`, `best_quench.py`, `best_repair.py`, `best_repair_check.py`, `best_map.py`.
+
+### The designs as drawn: A and B fail
+| Check | A | B | Result |
+|---|---|---|---|
+| Fast model against the fine grid (E / B / hoop force) | 0.01 / 0.6 / 1.5 % | 0.02 / 0.6 / 1.6 % | pass |
+| Conductor strain from the current | 0.051 % | 0.041 % | pass |
+| Copper stress, cool-down plus current | 154 MPa | 136 MPa | pass |
+| Copper stress range | 15 MPa | 9 MPa | pass |
+| CFRP stress at full current | −276 MPa (all compression) | −296 MPa | The CFRP range passes. The CFRP carries no tension: the cool-down of the copper compresses it. |
+| Radial and axial tension, p99 | none at full current, 0.1 MPa when cold | the same | pass |
+| Mesh change between the two finest meshes | hoop values 0.1 %, radial and axial p99 18–22 % | 0.1 %, 20–23 % | **miss** for the radial and axial p99 (values near zero, limit 5 MPa) |
+| 4 K loss of the superconductor terms | 201 W (model 201 W) | 102 W (106 W) | pass |
+| Eddy loss in the solid copper (27–28 mm wide) | **73 kW** | **54 kW** | **fail**, 360 and 530 times the superconductor loss. The formula is for low frequency. The skin depth is 23 and 13 mm, thus the true value for B is lower. |
+| Closed shells: 4 K steel vessel / 60 K aluminium / 300 K steel | 240 / 1,287 / 191 kW | 121 / 132 / 95 kW | **fail**. Each is calculated alone. |
+| Copper divided into 0.8 mm insulated strands | 245 W, margin 0.66 K | 136 W, margin −0.19 K | **fail** in B, and A is above 1.1 times the model. With a strand coupling time of 10 ms, the loss is 5.1 and 3.9 kW. |
+| Hot spot, helium lost | 24 K | 21 K | pass |
+| Detection at 1 V (1e-4 of 10 kV) | 1.7 s at 14 K | 1.7 s at 14 K | pass. At 10 V: 63 and 91 s, 42 and 47 K. |
+| Speed along the conductor, network against formula | 1.42 / 1.52 m/s | 1.28 / 1.51 m/s | agree in 7 and 15 % |
+| Helium present | recovers | recovers | pass only where the helium touches the turn. The drawn pack is solid, thus this does not occur. |
+
+**The cause.** The fast model adds 800 mm² of copper per turn for the Stekly rule, without its eddy loss. The rule also needs helium at each turn, but the model uses a solid pack. If the copper is divided, coupling loss and current transfer are in conflict: a transfer over centimetres needs good contact, and a low loss needs poor contact. The predictions were correct for the loss. They were wrong for the strain (too high).
+
+### Repair
+The model in `best_repair.py` has many separate windings of small current, each with its converter section. It has a ventilated square conductor, a steel strip, G10 spacers and non-metal vessels. The cost includes these. Optimization number 1 failed by the copper cool-down strain, and did not charge for empty volume. Number 2 was above the copper limit in 3D (229 MPa against 200 MPa, at alpha 2.75). Number 3 missed the fine-grid field by 3.3 % and hoop force by 4.3 %. The values below are from number 4.
+
+| | A, recovery limit 3 kW/m² | A, 0.8 kW/m² | B, 3 kW/m² | B, 0.8 kW/m² |
+|---|---|---|---|---|
+| Cost, $M | 125.3 | 127.4 | 94.1 | 96.1 |
+| Lowest competitor, low / central prices, $M | 132.9 / 164.6 | the same | 91.8 / 106.3 | the same |
+| Below the low price | yes | yes | **no** | **no** |
+| Windings, current, conductor length | 51, 251 A, 1,446 km | 88, 142 A, 2,722 km | 44, 264 A, 887 km | 76, 150 A, 1,697 km |
+| Total 4 K AC loss, fine grid / model, W | 302 / 290 | 319 / 319 | 153 / 151 | 166 / 173 |
+| Temperature margin | 1.06 K | 1.08 K | 1.09 K | 1.11 K |
+| Copper stress, 3D | 125 MPa | 122 MPa | 125 MPa | 121 MPa |
+| Copper stress range, 3D | 30 MPa | 29 MPa | 20 MPa | 19 MPa |
+| Radial tension, p99, full current | 0.01 MPa | 0.01 MPa | 0.01 MPa | 0.01 MPa |
+| Hot spot, helium lost, detection at 1 V | 110 K | 47 K | 67 K | 39 K |
+| The same, detection at 10 V | 150.4 K | not reached in 4 s (38 K at that time) | 98 K | not reached in 4 s (38 K) |
+| Bath recovers from a 10 m zone at 30 K | no. It propagates at 3 m/s. | yes | no | yes |
+| B, E and hoop force against the fine grid | 0.3 % or less | 0.3 % or less | 0.3 % or less | 0.4 % or less |
+
+**Rule result.**
+- **B: withdrawn.** It costs more than the low competitor price. It is lower than the central price only.
+- **A, 0.8 kW/m²: passes all limits that have a physical value, and stays below the low price by 4.1 %.** The 5 % mesh rule is missed for the radial and axial p99. These values are near zero (0.10 to 0.01 MPa, and −2.9 to −2.1 MPa), and the limit is 5 MPa. Strictly, the rule counts this as a miss.
+- **A, 3 kW/m²:** passes the hot spot limit at 1 V detection, but it has no stable bath, and it is at 150.4 K with detection at 10 V.
+
+**The margin is small.**
+- A is above the low price with winding work of approximately $3.8 per metre of conductor (3 kW/m²) or $1.2 per metre (0.8 kW/m²). The bottom-up cost has no winding work.
+- With the 5 % quantile of built magnets, A costs $135.7M, which is above the low price and below the central price.
+- With CFRP in place of steel, A costs $130.8M and B $96.7M.
+- With vessels at 4 times the model cost, A costs $130.6M. With vessels at the model cost, B costs $91.83M, which is still above its low price ($91.77M).
+
+### The 45 cells at 100 MW with the repaired model
+Below the central price: 9 before, 5 after (4 with 0.8 kW/m²). Below the low price: 5 before, **1** after (A, with both limits). Cells at 1 and 10 MW were not run again. The single earlier win there is below the central price only.
+
+### Not verified
+- Values with the mark ASSUMED: recovery heat flux, helium film coefficient, transverse stiffness, spacer coverage, vessel cost, CFRP, G10 and steel data, bridge balance, copper limits.
+- The many windings must not interleave across 10 kV. A dump of one winding alone is not simulated, and can put unequal axial force on the others.
+- A leak-tight G10 vessel of 2.5–5 m diameter for helium at 4 K, and the pulsed loss in the other metal parts.
+- Training, joints, leads, seismic load, helium hydraulics and fatigue tests.
+- The heat source in the fast 3D network is ideal, and the network block is 7×7 or 3×3 turns. From a 7×7 to a 9×9 block, the as-drawn detection time changes 10 %, the hot spot 1 %, and the resistive voltage approximately 55–60 % (more turns become normal).

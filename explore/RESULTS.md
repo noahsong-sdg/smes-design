@@ -2,12 +2,12 @@
 
 This file uses the ASD-STE100 rules. Code, file names and commands are not changed. The predictions and rules are in `README.md`, from before the runs.
 
-**Status: two studies are not complete.** The free-form optimizer (`freeform2.py`) and the quench mesh study run now. The sweep of the main model also runs. No value below uses the sweep, except the count in study 9.
+**Status: study 10 is not complete.** The quench mesh run with 120 elements runs now. The sweep of the main model also runs. No value below uses the sweep, except the count in study 9.
 
 | # | Study | Result | Rule |
 |---|---|---|---|
 | 1 | Duty map | With strand stability, strand loss and cooling layers: SMES has the lowest central cost in 10 of 135 cells (bottom-up) and 5 of 135 (5 % quantile of built magnets). With the median built cost: 0. With low competitor prices: 5, 0 and 0. | "Robust" for 5 cells, bottom-up only. Two of these win by less than 2 %. Prediction for the 5 % quantile (less than 2 %) **missed**: 3.7 %. |
-| 2 | Free-form coils | not complete. The first optimizer (`freeform.py`) did not converge for most starts. Its result is not used. | open |
+| 2 | Free-form coils | No stray limit, grid of 192 points: the best free shape equals the best circles (N = 1 and 2: 72.6 MA·m, N = 4: 70.8 with a constraint error of 0.01–0.02, N = 6: 70.4 with 0.07). Zero dipole: free 89.5 (constraint error 0.02), circles 90.6. The earlier values below these (82.4, 74.9) came from the coarse grid. | **rejected**: the gain is not more than 2 %, and the prediction (5–15 %) **missed** |
 | 3 | Alternating cluster | 0.5 mT distance 2.0 times less with 4 coils. Conductor +52 %. Total cost +15 % (100 MW) and +32 % (AI). Force between coils: up to 11 MN. | **rejected**: magnet plus land is lower at $500/m² only |
 | 4 | Graded hybrid | 20 T, 4.2 K: volume 1.5 times less than the 6 T design (prediction 4–8: **missed**), $19.8M against $18.0M, AC loss 13 times the static heat. REBCO at 20 K, 20 T: 9 times. | **rejected** for cycling |
 | 5 | Current-source converter | Switch rating 0.93 (window 0.84) and 1.18 (0.6) times the reference. Loss: 0.97–1.0 times with reverse-blocking devices, 1.9–2.0 with IGBT and diode. Harmonic distortion at 1,080 Hz: 22–33 % at full power. At 3,240 Hz: 6–8 %. The damping resistor uses 2–6 MW, which the loss above does not include. The simulation does not control the power, and it is 4–9 % too high. | **rejected**: no filter and frequency in these runs give the rating, loss and distortion together |
@@ -20,7 +20,8 @@ This file uses the ASD-STE100 rules. Code, file names and commands are not chang
 | 12 | Shared use | A magnet that exists already makes $14.0M against $18.3M for the supercapacitor, at a swing of 0.04–0.7 % (fusion coil, detector) and 8 % (space shield). | not rejected on field swing. The cost is only the converter and cooling, and excludes the host. |
 
 ## What changed
-- **The large-power duty is the best candidate.** The cells are 100 MW, 0.1–3 s, 1e8–1e9 cycles, and 30 s at 1e7. At 3 s and 1e8 cycles: SMES $115.5M, best competitor $164.6M (low prices $132.9M). With the 5 % quantile of built magnets: $133.6M. With the median: $204M.
+- **The two best designs fail as drawn, and one passes after a repair.** See `BEST-TWO.md`. Solid stabilizer copper loses 54–73 kW at 4 K. With the missing losses in the model, SMES is below the low competitor prices in 1 of the 45 cells at 100 MW (5 before). It is 4–6 % below, and winding work of $1.2–3.8 per metre of conductor removes the difference.
+- **The large-power duty is the best candidate.** The next values are from the fast model before the repair. The cells are 100 MW, 0.1–3 s, 1e8–1e9 cycles, and 30 s at 1e7. At 3 s and 1e8 cycles: SMES $115.5M, best competitor $164.6M (low prices $132.9M). With the 5 % quantile of built magnets: $133.6M. With the median: $204M.
 - **The competitor prices with the mark ASSUMED decide the map.** Film capacitor, flywheel and LTO prices have no source. The first version gave the competitors a converter loss of 1 % and SMES 0.33 %. The map above gives them the same chopper loss. This changes the cells that win with low competitor prices from 9 to 7, before the cable limits.
 - **The AI design has a thermal problem that the main model does not see.** With the corrected loss, it needs two cooled faces and, for a pack with low conductivity, 3 or 4 cooling layers.
 - **SMES is not the lowest-cost option on the central AI duty in this low-budget optimisation:** $18.43M against $18.26M. The `compete` stage of the sweep gives the value to use.
