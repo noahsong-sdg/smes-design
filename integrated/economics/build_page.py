@@ -20,6 +20,7 @@ BR = O["brackets"]["floor0.0_rackTrue"]
 SC = R["supercap"]
 DCB = O["bases"]["dcbus"]; WH = O["bases"]["whole"]               # other converter bases (CONVERTER.md)
 APP = json.loads((HERE.parent / "magnet_cost" / "apply.json").read_text())
+WB = json.loads((HERE / "wide_band.json").read_text())["summary"]
 GS = json.loads((HERE / "global_sensitivity.json").read_text())["results"]
 FIT = json.loads((HERE.parent / "magnet_cost" / "fit.json").read_text())
 
@@ -419,6 +420,16 @@ def break_table():
                    f"<td>{a['built_p5']:.1f} / {a['built_median']:.1f} / {a['built_p95']:.1f}</td></tr>" for a in APP)
 
 
+def wide_table():
+    pc = lambda x: f"{100 * x:.0f} %"
+    lab = [f"${a / 1e3:.0f}k–{b / 1e3:.0f}k/kWh" for a, b in zip(WB["sc_price_bins"], WB["sc_price_bins"][1:])]
+    rows = "".join(f"<tr><td>{mw} MW</td>" + "".join(f"<td>{pc(WB[m]['mw'][mw]['share'])}</td>" for m in ("bottom_up", "built_p5", "built_median"))
+                   + "".join(f"<td>{pc(WB['bottom_up']['mw_x_sc_price'][mw + '|' + str(i)]['share'])}</td>" for i in range(4)) + "</tr>" for mw in ("5", "20", "50", "100", "200"))
+    tot = "<tr><td><strong>All</strong></td>" + "".join(f"<td><strong>{pc(WB[m]['all']['share'])}</strong></td>" for m in ("bottom_up", "built_p5", "built_median")) + "<td></td>" * 4 + "</tr>"
+    return ('<thead><tr><th>Facility</th><th>Bottom-up magnet cost</th><th>Built magnets, 5 % quantile</th><th>Built magnets, median</th>'
+            + "".join(f"<th>Bottom-up, bank {l}</th>" for l in lab) + f"</tr></thead><tbody>{rows}{tot}</tbody>")
+
+
 def basis_table():
     rows = []
     for b in ("split", "whole", "dcbus"):
@@ -500,7 +511,17 @@ def gs_sentence(t):
 
 
 gs_text = gs_sentence("central") + " " + gs_sentence("compliant") + " The ranges are assumptions. Thus, a share of the samples is not a probability."
-V.update(arc_nb=f1(_nb["tco_musd"]), arc_nbk=f1(_nbk["tco_musd"]), arc_mag=f"{_nb['empirical']['bottom_up_musd']:.1f}", arc_B=f1(_nb["info"]["B_peak_T"]),
+_dn = {"sc_usd_kwh": "the supercapacitor price", "mw": "the facility size", "cryo_usd_w": "the cryocooler price", "pcs_usd_kw": "the converter price", "nbti_usd_m_mm2": "the NbTi price", "fatigue_cycles": "the number of fatigue cycles", "steel_usd_kg": "the steel price"}
+_dr = list(WB["drivers_bottom_up"].items())[:2]
+wb_text = (f"With the bottom-up magnet cost, SMES costs less in {100 * WB['bottom_up']['all']['share']:.0f} % of the samples. With the 5 % quantile of built magnets, it costs less in {100 * WB['built_p5']['all']['share']:.0f} %. "
+           f"With their median, it costs less in {round(WB['built_median']['all']['share'] * WB['n'])} of {WB['n']} samples. "
+           f"The two strongest inputs of the bottom-up result are {_dn.get(_dr[0][0], _dr[0][0])} (rank coefficient {_dr[0][1]:+.2f}) and {_dn.get(_dr[1][0], _dr[1][0])} ({_dr[1][1]:+.2f}).")
+_wr = [json.loads(l) for l in (HERE / "wide_band.jsonl").read_text().splitlines()]
+_wq = [r for r in _wr if r["built_q5_tco"] < r["sc"]]
+_wn = [r["built_q5_tco"] < r["sc"] for r in _wr if r["built"]["E_MJ"] <= 2600]
+wb_lim = (f"Limits: {sum(r['built']['E_MJ'] > 2600 for r in _wq)} of the {len(_wq)} wins at the 5 % quantile store more than 2,600 MJ, the largest magnet in the cost data. "
+          f"In the samples with a design in the data range, SMES costs less in {100 * sum(_wn) / len(_wn):.1f} %. Most of the wins need a conductor current of more than 10 kA, for which the model has no test data.")
+V.update(wb_n=str(WB["n"]), wb_text=wb_text, wb_lim=wb_lim, arc_nb=f1(_nb["tco_musd"]), arc_nbk=f1(_nbk["tco_musd"]), arc_mag=f"{_nb['empirical']['bottom_up_musd']:.1f}", arc_B=f1(_nb["info"]["B_peak_T"]),
          arc_E=f"{_nb['info']['E_MJ']:.0f}", arc_s=f"{_nb['s_min']:.2f}", arc_iron=f"{arc_best('E', 'NbTi_4K', 'central')['info']['iron_t']:,.0f}",
          arc_r1=f"{_nb['info']['dims_m'][0][0]:.2f}", arc_r2=f"{_nb['info']['dims_m'][0][1]:.2f}", arc_h=f"{_nb['info']['dims_m'][0][3] - _nb['info']['dims_m'][0][2]:.2f}",
          arc_km=f"{_nb['info']['cond_km_equiv']:.0f}", arc_struct={"steel": "co-wound steel", "cfrp": "a CFRP band"}[_nb["struct"]],
@@ -531,7 +552,7 @@ TPL = (HERE / "page_template.html").read_text()
 html = TPL
 for k, v in V.items():
     html = html.replace("{{" + k + "}}", str(v))
-html = (html.replace("{{chart_options}}", FIGS["chart_options"]).replace("{{chart_stacks}}", FIGS["chart_stacks"]).replace("{{basis_table}}", basis_table())
+html = (html.replace("{{chart_options}}", FIGS["chart_options"]).replace("{{chart_stacks}}", FIGS["chart_stacks"]).replace("{{basis_table}}", basis_table()).replace("{{wide_table}}", wide_table())
         .replace("{{rule_table}}", rule_table()).replace("{{break_table}}", break_table())
         .replace("{{winner_grid}}", winner_grid()).replace("{{chart_field}}", FIGS["chart_field"]).replace("{{ac_table}}", ac_table())
         .replace("{{ni_table}}", ni_table()).replace("{{floor_table}}", floor_table()).replace("{{tau_table}}", tau_table())

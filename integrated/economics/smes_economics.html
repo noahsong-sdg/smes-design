@@ -336,7 +336,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <h2 id="flip">8. What can change the result</h2>
 <ul>
-<li><strong>A quote for an NbTi magnet and cryostat of 99 MJ.</strong> Below $1.4M installed, the NbTi solenoid costs less than the substation supercapacitor on the central duty. With the two on a DC bus, the costs of NbTi and supercapacitor are $8.7M against $9.5M on the central duty and $10.3M against $10.2M on the compliant duty.</li>
+<li><strong>A quote for an NbTi magnet and cryostat of 99 MJ.</strong> Below $1.4M installed, the NbTi solenoid costs less than the substation supercapacitor on the central duty. With the two on a DC bus, the cost of NbTi against the supercapacitor is $8.7M against $9.5M on the central duty. It is $10.3M against $10.2M on the compliant duty.</li>
 <li><strong>A quote for a multi-MW supercapacitor.</strong> At $7k/kWh it costs $16.9M. At $25k/kWh it costs $21.5M.</li>
 <li><strong>A quote for the converter.</strong> The converter bases do not change the sign of the NbTi difference on a duty. They change its size: -0.8 to -0.3 $M on the central duty and +0.1 to +0.4 $M on the compliant duty.</li>
 <li><strong>A cell test.</strong> If shallow cycles cause full wear, the supercapacitor cost increases to $19.7M at $12k/kWh.</li>
@@ -344,6 +344,13 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><strong>A measured load trace.</strong> <code>measured.py</code> is ready to calculate the duty from a measured trace.</li>
 </ul>
 <p>Four measurements can decide the result: a magnet quote, a converter quote, a supercapacitor quote and a cell test. More simulation cannot replace them.</p>
+
+<h3 id="wide">8.1 All the open answers, varied together</h3>
+<p>There are no quotes. Thus, the project calculated the result for a wide band of possible answers. Each of 600 samples has its own facility size, grid rule, power trace, converter basis and prices, over the full range of each one. The optimiser designs a new NbTi solenoid for each sample and each magnet cost. The table gives the share of the samples in which SMES costs less than the supercapacitor.</p>
+<div class="scroll"><table><thead><tr><th>Facility</th><th>Bottom-up magnet cost</th><th>Built magnets, 5 % quantile</th><th>Built magnets, median</th><th>Bottom-up, bank $3k–6k/kWh</th><th>Bottom-up, bank $6k–11k/kWh</th><th>Bottom-up, bank $11k–21k/kWh</th><th>Bottom-up, bank $21k–40k/kWh</th></tr></thead><tbody><tr><td>5 MW</td><td>12 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>8 %</td><td>41 %</td></tr><tr><td>20 MW</td><td>19 %</td><td>1 %</td><td>0 %</td><td>0 %</td><td>7 %</td><td>11 %</td><td>51 %</td></tr><tr><td>50 MW</td><td>23 %</td><td>1 %</td><td>0 %</td><td>0 %</td><td>12 %</td><td>20 %</td><td>71 %</td></tr><tr><td>100 MW</td><td>40 %</td><td>4 %</td><td>0 %</td><td>0 %</td><td>6 %</td><td>51 %</td><td>93 %</td></tr><tr><td>200 MW</td><td>36 %</td><td>22 %</td><td>0 %</td><td>3 %</td><td>3 %</td><td>48 %</td><td>93 %</td></tr><tr><td><strong>All</strong></td><td><strong>26 %</strong></td><td><strong>6 %</strong></td><td><strong>0 %</strong></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>With the bottom-up magnet cost, SMES costs less in 26 % of the samples. With the 5 % quantile of built magnets, it costs less in 6 %. With their median, it costs less in 0 of 600 samples. The two strongest inputs of the bottom-up result are the supercapacitor price (rank coefficient -0.71) and the cryocooler price (+0.23).</p>
+<p>The shares show which answers change the result. They are not probabilities, because the ranges are assumptions. The supercapacitor price range is $3k–40k/kWh. <code>integrated/economics/WIDE-BAND.md</code> gives the ranges, the predictions, the two rejected runs and the limits.</p>
+<p>Limits: 25 of the 34 wins at the 5 % quantile store more than 2,600 MJ, the largest magnet in the cost data. In the samples with a design in the data range, SMES costs less in 2.0 %. Most of the wins need a conductor current of more than 10 kA, for which the model has no test data.</p>
 
 <h2 id="sources">9. Sources</h2>
 <ol class="src">

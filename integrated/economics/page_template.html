@@ -332,6 +332,13 @@ math{font-size:1.08em}
 </ul>
 <p>Four measurements can decide the result: a magnet quote, a converter quote, a supercapacitor quote and a cell test. More simulation cannot replace them.</p>
 
+<h3 id="wide">8.1 All the open answers, varied together</h3>
+<p>There are no quotes. Thus, the project calculated the result for a wide band of possible answers. Each of {{wb_n}} samples has its own facility size, grid rule, power trace, converter basis and prices, over the full range of each one. The optimiser designs a new NbTi solenoid for each sample and each magnet cost. The table gives the share of the samples in which SMES costs less than the supercapacitor.</p>
+<div class="scroll"><table>{{wide_table}}</table></div>
+<p>{{wb_text}}</p>
+<p>The shares show which answers change the result. They are not probabilities, because the ranges are assumptions. The supercapacitor price range is $3k–40k/kWh. <code>integrated/economics/WIDE-BAND.md</code> gives the ranges, the predictions, the two rejected runs and the limits.</p>
+<p>{{wb_lim}}</p>
+
 <h2 id="sources">9. Sources</h2>
 <ol class="src">
 <li><a href="https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai">NVIDIA: GB300 NVL72 power-smoothing features</a></li>

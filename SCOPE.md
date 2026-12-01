@@ -59,7 +59,7 @@ A numerical check shows that the code solves the equations correctly. It does no
 ## Gaps with the highest value
 
 1. **No quotes.** The magnet, converter and supercapacitor prices decide the result. `integrated/SOURCES.md` shows the constants that have no source. `integrated/economics/GLOBAL-SENSITIVITY.md` shows which of them are important.
-2. **No measured load trace.** `integrated/economics/measured.py` is ready to calculate the duty from a measured trace. A public dataset exists. Its licence does not permit redistribution, and the project did not download it.
+2. **No measured load trace.** `integrated/economics/measured.py` is ready to calculate the duty from a measured trace. A public dataset exists. Its licence does not permit redistribution. No result on this page uses it.
 3. **The shallow-cycle aging exponent k.** A two-month cell test measures it. It decides the supercapacitor and LFP costs.
 4. **The coupling time constant τ.** A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.
 5. **A full-size quench model.** The FiQuS model has 6 turns and a defect at its terminals. A full coil model would give the real hot spot.

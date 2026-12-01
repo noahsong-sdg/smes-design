@@ -10,7 +10,7 @@ The project does not wait for answers. `integrated/economics/WIDE-BAND.md` calcu
 |---|---|---|---|
 | 1 Magnet | `magnet_cost` fit | 34 built solenoids (Green and Strauss, 2007) | Can keep or stop SMES. The page gives the break-even cost for each duty |
 | 2 Supercapacitor | $/kWh, fade factor, resistance | $12k/kWh, ASSUMED | Moves the reference that SMES must be less than |
-| 3 Converter | 175 + 75 $/kW split | ASSUMED | Can change the sign of the difference |
+| 3 Converter | 175 + 75 $/kW split | ASSUMED | Changes the size of the difference. In the calculated cases, it does not change the sign |
 | 4 Solenoid loss and fatigue | AC loss model, weld class | Coupon data from other conductors | Can make the magnet not practical |
 | 5 Raw power traces | Synthetic trace | Published 8-GPU node only | Can change energy and power ratings |
 | 6 Grid rule filter | Two readings of the text | Draft text | Usable energy 39 to 138 MJ, with no trip |
