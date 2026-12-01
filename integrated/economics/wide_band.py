@@ -115,7 +115,8 @@ def optimise(p, dd, price, maxiter):
     res = differential_evolution(f, [(lo, hi) for _, lo, hi in V], seed=1, maxiter=maxiter, popsize=8, tol=1e-6, polish=False)
     r = ev(res.x); m = C.MULT * sum(r["cost_musd"][k] for k in ("conductor", "copper", "structure", "cryostat"))
     edge = [n for (n, lo, hi), v in zip(V, res.x) if n in ("r1", "I_kA", "alpha", "beta") and (v > hi - .01 * (hi - lo))]
-    return dict(tco=r["tco_musd"], E_MJ=r["E_MJ"], B=r["B_peak_T"], s_min=r["s_min"], magnet=m, viol=-min(0.0, min(r["constraints"].values())), at_bound=edge)
+    return dict(tco=r["tco_musd"], E_MJ=r["E_MJ"], B=r["B_peak_T"], s_min=r["s_min"], magnet=m, viol=-min(0.0, min(r["constraints"].values())), at_bound=edge,
+                x={n: float(q) for (n, _, _), q in zip(V, res.x)}, T_hot=r["T_hot_K"], fence_m=r["fence_m"][1])
 
 
 def one(job, maxiter=80):
