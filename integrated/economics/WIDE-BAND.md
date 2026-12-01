@@ -34,3 +34,13 @@ The sweep used one seed, 80 iterations, the 144-filament grid and fixed limits o
 - **wide:** the same 100 rows and work with wider limits (alpha to 10, voltage to 10 kV, current from 0.2 kA and to twice the limit, radius 0.1–20 m, s_min 0.15–0.98, 1–200 sections).
 
 **Rule.** If `conv` or `wide` changes the winner in more than 3 % of its rows on any magnet cost, or changes the median SMES cost by more than 2 %, or if `fine` makes more than 5 % of the designs infeasible, the numbers of the sweep are not reported as results. The sweep is then done again with the corrected settings.
+
+**Result of the checks (first run).** `wide_band_check.json` has the values.
+
+| Check | Winner changed (bottom-up / 5 % quantile / median) | Median cost change (bottom-up / built) | Infeasible (bottom-up / built) | |
+|---|---|---|---|---|
+| fine | 0.8 % / 0.7 % / 0 % | +0.3 % / 0.0 % | 1.2 % / **7.0 %** | **failed** |
+| conv | 1 % / 0 % / 0 % | −0.4 % / −0.1 % | 0 % / 0 % | passed |
+| wide | 1 % / 0 % / 0 % | −0.7 % / −0.1 % | 0 % / 0 % | passed |
+
+Thus, the rule rejects the first run. The second run uses the wider limits, a 5 % margin on each constraint during the optimisation, 120 iterations, population 10, and reports only values from the 576-filament grid. The predictions stay the same. The results of the first run were visible before the second run.

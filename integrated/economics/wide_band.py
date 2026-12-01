@@ -21,10 +21,14 @@ import fit                          # noqa: E402
 A, C, AS, M = G.A, G.C, G.AS, G.M
 
 
+LIMITS = dict(r1=(0.1, 20.0), alpha=(1.01, 10.0), beta=(0.02, 8.0), n_sect=(1, 200), V_kV=(0.5, 10.0), s_min=(0.15, 0.98))
+MARGIN = 0.05          # each constraint must have this margin on the 144-filament grid; the reported values are from 576 filaments
+
+
 def bounds(mw):
-    """Solenoid variables. Conductor current and added copper scale with the power above 20 MW (the voltage limit stays at 5 kV)."""
+    """Solenoid variables, with wider limits than archs.py (WIDE-BAND.md). Conductor current and added copper scale with the power above 20 MW."""
     g = max(1.0, mw / 20)
-    return [(n, lo, hi * g if n in ("I_kA", "A_cu_mm2") else hi) for n, lo, hi in A.SOL_VARS]
+    return [(n, *(LIMITS.get(n, (lo, hi)))) if n not in ("I_kA", "A_cu_mm2") else (n, *((0.2, 120.0 * g) if n == "I_kA" else (lo, hi * g))) for n, lo, hi in A.SOL_VARS]
 
 
 
@@ -97,8 +101,8 @@ def setup(p):
 
 def optimise(p, dd, price, maxiter):
     V = bounds(p["mw"])
-    def ev(v):
-        r = A.evaluate_solenoid({n: q for (n, _, _), q in zip(V, v)}, dd, "NbTi_4K", "steel")
+    def ev(v, nf=A.NF):
+        r = A.evaluate_solenoid({n: q for (n, _, _), q in zip(V, v)}, dd, "NbTi_4K", "steel", nf=nf)
         if r is None:
             return None
         if price == "built":
@@ -109,17 +113,20 @@ def optimise(p, dd, price, maxiter):
 
     def f(v):
         try:
-            return C.penalised(ev(v))
+            r = ev(v)
+            if r is not None:
+                r["constraints"] = {k: q - MARGIN for k, q in r["constraints"].items()}
+            return C.penalised(r)
         except (ValueError, ZeroDivisionError, OverflowError, FloatingPointError):
             return 1e9
-    res = differential_evolution(f, [(lo, hi) for _, lo, hi in V], seed=1, maxiter=maxiter, popsize=8, tol=1e-6, polish=False)
-    r = ev(res.x); m = C.MULT * sum(r["cost_musd"][k] for k in ("conductor", "copper", "structure", "cryostat"))
-    edge = [n for (n, lo, hi), v in zip(V, res.x) if n in ("r1", "I_kA", "alpha", "beta") and (v > hi - .01 * (hi - lo))]
+    res = differential_evolution(f, [(lo, hi) for _, lo, hi in V], seed=1, maxiter=maxiter, popsize=10, tol=1e-6, polish=False)
+    r = ev(res.x, 4 * A.NF); m = C.MULT * sum(r["cost_musd"][k] for k in ("conductor", "copper", "structure", "cryostat"))
+    edge = [n for (n, lo, hi), v in zip(V, res.x) if v > hi - .01 * (hi - lo) or v < lo + .001 * (hi - lo)]
     return dict(tco=r["tco_musd"], E_MJ=r["E_MJ"], B=r["B_peak_T"], s_min=r["s_min"], magnet=m, viol=-min(0.0, min(r["constraints"].values())), at_bound=edge,
                 x={n: float(q) for (n, _, _), q in zip(V, res.x)}, T_hot=r["T_hot_K"], fence_m=r["fence_m"][1])
 
 
-def one(job, maxiter=80):
+def one(job, maxiter=120):
     k, p = job; pick, D = DUTY; j = pick[(p["trace"], p["rule"], p["mw"])]
     out = dict(k=k, p=p)
     if j is None:

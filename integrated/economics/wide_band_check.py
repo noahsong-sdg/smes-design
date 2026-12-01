@@ -33,7 +33,7 @@ def job(a):
             return type("R", (), dict(x=x))
         fixed.n = 0
         W.differential_evolution = fixed
-        W.A.evaluate_solenoid = lambda x, d, c, s: BASE_EVAL(x, d, c, s, nf=4 * W.A.NF)
+        W.A.evaluate_solenoid = lambda x, d, c, s, nf=None: BASE_EVAL(x, d, c, s, nf=4 * W.A.NF)
         try:
             n = W.one((r["k"], p))
         finally:

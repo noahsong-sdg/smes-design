@@ -456,7 +456,7 @@ _dc = []
 for _d in ("central", "compliant"):
     _n, _a = arc_best("B", "NbTi_4K", _d, "dcbus"), app_row(_d, "dcbus")
     _dc.append(f"${_n['tco_musd']:.1f}M against ${_a['supercap']:.1f}M on the {'central' if _d == 'central' else 'compliant'} duty")
-dc_note = "With the two on a DC bus, the costs of NbTi and supercapacitor are " + " and ".join(_dc) + "."
+dc_note = "With the two on a DC bus, the cost of NbTi against the supercapacitor is " + ". It is ".join(_dc) + "."
 _per = {d: [arc_best("B", "NbTi_4K", d, b)["tco_musd"] - app_row(d, b)["supercap"] for b in ("split", "whole", "dcbus")] for d in ("central", "compliant")}
 conv_note = ("The converter bases " + ("change" if any(min(v) < 0 < max(v) for v in _per.values()) else "do not change") + " the sign of the NbTi difference on a duty. They change its size: "
              + " and ".join(f"{min(v):+.1f} to {max(v):+.1f} $M on the {d} duty" for d, v in _per.items()) + ".")
