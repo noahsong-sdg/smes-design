@@ -1,0 +1,47 @@
+[
+ {
+  "host": "ITER TF",
+  "swing": 0.00036086822454028944,
+  "limit": 0.01,
+  "ok": true,
+  "volts": 278.7241960795349,
+  "ac_W": 1.4787701177391783,
+  "tco_musd": 13.763807487997,
+  "supercap_musd": 18.26
+ },
+ {
+  "host": "SPARC-size TF",
+  "swing": 0.00742402183797819,
+  "limit": 0.01,
+  "ok": true,
+  "volts": 477.2029075421302,
+  "ac_W": 32.241919196309674,
+  "tco_musd": 14.000253736558392,
+  "supercap_musd": 18.26
+ },
+ {
+  "host": "CMS-size solenoid",
+  "swing": 0.005705865982422176,
+  "limit": 0.01,
+  "ok": true,
+  "volts": 1046.9852602959645,
+  "ac_W": 3.903341922474267,
+  "tco_musd": 14.0109116793058,
+  "supercap_musd": 18.26
+ },
+ {
+  "host": "fault-current limiter",
+  "swing": null,
+  "note": "not sufficient energy"
+ },
+ {
+  "host": "space radiation shield",
+  "swing": 0.07692322949662267,
+  "limit": 0.3,
+  "ok": true,
+  "volts": 4105.055248889791,
+  "ac_W": 35.86540095856283,
+  "tco_musd": 14.3132380442475,
+  "supercap_musd": 18.26
+ }
+]
