@@ -10,7 +10,7 @@ A numerical check shows that a code solves its equations correctly. It does not 
 |---|---|---|---|
 | A1 | FiQuS 2D tape AC loss against the analytic Norris strip (phase A) | +5.8 / +3.2 / −1.9 / −11.3 % over the current range | **Pass.** The mesh limits the −11 % case at the highest current. |
 | A2 | dolfinx coax field against the analytic solution (phase A) | relative L2 error 1.6×10⁻³, convergence rate ≈ 2 | **Pass** |
-| A3 | Axisymmetric orthotropic thermo-elastic FE (`sim/phaseD_solenoid/delamination.py`) | Free contraction max stress $4.0\times 10^{-11}\text{ MPa}$; two-ring Lamé shrink-fit relative error $3.18\times 10^{-5}$; matches 3D Code_Aster Phase B2 combined $\sigma_r$ within 1.3 % ($38.5$ vs $39\text{ MPa}$) and $\sigma_z$ within 0.2 % ($47.1$ vs $47\text{ MPa}$). | **Pass** (`DELAMINATION.md`) |
+| A3 | Axisymmetric orthotropic thermo-elastic FE (`sim/phaseD_solenoid/delamination.py`) | Free contraction: maximum stress 4e-11 MPa. Two-ring Lamé shrink-fit: error 3.2e-5. Comparison with 3D Code_Aster (B2): combined σ_r 38.5 against 39 MPa, Lorentz σ_r 14.5 against 20–21 MPa, cool-down σ_z 42.7 against 50 MPa. | **Pass** for the analytic checks. The Code_Aster comparison is **not a pass** (`DELAMINATION.md`) |
 | V1 | Inductance: analytic `sizing.py` against flux linkage in the 3D magpylib model | 6.09 H in the coil plane, 3.97 H at mid-gap, mean **5.03 H** against 5.00 H | **Pass (approximately 1 %).** The ±20 % difference between coil plane and gap is the ripple of the 18 coils. A direct ∫B²/2μ₀ integral gave +31 %. The singular field near the filament line currents causes this error. It is not a design error. |
 | V1b | Bore field against the ideal toroid μ₀NI/2πr | in 2 % at r = R ± a/2 | **Pass** |
 | V2 | Kim fit extrapolation: fit at B ≤ 5 T, prediction at 5–8 T | 6 of 7 tapes in 2–7 %. The fit **over-predicts SuperPower HM by 15–18 %**. | **Pass with a caution.** Above 8 T, Kim extrapolations can be up to 15–20 % too high. |
@@ -48,8 +48,8 @@ The raw case maximum of 711 MPa is at the artificial anchor spring. The table do
 
 **Risk: transverse tension in the winding pack (mitigation study in `sim/phaseD_solenoid/DELAMINATION.md`).**
 - The tension normal to the tape face in the bonded 4-sided 316LN box case is 38.5–41.5 MPa (39–40 MPa in Code_Aster). This is in the delamination range of REBCO (10–50 MPa).
-- Matching epoxy transverse contraction to 316LN steel ($-2.9\times 10^{-3}$) eliminates cool-down tension ($1.1\text{ MPa}$), **but leaves $14.4\text{ MPa}$ Lorentz pull-off tension** if the inner steel wall remains bonded.
-- A full release / dry-wound slip interface with a 20 mm 316LN steel or T800 CFRP external overband eliminates transverse tension across the entire pack ($\sigma_r \le -0.41\text{ MPa}$ strictly compressive under 8 T Lorentz load) and reduces peak pack hoop stress by 39–60 %. A cyclic pancake coupon test is still required to validate fretting life.
+- A filler that matches the contraction of the steel decreases the calculated cool-down tension to 1.1 MPa. The Lorentz load then gives 14.4 MPa at the bonded inner wall.
+- Without case walls and with a 20 mm band, the calculated σ_r is not more than −0.41 MPa. The axisymmetric model has no contact and no toroidal effect, so it does not show that a real pack stays in compression. A 3D run with contact and a cyclic coupon test are necessary.
 
 ## V10: quench (FiQuS, phase C)
 
@@ -70,8 +70,8 @@ Details are in `sim/phaseC_quench/RESULTS.md`.
 To stay at 150 K, the insulated design needs 4–5 mm² of Cu per turn or faster detection. A metal-insulated winding prevents the problem for this disturbance.
 
 **Limits.**
-- **End-turn contact short verified by corrected rerun (`a_ins_3p2_res_term`, `results_res_term.json`):** Re-running Case a with `terminalContactLayer.resistivity = 1e-3 Ω·m` detects 14.5 ms earlier (`73.5` vs `87.9 ms`), lowers $T_{\text{det}}$ from `95.9` to `90.1 K`, lowers the hybrid hot spot from `238.6` to **`223.9 K`** (still well above the 150 K limit), and raises per-turn azimuthal NZPV from `0.223` to **`0.336 m/s`**. The mesh/GetDP audit (`RESULTS_NI_lag.md`) also identified 104-mm-tall solid RRR=100 copper terminal sleeves with $\tau_{\text{sleeve}} \approx 0.18\text{ s}$ plus copper `transitionNotch` bridges.
-- **Verified 3D NZPV (`nz_length.py`, `results_nzpv.json`, `results_res_term.json`):** the rewritten MSH 4.2 parser separates per-turn azimuthal NZPV (`0.336 m/s` corrected / `0.223 m/s` shorted at 3.2 mm² Cu, `0.592 m/s` at ~1 mm² Cu, `0.190 m/s` natural defect) from 6-turn radial spread across the 0.1 mm Kapton.
+- **Run with a resistive terminal layer (`a_ins_3p2_res_term`):** detection is at 73.5 ms, not 87.9 ms. The hybrid hot spot is 224 K, not 239 K. Both are more than the 150 K limit. Two time steps did not converge. There is no mesh study.
+- **Calculated normal-zone speed (`nz_length.py`):** 0.34 m/s with the resistive layer and 0.22 m/s with the short (3.2 mm² Cu). 0.59 m/s at approximately 1 mm² Cu. 0.19 m/s from a defect. No measurement confirms these values.
 - The model is coarse and has only 6 turns.
 - The heater energy adds to the joule heat. Thus, the result is pessimistic.
 

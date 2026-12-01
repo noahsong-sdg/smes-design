@@ -16,22 +16,21 @@ Each item gives the gap, what was done about it and the result. **Bold** marks a
 
 **Coupling.** Neighbouring coils couple at k = 0.16 and opposite coils at k = 0.002.
 
-| Scenario | Peak net force on cold mass | Cold-mass motion | Peak section voltage | Coil 0 hot spot (3.2 mm² Cu, adiabatic) |
+| Scenario | Net force on the cold mass | Toroidal force between adjacent coils | Peak section voltage | Coil 0 hot spot (3.2 mm² Cu, adiabatic) |
 |---|---|---|---|---|
-| Old MuJoCo assumption | 0.48 MN | 16 mm | – | – |
-| **Nominal dump, all 18 sections** | **≈ 1 N** | **0.5 mm** (mostly earthquake) | 2.0 kV | 145 K (MIITs 0.91 M) |
-| Coil-0 dump switch fails low (0.1 R_d) | 0.13 MN | 4.4 mm (132 kN on struts) | 2.0 kV | **burnout** (MIITs 7.0 M) |
-| Coil-0 backup varistor only (3 R_d) | 0.11 MN | – | **6.0 kV** | 75 K |
+| **Nominal dump, all 18 sections** | zero | zero | 2.0 kV | 145 K (MIITs 0.91 M) |
+| Coil-0 dump switch fails low (0.1 R_d) | zero | 0.21 MN | 2.0 kV | **burnout** (MIITs 7.0 M) |
+| Coil-0 backup varistor only (3 R_d) | zero | 0.24 MN | **6.0 kV** | 75 K |
 
 **Conclusions.**
-- **The asymmetric-quench load was overstated about 4× in the worst case, and about 10⁵× in a normal dump.** The protection system dumps all 18 sections together, and the coupling keeps the currents balanced. The supports and lead flexibility (±20 mm) can be relaxed to about ±5 mm.
+- **An asymmetric quench does not push the cold mass.** The coil forces are internal. Their sum is zero to 1e-9 N in the Biot–Savart matrix. The load is a toroidal force of 0.21–0.24 MN between adjacent coils.
 - **The new design-critical failure is a dump switch that fails to open in the quenching section.**
   - Coil 0 then keeps its current while the others discharge. Coupling pushes it to 2.33 kA, 16 % above operating current.
   - It burns out.
   - Each section therefore needs two independent dump paths, for example a switch plus a cold diode or varistor bypass.
   - The section insulation must withstand 6 kV if the varistor backup is the one that fires.
 - **No quench-back.**
-  - The dump drives eddy currents in the stainless case, which warm it by only 0.06 K.
+  - The dump drives eddy currents in the stainless case, which warm it by 0.05 K with a slot in the case. A closed poloidal loop gives at most 8.7 K.
   - REBCO at 20 K has tens of K of temperature margin, so the other coils stay superconducting and the 18 sections dump through their resistors as intended.
 - **Combined with phase C, the hot spot is still over 150 K.** The adiabatic estimate here is 145 K, but phase C showed the local spot is already at 96 K when detection fires, which gives about 240 K. The fix stays the same: 4–5 mm² of Cu per turn, faster detection, or metal-insulated winding, which recovered from the same disturbance without quenching.
 

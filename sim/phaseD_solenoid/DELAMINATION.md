@@ -11,7 +11,7 @@ Axisymmetric orthotropic thermo-elastic and Lorentz finite-element model (`Eleme
 
 - **Analytic check 1 (free thermal contraction):** uniform isotropic contraction gives maximum stress $4.0\times 10^{-11}\text{ MPa}$ (limit $< 10^{-8}\text{ MPa}$).
 - **Analytic check 2 (two-ring Lamé shrink-fit):** bonded plane-stress thermal mismatch agrees with the exact Lamé $\sigma_r(r)$ at the Gauss point within relative error $3.18\times 10^{-5}$ ($11.7742$ vs $11.7738\text{ MPa}$, limit $< 10^{-4}$).
-- **Cross-code check against 3D Code_Aster (Phase B2):**
+- **Comparison with the 3D Code_Aster model (Phase B2).** The difference is largest for the Lorentz load (27–31 %) and the axial cool-down stress (15 %):
 
 | Case (bonded 4-sided box, $\varepsilon_r = -4.0\times 10^{-3}$) | This model $\sigma_{r,\max}$ (MPa) | Code_Aster $\sigma_{\rho,\max}$ (MPa) | This model $\sigma_{z,\max}$ (MPa) | Code_Aster $\sigma_{y,\max}$ (MPa) | Volume $> 10\text{ MPa}$ |
 |---|---:|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ Axisymmetric orthotropic thermo-elastic and Lorentz finite-element model (`Eleme
 | Lorentz only ($8\text{ T}$) | **14.54** | 20–21 | — | 7 | — |
 | Combined (cool + Lorentz) | **38.50** | 39 | **47.10** | 47 | 56.2 % (~60 % nodes in B2) |
 
-The axisymmetric box model reproduces the 3D Code_Aster combined peak radial tension within 1.3 % ($38.50$ vs $39\text{ MPa}$) and the axial tension within 0.2 % ($47.10$ vs $47\text{ MPa}$).
+The combined values agree in 1.3 % (σ_r) and 0.2 % (σ_z). This agreement is not a validation, because the errors of the two load cases have opposite effects. The model uses an assumed linear B(r) and does not have the toroidal 1/R effect.
 
 ## 2. Mitigation A: low-CTE filled epoxy in a bonded box case
 
@@ -36,11 +36,11 @@ Sweeping the smeared transverse contraction $\varepsilon_r = \varepsilon_z$ from
 | −2.9 (steel-matched) | 1.08 | **14.42** | **13.69** | 5.2 % | 109.6 |
 | −2.8 | −0.01 | **12.94** | **12.49** | 3.7 % | 109.8 |
 
-**Key result:** Low-CTE filler alone eliminates cool-down tension ($\sigma_{r,\max}$ drops from $41.5\text{ MPa}$ to $1.1\text{ MPa}$ at $\varepsilon_r = -2.9\times 10^{-3}$), **but it does not eliminate delamination risk under Lorentz load when the inner wall stays bonded.** As the Lorentz force pushes the pack radially outward, the bonded inner steel wall pulls back on the inner turns and produces **$14.4\text{ MPa}$** peak radial tension ($13.7\text{ MPa}$ p99), which stays inside the 10–50 MPa REBCO delamination band.
+**Result:** a filler that matches the steel decreases the calculated cool-down tension from 41.5 MPa to 1.1 MPa. The Lorentz load then gives 14.4 MPa (13.7 MPa p99) at the bonded inner wall. This is in the 10–50 MPa delamination range.
 
 ## 3. Mitigation B: case-wall release ablation
 
-Releasing individual case walls from the pack bond (PTFE/Kapton slip liner or paraffin-wax/dry-wound release):
+In this model, "release" removes the case wall. It does not model a contact, a liner or friction.
 
 | Configuration (combined load, $\varepsilon_r = -4.0\times 10^{-3}$) | $\sigma_{r,\max}$ (MPa) | $\sigma_{r,\min}$ (MPa) | $\sigma_{\theta,\max}$ (MPa) | $\sigma_{z,\max}$ (MPa) |
 |---|---:|---:|---:|---:|
@@ -49,11 +49,11 @@ Releasing individual case walls from the pack bond (PTFE/Kapton slip liner or pa
 | Inner + axial slip (outer wall still bonded) | +16.10 | −28.33 | 187.8 | +27.53 |
 | Full release / dry-wound (unbonded, no outer band) | **−0.30** | −10.72 | 278.2 | +2.51 |
 
-Partial wall release is not sufficient: axial slip alone leaves $+37.1\text{ MPa}$, and bonding only the outer wall still pulls $+16.1\text{ MPa}$ during cool-down. Only a full release interface removes the case-driven radial tension completely ($\sigma_{r,\max} = -0.30\text{ MPa}$, strictly compressive everywhere).
+Release of some walls is not sufficient. With the axial walls released, the tension is 37.1 MPa. With only the outer wall bonded, it is 16.1 MPa. With all walls removed, the calculated maximum σ_r is −0.30 MPa.
 
 ## 4. Mitigation C: dry/slip pack with external overband and winding preload
 
-With the pack unbonded from the inner and axial case walls and reacted radially by an external overband ($t = 20\text{ mm}$, 316LN steel or filament-wound T800 CFRP) with winding hoop preload $\sigma_{\text{pre}}$ ($p_{\text{pre}} = \sigma_{\text{pre}} t / R_{\text{out}}$):
+The band stays bonded to the pack in the model. The preload is a linear superposition. The pack has no inner or axial case walls and is held radially by an external overband ($t = 20\text{ mm}$, 316LN steel or filament-wound T800 CFRP) with winding hoop preload $\sigma_{\text{pre}}$ ($p_{\text{pre}} = \sigma_{\text{pre}} t / R_{\text{out}}$):
 
 | Overband ($t = 20\text{ mm}$) | $\sigma_{\text{pre}}$ (MPa) | $p_{\text{pre}}$ (MPa) | Pack $\sigma_{r,\max}$ (MPa) | Pack $\sigma_{r,\min}$ (MPa) | Pack $\sigma_{\theta,\max}$ (MPa) | Band $\sigma_{\theta,\text{total}}$ (MPa) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -65,7 +65,7 @@ With the pack unbonded from the inner and axial case walls and reacted radially 
 | T800 CFRP | 100 | 6.55 | **−0.45** | −21.86 | 157.9 | 259.1 |
 | T800 CFRP | 200 | 13.10 | **−0.49** | −27.93 | 126.2 | 321.3 |
 
-**Decision:** An unbonded (dry-wound, wax-impregnated, or PTFE/Kapton slip-lined) REBCO winding reacted by a 20 mm 316LN steel or CFRP external overband eliminates transverse delamination tension across the full pack ($\sigma_r \le -0.41\text{ MPa}$ everywhere under full 8 T Lorentz load) and cuts peak pack hoop stress by 39 %–60 % (from $278\text{ MPa}$ down to $111$–$190\text{ MPa}$), while keeping the 316LN overband at $240$–$348\text{ MPa}$ (below the $600\text{ MPa}$ 20 K allowable).
+**Result:** without case walls and with a 20 mm band, the calculated σ_r is not more than −0.41 MPa. The pack hoop stress decreases from 278 MPa to 111–190 MPa. The margin to tension is small (0.4 MPa). The neglected toroidal effect gives 20–21 MPa in the 3D Lorentz run against 14.5 MPa here. Thus, the model does not show that a real pack stays in compression. Code_Aster must repeat this case in 3D with contact.
 
 ## 5. Limits
 

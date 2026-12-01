@@ -42,12 +42,12 @@ A numerical check shows that the code solves the equations correctly. It does no
 | Converter rating | Engineering | derive, challenge | The price split of inverter and storage stage is assumed. No quote. |
 | Magnet cost | Engineering | fit, challenge | A fit to 34 built solenoids, with intervals. No quote. |
 | Case stress and weld fatigue | Graduate | calculate, challenge | Code_Aster 3D contact stress. No cryogenic fatigue data past 10⁴ cycles. |
-| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). The verified MSH 4.2 parser (`nz_length.py`) extracts per-turn azimuthal NZPV of 0.19–0.22 m/s (3.2 mm² Cu) and 0.59 m/s (1.0 mm² Cu), with 6-turn radial spread across 0.1 mm Kapton; no measurement confirms it. The 0.18 s decay mystery is resolved to 104-mm solid copper terminal sleeves (`RESULTS_NI_lag.md`). |
+| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns, one coarse mesh). It gives a calculated normal-zone speed of 0.19–0.34 m/s along one turn (3.2 mm² Cu). No mesh study and no measurement confirm it. |
 | No-insulation coil power limit | Graduate to research | derive the closed form | Contact resistance comes from model runs, not from a coil test. |
 | Supercapacitor and LFP aging | Research question | calculate the sensitivity scenarios | The shallow-cycle exponent k is not known. No cell test. |
 | Load trace and grid rule | Engineering | calculate | Replayed both the synthetic trace and four measured 20-ms 8-GPU traces from Elsayed et al. (2026) (`MEASURED-TRACES.md`, 12 scaling runs). Facility-level multi-rack synchronisation remains an assumption. |
 | Proton shielding | Undergraduate to graduate | calculate | The tracer gives transmission, not dose. No material interactions. |
-| Structural dynamics after a quench | Graduate | calculate | A MuJoCo spring model. Stiffness comes from Code_Aster. |
+| Structural dynamics after a quench | Graduate | calculate | A MuJoCo spring model with Biot–Savart coil forces. The net force of the toroid on itself is zero. Stiffness comes from Code_Aster. |
 
 ## What the learner can do
 
@@ -62,8 +62,8 @@ A numerical check shows that the code solves the equations correctly. It does no
 2. **Cluster-scale measured telemetry.** Single-node 20-ms 8-GPU traces from Elsayed et al. (2026) are now replayed in `integrated/economics/MEASURED-TRACES.md` (raw CSVs kept outside the repo per CC BY-NC-ND 4.0); real node duties are 38–46 % lower in energy swing and 63–69 % lower in throughput than the synthetic trace, and both REBCO toroids (12/12) and DE-optimised compact NbTi solenoids (16/16 across `split` and `dcbus`, even at 1× bottom-up magnet cost) lose to supercapacitors. Full multi-rack cluster synchronisation telemetry is still needed.
 3. **The shallow-cycle aging exponent k.** A two-month cell test measures it. It decides the supercapacitor and LFP costs.
 4. **The coupling time constant τ.** A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.
-5. **A full-size quench model.** The FiQuS model has 6 turns; its terminal-sleeve eddy physics (`0.18 s`), MSH 4.2 3D NZPV (`0.19–0.59 m/s`), and corrected non-shorting-terminal rerun (`a_ins_3p2_res_term`: detection `73.5 ms`, hybrid hot spot `224 K` vs `239 K` shorted, azimuthal NZPV `0.336 m/s`) are now complete (`sim/phaseC_quench/RESULTS.md`). A full-size multi-pancake coil model is still needed for design authority.
-6. **Transverse tension in REBCO (mitigated in FE, untested in hardware).** `sim/phaseD_solenoid/DELAMINATION.md` reproduces Code_Aster's 39 MPa tension within 1.3 % and shows that matching epoxy CTE to steel alone still leaves 14.4 MPa Lorentz pull-off at a bonded inner wall, whereas a dry/slip liner with a 20 mm 316LN or CFRP overband makes σ_r ≤ −0.41 MPa strictly compressive everywhere. A cyclic pancake coupon test is still required to validate fretting life.
+5. **A full-size quench model.** The FiQuS model has 6 turns and one mesh. With a resistive terminal layer, the calculated hot spot is 224 K, more than the 150 K limit. A mesh study and a full coil model are necessary.
+6. **Transverse tension in REBCO.** Code_Aster calculates approximately 40 MPa, which is in the delamination range. `sim/phaseD_solenoid/DELAMINATION.md` calculates that a pack without case walls and with a band stays in compression by 0.4 MPa. That axisymmetric model has no contact and no toroidal effect. A 3D model and a test must confirm it.
 7. **Radiation dose.** The shield result is transmission only. A Geant4 run with materials would give dose.
 
 ## Software status

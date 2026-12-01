@@ -34,16 +34,17 @@ This gives hundreds of MJ of pulsed storage from a magnet that is already necess
 - a 0.3 g / 0.2 g earthquake;
 - a quench of coil 0 when its dump switch does not operate. This is the worst credible fault. The per-coil currents come from the coupled circuit model (`quench_circuit.py`).
 
-When one coil loses current, its force does not cancel. Thus, the cold mass moves toward that coil.
+The forces come from an 18 × 18 Biot–Savart matrix (`out/quench_force_matrix.json`). The force of a toroid on itself is an internal force. Thus, its sum is zero at all currents, also when one coil has a different current. An external force on the cold mass comes only from the earthquake. The quench changes the forces between the coils.
 
 | Result | Value |
 |---|---|
 | Natural frequencies | cold mass 13 Hz lateral, 34 Hz vertical; coil on its keys 348 Hz |
 | Earthquake | 0.74 mm cold-mass motion. 13 Hz is much higher than the ground spectrum (approximately 2.5 Hz). |
-| **Quench, dump switch does not operate** | the cold mass moves **4.4 mm**; the struts carry **132 kN** laterally |
+| **Quench, dump switch does not operate** | calculated net force on the cold mass: zero. Toroidal force between coil 0 and each adjacent coil: **0.21 MN**. With the varistor only: 0.24 MN |
+| Strut set, maximum lateral force | 22 kN, from the earthquake |
 | Strut capacity | buckling 1.38 MN, compression 2.0 MN per strut |
 
-The quench sets the support loads, not the earthquake. The struts hold the quench load with a large margin. The leads and the cryocooler links must bend by some millimetres.
+The earthquake sets the strut loads, not the quench. The structure between adjacent coils must hold the toroidal force. This model does not calculate the stress from that force.
 
 This is a spring-and-mass model. It is not a test. The stiffness values are from finite-element runs, not from measurements.
 
