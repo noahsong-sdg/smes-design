@@ -46,3 +46,11 @@ The sweep used one seed, 80 iterations, the 144-filament grid and fixed limits o
 Thus, the rule rejects the first run. The second run uses the wider limits, a 5 % margin on each constraint during the optimisation, 120 iterations, population 10, and reports only values from the 576-filament grid. The predictions stay the same. The results of the first run were visible before the second run.
 
 **Second run: also failed the `fine` limit.** 63 of 600 built-cost designs (10.5 %) were infeasible on the 576-filament grid. No bottom-up design was infeasible. The cause: the built-cost law depends only on the stored energy. Thus, the optimiser selects small coils at approximately 10.3 T, where the critical current of NbTi at 4.2 K falls to almost zero. An error of a few per cent in the peak field then decides if the design is feasible. A constraint margin does not correct this. The fix: if the fine grid rejects a design, the optimiser does that row again directly on the 576-filament grid. The 537 other rows are not changed. The winners are then examined on a 2304-filament grid.
+
+## Acceptance rule for the third run (written before the run ended)
+The third run optimises a rejected row on the 576-filament grid, and the sweep reports values from the same grid. Thus, the `fine` check at 576 filaments passes by construction and is not evidence. The check is now:
+- **fine:** all 1,200 saved designs on 2304 filaments, with no optimisation.
+- **conv:** 100 random rows with 200 iterations and another seed. The rejected rows get the same second optimisation.
+- The `wide` check is not necessary, because the sweep now has those limits.
+
+The limits are the same as before: 3 % of the winners, 2 % of the median cost, and 5 % infeasible designs. Infeasible designs do not count as winners. If `fine` fails for the built-cost designs, the project does not report the 5 % quantile share or the median share.
