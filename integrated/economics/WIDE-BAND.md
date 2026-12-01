@@ -44,3 +44,5 @@ The sweep used one seed, 80 iterations, the 144-filament grid and fixed limits o
 | wide | 1 % / 0 % / 0 % | −0.7 % / −0.1 % | 0 % / 0 % | passed |
 
 Thus, the rule rejects the first run. The second run uses the wider limits, a 5 % margin on each constraint during the optimisation, 120 iterations, population 10, and reports only values from the 576-filament grid. The predictions stay the same. The results of the first run were visible before the second run.
+
+**Second run: also failed the `fine` limit.** 63 of 600 built-cost designs (10.5 %) were infeasible on the 576-filament grid. No bottom-up design was infeasible. The cause: the built-cost law depends only on the stored energy. Thus, the optimiser selects small coils at approximately 10.3 T, where the critical current of NbTi at 4.2 K falls to almost zero. An error of a few per cent in the peak field then decides if the design is feasible. A constraint margin does not correct this. The fix: if the fine grid rejects a design, the optimiser does that row again directly on the 576-filament grid. The 537 other rows are not changed. The winners are then examined on a 2304-filament grid.

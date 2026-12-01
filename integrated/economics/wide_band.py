@@ -99,7 +99,7 @@ def setup(p):
     G.apply({**p, "magnet_factor": 1.0}); M.PCS_BASIS = p["basis"]
 
 
-def optimise(p, dd, price, maxiter):
+def optimise(p, dd, price, maxiter, grid=A.NF):
     V = bounds(p["mw"])
     def ev(v, nf=A.NF):
         r = A.evaluate_solenoid({n: q for (n, _, _), q in zip(V, v)}, dd, "NbTi_4K", "steel", nf=nf)
@@ -113,14 +113,17 @@ def optimise(p, dd, price, maxiter):
 
     def f(v):
         try:
-            r = ev(v)
+            r = ev(v, grid)
             if r is not None:
                 r["constraints"] = {k: q - MARGIN for k, q in r["constraints"].items()}
             return C.penalised(r)
         except (ValueError, ZeroDivisionError, OverflowError, FloatingPointError):
             return 1e9
     res = differential_evolution(f, [(lo, hi) for _, lo, hi in V], seed=1, maxiter=maxiter, popsize=10, tol=1e-6, polish=False)
-    r = ev(res.x, 4 * A.NF); m = C.MULT * sum(r["cost_musd"][k] for k in ("conductor", "copper", "structure", "cryostat"))
+    r = ev(res.x, 4 * A.NF)
+    if grid == A.NF and (r is None or min(r["constraints"].values()) < -.01):       # the coarse grid passed a design that the fine grid rejects
+        return optimise(p, dd, price, maxiter, 4 * A.NF)
+    m = C.MULT * sum(r["cost_musd"][k] for k in ("conductor", "copper", "structure", "cryostat"))
     edge = [n for (n, lo, hi), v in zip(V, res.x) if v > hi - .01 * (hi - lo) or v < lo + .001 * (hi - lo)]
     return dict(tco=r["tco_musd"], E_MJ=r["E_MJ"], B=r["B_peak_T"], s_min=r["s_min"], magnet=m, viol=-min(0.0, min(r["constraints"].values())), at_bound=edge,
                 x={n: float(q) for (n, _, _), q in zip(V, res.x)}, T_hot=r["T_hot_K"], fence_m=r["fence_m"][1])
