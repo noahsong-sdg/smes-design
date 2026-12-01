@@ -1,0 +1,66 @@
+[
+ {
+  "name": "BPA 30 MJ, table II",
+  "src": "LA-7701-PR (1978), table II: mean radius 1.53 m, thickness 0.40 m, height 1.15 m",
+  "L_H": 2.512890926284997,
+  "E_MJ": 30.167255570051392,
+  "Bmax_T": 2.8269402420302825,
+  "Brmax_T": 1.94791798204151,
+  "NI": 4410000,
+  "coarse": {
+   "L_H": 2.512889350816075,
+   "E_MJ": 30.167236656546976,
+   "Bmax_T": 2.8199936669620334,
+   "Brmax_T": 1.9394137886092069,
+   "NI": 4410000
+  }
+ },
+ {
+  "name": "BPA 30 MJ, table I",
+  "src": "LA-7701-PR table I: thickness 0.42 m (height not legible, table II value)",
+  "L_H": 2.493572442443846,
+  "E_MJ": 29.93533717153837,
+  "Bmax_T": 2.806645265788049,
+  "Brmax_T": 1.911604430578337,
+  "NI": 4410000,
+  "coarse": {
+   "L_H": 2.4935210848077207,
+   "E_MJ": 29.934720623116686,
+   "Bmax_T": 2.796956630752252,
+   "Brmax_T": 1.9069839034611378,
+   "NI": 4410000
+  }
+ },
+ {
+  "name": "Chubu 1 MVA",
+  "src": "search summary: ID 0.38, OD 0.70, height 0.554 m, 6 x 49 x 18 turns. Target was seen first: not blind",
+  "L_H": 7.811928646545985,
+  "E_MJ": 0.9764910808182481,
+  "Bmax_T": 4.643284673256266,
+  "Brmax_T": 2.095359105783189,
+  "NI": 2646000,
+  "coarse": {
+   "L_H": 7.810951778470546,
+   "E_MJ": 0.9763689723088183,
+   "Bmax_T": 4.63262571641114,
+   "Brmax_T": 2.08627955992538,
+   "NI": 2646000
+  }
+ },
+ {
+  "name": "Grenoble Bi-2212",
+  "src": "arXiv 0812.3639 table 1. No turns: the energy 800 kJ is an input. Peak field was seen: not blind",
+  "L_H": null,
+  "E_MJ": 0.8,
+  "Bmax_T": 5.3759754809493385,
+  "Brmax_T": 2.4923057499508334,
+  "NI": 2010447.6053258644,
+  "coarse": {
+   "L_H": null,
+   "E_MJ": 0.8,
+   "Bmax_T": 5.366497958970677,
+   "Brmax_T": 2.4832315218967915,
+   "NI": 2010518.7227584864
+  }
+ }
+]
