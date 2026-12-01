@@ -172,7 +172,7 @@ Values are for A with the central cost and 0.8 kW/m² (43 windings, 302 A), on t
 - Axial force is not a problem: compression is 12 MPa or less and there is no tension, in all cases. For the repaired A, it is 29 MPa.
 - Cases 5 and 6 were added after the first results. Thus, they have no predictions.
 - **Added scan.** Case 5 passes with 12 and with 20 series switches (196 and 192 MPa), and fails with 8 (201 MPa). Its voltage with 12 switches is 10.005 kV at 1,200 steps, which is at the 10 kV limit (tolerance 0.1 %). Case 6 with a delay of 5 ms has 198 MPa and 10.4 kV. With a delay of 2 ms, it has 191 MPa and 10.2 kV. The copper stress passes at 5 ms or less, but the voltage limit fails at each delay.
-- **Thus:** the design needs converters that hold the current or a simultaneous trip, a delay of milliseconds, and at least 12 series switches for each winding. A dump resistor with 10 % lower voltage was not run. None of these has a cost in the model.
+- **Thus:** the design needs converters that hold the current or a simultaneous trip, a delay of milliseconds, and at least 12 series switches for each winding. The next section adds their cost, and a dump voltage of 0.9 of the limit.
 - Prediction: case 1 and case 3 were correct. Case 2 failed as predicted, but the end winding has more than the predicted 30–60 %. Case 4 failed as predicted.
 
 **Checks.** The total energy agrees with the cost model in 0.1 %, and the smallest eigenvalue of the inductance matrix is positive. With a finer grid, load changes 1–2 %, copper stress 2–4 %, and loss flux up to 75 %. The flux stays below the limit (511 W/m² at most). Case 4 changes 0.1 % or less in copper stress between 6,000 and 12,000 steps. With 400 steps it is not converged, thus the table uses the fine steps. Case 6 uses 4,000 steps. Cases 1–3 use 400.
@@ -207,3 +207,51 @@ Values are for A with the central cost and 0.8 kW/m² (43 windings, 302 A), on t
 **Rule.** The central winding cost is always present, and the recovery limit is 0.8 or 3 kW/m². A cell counts as below a competitor price only with the central protection cost. Option S or V is counted, whichever has the lower cost. The dump cases 1, 3, 5 and 6 (trip delay 5 ms, one of 12 sections lost) must pass for the counted design. If copper fails in the dump, one new optimization with a lower copper limit is permitted, and its cost is the result. Case 4 is reported: it is a design-basis event that the redundancy must make impossible, and no reliability is calculated here.
 
 **Prediction.** A stays withdrawn. Central protection adds $8–14M to A with S (the conduction loss is more than half), and $5–10M with V. A stays below its central competitor price ($164.6M). B (104.1 against 106.3) goes above its central price. The number of cells below the central price (0.8 kW/m²) changes from 3 to 1 or 2. Voltage passes in cases 1, 3, 5 and 6 with V. Copper is near 200 MPa in case 6, and can fail.
+
+## Cost of the protection: results
+Scripts: `best_prot.py` (optimization), `best_prot_dump.py` (dump, 4,000 steps, fine grid).
+
+**Only option S passes the dump. With it and the central winding cost, A costs $146.2M** (0.8 kW/m²), against $132.9M (low) and $164.6M (central) for the competitor. A stays withdrawn. Costs in $M:
+
+| | A, 0.8 | A, 3 | B, 0.8 | B, 3 |
+|---|---|---|---|---|
+| Central winding, no protection | 139.7 | 132.2 | 104.1 | 98.6 |
+| S, low | 143.7 | 136.1 | 107.8 | 102.3 |
+| **S, central** | **146.2** | 138.2 | 109.8 | 103.9 |
+| S, high | 154.8 | 146.0 | 117.1 | 110.7 |
+| V, low | 143.0 | 135.1 | 106.9 | 100.9 |
+| V, central (fails the dump) | 148.3 | 139.7 | 111.0 | 104.4 |
+| V, high | 163.4 | 153.2 | 122.2 | 114.3 |
+| Lowest competitor, low / central | 132.9 / 164.6 | the same | 91.8 / 106.3 | the same |
+
+Cells of the 45 below the central price, with central protection: **1** at 0.8 kW/m² (A), and 3 at 3 kW/m² (A, B, and 100 MW for 0.3 s with 1e9 cycles). No cell is below the low price. The three S designs at 3 kW/m² pass the dump cases, but have no bath that recovers. With high protection cost, only A is below the central price.
+
+**Where the S cost goes (A, 0.8 kW/m²):** $4.3M for the conduction loss of the switches (245 kW) over 20 years, and $1.5M for hardware after the overhead factors. The other part is the operating cost of the hardware and the changed design. Low to high protection is $143.7–154.8M.
+
+### Dump with the protection
+A, S, 0.8 kW/m² (38 windings, 336 A). All values are the worst of the windings.
+
+| Case | Voltage, kV | Load | Copper, MPa | Hot spot, K | Result |
+|---|---|---|---|---|---|
+| 1. One dumps, converters hold | 8.1 | 0.68 | 188 | 25 | pass |
+| 3. All dump | 9.0 | 0.68 | 188 | 37 | pass |
+| 5. All dump, one of 12 sections lost | 9.0 | 0.72 | 195 | 47 | pass |
+| 6. One dumps, others 5 ms later | 9.3 | 0.71 | 195 | 44 | pass |
+| 2. Others short-circuited | – | 1.43 | 298 | – | **fail** (the coordinated trip prevents it) |
+| 4. One switch chain stays closed | 9.2 | 0.70 | 948 | 166 | **fail** (12 series switches must prevent it) |
+
+All five S designs that were run (A and B at both limits, and the 0.3 s cell at 3 kW/m²) have the same pass and fail pattern. Their copper is 183–197 MPa in cases 1, 3, 5 and 6, against 200 MPa.
+
+**Option V fails for a physical reason.** A varistor has an almost constant voltage, thus the windings do not balance. If one of 12 sections of a varistor is lost, that winding keeps its current while the others go down. Its current goes to 2.2–3.1 times, its load is 1.1–2.0, and its hot spot is up to 398 K. The resistor balances, because its voltage goes down with its current. The repeat with a lower copper limit (86–150 MPa) does not remove this. It costs A $144–170M. Also, in case 6 the voltage is 10.0–10.05 kV, which is above the 10 kV limit by the varistor exponent.
+
+**Predictions.**
+- Correct: A stays withdrawn and below its central price. At 0.8 kW/m², B goes above its central price. The number of cells goes from 3 to 1. The conduction loss is more than half of the added S cost.
+- Wrong: S adds $6.5M (not $8–14M). At 3 kW/m², B stays below its central price. V passes cases 1 and 3, but not 5 and 6. I did not predict the instability of V.
+- V adds $8.7M, which is in the predicted range, but V fails.
+
+### Not verified
+- **Case 4 has no reliability number.** The design needs the switch chain not to stay closed: 12 series switches, two trip channels. The common-cause failure of the switches and the trip is not calculated. A mechanical backup switch is not in the cost.
+- Switch, resistor and trip costs are ASSUMED, except the list price of one module. No offer or measured installation cost was found.
+- The switches need a short-circuit and cooling design. Semiconductors that carry the current for 20 years with 1e8 cycles have no life check.
+- The varistor exponent is ASSUMED (30). Its energy limit is not sized. The resistor mass and temperature are not sized.
+- The dump does not include trip-time spread between windings, except one winding before all others.

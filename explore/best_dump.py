@@ -35,7 +35,7 @@ def state(d, I, dI):
     return B, Ic, load, np.bincount(d["o"], load, d["m"]) / np.bincount(d["o"]), sz, hoop, q / (2 * d["a"])
 
 
-def run(d, case, i, T0, ndt, keep=.75, delay=.02):
+def run(d, case, i, T0, ndt, keep=.75, delay=.02, clamp=False):
     m, L, R0 = d["m"], d["L"], d["R0"]; I = np.full(m, d["I0"]); r = np.zeros(m); t = 0.; out = dict(case=case, winding=i, load=0., load_winding=None, V=0., sz_max=-1e9, sz_min=1e9, flux=0., I_ratio=1., copper=0.)
     if case in (1, 2): r[i] = R0
     if case == 3: r[:] = R0
@@ -49,11 +49,15 @@ def run(d, case, i, T0, ndt, keep=.75, delay=.02):
         Rk = 0.
         if case == 4:
             rho = Q.rhoT(T, d["Bc"] if "Bc" in d else 4.); Rk = float((rho * d["len_cell"] * nrm / d["Acu"])[k4].sum()); r[i] = Rk
+        if clamp:                                                                                                # varistor: V = V0 (I / I0)^(1/30); tail below 1 % of I0 is a resistance
+            act = r > 0; mag = np.maximum(np.abs(I), .01 * d["I0"]); rv = R0 * d["I0"] * (mag / d["I0"]) ** (1 / 30) / mag; r = np.where(act, rv, 0.)
+            if case == 5: r[i] *= keep
+            if case == 4: r[i] = Rk
         hold = case == 1
-        if hold: Inew = I.copy(); Inew[i] = I[i] / (1 + dt * R0 / L[i, i])
+        if hold: Inew = I.copy(); Inew[i] = I[i] / (1 + dt * r[i] / L[i, i])
         else: Inew = np.linalg.solve(L + dt * np.diag(r), L @ I)
         dI = (Inew - I) / dt; I = Inew; t += dt; n += 1; V = np.abs(L @ dI) if hold else np.abs(r * I)
-        if hold: V[i] = R0 * I[i]
+        if hold: V[i] = r[i] * I[i]
         if case == 4: V[i] = 0.; out["V_internal"] = max(out.get("V_internal", 0), abs(Rk * I[i]))
         if n % 4 == 1 or case == 4 and n < 2 * ndt:
             B, Ic, load, _, sz, hoop, fl = state(d, I, dI); d["Bc"] = np.maximum(B, .1); cold = (d["o"] != i) if case not in (3, 5, 6) else np.ones(load.size, bool)
