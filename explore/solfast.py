@@ -36,8 +36,9 @@ def table():
 T = table(); SP = [RectBivariateSpline(np.log(AL), np.log(BE), np.log(T[..., k])) for k in range(T.shape[2])]
 
 
-def evaluate(x, E_u, P, N_yr, f_cyc, tau_c=5e-3, usd_mult=None):
-    """x: r1, alpha, beta, I_kA, A_cu_mm2, n_sect, V_kV, s (arrays). Returns dict of arrays."""
+def evaluate(x, E_u, P, N_yr, f_cyc, tau_c=5e-3, usd_mult=None, strict=None):
+    """strict: None, or dict(Rc, stekly): strand coupling loss, strand stability and cooling layers (cable.py, transient.py).
+    x: r1, alpha, beta, I_kA, A_cu_mm2, n_sect, V_kV, s (arrays). Returns dict of arrays."""
     r1, al, be, I, Acu, ns, V, s = x; I = I * 1e3; V = V * 1e3; Acu = Acu * 1e-6; ns = np.round(ns)
     q = [np.exp(S.ev(np.log(al), np.log(be))) for S in SP]
     E = E_u / (1 - s * s); NI = np.sqrt(E / (q[0] * r1)); B = q[1] * NI / r1
@@ -51,6 +52,13 @@ def evaluate(x, E_u, P, N_yr, f_cyc, tau_c=5e-3, usd_mult=None):
     qh = 8 / (3 * math.pi) * jc * d * Bm / 3 * np.where(xx < 1, xx ** 2, 1)
     wt = 2 * math.pi * f_cyc * tau_c; qc = Bm ** 2 / MU0 * 2 * math.pi * wt / (1 + wt ** 2)      # coupling, per m3 of wire
     Wac = (qh + qc) * Vc * N_yr / 3.156e7
+    st_ = np.full_like(B, 1.); lay = np.zeros_like(B)
+    if strict:
+        N = np.maximum(2, np.ceil(Ac / (math.pi * .8e-3 ** 2 / 4))); w = N * .42e-3; dB = 2 * Bm * 2 * f_cyc * np.sqrt(np.minimum(N_yr / f_cyc / 3.156e7, 1))
+        Wac = Wac + dB ** 2 / strict["Rc"] / 120 * (w / 2 / .75e-3) * N * (N - 1) * .1 * Vc
+        rho = 1.6e-10 + 2.5e-10; tc = 9.2 * (1 - np.minimum(B, 14) / 14.5) ** .59
+        st_ = 1 - rho * I * I / ((Ac * 2 / 3 + Acu) * 1500 * .5 * (2 * w + 3e-3) * (tc - 4.2)) / strict["stekly"]
+        lay = np.ceil((al - 1) * r1 / np.sqrt(8 * .05 * .25 / np.maximum(Wac / (area * L), 1e-3))); fc = fc + lay * .005 / ((al - 1) * r1)      # 5 mm of channel for each layer
     rin = np.maximum(r1 - .15, 0); ro = r1 * al + .15; H = 2 * be * r1 + .3
     Acr = 2 * math.pi * (rin + ro) * H + 2 * math.pi * (ro ** 2 - rin ** 2)
     Qj = (ns + 1) * C.JOINT_R_OHM * I ** 2; Q = Wac + C.STATIC_W_M2 * Acr + Qj + 2 * M.LEAD_20 * I / 1e3
@@ -63,7 +71,7 @@ def evaluate(x, E_u, P, N_yr, f_cyc, tau_c=5e-3, usd_mult=None):
     Th = np.interp(I * I * (M.T_DETECT["cowound"] + tau / 2) / AcuT ** 2, M._Zg, M._Tg)
     Req = np.maximum((1e-7 * q[6] * NI * r1 ** 2 / 5e-4) ** (1 / 3), r1 * al * 1.05)
     Pp = C.P; parts = np.array([Vc * 1.5e6 * 1.35, Nt * Acu * L * 8960 * 12, fs * area * L * 1600 * 1.15 * 40,
-                                Acr * M.CRYOSTAT_USD_PER_M2])
+                                Acr * M.CRYOSTAT_USD_PER_M2 + (lay * L * 2 * be * r1 * 1000 if strict else 0)])
     land = math.pi * Req ** 2 * Pp["land_usd_m2"]
     mag = parts.sum(0) if usd_mult is None else np.maximum(parts.sum(0), usd_mult(E / 1e6))
     thru = E_u * N_yr / 3.6e6
@@ -71,12 +79,12 @@ def evaluate(x, E_u, P, N_yr, f_cyc, tau_c=5e-3, usd_mult=None):
     conv = M.CHOP_LOSS * P / s * np.sqrt(.5 * (1 + s * s)) + M.INV_LOSS * 2 * thru / 8.76
     capex = C.MULT * (mag + land + pcs + M.CONTROLS_USD + M.SECTION_USD * ns + cap)
     opex = (wp + conv) * 8.76 * .1 + .02 * capex + .05 * cap
-    cons = np.array([1 - fc - fs, 1 - sz / A.SIGMA_Z_ALLOW, V * s * I / P - 1, 1 - Th / M.T_HOT_MAX, 1 - Req / A.FENCE_MAX_M, 1 - B / 9.5])
+    cons = np.array([1 - fc - fs, 1 - sz / A.SIGMA_Z_ALLOW, V * s * I / P - 1, 1 - Th / M.T_HOT_MAX, 1 - Req / A.FENCE_MAX_M, 1 - B / 9.5, st_])
     return dict(tco=capex + 20 * opex, cons=cons, E=E, B=B, NI=NI, Wac=Wac, Q=Q, mag=mag, parts=parts, capex=capex, Th=Th, Req=Req,
                 Vc=Vc, fs=fs, fc=fc, sz=sz, Nt=Nt, Ac=Ac, L=L, conv=conv)
 
 
-BND = np.array([(.15, 12), (1.03, 3), (.08, 3), (.5, 60), (0, 400), (1, 40), (.5, 10), (.3, .95)])
+BND = np.array([(.15, 12), (1.03, 3), (.08, 3), (.5, 60), (0, 2000), (1, 40), (.5, 10), (.3, .95)])
 LOG = np.array([1, 0, 1, 1, 0, 0, 1, 0], bool)
 
 

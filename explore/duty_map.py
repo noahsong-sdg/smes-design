@@ -12,6 +12,7 @@ from solfast import M, C
 sys.path.insert(0, str(S.ROOT / "integrated/magnet_cost")); import fit   # noqa: E402
 AS = C.AS; YR = 20; T20 = 20 * 3.156e7
 PS = (1e6, 10e6, 100e6); TS = (.01, .03, .1, .3, 1, 3, 10, 30, 100); NS = (1e4, 1e5, 1e6, 1e7, 1e8, 1e9)
+STRICT = dict(Rc=1e-3, stekly=1.0) if "strict" in sys.argv else None
 SAME = "same" in sys.argv      # competitors: the same chopper hardware and loss rule as SMES, only while power flows
 DCDC = M.CHOP_LOSS * 1.5 if SAME else M.DCDC_LOSS      # 1.5: mean current at 2:1 voltage swing
 conv = lambda P, N, E, eff_ex: (2 * N / YR * E / 3.6e6) * (M.INV_LOSS + (DCDC if eff_ex == M.DCDC_LOSS else eff_ex)) * .1       # $/yr of converter loss
@@ -74,7 +75,7 @@ def cell(c):
     for k, fn in OTH.items(): r[k] = [fn(P, t, N, False) / 1e6, fn(P, t, N, True) / 1e6]
     for nm, sh in built.items():
         um = None if nm is None else (lambda E_MJ: fit.CPI * np.exp(a_ + b_ * np.log(E_MJ) + sh) * 1e6 / C.MULT)
-        o = [S.opt(E, P, N / YR, f, seed=s, usd_mult=um) for s in (0, 1)]; o = [q for q in o if q["ok"]]
+        o = [S.opt(E, P, N / YR, f, seed=s, usd_mult=um, strict=STRICT) for s in (0, 1)]; o = [q for q in o if q["ok"]]
         r["smes_" + (nm or "bottom_up")] = dict(min(o, key=lambda q: q["tco"])) if o else None
     return r
 
@@ -93,4 +94,4 @@ if __name__ == "__main__":
             print(key, nm, len(w), "of", len(R), [(r["P"] / 1e6, r["t"], "%.0e" % r["N"], round(r[key]["tco"] / 1e6, 2), round(min(r[k][j] for k in OTH), 2)) for r in w][:40])
     import collections
     for j in (0, 1): print("lowest competitor", collections.Counter(min(OTH, key=lambda k: r[k][j]) for r in R))
-    json.dump(out, open("duty_map_same.json" if SAME else "duty_map.json", "w"), indent=1, default=float); print("infeasible", out["infeasible"], out["sec"])
+    json.dump(out, open("duty_map" + ("_same" if SAME else "") + ("_strict" if STRICT else "") + ".json", "w"), indent=1, default=float); print("infeasible", out["infeasible"], out["sec"])
