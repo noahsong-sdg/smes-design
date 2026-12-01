@@ -45,7 +45,7 @@ A numerical check shows that the code solves the equations correctly. It does no
 | Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns, one coarse mesh). It gives a calculated normal-zone speed of 0.19–0.34 m/s along one turn (3.2 mm² Cu). No mesh study and no measurement confirm it. |
 | No-insulation coil power limit | Graduate to research | derive the closed form | Contact resistance comes from model runs, not from a coil test. |
 | Supercapacitor and LFP aging | Research question | calculate the sensitivity scenarios | The shallow-cycle exponent k is not known. No cell test. |
-| Load trace and grid rule | Engineering | calculate | Replayed both the synthetic trace and four measured 20-ms 8-GPU traces from Elsayed et al. (2026) (`MEASURED-TRACES.md`, 12 scaling runs). Facility-level multi-rack synchronisation remains an assumption. |
+| Load trace and grid rule | Engineering | calculate | One synthetic trace and four measured 8-GPU node traces (Elsayed et al., 2026). The scaling from one node to a facility is an assumption. |
 | Proton shielding | Undergraduate to graduate | calculate | The tracer gives transmission, not dose. No material interactions. |
 | Structural dynamics after a quench | Graduate | calculate | A MuJoCo spring model with Biot–Savart coil forces. The net force of the toroid on itself is zero. Stiffness comes from Code_Aster. |
 
@@ -59,7 +59,7 @@ A numerical check shows that the code solves the equations correctly. It does no
 ## Gaps with the highest value
 
 1. **No quotes.** The magnet, converter and supercapacitor prices decide the result. `integrated/SOURCES.md` shows the constants that have no source. `integrated/economics/GLOBAL-SENSITIVITY.md` shows which of them are important.
-2. **Cluster-scale measured telemetry.** Single-node 20-ms 8-GPU traces from Elsayed et al. (2026) are now replayed in `integrated/economics/MEASURED-TRACES.md` (raw CSVs kept outside the repo per CC BY-NC-ND 4.0); real node duties are 38–46 % lower in energy swing and 63–69 % lower in throughput than the synthetic trace, and both REBCO toroids (12/12) and DE-optimised compact NbTi solenoids (16/16 across `split` and `dcbus`, even at 1× bottom-up magnet cost) lose to supercapacitors. Full multi-rack cluster synchronisation telemetry is still needed.
+2. **Cluster-scale measured load trace.** The project calculated the duty of four measured 8-GPU node traces (Elsayed et al., 2026). The LLM nodes have a smaller energy swing than the synthetic trace. The cost comparison on these traces is in a new run. No measured trace of a full facility is available.
 3. **The shallow-cycle aging exponent k.** A two-month cell test measures it. It decides the supercapacitor and LFP costs.
 4. **The coupling time constant τ.** A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.
 5. **A full-size quench model.** The FiQuS model has 6 turns and one mesh. With a resistive terminal layer, the calculated hot spot is 224 K, more than the 150 K limit. A mesh study and a full coil model are necessary.
