@@ -22,7 +22,9 @@ def job(a):
     mode, r = a; p = r["p"]
     if mode == "fine":
         names = [n for n, _, _ in W.bounds(p["mw"])]; todo = iter(("bu", "built"))
-        W.differential_evolution = lambda f, b, **kw: type("R", (), dict(x=np.array([r[next(todo)]["x"][n] for n in names])))
+        def fixed(f, b, **kw):
+            x = r[next(todo)]["x"]; return type("R", (), dict(x=np.array([x[n] for n in names])))
+        W.differential_evolution = fixed
         W.optimise = lambda q, d, price, m: BASE_OPT(q, d, price, m, 4 * W.A.NF)              # no second optimisation when a design fails
         W.A.evaluate_solenoid = lambda x, d, c, s, nf=None: BASE_EVAL(x, d, c, s, nf=16 * W.A.NF)
     else:
