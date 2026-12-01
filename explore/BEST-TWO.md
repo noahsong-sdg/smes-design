@@ -182,3 +182,28 @@ Values are for A with the central cost and 0.8 kW/m² (43 windings, 302 A), on t
 - Case 4 has an adiabatic conductor without helium. It does not follow the quench of the neighbors, the heat flow or the voltage between turns.
 - There is no shield, vessel, eddy or resistive-switch effect.
 - The limits for copper, recovery and voltage are ASSUMED. No measured winding rate was found.
+
+## Cost of the protection: rules and predictions before the runs
+
+**Anchor.** Distributor list prices for a 1.7 kV, 450 A dual IGBT module are approximately $190–221, thus $95–110 for each switch. No price was found for a dump resistor, a varistor bank or a trip system. All other values are ASSUMED.
+
+**Option S, separate switches.** Each winding has n series switches. Each switch has its own resistor, and the dump voltage is 0.9 of the 10 kV limit. The switches carry the coil current at all times, thus their conduction loss has an energy cost.
+
+**Option V, varistors.** The converter valves open, and zinc-oxide varistors (resistors with an almost constant voltage) across each winding take the energy. No extra switch carries the current, except the redundant levels in the two converter valves. The varistors must not conduct in operation. Thus, the operating voltage is the clamp voltage divided by a protection ratio, and the coil needs more windings or current for the same power.
+
+| | Low | Central | High |
+|---|---|---|---|
+| One switch, list price, $ for each 450 A | 95 | 105 | 110 |
+| Factor for gate drive, snubber, cooling and assembly | 2 | 3 | 5 |
+| Use of the rated current | 0.8 | 0.7 | 0.6 |
+| Switches in series (option S) | 12 | 12 | 20 |
+| Voltage drop of one switch, V | 1.2 | 1.6 | 2.0 |
+| Resistor, $/MJ of stored energy | 100 | 300 | 1,000 |
+| Varistor, $/MJ of stored energy | 500 | 1,500 | 5,000 |
+| Redundant levels in each of two valves (option V) | 1 | 2 | 4 |
+| Protection ratio (option V) | 1.3 | 1.5 | 1.8 |
+| Fast detection and trip for each winding, two independent channels, $ | 5,000 | 15,000 | 40,000 |
+
+**Rule.** The central winding cost is always present, and the recovery limit is 0.8 or 3 kW/m². A cell counts as below a competitor price only with the central protection cost. Option S or V is counted, whichever has the lower cost. The dump cases 1, 3, 5 and 6 (trip delay 5 ms, one of 12 sections lost) must pass for the counted design. If copper fails in the dump, one new optimization with a lower copper limit is permitted, and its cost is the result. Case 4 is reported: it is a design-basis event that the redundancy must make impossible, and no reliability is calculated here.
+
+**Prediction.** A stays withdrawn. Central protection adds $8–14M to A with S (the conduction loss is more than half), and $5–10M with V. A stays below its central competitor price ($164.6M). B (104.1 against 106.3) goes above its central price. The number of cells below the central price (0.8 kW/m²) changes from 3 to 1 or 2. Voltage passes in cases 1, 3, 5 and 6 with V. Copper is near 200 MPa in case 6, and can fail.
