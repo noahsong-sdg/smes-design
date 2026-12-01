@@ -160,24 +160,27 @@ def q_cycle(dI_frac, period, tau):
 
 
 def smes_duty(e, E_u, tau, s=0.5):
-    """AC-loss multiplier (vs 5e6 sine swings at 0.5 Hz) and weld-fatigue-equivalent full swings per year."""
+    """AC-loss multiplier (vs 5e6 sine swings at 0.5 Hz), round-wire Bean linear multiplier, and weld-fatigue swings/yr."""
     E_inst = E_u / (1 - s * s); rngE = e.max() - e.min()
     En = E_inst * s * s + (E_u - rngE) / 2 + (e - e.min())
     I = np.sqrt(En / E_inst)[::10]
-    q = 0.0; neq = 0.0
+    q = 0.0; q_bean = 0.0; neq = 0.0
     for r, mean, c, i0, i1 in rainflow.extract_cycles(I):
         q += c * q_cycle(r, (i1 - i0) / 100 * 2, tau)
+        # Round-wire NbTi / MgB2 filaments (Bp ~ 6-9 mT) are fully penetrated on nearly every swing -> Q(r) scales linearly with r
+        q_bean += c * (r / max(1 - s, 1e-6))
         neq += c * (((mean + r / 2) ** 2 - (mean - r / 2) ** 2) / (1 - s * s)) ** 3
-    return q * PER_YR / (5e6 * q_cycle(1 - s, 2.0, tau)), max(neq * PER_YR, 1e3)
+    return q * PER_YR / (5e6 * q_cycle(1 - s, 2.0, tau)), max(neq * PER_YR, 1e3), q_bean * PER_YR / 5e6
 
 
 def smes_app(E_u_MJ, P_MW, e, tau, thru_kWh_yr):
     tab = [smes_duty(e, E_u_MJ * 1e6, tau, float(s)) for s in S_TAB]
-    s_table = (S_TAB, np.log([m for m, _ in tab]), np.log([n for _, n in tab]))
-    mult, neq = smes_duty(e, E_u_MJ * 1e6, tau)
+    s_table = (S_TAB, np.log([m for m, _, _ in tab]), np.log([n for _, n, _ in tab]))
+    s_table_bean = (S_TAB, np.log([max(mb, 1e-9) for _, _, mb in tab]))
+    mult, neq, mult_bean = smes_duty(e, E_u_MJ * 1e6, tau)
     return {**M.APPS["ai_smoothing"], "E_usable_MJ": E_u_MJ, "P_MW": P_MW, "cycles_per_yr": neq,
-            "duty_mult": mult * 5e6 / neq, "years": YEARS,
-            "s_table": s_table, "thru_kWh_yr": thru_kWh_yr}, mult, neq
+            "duty_mult": mult * 5e6 / neq, "duty_mult_bean": mult_bean * 5e6 / neq, "years": YEARS,
+            "s_table": s_table, "s_table_bean": s_table_bean, "thru_kWh_yr": thru_kWh_yr}, mult, neq
 
 
 def smes_in(d):
@@ -254,7 +257,7 @@ def supercap(d, usd_kwh, hyp, bop=1.15):
             bank = Nm * 0.5 * SC["C"] * SC["V_R"] ** 2 / 3.6e6 * usd_kwh * bop
             th = 1000.0 * q_mod * Nm / 1e3
             pcs = M.pcs_usd(P, P * Vhi / Vlo)
-            loss_kWh = 2 * MP * d["thru_GWh_yr"] * 1e6 * (M.DCDC_LOSS + (M.INV_LOSS if M.PCS_BASIS == "split" else 0.0))
+            loss_kWh = 2 * MP * d["thru_GWh_yr"] * 1e6 * (M.DCDC_LOSS + (M.INV_LOSS if M.PCS_BASIS != "dcbus" else 0.0))
             capex = MULT * (bank + th + pcs + M.CONTROLS_USD)
             opex = q_mod * Nm / 1e3 * 8760 * ELEC + loss_kWh * ELEC + 0.02 * capex
             tco = capex + n_rep * MULT * bank + YEARS * opex

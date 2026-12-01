@@ -10,6 +10,7 @@ A numerical check shows that a code solves its equations correctly. It does not 
 |---|---|---|---|
 | A1 | FiQuS 2D tape AC loss against the analytic Norris strip (phase A) | +5.8 / +3.2 / −1.9 / −11.3 % over the current range | **Pass.** The mesh limits the −11 % case at the highest current. |
 | A2 | dolfinx coax field against the analytic solution (phase A) | relative L2 error 1.6×10⁻³, convergence rate ≈ 2 | **Pass** |
+| A3 | Axisymmetric orthotropic thermo-elastic FE (`sim/phaseD_solenoid/delamination.py`) | Free contraction max stress $4.0\times 10^{-11}\text{ MPa}$; two-ring Lamé shrink-fit relative error $3.18\times 10^{-5}$; matches 3D Code_Aster Phase B2 combined $\sigma_r$ within 1.3 % ($38.5$ vs $39\text{ MPa}$) and $\sigma_z$ within 0.2 % ($47.1$ vs $47\text{ MPa}$). | **Pass** (`DELAMINATION.md`) |
 | V1 | Inductance: analytic `sizing.py` against flux linkage in the 3D magpylib model | 6.09 H in the coil plane, 3.97 H at mid-gap, mean **5.03 H** against 5.00 H | **Pass (approximately 1 %).** The ±20 % difference between coil plane and gap is the ripple of the 18 coils. A direct ∫B²/2μ₀ integral gave +31 %. The singular field near the filament line currents causes this error. It is not a design error. |
 | V1b | Bore field against the ideal toroid μ₀NI/2πr | in 2 % at r = R ± a/2 | **Pass** |
 | V2 | Kim fit extrapolation: fit at B ≤ 5 T, prediction at 5–8 T | 6 of 7 tapes in 2–7 %. The fit **over-predicts SuperPower HM by 15–18 %**. | **Pass with a caution.** Above 8 T, Kim extrapolations can be up to 15–20 % too high. |
@@ -45,10 +46,10 @@ The raw case maximum of 711 MPa is at the artificial anchor spring. The table do
 
 **The 1 GPa hot spot of the 2D model was not real.** In the bonded 3D model, it is a singularity at the bearing edge. It increases from 634 to 868 MPa when the mesh becomes finer, and the p99 decreases. The design needs a conforming inner-leg bearing that can slide. The design now has a 10 mm "nose". This sets the outer radius of the bucking cylinder to 0.5133 m.
 
-**Risk: transverse tension in the winding pack.**
-- The tension normal to the tape face is approximately 40 MPa. This is in the delamination range of REBCO (10–50 MPa).
-- Most of it comes from cool-down. The differential contraction is an assumption: 4e-3 against 2.9e-3.
-- Possible corrections: a non-bonded pack with a release layer, insulation with lower contraction, or radial pre-compression.
+**Risk: transverse tension in the winding pack (mitigation study in `sim/phaseD_solenoid/DELAMINATION.md`).**
+- The tension normal to the tape face in the bonded 4-sided 316LN box case is 38.5–41.5 MPa (39–40 MPa in Code_Aster). This is in the delamination range of REBCO (10–50 MPa).
+- Matching epoxy transverse contraction to 316LN steel ($-2.9\times 10^{-3}$) eliminates cool-down tension ($1.1\text{ MPa}$), **but leaves $14.4\text{ MPa}$ Lorentz pull-off tension** if the inner steel wall remains bonded.
+- A full release / dry-wound slip interface with a 20 mm 316LN steel or T800 CFRP external overband eliminates transverse tension across the entire pack ($\sigma_r \le -0.41\text{ MPa}$ strictly compressive under 8 T Lorentz load) and reduces peak pack hoop stress by 39–60 %. A cyclic pancake coupon test is still required to validate fretting life.
 
 ## V10: quench (FiQuS, phase C)
 
@@ -69,10 +70,14 @@ Details are in `sim/phaseC_quench/RESULTS.md`.
 To stay at 150 K, the insulated design needs 4–5 mm² of Cu per turn or faster detection. A metal-insulated winding prevents the problem for this disturbance.
 
 **Limits.**
-- **The end turns of the model are short-circuited** by its terminal contact layer, and the inductance is 12 times too low. A test with a resistive layer gave 54–58 µH (analytic 57 µH). The prediction of that test (46.8 µH in 5 %) missed. Thus, 239 K and 229 K come from a defective model (`sim/phaseC_quench/RESULTS_NI_lag.md`).
+- **End-turn contact short verified by corrected rerun (`a_ins_3p2_res_term`, `results_res_term.json`):** Re-running Case a with `terminalContactLayer.resistivity = 1e-3 Ω·m` detects 14.5 ms earlier (`73.5` vs `87.9 ms`), lowers $T_{\text{det}}$ from `95.9` to `90.1 K`, lowers the hybrid hot spot from `238.6` to **`223.9 K`** (still well above the 150 K limit), and raises per-turn azimuthal NZPV from `0.223` to **`0.336 m/s`**. The mesh/GetDP audit (`RESULTS_NI_lag.md`) also identified 104-mm-tall solid RRR=100 copper terminal sleeves with $\tau_{\text{sleeve}} \approx 0.18\text{ s}$ plus copper `transitionNotch` bridges.
+- **Verified 3D NZPV (`nz_length.py`, `results_nzpv.json`, `results_res_term.json`):** the rewritten MSH 4.2 parser separates per-turn azimuthal NZPV (`0.336 m/s` corrected / `0.223 m/s` shorted at 3.2 mm² Cu, `0.592 m/s` at ~1 mm² Cu, `0.190 m/s` natural defect) from 6-turn radial spread across the 0.1 mm Kapton.
 - The model is coarse and has only 6 turns.
 - The heater energy adds to the joule heat. Thus, the result is pessimistic.
-- A second run (V14) started the quench from a defect, not from a heater: Jc at 30 % over 2 cm. Detection took 473 ms. The hot spot was 229 K, more than the 150 K limit. The propagation speed was 0.24–0.42 m/s, 4–6 times the adiabatic estimate. No measurement confirms this speed.
+
+## V15: measured 8-GPU node traces (Elsayed et al., 2026)
+
+Details are in `integrated/economics/MEASURED-TRACES.md` (`measured.py`, `measured.json`, `measured_nbti.py`, `measured_nbti.json`, `tests/test_measured.py`). Four 20-ms, 15-minute 8-GPU node traces (B200 LLM seq2048/seq4096, H100 LLM seq2048, B200 Image Generation) were replayed under `sync`, `jitter` (50 ms s.d.), and `indep` scaling. Real 8-GPU LLM traces demand 38–46 % less energy swing (`10.7–12.2 MJ` vs `19.7 MJ`) and 63–69 % less annual throughput (`7.2–8.5 GWh/yr` vs `22.9 GWh/yr`) than the synthetic central trace, even under lockstep `sync` scaling. Both the REBCO toroid (`12/12`) and the DE-optimised compact NbTi solenoid (`16/16` across `split` and `dcbus`, even at `1×` bottom-up magnet cost) cost more than supercapacitors on every measured trace. Raw CSVs remain outside this repository per CC BY-NC-ND 4.0.
 
 ## Not validated
 

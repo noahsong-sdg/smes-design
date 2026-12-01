@@ -28,6 +28,8 @@ STRUCT = {
                  frange=lambda N: 300e6),                                      # ASSUMED UD CFRP tension-tension
 }
 NF = 144                            # filaments per coil; peaks Richardson-extrapolated with NF/4 (axisym.selftest)
+V_MAX_V = 5e3                       # default dump voltage ceiling (V); wide_band.py widens to 10e3
+FENCE_MAX_M = 150.0                 # default 0.5 mT fence ceiling (m); wide_band.py widens for 100-200 MW
 
 
 def _lims(names):
@@ -104,21 +106,21 @@ def evaluate_solenoid(x, duty, cond="REBCO20", struct="steel", shielded=False, n
         Bm_perp = 0.5 * (1 - S_MIN) * float(np.mean(np.abs(Br)))
         Bm_abs = 0.5 * (1 - S_MIN) * float(np.mean(Babs))
         q_ac += C.ac_loss_per_m3_cycle(cond, Bm_perp, Bm_abs, Beff, x["n_fil"]) * Nt * A_c * turn_len
-        A_cu_turn = A_c * cd["cu"] + A_x
-    ac_W = C.ac_watts(q_ac, 1.0, app)
+        A_cu_turn = min(A_cu_turn, A_c * cd["cu"] + A_x) if A_cu_turn is not None else (A_c * cd["cu"] + A_x)
+    ac_W = C.ac_watts(q_ac, 1.0, app, round_wire=(cd["df"] is not None), s_min=S_MIN)
     # cryostat: one annular vessel spanning all coils, 0.15 m clearances
     r_in = max(coils[0]["box"][0] - 0.15, 0.0); r_out = max(c["box"][1] for c in coils) + 0.15
     H = 2 * max(c["box"][3] for c in coils) + 0.3
     A_cryo = 2 * math.pi * (r_in + r_out) * H + 2 * math.pi * (r_out**2 - r_in**2)
-    cr = C.cryo(ac_W, cd["T"], I, A_cryo)
+    cr = C.cryo(ac_W, cd["T"], I, A_cryo, n_joints=2 * len(coils))
     T_hot, tau = C.hot_spot(I, E_inst, ns, V, A_cu_turn)
     R_ax, R_eq = X.stray_radius(coils) if stray else (0.0, 0.0)
     nf = max(1, int(round(x["n_fil"])))
     cond_usd = V_cond * cd["usd"]() * (1 + (M.STRIATION_PREMIUM if (cd["df"] is None and nf > 1) else 0)) * (1 + M.WIND_FAB)
     parts = dict(conductor=cond_usd, copper=V_cu * 8960 * P["cu_usd_kg"], structure=m_struct * st["usd"](),
                  cryostat=A_cryo * M.CRYOSTAT_USD_PER_M2, land=math.pi * R_eq**2 * P["land_usd_m2"])
-    cons.update(power=V * S_MIN * I / duty["P"] - 1, hot_spot=1 - T_hot / M.T_HOT_MAX, dump_voltage=1 - V / 5e3,
-                fence=1 - R_eq / 150.0)
+    cons.update(power=V * S_MIN * I / duty["P"] - 1, hot_spot=1 - T_hot / M.T_HOT_MAX, dump_voltage=1 - V / V_MAX_V,
+                fence=1 - R_eq / FENCE_MAX_M)
     return dict(parts=parts, P_W=duty["P"], s_min=S_MIN, thru=app["thru_kWh_yr"] * duty.get("share", 1.0), wallplug_W=cr["wallplug"], cryo_capex=cr["capex"], n_sect=ns,
                 constraints=cons, B_peak_T=Bpk, E_MJ=E_inst / 1e6, NI_MA=NI / 1e6, turns=tot_turns,
                 cond_km_equiv=V_cond / (M.W_TAPE * M.T_TAPE) / 1e3 if cd["df"] is None else V_cond * 1e6 / 1e3,

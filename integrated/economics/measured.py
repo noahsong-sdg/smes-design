@@ -17,7 +17,7 @@ import ai_smoothing as A
 HERE = Path(__file__).parent
 TIME = re.compile(r"time|date|elapsed", re.I)
 POWER = re.compile(r"gpu.*power|power.*(draw|usage|w\b|watt)", re.I)
-NOT = re.compile(r"limit|percent|%|cpu|cap", re.I)
+NOT = re.compile(r"limit|percent|%|cpu|cap|tdp", re.I)
 
 
 def seconds(col):

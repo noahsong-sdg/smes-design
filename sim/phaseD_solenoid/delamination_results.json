@@ -1,0 +1,508 @@
+{
+ "verification": {
+  "free_contraction_max_stress_MPa": 4.045158305543417e-11,
+  "two_ring_r_sample_m": 0.2997652048637932,
+  "two_ring_exact_MPa": 11.773829195370531,
+  "two_ring_fe_MPa": 11.774203241057617,
+  "two_ring_rel_err": 3.17692469355828e-05,
+  "passed": true
+ },
+ "baseline_bonded_4sided": {
+  "cool": {
+   "sr_max_MPa": 41.50332052436183,
+   "sr_max_r_m": 0.2823783079353726,
+   "sr_max_z_m": 0.04447830793537261,
+   "sr_p99_MPa": 40.656293053101386,
+   "sr_min_MPa": 5.6439457781723785,
+   "sr_frac_gt10MPa": 0.8532876189566496,
+   "st_max_MPa": 33.977706268064146,
+   "st_p99_MPa": 33.921027145337824,
+   "st_min_MPa": 13.310574037380368,
+   "sz_max_MPa": 42.667763713472816,
+   "sz_min_MPa": 21.1766993466497
+  },
+  "lorentz": {
+   "sr_max_MPa": 14.54411804389592,
+   "sr_max_r_m": 0.26077169206462736,
+   "sr_max_z_m": 0.0280625,
+   "sr_p99_MPa": 13.871713074477295,
+   "sr_min_MPa": -13.602243593373426,
+   "sr_frac_gt10MPa": 0.05128748146101254,
+   "st_max_MPa": 74.45100413743343,
+   "st_p99_MPa": 73.74161603926227,
+   "st_min_MPa": 48.98790378068621,
+   "sz_max_MPa": 5.665424984547576,
+   "sz_min_MPa": -4.1354661594367235
+  },
+  "comb": {
+   "sr_max_MPa": 38.49695213145726,
+   "sr_max_r_m": 0.27863664126870596,
+   "sr_max_z_m": 0.04447830793537261,
+   "sr_p99_MPa": 37.960357316382044,
+   "sr_min_MPa": -4.108401776012468,
+   "sr_frac_gt10MPa": 0.5624442859368599,
+   "st_max_MPa": 108.42871040550239,
+   "st_p99_MPa": 107.66264318460281,
+   "st_min_MPa": 62.559860135606414,
+   "sz_max_MPa": 47.098058127524766,
+   "sz_min_MPa": 17.041233187214285
+  },
+  "code_aster_phaseB2_ref": {
+   "cool_sr_max_MPa": 40.0,
+   "cool_sz_max_MPa": 50.0,
+   "comb_sr_max_MPa": 39.0,
+   "comb_sz_max_MPa": 47.0
+  }
+ },
+ "cte_filler_sweep": [
+  {
+   "eps_r_milli": -4.0,
+   "cool_sr_max_MPa": 41.50332052436183,
+   "cool_sr_p99_MPa": 40.656293053101386,
+   "cool_sz_max_MPa": 42.667763713472816,
+   "comb_sr_max_MPa": 38.49695213145726,
+   "comb_sr_p99_MPa": 37.960357316382044,
+   "comb_sr_frac_gt10MPa": 0.5624442859368599,
+   "comb_st_max_MPa": 108.42871040550239
+  },
+  {
+   "eps_r_milli": -3.7,
+   "cool_sr_max_MPa": 30.47694216572228,
+   "cool_sr_p99_MPa": 29.84942904342798,
+   "cool_sz_max_MPa": 31.36548531713674,
+   "comb_sr_max_MPa": 29.426307737517256,
+   "comb_sr_p99_MPa": 27.607022020068346,
+   "comb_sr_frac_gt10MPa": 0.43482958700589897,
+   "comb_st_max_MPa": 101.47890881317244
+  },
+  {
+   "eps_r_milli": -3.4,
+   "cool_sr_max_MPa": 19.450658215162612,
+   "cool_sr_p99_MPa": 19.042565033753075,
+   "cool_sz_max_MPa": 20.06678891177626,
+   "comb_sr_max_MPa": 23.48959563251291,
+   "comb_sr_p99_MPa": 21.60935540510754,
+   "comb_sr_frac_gt10MPa": 0.2700021172921369,
+   "comb_st_max_MPa": 94.52910722084549
+  },
+  {
+   "eps_r_milli": -3.2,
+   "cool_sr_max_MPa": 12.099802248141875,
+   "cool_sr_p99_MPa": 11.837989027296222,
+   "cool_sz_max_MPa": 12.538745853915707,
+   "comb_sr_max_MPa": 19.669178041271827,
+   "comb_sr_p99_MPa": 17.7276022028098,
+   "comb_sr_frac_gt10MPa": 0.11982097527265886,
+   "comb_st_max_MPa": 89.89590615929312
+  },
+  {
+   "eps_r_milli": -3.1,
+   "cool_sr_max_MPa": 8.424374264621514,
+   "cool_sr_p99_MPa": 8.235469468148205,
+   "cool_sz_max_MPa": 8.77662885246329,
+   "comb_sr_max_MPa": 17.828412969591596,
+   "comb_sr_p99_MPa": 16.417610598715424,
+   "comb_sr_frac_gt10MPa": 0.08997065910268845,
+   "comb_st_max_MPa": 87.57930562851368
+  },
+  {
+   "eps_r_milli": -3.0,
+   "cool_sr_max_MPa": 4.748946281104869,
+   "cool_sr_p99_MPa": 4.6323896225195496,
+   "cool_sz_max_MPa": 5.021448885405916,
+   "comb_sr_max_MPa": 16.077134079829747,
+   "comb_sr_p99_MPa": 14.917611139284128,
+   "comb_sr_frac_gt10MPa": 0.06875215736349398,
+   "comb_st_max_MPa": 85.262705097742
+  },
+  {
+   "eps_r_milli": -2.9,
+   "cool_sr_max_MPa": 1.0783432962761246,
+   "cool_sr_p99_MPa": 1.0499691472075554,
+   "cool_sz_max_MPa": 1.2988102048976284,
+   "comb_sr_max_MPa": 14.419380418164838,
+   "comb_sr_p99_MPa": 13.685560366483802,
+   "comb_sr_frac_gt10MPa": 0.052082432309345464,
+   "comb_st_max_MPa": 82.94610456696543
+  },
+  {
+   "eps_r_milli": -2.8,
+   "cool_sr_max_MPa": -0.009308052041282124,
+   "cool_sr_p99_MPa": -0.09788142312743041,
+   "cool_sz_max_MPa": -1.1022781136997666,
+   "comb_sr_max_MPa": 12.935335047785212,
+   "comb_sr_p99_MPa": 12.494739311608564,
+   "comb_sr_frac_gt10MPa": 0.03672450463620134,
+   "comb_st_max_MPa": 80.62950403618683
+  }
+ ],
+ "interface_ablation": {
+  "bonded_4sided_cool": {
+   "sr_max_MPa": 41.50332052436183,
+   "sr_max_r_m": 0.2823783079353726,
+   "sr_max_z_m": 0.04447830793537261,
+   "sr_p99_MPa": 40.656293053101386,
+   "sr_min_MPa": 5.6439457781723785,
+   "sr_frac_gt10MPa": 0.8532876189566496,
+   "st_max_MPa": 33.977706268064146,
+   "st_p99_MPa": 33.921027145337824,
+   "st_min_MPa": 13.310574037380368,
+   "sz_max_MPa": 42.667763713472816,
+   "sz_min_MPa": 21.1766993466497
+  },
+  "bonded_4sided_comb": {
+   "sr_max_MPa": 38.49695213145726,
+   "sr_max_r_m": 0.27863664126870596,
+   "sr_max_z_m": 0.04447830793537261,
+   "sr_p99_MPa": 37.960357316382044,
+   "sr_min_MPa": -4.108401776012468,
+   "sr_frac_gt10MPa": 0.5624442859368599,
+   "st_max_MPa": 108.42871040550239,
+   "st_p99_MPa": 107.66264318460281,
+   "st_min_MPa": 62.559860135606414,
+   "sz_max_MPa": 47.098058127524766,
+   "sz_min_MPa": 17.041233187214285
+  },
+  "axial_slip_only_comb": {
+   "sr_max_MPa": 37.13587665692577,
+   "sr_max_r_m": 0.2607716920646274,
+   "sr_max_z_m": 0.04447830793537261,
+   "sr_p99_MPa": 20.660973925436075,
+   "sr_min_MPa": -37.25470326770996,
+   "sr_frac_gt10MPa": 0.13107652968188396,
+   "st_max_MPa": 144.40730716682793,
+   "st_p99_MPa": 134.87916526151605,
+   "st_min_MPa": 68.42381748740992,
+   "sz_max_MPa": 37.093894729888596,
+   "sz_min_MPa": -2.881667518823162
+  },
+  "outer_bonded_only_comb": {
+   "sr_max_MPa": 16.10388339880697,
+   "sr_max_r_m": 0.3048283079353727,
+   "sr_max_z_m": 0.04447830793537261,
+   "sr_p99_MPa": -0.5600619510444373,
+   "sr_min_MPa": -28.33006555986629,
+   "sr_frac_gt10MPa": 0.0005775750130832239,
+   "st_max_MPa": 187.8461421537919,
+   "st_p99_MPa": 186.71077631637954,
+   "st_min_MPa": 119.64514553147173,
+   "sz_max_MPa": 27.530657671862055,
+   "sz_min_MPa": -5.5982921302660555
+  },
+  "dry_slip_noband_lorentz": {
+   "sr_max_MPa": -0.298386420557939,
+   "sr_max_r_m": 0.30493373095152954,
+   "sr_max_z_m": 0.03541396952244713,
+   "sr_p99_MPa": -0.30148318542674607,
+   "sr_min_MPa": -10.720611460238821,
+   "sr_frac_gt10MPa": 0.0,
+   "st_max_MPa": 278.1826758969793,
+   "st_p99_MPa": 277.7207808565493,
+   "st_min_MPa": 222.26345525609298,
+   "sz_max_MPa": 2.507273281352426,
+   "sz_min_MPa": -1.1793615472325452
+  }
+ },
+ "overband_preload_sweep": [
+  {
+   "band": "steel",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 0.0,
+   "p_pre_MPa": 0.0,
+   "pack_sr_max_MPa": -0.385,
+   "pack_sr_min_MPa": -17.01,
+   "pack_st_max_MPa": 208.1,
+   "band_st_total_MPa": 302.8
+  },
+  {
+   "band": "steel",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 50.0,
+   "p_pre_MPa": 1.64,
+   "pack_sr_max_MPa": -0.396,
+   "pack_sr_min_MPa": -17.87,
+   "pack_st_max_MPa": 199.2,
+   "band_st_total_MPa": 338.7
+  },
+  {
+   "band": "steel",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 100.0,
+   "p_pre_MPa": 3.28,
+   "pack_sr_max_MPa": -0.406,
+   "pack_sr_min_MPa": -18.73,
+   "pack_st_max_MPa": 190.3,
+   "band_st_total_MPa": 374.5
+  },
+  {
+   "band": "steel",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 150.0,
+   "p_pre_MPa": 4.91,
+   "pack_sr_max_MPa": -0.417,
+   "pack_sr_min_MPa": -19.6,
+   "pack_st_max_MPa": 181.4,
+   "band_st_total_MPa": 410.3
+  },
+  {
+   "band": "steel",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 200.0,
+   "p_pre_MPa": 6.55,
+   "pack_sr_max_MPa": -0.428,
+   "pack_sr_min_MPa": -20.49,
+   "pack_st_max_MPa": 172.6,
+   "band_st_total_MPa": 446.1
+  },
+  {
+   "band": "steel",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 0.0,
+   "p_pre_MPa": 0.0,
+   "pack_sr_max_MPa": -0.432,
+   "pack_sr_min_MPa": -20.9,
+   "pack_st_max_MPa": 169.2,
+   "band_st_total_MPa": 240.4
+  },
+  {
+   "band": "steel",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 50.0,
+   "p_pre_MPa": 3.28,
+   "pack_sr_max_MPa": -0.45,
+   "pack_sr_min_MPa": -22.4,
+   "pack_st_max_MPa": 154.7,
+   "band_st_total_MPa": 267.3
+  },
+  {
+   "band": "steel",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 100.0,
+   "p_pre_MPa": 6.55,
+   "pack_sr_max_MPa": -0.467,
+   "pack_sr_min_MPa": -23.92,
+   "pack_st_max_MPa": 140.3,
+   "band_st_total_MPa": 294.2
+  },
+  {
+   "band": "steel",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 150.0,
+   "p_pre_MPa": 9.83,
+   "pack_sr_max_MPa": -0.485,
+   "pack_sr_min_MPa": -25.48,
+   "pack_st_max_MPa": 125.8,
+   "band_st_total_MPa": 321.0
+  },
+  {
+   "band": "steel",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 200.0,
+   "p_pre_MPa": 13.1,
+   "pack_sr_max_MPa": -0.502,
+   "pack_sr_min_MPa": -27.09,
+   "pack_st_max_MPa": 111.4,
+   "band_st_total_MPa": 347.9
+  },
+  {
+   "band": "steel",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 0.0,
+   "p_pre_MPa": 0.0,
+   "pack_sr_max_MPa": -0.462,
+   "pack_sr_min_MPa": -23.39,
+   "pack_st_max_MPa": 144.5,
+   "band_st_total_MPa": 200.3
+  },
+  {
+   "band": "steel",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 50.0,
+   "p_pre_MPa": 4.91,
+   "pack_sr_max_MPa": -0.485,
+   "pack_sr_min_MPa": -25.35,
+   "pack_st_max_MPa": 126.0,
+   "band_st_total_MPa": 220.6
+  },
+  {
+   "band": "steel",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 100.0,
+   "p_pre_MPa": 9.83,
+   "pack_sr_max_MPa": -0.507,
+   "pack_sr_min_MPa": -28.24,
+   "pack_st_max_MPa": 107.4,
+   "band_st_total_MPa": 240.9
+  },
+  {
+   "band": "steel",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 150.0,
+   "p_pre_MPa": 14.74,
+   "pack_sr_max_MPa": -0.53,
+   "pack_sr_min_MPa": -31.23,
+   "pack_st_max_MPa": 88.9,
+   "band_st_total_MPa": 261.2
+  },
+  {
+   "band": "steel",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 200.0,
+   "p_pre_MPa": 19.66,
+   "pack_sr_max_MPa": -0.552,
+   "pack_sr_min_MPa": -34.22,
+   "pack_st_max_MPa": 70.3,
+   "band_st_total_MPa": 281.5
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 0.0,
+   "p_pre_MPa": 0.0,
+   "pack_sr_max_MPa": -0.368,
+   "pack_sr_min_MPa": -15.24,
+   "pack_st_max_MPa": 223.1,
+   "band_st_total_MPa": 237.5
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 50.0,
+   "p_pre_MPa": 1.64,
+   "pack_sr_max_MPa": -0.38,
+   "pack_sr_min_MPa": -16.03,
+   "pack_st_max_MPa": 213.6,
+   "band_st_total_MPa": 276.1
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 100.0,
+   "p_pre_MPa": 3.28,
+   "pack_sr_max_MPa": -0.392,
+   "pack_sr_min_MPa": -16.86,
+   "pack_st_max_MPa": 204.1,
+   "band_st_total_MPa": 314.7
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 150.0,
+   "p_pre_MPa": 4.91,
+   "pack_sr_max_MPa": -0.404,
+   "pack_sr_min_MPa": -17.7,
+   "pack_st_max_MPa": 194.6,
+   "band_st_total_MPa": 353.3
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 10.0,
+   "sigma_pre_MPa": 200.0,
+   "p_pre_MPa": 6.55,
+   "pack_sr_max_MPa": -0.416,
+   "pack_sr_min_MPa": -18.55,
+   "pack_st_max_MPa": 185.1,
+   "band_st_total_MPa": 391.9
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 0.0,
+   "p_pre_MPa": 0.0,
+   "pack_sr_max_MPa": -0.41,
+   "pack_sr_min_MPa": -18.29,
+   "pack_st_max_MPa": 189.7,
+   "band_st_total_MPa": 196.9
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 50.0,
+   "p_pre_MPa": 3.28,
+   "pack_sr_max_MPa": -0.43,
+   "pack_sr_min_MPa": -19.68,
+   "pack_st_max_MPa": 173.8,
+   "band_st_total_MPa": 228.0
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 100.0,
+   "p_pre_MPa": 6.55,
+   "pack_sr_max_MPa": -0.449,
+   "pack_sr_min_MPa": -21.86,
+   "pack_st_max_MPa": 157.9,
+   "band_st_total_MPa": 259.1
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 150.0,
+   "p_pre_MPa": 9.83,
+   "pack_sr_max_MPa": -0.469,
+   "pack_sr_min_MPa": -24.73,
+   "pack_st_max_MPa": 142.1,
+   "band_st_total_MPa": 290.2
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 20.0,
+   "sigma_pre_MPa": 200.0,
+   "p_pre_MPa": 13.1,
+   "pack_sr_max_MPa": -0.488,
+   "pack_sr_min_MPa": -27.93,
+   "pack_st_max_MPa": 126.2,
+   "band_st_total_MPa": 321.3
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 0.0,
+   "p_pre_MPa": 0.0,
+   "pack_sr_max_MPa": -0.437,
+   "pack_sr_min_MPa": -20.5,
+   "pack_st_max_MPa": 167.9,
+   "band_st_total_MPa": 170.2
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 50.0,
+   "p_pre_MPa": 4.91,
+   "pack_sr_max_MPa": -0.463,
+   "pack_sr_min_MPa": -22.96,
+   "pack_st_max_MPa": 147.5,
+   "band_st_total_MPa": 196.0
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 100.0,
+   "p_pre_MPa": 9.83,
+   "pack_sr_max_MPa": -0.488,
+   "pack_sr_min_MPa": -27.07,
+   "pack_st_max_MPa": 127.1,
+   "band_st_total_MPa": 221.8
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 150.0,
+   "p_pre_MPa": 14.74,
+   "pack_sr_max_MPa": -0.513,
+   "pack_sr_min_MPa": -31.34,
+   "pack_st_max_MPa": 106.7,
+   "band_st_total_MPa": 247.6
+  },
+  {
+   "band": "cfrp",
+   "t_mm": 30.0,
+   "sigma_pre_MPa": 200.0,
+   "p_pre_MPa": 19.66,
+   "pack_sr_max_MPa": -0.538,
+   "pack_sr_min_MPa": -35.61,
+   "pack_st_max_MPa": 86.3,
+   "band_st_total_MPa": 273.3
+  }
+ ]
+}

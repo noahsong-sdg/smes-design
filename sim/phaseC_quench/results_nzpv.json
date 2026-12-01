@@ -1,0 +1,75 @@
+{
+  "a_ins_3p2_m200": {
+    "winding_elements": 720,
+    "winding_volume_cm3": 48.3261833236501,
+    "winding_length_m": 10.72009390498006,
+    "t_cs_K": 30.8,
+    "steps": 49,
+    "initiated_turn_1based": 4,
+    "max_T_K": 433.9847731752666,
+    "max_active_turns": 6,
+    "max_nz_length_mean_m": 1.1022815591704649,
+    "max_nz_length_node_m": 1.0277035579007168,
+    "max_initiated_turn_arc_m": 0.2500259655727716,
+    "azimuthal_nzpv_two_sided_m_s": 0.22330274043746193,
+    "total_volume_equiv_nzpv_m_s": 1.192006515732172,
+    "nzpv_fit_window_s": [
+      5.55,
+      5.939097522933659
+    ]
+  },
+  "b_ins_1p0_m200": {
+    "winding_elements": 720,
+    "winding_volume_cm3": 25.817840910620998,
+    "winding_length_m": 11.383527738369045,
+    "t_cs_K": 30.8,
+    "steps": 47,
+    "initiated_turn_1based": 4,
+    "max_T_K": 413.0233776737423,
+    "max_active_turns": 4,
+    "max_nz_length_mean_m": 0.5375271217859515,
+    "max_nz_length_node_m": 0.4742539053661642,
+    "max_initiated_turn_arc_m": 0.1238966175004276,
+    "azimuthal_nzpv_two_sided_m_s": 0.5918976549619662,
+    "total_volume_equiv_nzpv_m_s": 4.886613776118259,
+    "nzpv_fit_window_s": [
+      5.55,
+      5.563940677348545
+    ]
+  },
+  "c_NI_3p2_m200": {
+    "winding_elements": 720,
+    "winding_volume_cm3": 48.3261833236501,
+    "winding_length_m": 10.72009390498006,
+    "t_cs_K": 30.8,
+    "steps": 55,
+    "initiated_turn_1based": 4,
+    "max_T_K": 56.43668219026656,
+    "max_active_turns": 6,
+    "max_nz_length_mean_m": 0.2977574550743337,
+    "max_nz_length_node_m": 0.28266326441596035,
+    "max_initiated_turn_arc_m": 0.05549768025012694,
+    "azimuthal_nzpv_two_sided_m_s": null,
+    "total_volume_equiv_nzpv_m_s": null,
+    "nzpv_fit_window_s": null
+  },
+  "a_defect": {
+    "winding_elements": 720,
+    "winding_volume_cm3": 48.3261833236501,
+    "winding_length_m": 10.72009390498006,
+    "t_cs_K": 30.8,
+    "steps": 76,
+    "initiated_turn_1based": 4,
+    "max_T_K": 413.6810936000872,
+    "max_active_turns": 6,
+    "max_nz_length_mean_m": 1.3102337018085322,
+    "max_nz_length_node_m": 1.2063936537639277,
+    "max_initiated_turn_arc_m": 0.2500873891956105,
+    "azimuthal_nzpv_two_sided_m_s": 0.19029446755251275,
+    "total_volume_equiv_nzpv_m_s": 0.8330616200663586,
+    "nzpv_fit_window_s": [
+      0.6400000000000001,
+      1.365
+    ]
+  }
+}

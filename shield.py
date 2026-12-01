@@ -56,7 +56,7 @@ def run(KE_GeV, field_scale):
         r = np.hypot(x[idx, 0], x[idx, 1])
         inside = (r < R_PROT) & (np.abs(x[idx, 2]) < Z_PROT)
         hit[idx[inside]] = True
-        gone = inside | (np.linalg.norm(x[idx], axis=1) > 3.2)
+        gone = inside | (np.linalg.norm(x[idx], axis=1) > 4.2)
         alive[idx[gone]] = False
     # incidence class: near-equatorial (crosses the windings) vs polar (through the open hole)
     polar = np.abs(d[:, 2]) > np.cos(np.radians(45))

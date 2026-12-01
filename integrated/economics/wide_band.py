@@ -97,6 +97,8 @@ def build_duties(pool):
 # ------------------------------------------------------------------ one sample
 def setup(p):
     G.apply({**p, "magnet_factor": 1.0}); M.PCS_BASIS = p["basis"]
+    A.V_MAX_V = LIMITS["V_kV"][1] * 1e3
+    A.FENCE_MAX_M = 150.0 * max(1.0, (p["mw"] / 20.0) ** (1.0 / 3.0))
 
 
 def optimise(p, dd, price, maxiter, grid=A.NF):
@@ -145,7 +147,8 @@ def one(job, maxiter=120):
     bu, bt = optimise(p, dd, "bottom_up", maxiter), optimise(p, dd, "built", maxiter)
     q5 = bt["tco"] + 1.4 * (built(bt["E_MJ"], .05) - built(bt["E_MJ"]))                    # same design, cost at the 5 % quantile
     be = max(((o["magnet"] + (sc["tco_musd"] - o["tco"]) / 1.4, o["E_MJ"]) for o in (bu, bt)), key=lambda t: t[0] / built(t[1]))
-    pos = float(student.cdf((math.log(be[0] / built(be[1]))) / s_, fit.n - 2)) if be[0] > 0 else 0.0
+    x_be = math.log(be[1]); se_be = s_ * math.sqrt(1 + 1 / fit.n + (x_be - fit.x.mean()) ** 2 / ((fit.x - fit.x.mean()) ** 2).sum())
+    pos = float(student.cdf((math.log(be[0] / built(be[1]))) / se_be, fit.n - 2)) if be[0] > 0 else 0.0
     return {**out, "E_u": E_u, "P": Pw, "sc": sc["tco_musd"], "bu": bu, "built": bt, "built_q5_tco": q5, "break_even": be, "break_even_position": pos, "sec": time.time() - t0}
 
 

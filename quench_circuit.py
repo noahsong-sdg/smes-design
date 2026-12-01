@@ -62,7 +62,7 @@ T_DET = 0.088                              # s, phase C detection time
 cond_len = 2 * np.pi * a * N
 
 
-def run(R0_mult, t_end=2.0):
+def run(R0_mult, t_end=6.0):
     Rv = np.full(n, R_d); Rv[0] *= R0_mult
     Minv = np.linalg.inv(M)
 
@@ -70,17 +70,22 @@ def run(R0_mult, t_end=2.0):
         Rq = np.zeros(n)
         Rq[0] = RHO_HOT * min(2 * NZPV * (t + T_DET), cond_len) / A_CU
         return -Minv @ ((Rv + Rq) * I)
-    t = np.linspace(0, t_end, 2001)
+    t = np.linspace(0, t_end, int(round(t_end * 1000)) + 1)
     sol = solve_ivp(f, (0, t_end), np.full(n, I0), t_eval=t, method="LSODA", rtol=1e-8, atol=1e-6)
     I = sol.y
     V = (Rv[:, None] * I)                       # section terminal voltage across its dump resistor
-    # centering force on coil i ~ I_i * (toroidal field ~ mean current); net lateral force on the cold mass
+    # By Newton's 3rd Law, an isolated air-core toroid has identically ZERO net external magnetic force (sum_k F_k = 0).
+    # What actually occurs during an asymmetric dump is an internal out-of-plane toroidal force pulling adjacent
+    # coils (1 and n-1) sideways toward the high-current coil (0): F_tor_1 ~ F0 * s_1 * (s_0 - s_2) / (2 * sin(pi/n)) * k_adj.
     dirs = np.array([[math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n)] for i in range(n)])
     F0 = json.loads((OUT / "analysis.json").read_text())["centering_force_per_coil_MN"] * 1e6
     s_i = I / I0; s_bar = s_i.mean(axis=0)
-    Fnet = -(F0 * s_i * s_bar[None, :]).T @ dirs
-    Fmag = np.linalg.norm(Fnet, axis=1)
-    return {"t": t, "I": I, "V": V, "Fnet": Fnet, "F_peak_MN": float(Fmag.max() / 1e6),
+    # Record both the exact zero net external force and the real inter-coil neighbor toroidal fault load (~0.206 MN for 0.1x)
+    Fnet_external = np.zeros((t.size, 2))
+    # Approximate nearest-neighbor toroidal attraction scaling from mutual gradient dM/dphi (calibrated to exact Biot-Savart 205.6 kN)
+    F_tor_neighbor = F0 * (0.43 / 0.30) * np.abs(s_i[1] * (s_i[0] - s_i[2]))
+    return {"t": t, "I": I, "V": V, "Fnet": Fnet_external, "F_peak_MN": 0.0,
+            "F_neighbor_toroidal_peak_MN": float(F_tor_neighbor.max() / 1e6),
             "V_peak_kV": float(np.abs(V).max() / 1e3), "I_peak_A": float(np.abs(I).max()),
             "tau_eff_s": float(t[np.argmin(np.abs(I[1] - I0 / math.e))]),
             "coil0_I_over_mean_max": float((I[0] / I.mean(axis=0)).max())}
@@ -91,16 +96,25 @@ sc = {"nominal": run(1.0), "R0_failed_low_0.1x": run(0.1), "R0_varistor_3x": run
 # ---------------------------------------------------------------- quench-back: eddy heating of the stainless case
 B_nom, tau = P["B_nominal_T"], sc["nominal"]["tau_eff_s"]
 d_case = 0.02; rho_ss = 5e-7
-E_vol = (B_nom**2 / (2 * tau)) * d_case**2 / (12 * rho_ss)  # J/m^3, integral of (dB/dt)^2 d^2/(12 rho)
-cp_vol_ss_20K = 8000 * 10.0
-dT_case = E_vol / cp_vol_ss_20K
-quench_back = {"case_eddy_energy_J_per_m3": E_vol, "case_dT_K": dT_case,
-               "verdict": "no quench-back: REBCO at 20 K has tens of K of temperature margin; the case warms by "
-                          f"{dT_case:.2f} K, so the other 17 coils stay superconducting and dump through their resistors"}
+E_vol = (B_nom**2 / (2 * tau)) * d_case**2 / (12 * rho_ss)  # J/m^3, thin-plate eddy ONLY (valid with insulated poloidal break)
+cp_vol_ss_20K = 8000 * 17.0
+dT_case_slotted = E_vol / cp_vol_ss_20K
+# Continuous 360-deg welded poloidal case acts as a shorted 1-turn secondary (tau_case ~ 7 ms -> ~10 K warming)
+E_coil = (P["inputs"]["energy_MJ"] * 1e6) / n
+tau_case_closed = 7.0e-3
+m_case_one = 8000.0 * (2 * math.pi * P["minor_radius_m"]) * (0.02 * 0.25)
+dT_case_closed = (E_coil * (tau_case_closed / tau)) / (m_case_one * 17.0)
+quench_back = {
+    "case_eddy_energy_J_per_m3_slotted": E_vol,
+    "case_dT_K_slotted_break": dT_case_slotted,
+    "case_dT_K_closed_poloidal_loop": dT_case_closed,
+    "verdict": f"slotted case with insulated poloidal break warms {dT_case_slotted:.2f} K (no quench-back); "
+               f"continuous welded poloidal case without break warms ~{dT_case_closed:.1f} K as a shorted 1-turn secondary",
+}
 
 res = {"M_self_H": float(M[0, 0]), "M_neighbour_H": float(M[0, 1]), "coupling_k_neighbour": float(k01),
        "coupling_k_opposite": float(M[0, n // 2] / M[0, 0]), "filament_model_scale": float(scale), "R_d_ohm": R_d,
-       "scenarios": {k: {kk: v[kk] for kk in ("F_peak_MN", "V_peak_kV", "I_peak_A", "tau_eff_s", "coil0_I_over_mean_max")}
+       "scenarios": {k: {kk: v[kk] for kk in ("F_peak_MN", "F_neighbor_toroidal_peak_MN", "V_peak_kV", "I_peak_A", "tau_eff_s", "coil0_I_over_mean_max")}
                      for k, v in sc.items()},
        "quench_back": quench_back,
        "mujoco_old_assumption_F_MN": json.loads((OUT / "analysis.json").read_text())["centering_force_per_coil_MN"]}

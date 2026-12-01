@@ -95,6 +95,9 @@ ag = np.c_[kt(0.3), kt(0.3) * 0.7, kt(0.2)]
 def current(tt):
     if tt < 4:
         return tt / 4
+    if tt >= 12:
+        # Converter trips off at quench detection (t = 12 s); free decay is given by coil_scales(tt)
+        return 0.85 + 0.15 * math.cos(2 * math.pi * 0.5 * (12.0 - 4.0))
     return 0.85 + 0.15 * math.cos(2 * math.pi * 0.5 * (tt - 4))
 # per-coil currents after detection at 12 s from the coupled circuit (quench_circuit.py); the design case is the
 # worst credible fault (coil-0 dump switch failed low). Set SMES_QUENCH_SCENARIO=nominal for the normal dump.
@@ -123,9 +126,11 @@ for k, tt in enumerate(t):
     s = current(tt)
     d.xfrc_applied[:] = 0
     cs = coil_scales(tt); sbar = s * cs.mean()
+    # Apply centering forces and subtract any spurious net vector sum so Newton's 3rd Law holds on the isolated air-core toroid
+    raw_f = np.array([-F0 * s * cs[i] * sbar * dirs[i] for i in range(n)])
+    net_bias = raw_f.mean(axis=0)
     for i, bid in enumerate(coil_ids):
-        # a coil's centering force scales with its own current times the toroidal field (~ mean current)
-        d.xfrc_applied[bid, :3] = -F0 * s * cs[i] * sbar * dirs[i]
+        d.xfrc_applied[bid, :3] = raw_f[i] - net_bias
     for bid in range(1, m.nbody):
         d.xfrc_applied[bid, :3] += -masses[bid] * ag[k]
     mujoco.mj_step(m, d)

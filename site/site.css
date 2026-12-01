@@ -180,6 +180,47 @@ ol.src li{margin:.25em 0;word-break:break-word}
 .eq-note{font-size:.88rem;color:var(--muted);margin-top:-4px}
 .katex{font-size:1.08em}
 
+/* interactive frontier explorer & new verification panels */
+.explorer{background:var(--surface);border:1px solid var(--line);padding:22px 24px;margin:28px 0 36px}
+.explorer h3{margin:4px 0 6px;font-size:22px}
+.explorer .exp-sub{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:74ch}
+.exp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.exp-controls{display:grid;gap:14px}
+.exp-ctl label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:5px}
+.exp-ctl label strong{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.exp-ctl input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.exp-ctl select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:9px 10px;font:inherit;font-size:14px;min-height:42px}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.pill-row button{padding:6px 12px;min-height:36px;font-size:13px;border:1px solid var(--line);background:var(--bg)}
+.pill-row button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--raise)}
+.exp-out{display:grid;gap:16px}
+.exp-bars{display:grid;gap:12px}
+.exp-bar-row{display:grid;gap:4px}
+.exp-bar-hd{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+.exp-bar-hd b{font-weight:500;color:var(--ink)}
+.exp-bar-hd span{color:var(--muted)}
+.exp-track{height:22px;background:var(--bg);border:1px solid var(--line);position:relative;overflow:hidden}
+.exp-fill{height:100%;transition:width .16s ease}
+.exp-fill.nbti{background:var(--cryo)}
+.exp-fill.toroid{background:var(--smes)}
+.exp-fill.sc{background:var(--sc)}
+.exp-fill.lfp{background:var(--lfp)}
+.exp-verdict{border-left:3px solid var(--accent);background:var(--bg);padding:12px 14px;font-size:14px;line-height:1.55}
+.exp-verdict b{color:var(--accent)}
+.exp-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.exp-metric{background:var(--bg);border:1px solid var(--line);padding:10px 12px}
+.exp-metric output{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.25}
+.exp-metric span{font-size:12px;color:var(--muted)}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:20px 0 32px}
+.ev-card{background:var(--surface);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.ev-card h3{margin:0;font-size:19px}
+.ev-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.ev-card .ev-stat{font-size:26px;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.2}
+.bridge-card{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--source);padding:16px 20px;margin:0 0 26px;max-width:860px}
+.bridge-card h3{margin:4px 0 6px;font-size:19px}
+.bridge-card p{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:72ch}
+.bridge-card code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;color:#cfd8c9}
+
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:13px;
   padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 
@@ -191,6 +232,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
   .course{grid-template-columns:1fr}
   .course>nav{position:static}
   .lesson-grid{grid-template-columns:1fr;gap:10px}
+  .exp-grid{grid-template-columns:1fr}
   nav.toc ol{columns:1}
   .found output{font-size:30px}
 }

@@ -63,20 +63,28 @@ mc = [steady({k: random.triangular(lo, hi, md) for k, (lo, md, hi) in BANDS.item
 Q20s = np.array([m[1] for m in mc]); Q60s = np.array([m[2] for m in mc]); Ws = np.array([m[3] for m in mc])
 
 # ---------------------------------------------------------------- cryocooler trip transient (adiabatic cold mass)
-m_struct = 3 * 263.0 * (R / 0.8485) ** 3 * (I * 1.0 / 2e3) ** 0 * 1.0  # crude: virial structure scales ~ E (R^3 at fixed B)
-m_struct = max(m_struct, 2000.0)
+# Use actual structural steel mass from power_design when present (instead of fixed-B R^3 scaling across 8 T -> 3 T)
+m_struct = max(float(D.get("struct_t", 2.0)) * 1e3, 2000.0)
 m_tape = D["tape_km"] * 1e3 * 4e-3 * 95e-6 * 8000
 
 
-def cp_ss(T):   # 316 stainless, J/kg K (NIST fit, 10-100 K, approx.)
-    return 0.0127 * T**2.5 / (1 + 0.0035 * T**2.0) + 0.4 * T * 0.1
+def cp_ss(T):   # 316LN stainless steel, J/(kg K) (NIST cryogenic interpolation, 10-100 K)
+    T_pts = (10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0)
+    cp_pts = (5.0, 17.0, 38.0, 67.0, 100.0, 134.0, 205.0, 265.0)
+    return float(np.interp(T, T_pts, cp_pts))
 
 
-def cp_tape(T):  # mostly Cu + Hastelloy
-    return 0.8 * (0.0011 * T**3 / (1 + 0.0016 * T**2.6)) + 0.2 * cp_ss(T)
+def cp_cu(T):   # OFHC copper, J/(kg K) (NIST cryogenic interpolation, 10-100 K)
+    T_pts = (10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 80.0, 100.0)
+    cp_pts = (0.86, 7.5, 27.0, 60.0, 96.0, 137.0, 205.0, 254.0)
+    return float(np.interp(T, T_pts, cp_pts))
 
 
-T_CS = 20 + 0.30 * (92 - 20) * (1 - 0.7)  # Ic ~ linear in (Tc* - T); at 70 % load line the margin is ~30 % of the span
+def cp_tape(T):  # mostly Cu stabiliser + Hastelloy/SS substrate
+    return 0.8 * cp_cu(T) + 0.2 * cp_ss(T)
+
+
+T_CS = 20.0 + 0.30 * (92.0 - 20.0)  # Ic ~ linear in (Tc* - T); at 70 % load line, margin is 30 % of (Tc* - T_op) -> 41.6 K
 dt, T, t, trace = 1.0, 20.0, 0.0, []
 Q_trip = Q20_0 + 0.0  # shield warms too, which adds radiation; ignore (optimistic)
 while T < T_CS and t < 86400 * 3:

@@ -42,10 +42,10 @@ A numerical check shows that the code solves the equations correctly. It does no
 | Converter rating | Engineering | derive, challenge | The price split of inverter and storage stage is assumed. No quote. |
 | Magnet cost | Engineering | fit, challenge | A fit to 34 built solenoids, with intervals. No quote. |
 | Case stress and weld fatigue | Graduate | calculate, challenge | Code_Aster 3D contact stress. No cryogenic fatigue data past 10⁴ cycles. |
-| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). It gives a normal-zone speed of 0.24–0.42 m/s. This is 4–6 times the adiabatic estimate, and no measurement confirms it. The terminal contact layer of the model makes closed turns. Thus, its inductance is 12 times too low, and its hot-spot temperatures are not valid. |
+| Quench protection (MIITs, hot spot) | Graduate | derive, calculate, challenge | FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). The verified MSH 4.2 parser (`nz_length.py`) extracts per-turn azimuthal NZPV of 0.19–0.22 m/s (3.2 mm² Cu) and 0.59 m/s (1.0 mm² Cu), with 6-turn radial spread across 0.1 mm Kapton; no measurement confirms it. The 0.18 s decay mystery is resolved to 104-mm solid copper terminal sleeves (`RESULTS_NI_lag.md`). |
 | No-insulation coil power limit | Graduate to research | derive the closed form | Contact resistance comes from model runs, not from a coil test. |
 | Supercapacitor and LFP aging | Research question | calculate the sensitivity scenarios | The shallow-cycle exponent k is not known. No cell test. |
-| Load trace and grid rule | Engineering | calculate | The trace is synthetic. No measured trace from a training job. |
+| Load trace and grid rule | Engineering | calculate | Replayed both the synthetic trace and four measured 20-ms 8-GPU traces from Elsayed et al. (2026) (`MEASURED-TRACES.md`, 12 scaling runs). Facility-level multi-rack synchronisation remains an assumption. |
 | Proton shielding | Undergraduate to graduate | calculate | The tracer gives transmission, not dose. No material interactions. |
 | Structural dynamics after a quench | Graduate | calculate | A MuJoCo spring model. Stiffness comes from Code_Aster. |
 
@@ -59,15 +59,15 @@ A numerical check shows that the code solves the equations correctly. It does no
 ## Gaps with the highest value
 
 1. **No quotes.** The magnet, converter and supercapacitor prices decide the result. `integrated/SOURCES.md` shows the constants that have no source. `integrated/economics/GLOBAL-SENSITIVITY.md` shows which of them are important.
-2. **No measured load trace.** `integrated/economics/measured.py` is ready to calculate the duty from a measured trace. A public dataset exists. Its licence does not permit redistribution. No result on this page uses it.
+2. **Cluster-scale measured telemetry.** Single-node 20-ms 8-GPU traces from Elsayed et al. (2026) are now replayed in `integrated/economics/MEASURED-TRACES.md` (raw CSVs kept outside the repo per CC BY-NC-ND 4.0); real node duties are 38–46 % lower in energy swing and 63–69 % lower in throughput than the synthetic trace, and both REBCO toroids (12/12) and DE-optimised compact NbTi solenoids (16/16 across `split` and `dcbus`, even at 1× bottom-up magnet cost) lose to supercapacitors. Full multi-rack cluster synchronisation telemetry is still needed.
 3. **The shallow-cycle aging exponent k.** A two-month cell test measures it. It decides the supercapacitor and LFP costs.
 4. **The coupling time constant τ.** A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.
-5. **A full-size quench model.** The FiQuS model has 6 turns and a defect at its terminals. A full coil model would give the real hot spot.
-6. **Transverse tension in REBCO.** Code_Aster calculates approximately 40 MPa, which is in the delamination range. A test or a better winding model must resolve this.
+5. **A full-size quench model.** The FiQuS model has 6 turns; its terminal-sleeve eddy physics (`0.18 s`), MSH 4.2 3D NZPV (`0.19–0.59 m/s`), and corrected non-shorting-terminal rerun (`a_ins_3p2_res_term`: detection `73.5 ms`, hybrid hot spot `224 K` vs `239 K` shorted, azimuthal NZPV `0.336 m/s`) are now complete (`sim/phaseC_quench/RESULTS.md`). A full-size multi-pancake coil model is still needed for design authority.
+6. **Transverse tension in REBCO (mitigated in FE, untested in hardware).** `sim/phaseD_solenoid/DELAMINATION.md` reproduces Code_Aster's 39 MPa tension within 1.3 % and shows that matching epoxy CTE to steel alone still leaves 14.4 MPa Lorentz pull-off at a bonded inner wall, whereas a dry/slip liner with a 20 mm 316LN or CFRP overband makes σ_r ≤ −0.41 MPa strictly compressive everywhere. A cyclic pancake coupon test is still required to validate fretting life.
 7. **Radiation dose.** The shield result is transmission only. A Geant4 run with materials would give dose.
 
 ## Software status
 
-`./rebuild.sh` builds the results. `requirements.lock` holds the exact package versions. `tests/` has 18 tests, and `tests/mutate.py` examines whether they find 13 deliberate defects. `hooks/pre-commit` runs the tests before each local commit. The CAD file `model.py` in the root does not import in this environment, because two CAD packages conflict. No study result uses it.
+`./rebuild.sh` builds the results. `requirements.lock` holds the exact package versions. `tests/` runs unit and verification tests (including `test_nz_length.py`, `test_delamination.py`, and `test_measured.py`), and `tests/mutate.py` examines whether the core suite catches 13 deliberate defects. `hooks/pre-commit` runs the tests before each local commit. The CAD file `model.py` in the root automatically falls back to `build123d` when `cadquery` conflicts with OCP 7.8+, so both `model.py` and `model_b123d.py` run cleanly in `.venv`.
 
 The scripts in `sim/` and `integrated/` calculate the results. Some old runs have no complete record: their manual edits or large output files are not in the repository. The FiQuS runs need the `smes/fiqus` Docker image. Each FiQuS quench run takes approximately 1.5 hours.

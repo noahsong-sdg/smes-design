@@ -123,7 +123,8 @@ nc = np.where(m("NOSE") & (np.abs(rc - r_bo) < 1e-6))[0]; bc_ = np.where(m("BUCK
 nrm = np.stack([x[nc, 0] / rc[nc], x[nc, 1] / rc[nc], 0 * nc], 1)
 out_["wedged_leg_nose_vs_bucking"] = pair_slip(nc, bc_, nrm)
 pc = np.where(m("B1") & (np.abs(y - Y_SEAM) < 1e-6))[0]; cvm = np.where(m("COVER") & (np.abs(y - Y_SEAM) < 1e-6))[0]
-out_["pack_vs_cover"] = pair_slip(pc, cvm, np.tile([0, 1., 0], (len(pc), 1)))
+# B1 lies at y < Y_SEAM below COVER -> opening is slave moving in -y relative to COVER
+out_["pack_vs_cover"] = pair_slip(pc, cvm, np.tile([0, -1., 0], (len(pc), 1)))
 out["slip"] = out_
 out["max_disp_mm"] = float(np.linalg.norm(d["u_3"], axis=1).max() * 1e3)
 json.dump(out, open(f"results_{TAG}.json", "w"), indent=1)

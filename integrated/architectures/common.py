@@ -58,8 +58,8 @@ CONDUCTORS = {
                     usd=lambda: P["mgb2_usd_m_mm2"] * 1e6, aniso=1.0),
     "MgB2_10": dict(je=lambda B: 1600e6 * math.exp(-B / 1.44), cu=0.15, df=30e-6, T=10,
                     usd=lambda: P["mgb2_usd_m_mm2"] * 1e6, aniso=1.0),
-    # NbTi, Cu:SC 2 (SMES-grade stabilisation): Jc_nonCu 5700 (1 - B/10.5) A/mm2 at 4.2 K
-    "NbTi_4K": dict(je=lambda B: max(5700e6 * (1 - B / 10.5), 1e6) / 3.0, cu=2 / 3, df=10e-6, T=4.2,
+    # NbTi, Cu:SC 2 (SMES-grade stabilisation): Jc_nonCu 5700 (1 - B/10.5) A/mm2 at 4.2 K (0 above Bc2 = 10.5 T)
+    "NbTi_4K": dict(je=lambda B: max(5700e6 * (1 - B / 10.5), 0.0) / 3.0, cu=2 / 3, df=10e-6, T=4.2,
                     usd=lambda: P["nbti_usd_m_mm2"] * 1e6, aniso=1.0),
 }
 
@@ -75,7 +75,7 @@ def ac_loss_per_m3_cycle(name, Bm_perp, Bm_abs, Ic_frac_B, n_fil=20):
 
     REBCO: Brandt thin strip in the perpendicular amplitude (same as model.py, striated into n_fil filaments).
     Round-filament wires: Bean, Q/V = (8 / 3pi) Jc d B_m on the superconductor volume (full penetration), times
-    the non-Cu fraction. Coupling in twisted wires at <1 Hz is negligible and is left out.
+    the non-Cu fraction, scaling as x^2 (cubic in Bm) below Bp. Coupling in twisted wires at <1 Hz is neglected.
     """
     c = CONDUCTORS[name]
     if c["df"] is None:
@@ -87,8 +87,8 @@ def ac_loss_per_m3_cycle(name, Bm_perp, Bm_abs, Ic_frac_B, n_fil=20):
         return (q_h + q_c) / (M.W_TAPE * M.T_TAPE)
     jc = conductor_jc_for_loss(name, Ic_frac_B)
     bp = MU0 * jc * c["df"] / math.pi                                # penetration field of a round filament
-    x = min(Bm_abs / bp, 1.0)
-    return (8 / (3 * math.pi)) * jc * c["df"] * Bm_abs * (1 - c["cu"]) * (x if x < 1 else 1.0)
+    x = min(Bm_abs / max(bp, 1e-12), 1.0)
+    return (8 / (3 * math.pi)) * jc * c["df"] * Bm_abs * (1 - c["cu"]) * (x * x if x < 1 else 1.0)
 
 
 # ------------------------------------------------------------------ duties
@@ -101,25 +101,33 @@ def duty(fc):
                 E_range_MJ=d["E_range_MJ"], P_peak_MW=d["P_peak_MW"], grid_pp5_MW=d["grid_pp5_MW"])
 
 
-def ac_watts(q_per_m3_cycle, V_cond, app):
-    """Average AC loss (W) using the same rainflow-normalised duty multiplier as the toroid."""
+def ac_watts(q_per_m3_cycle, V_cond, app, round_wire=False, s_min=None):
+    """Average AC loss (W). Round-wire conductors use linear Bean rainflow (duty_mult_bean), not REBCO Bm^4 scaling."""
+    if round_wire and "s_table_bean" in app:
+        if s_min is not None:
+            S_tab, log_mb = app["s_table_bean"]
+            mult_b = float(math.exp(np.interp(s_min, S_tab, log_mb)))
+            return q_per_m3_cycle * V_cond * (mult_b * 5e6) / 3.156e7
+        return q_per_m3_cycle * V_cond * app["cycles_per_yr"] / 3.156e7 * app["duty_mult_bean"]
     return q_per_m3_cycle * V_cond * app["cycles_per_yr"] / 3.156e7 * app["duty_mult"]
 
 
 # ------------------------------------------------------------------ cryogenics
 STATIC_W_M2 = 14.5 / (4 * math.pi**2 * 2.85 * (0.95 * 1.25 + 0.15))     # cold-mass W/m2 of cryostat (model.py)
 SHIELD_W_M2 = 265.0 / (4 * math.pi**2 * 2.85 * (0.95 * 1.25 + 0.15))    # 60 K shield W/m2
+JOINT_R_OHM = 2.4e-9                                                     # ~2.4 nOhm per cold terminal/splice joint
 
 
-def cryo(Q_cold, T, I, A_cryo, n_leads=1):
+def cryo(Q_cold, T, I, A_cryo, n_leads=1, n_joints=2):
     """Wall-plug W and capex $ for a cold mass at T with a 60 K shield. Cryocooler capex scales with Carnot input."""
-    Q_cold = Q_cold + STATIC_W_M2 * A_cryo + 34.6 * (I / 20e3) ** 2 + 2 * M.LEAD_20 * I / 1e3 * n_leads
+    Q_joint = n_joints * JOINT_R_OHM * (I ** 2)
+    Q_cold = Q_cold + STATIC_W_M2 * A_cryo + Q_joint + 2 * M.LEAD_20 * I / 1e3 * n_leads
     Q60 = (2 * M.LEAD_60 * I / 1e3 * n_leads + SHIELD_W_M2 * A_cryo) if T < 60 else 0.0
     if T >= 60:                                                      # 65 K: single stage, leads land on the cold mass
         Q_cold += 2 * M.LEAD_60 * I / 1e3 * n_leads + SHIELD_W_M2 * A_cryo * 0.3
-    wp = Q_cold * M.cryo_wpw(Q_cold, T) + Q60 * M.cryo_wpw(Q60, 60)
+    wp = Q_cold * M.cryo_wpw(Q_cold, T) + (Q60 * M.cryo_wpw(Q60, 60) if Q60 > 0 else 0.0)
     carnot = M.cryo_wpw(Q_cold, T) / M.cryo_wpw(Q_cold, 20)
-    capex = M.REDUNDANCY * (M.cryo_usd(Q_cold) * carnot + 0.25 * M.cryo_usd(Q60))
+    capex = M.REDUNDANCY * (M.cryo_usd(Q_cold) * carnot + (0.25 * M.cryo_usd(Q60) if Q60 > 0 else 0.0))
     return dict(Q_cold=Q_cold, Q60=Q60, wallplug=wp, capex=capex)
 
 

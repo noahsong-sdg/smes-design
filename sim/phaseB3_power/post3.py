@@ -82,7 +82,10 @@ for name, (sl, ma, nd) in pairs.items():
     du = rel(4) - rel(3)
     ps, er, et, ey = frame(x[sl]); n_ = er if nd == "rho" else ey
     dn = (du * n_).sum(1); dt = du - dn[:, None] * n_
-    gap = lambda t: (rel(t) * n_).sum(1) * (1 if nd == "rho" else 1)   # + = slave moves outward (opening for rho interfaces)
+    # Sign convention: + = opening (slave moves away from master).
+    # I0 (B1 outside B0): +er; IO (B1 inside outer CASE): -er; SD (B1 inside +pa/2 CASE): -ey.
+    sgn = 1.0 if name == "I0" else -1.0
+    gap = lambda t: (rel(t) * n_).sum(1) * sgn
     s = np.linalg.norm(dt, axis=1)
     slip[name] = {"slip_range_per_cycle_max_um": float(s.max() * 1e6), "slip_range_p95_um": float(np.percentile(s, 95) * 1e6),
                   "slip_amplitude_max_um": float(s.max() / 2 * 1e6), "at_psi_deg": float(np.degrees(ps[np.argmax(s)])),

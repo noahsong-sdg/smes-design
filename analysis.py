@@ -159,16 +159,23 @@ def body(v, w):
 
 f = body.assemble(basis)
 
-# Supports: inner leg bears on the bucking cylinder (u fixed, outer face, |psi - pi| < 25 deg);
-# the shear panels at top and bottom fix v.
-xb, yb = mesh.p
-rad_b = np.hypot(xb, yb)
-ang_b = np.mod(np.arctan2(yb, xb), 2 * math.pi)
-outer = np.isclose(rad_b, r1)
-bear = np.where(outer & (np.abs(ang_b - math.pi) < math.radians(25)))[0]
-tops = np.where(outer & ((np.abs(ang_b - math.pi / 2) < 0.05) | (np.abs(ang_b - 3 * math.pi / 2) < 0.05)))[0]
-dofs = basis.get_dofs(bear).nodal["u^1"]
-dofs = np.concatenate([dofs, basis.get_dofs(tops).nodal["u^2"]])
+# Supports: inner leg bears on the bucking cylinder (u fixed on outer boundary facets, |psi - pi| < 25 deg);
+# vertical rigid-body mode removed by fixing v on outer boundary facets at the horizontal midplane (y ~ 0).
+def _outer_bear(x):
+    rad = np.hypot(x[0], x[1])
+    ang = np.mod(np.arctan2(x[1], x[0]), 2 * math.pi)
+    return np.isclose(rad, r1, atol=2e-3) & (np.abs(ang - math.pi) < math.radians(25))
+
+
+def _outer_mid(x):
+    rad = np.hypot(x[0], x[1])
+    return np.isclose(rad, r1, atol=2e-3) & (np.abs(x[1]) < 0.015)
+
+
+bear_facets = mesh.facets_satisfying(_outer_bear)
+mid_facets = mesh.facets_satisfying(_outer_mid)
+dofs = basis.get_dofs(bear_facets).nodal["u^1"]
+dofs = np.concatenate([dofs, basis.get_dofs(mid_facets).nodal["u^2"]])
 u = solve(*condense(K, f, D=dofs))
 
 ui = basis.interpolate(u)

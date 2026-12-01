@@ -38,7 +38,7 @@ e = d["_e"]; Ps = d["_Ps"] * E2.MP
 En = E_inst * 0.25 + (E_u - (e.max() - e.min())) / 2 + (e - e.min())
 I_rel = np.sqrt(En / E_inst)                                  # I / I0 along the trace (window 0.5 .. 1)
 cyc = [(r, c, (i1 - i0) / 100 * 2) for r, _, c, i0, i1 in rainflow.extract_cycles(I_rel[::10])]
-CRYO_WPW_20K = 300 / 20 / 0.2 - 1                             # ~74 W/W wall-plug at 20 K (20 % of Carnot, ASSUMED)
+CRYO_WPW_20K = (300 / 20 - 1) / 0.2                           # 70 W/W wall-plug at 20 K (20 % of Carnot, ASSUMED)
 
 
 def ic_law(B, law="kim"):

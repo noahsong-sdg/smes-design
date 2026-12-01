@@ -1,0 +1,40 @@
+{
+ "case": "a_ins_3p2_res_term",
+ "terminal_contact_resistivity_ohm_m": 0.001,
+ "t_heat_s": 3.0,
+ "t_end_s": 3.417286065191475,
+ "Tpeak_fiqus_noDump_K": 400.038635596684,
+ "V_baseline_V": 0.005440026781119236,
+ "quenched": true,
+ "t_cross_after_heater_ms": 63.451308319856906,
+ "t_detect_after_heater_ms": 73.4513083198567,
+ "T_at_detection_K": 90.06426729401635,
+ "MIITs_heater_to_detect": 253805.23326368048,
+ "MIITs_total": 809805.2332636805,
+ "Thot_hybrid_K": 223.8673651520593,
+ "T_adiab_total_MIITs_K": 122.91594720825348,
+ "nzpv": {
+  "winding_elements": 720,
+  "winding_volume_cm3": 48.3261833236501,
+  "winding_length_m": 10.72009390498006,
+  "t_cs_K": 30.8,
+  "steps": 50,
+  "initiated_turn_1based": 4,
+  "max_T_K": 400.038635596684,
+  "max_active_turns": 6,
+  "max_nz_length_mean_m": 1.4593088945025852,
+  "max_nz_length_node_m": 1.428703921465604,
+  "max_initiated_turn_arc_m": 0.33335772552295967,
+  "azimuthal_nzpv_two_sided_m_s": 0.33611556607673065,
+  "total_volume_equiv_nzpv_m_s": 1.7116145781871042,
+  "nzpv_fit_window_s": [
+   3.05,
+   3.417286065191475
+  ]
+ },
+ "comparison_vs_shorted_a_ins_3p2_m200": {
+  "old_t_detect_ms": 87.94365862755083,
+  "old_T_at_detection_K": 95.89210227175882,
+  "old_Thot_hybrid_K": 238.62853798914034
+ }
+}

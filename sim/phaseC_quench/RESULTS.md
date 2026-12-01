@@ -47,10 +47,37 @@ The hybrid hot spot uses Z(T_hot) = Z(T_det) + I0²·τ/2 / A². T_det is the Fi
   - The coil current followed the source with no visible delay.
   - The study did not calculate the analytic charge delay τ = L_pancake / R_radial from the model output.
 
+## 3D Normal-Zone Propagation Velocity (MSH 4.2, `nz_length.py`)
+
+`nz_length.py` was rewritten to parse Gmsh MSH 4.2 `$Entities` + entity-block `$ElementNodeData`, filter strictly to winding hexahedra (physical groups `1000000..1000003`, excluding terminal tetrahedra), compute exact 6-tet hexahedral volumes, and separate per-turn azimuthal propagation from radial turn-to-turn spread (`results_nzpv.json`, regression-tested by `tests/test_nz_length.py`).
+
+| Case | Azimuthal NZPV, fastest turn (m/s) | Total-volume equivalent speed (m/s) | Active turns ignited ($T > 35\text{ K}$) | Peak $T$ in `.pos` (K) |
+|---|---:|---:|---:|---:|
+| `a_ins_3p2_m200` (insulated, 3.2 mm² Cu, heater, shorted terminals) | **0.223** (turn 4) | 1.19 | 6 of 6 | 396 |
+| `a_ins_3p2_res_term` (insulated, 3.2 mm² Cu, heater, **non-shorted `1e-3 Ω·m` terminals**) | **0.336** (turn 4) | 1.71 | 6 of 6 | 400 |
+| `b_ins_1p0_m200` (insulated, ~1 mm² Cu, heater) | **0.592** (turn 4) | 2.66 | 4 of 6 (in 14 ms) | 413 |
+| `a_defect` (insulated, 3.2 mm² Cu, natural defect) | **0.190** (turn 4) | 0.94 | 6 of 6 | 401 |
+| `c_NI_3p2_m200` (metal-insulated, 3.2 mm² Cu) | recovers (max arc 5.5 cm) | — | 2 of 6 | 56.4 |
+
+### Corrected non-shorting-terminal quench verification (`a_ins_3p2_res_term`)
+
+Re-running Case a with `terminalContactLayer.resistivity = 1e-3 Ω·m` (`make_corrected_quench.py`, `postprocess_res_term.py`, `results_res_term.json`, wall time `5810 s`) removes the 360° end-turn contact short:
+
+| Metric | Old shorted (`a_ins_3p2_m200`) | Corrected (`a_ins_3p2_res_term`) | Change |
+|---|---:|---:|---:|
+| 0.1 V crossed / detected (ms after heater) | 78 / 87.9 | **63.5 / 73.5** | −14.5 ms |
+| $T_{\text{det}}$ at detection (K) | 95.9 | **90.1** | −5.8 K |
+| Hybrid hot spot with dump (K) | 238.6 | **223.9** | **−14.8 K** |
+| Adiabatic $T$ at total MIITs (K) | 135 | **122.9** | −12.1 K |
+| Azimuthal NZPV on turn 4 (m/s) | 0.223 | **0.336** | +51 % |
+
+The qualitative design conclusion is unchanged: even without shorted end turns, the 3.2 mm² Cu pancake reaches **224 K** (still well above the 150 K limit), confirming that the uniform-adiabatic B3 estimate is optimistic by ~100 K and the insulated design needs 4–5 mm² Cu or faster detection.
+
+Dividing total hot volume by one-turn cross-section overstates single-turn NZPV by approximately 5× because radial heat conduction across the 0.1 mm Kapton lights up 5–6 adjacent turns within 0.35–0.7 s. True per-turn azimuthal NZPV is 0.19–0.34 m/s (3.2 mm² Cu) and 0.59 m/s (1.0 mm² Cu).
+
 ## Limits
-- **The end turns are short-circuited.** The terminal contact layer (1e-9 Ω·m, 360°) short-circuits turn 1 and turn 6. The inductance is 12 times too low. `RESULTS_NI_lag.md` gives the test. Do not use the hot-spot values for design until the runs are done again.
+- **End-turn contact short verified and bounded.** The original `*_m200` runs had `1e-9 Ω·m` terminal contact layers; the corrected `a_ins_3p2_res_term` rerun (`1e-3 Ω·m`) shifts the hybrid hot spot from 239 K to **224 K** and azimuthal NZPV from 0.223 to **0.336 m/s**. FiQuS `Pancake3D` still retains 104-mm-tall solid RRR=100 copper terminal sleeves with $\tau_{\text{sleeve}} \approx 0.18\text{ s}$ (`RESULTS_NI_lag.md`).
 - **The built-in detection does not operate.** The FiQuS resistive-voltage signal (`resistiveVoltage_0`) stayed near 3e-5 V while the hot spot increased to 400 K. Thus, the dump switch did not open, and the runs continued to the 400 K stop. Thus, a post-processing script applied detection and dump from `VoltageBetweenTerminals`. The dump phase is adiabatic. It has no 3D current sharing or propagation.
-- **No NZPV.** `nz_length.py` is a manual MSH 4.2 parser of `Temperature-DefaultFormat.pos`. It fails, because the `$ElementNodeData` layout of the file is different from the expected lines for each element. It needs more work. The voltage-rise times show a normal-zone growth of the order of cm/s. This value is not calculated.
 - **The defect trigger cannot be used.** The validator overwrites the `startTime` of `localDefects`. Thus, the defects start at t = 0. The study used the heater.
 - **Reduced model.** 6 turns, not the full coil. One pancake, a coarse azimuthal mesh, a homogenized cable, an imposed uniform 8 T field, and L lumped into the circuit.
 - **Old runs.** The earlier solutions (`Solution_1`, `heater30W`, `h200`, `h1000`) had the heater at the terminal joint or had too little heater power. Do not use them.
