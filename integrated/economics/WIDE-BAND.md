@@ -26,3 +26,11 @@ All the other constants move in their bands from `global_sensitivity.py`. The lo
 5. The two largest drivers of the bottom-up ratio are the supercapacitor price and the facility size or the converter price.
 
 After the predictions were committed, a 3-sample test showed that the 200 MW design used the 60 kA limit. The limits of current and added copper now increase with facility power above 20 MW. This change was made before the full run. The test samples (two favour the supercapacitor, and the 200 MW sample favours the bottom-up solenoid) were visible. They did not change the predictions.
+
+## Numerical checks and their acceptance rule (written before the check run, after the sweep results were visible)
+The sweep used one seed, 80 iterations, the 144-filament grid and fixed limits on the design variables. Many designs stopped at a limit, and the limit record in the rows examined 4 of the 9 variables. `wide_band_check.py` does three checks:
+- **fine:** all the saved designs again on a 576-filament grid.
+- **conv:** 100 random rows with 200 iterations, population 10, and another seed.
+- **wide:** the same 100 rows and work with wider limits (alpha to 10, voltage to 10 kV, current from 0.2 kA and to twice the limit, radius 0.1–20 m, s_min 0.15–0.98, 1–200 sections).
+
+**Rule.** If `conv` or `wide` changes the winner in more than 3 % of its rows on any magnet cost, or changes the median SMES cost by more than 2 %, or if `fine` makes more than 5 % of the designs infeasible, the numbers of the sweep are not reported as results. The sweep is then done again with the corrected settings.
