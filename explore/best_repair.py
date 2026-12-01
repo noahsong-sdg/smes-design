@@ -8,7 +8,7 @@ Rules (BEST-TWO.md): the missing physics is in the model and the cells are optim
  field and hoop force x1.035 and x1.045 (fine-grid check of a slender coil), range 90 MPa or less; structure is CFRP or 1 mm 304L strip, amount is free;
  the volume that has no conductor, structure or helium channel is G10 spacer, $15/kg; elastic moduli and contractions as in best_structure.py;
  axial compression 60 MPa or less (half of the project limit, because of the channels); helium $25 per litre, 25 % of the pack volume.
- Option 'usd_m': cost of the winding work per metre of conductor (the bottom-up model has none).
+ Option 'usd_m': a fixed cost of the winding work per metre of conductor. Option 'wind': low, central or high winding cost of BEST-TWO.md.
 """
 import json, math, sys
 import numpy as np
@@ -20,7 +20,14 @@ ECU, ACU, EEP, AEP = 130e9, -3.26e-3, 15e9, -2.5e-3
 STRUCT = dict(cfrp=(140e9, -.1e-3, 1600, 40, 300e6, 600e6, 0.), steel=(207e9, -2.95e-3, 7900, 40, 300e6, 700e6, 1 / 5e-7))
 
 
-def evaluate(x, E_u, P, N_yr, f, usd_mult=None, usd_m=0., q_rec=3e3, vent=1e-3, cryo=2., rrr=1., struct="steel"):
+WIND = dict(low=(.003, .0234, 90, .2, 4, 40), central=(.015, .0375, 130, .5, 8, 80), high=(.075, .0375, 180, 1.5, 16, 160))
+
+
+def winding_usd(wind, length, kg_m, m):
+    h0, h1, usd, fab, hj, hs = WIND[wind]; return length * ((h0 + h1 * kg_m) * usd + fab) + ((length / 5e3 + 2 * m) * hj + m * hs) * usd
+
+
+def evaluate(x, E_u, P, N_yr, f, usd_mult=None, usd_m=0., q_rec=3e3, vent=1e-3, cryo=2., rrr=1., struct="steel", wind=None):
     r1, al, be, I, Acu, m, V, s, fs = x; Acu = Acu * 1e-6; V = V * 1e3; m = np.round(m); q = [np.exp(k.ev(np.log(al), np.log(be))) for k in S.SP]
     E = E_u / (1 - s * s); NI = np.sqrt(E / (q[0] * r1)); B = 1.035 * q[1] * NI / r1; jc = np.maximum(5700e6 * (1 - B / 10.5), 1e5); Ac = I / (A.LOAD_FRAC * jc / 3); Nt = NI / I; L = math.pi * r1 * (1 + al); area = (al - 1) * 2 * be * r1 ** 2
     a = np.sqrt(Acu + Ac); turn = (a + .3e-3) * (a + .3e-3 + vent); fp = Nt * turn / area; Vc = Nt * Ac * L; Bm = .5 * (1 - s) * q[4] * NI / r1; g = 4 * Bm * f                       # swing 2 Bm in half a period
@@ -32,7 +39,7 @@ def evaluate(x, E_u, P, N_yr, f, usd_mult=None, usd_m=0., q_rec=3e3, vent=1e-3, 
     Q = Wac + C.STATIC_W_M2 * Acr + 2 * m * C.JOINT_R_OHM * I ** 2 + 2 * m * M.LEAD_20 * I / 1e3; Q60 = 2 * m * M.LEAD_60 * I / 1e3 + C.SHIELD_W_M2 * Acr
     wpw = lambda Q, T: (300 - T) / T / np.minimum(.35, .045 * np.maximum(Q, 1) ** .22); usd = lambda Q: 75e3 * (np.maximum(Q, 1) / 25) ** .7; wp = Q * wpw(Q, 4.2) + Q60 * wpw(Q60, 60); cap = M.REDUNDANCY * (usd(Q) * wpw(Q, 4.2) / wpw(Q, 20) + .25 * usd(Q60))
     tau = 2 * E / (m * V * I); Th = np.interp(I * I * (2. + tau / 2) / AcuT ** 2, M._Zg, M._Tg); Req = np.maximum((1e-7 * q[6] * NI * r1 ** 2 / 5e-4) ** (1 / 3), r1 * al * 1.05)
-    parts = np.array([Vc * 1.5e6 * 1.35, Nt * Acu * L * 8960 * 12, fs * area * L * rs * 1.15 * us, Acr * M.CRYOSTAT_USD_PER_M2 * cryo, Nt * (a + .3e-3) * vent * L * 1e3 * 25. + .25 * (np.maximum(1 - fp - fs, 0)) * area * L * 1e3 * 25., np.maximum(1 - fp - fs, 0) * .75 * area * L * 1900 * 15, Nt * L * usd_m])
+    parts = np.array([Vc * 1.5e6 * 1.35, Nt * Acu * L * 8960 * 12, fs * area * L * rs * 1.15 * us, Acr * M.CRYOSTAT_USD_PER_M2 * cryo, Nt * (a + .3e-3) * vent * L * 1e3 * 25. + .25 * (np.maximum(1 - fp - fs, 0)) * area * L * 1e3 * 25., np.maximum(1 - fp - fs, 0) * .75 * area * L * 1900 * 15, Nt * L * usd_m + (winding_usd(wind, Nt * L, (Acu + Ac) * 8900, m) if wind else 0)])
     land = math.pi * Req ** 2 * C.P["land_usd_m2"]; mag = parts.sum(0) if usd_mult is None else np.maximum(parts.sum(0), usd_mult(E / 1e6)); thru = E_u * N_yr / 3.6e6
     pcs = .7 * 250e-3 * P + .3 * 250e-3 * P / s; conv = M.CHOP_LOSS * P / s * np.sqrt(.5 * (1 + s * s)) + M.INV_LOSS * 2 * thru / 8.76
     capex = C.MULT * (mag + land + pcs + M.CONTROLS_USD + M.SECTION_USD * m + cap); opex = (wp + conv) * 8.76 * .1 + .02 * capex + .05 * cap

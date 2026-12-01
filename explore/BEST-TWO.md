@@ -78,23 +78,23 @@ The model in `best_repair.py` has many separate windings of small current, each 
 | Bath recovers from a 10 m zone at 30 K | no. It propagates at 3 m/s. | yes | no | yes |
 | B, E and hoop force against the fine grid | 0.3 % or less | 0.3 % or less | 0.3 % or less | 0.4 % or less |
 
-**Rule result.**
+**Rule result without winding cost.** The last section adds the winding cost, and withdraws A.
 - **B: withdrawn.** It costs more than the low competitor price. It is lower than the central price only.
 - **A, 0.8 kW/m²: passes all limits that have a physical value, and stays below the low price by 4.1 %.** The 5 % mesh rule is missed for the radial and axial p99. These values are near zero (0.10 to 0.01 MPa, and −2.9 to −2.1 MPa), and the limit is 5 MPa. Strictly, the rule counts this as a miss.
 - **A, 3 kW/m²:** passes the hot spot limit at 1 V detection, but it has no stable bath, and it is at 150.4 K with detection at 10 V.
 
 **The margin is small.**
-- A is above the low price with winding work of approximately $3.8 per metre of conductor (3 kW/m²) or $1.2 per metre (0.8 kW/m²). The bottom-up cost has no winding work.
+- A is above the low price with winding work of approximately $3.8 per metre of conductor (3 kW/m²) or $1.2 per metre (0.8 kW/m²). This cost has no winding work.
 - With the 5 % quantile of built magnets, A costs $135.7M, which is above the low price and below the central price.
 - With CFRP in place of steel, A costs $130.8M and B $96.7M.
 - With vessels at 4 times the model cost, A costs $130.6M. With vessels at the model cost, B costs $91.83M, which is still above its low price ($91.77M).
 
-### The 45 cells at 100 MW with the repaired model
+### The 45 cells at 100 MW with the repaired model, without winding cost
 Below the central price: 9 before, 5 after (4 with 0.8 kW/m²). Below the low price: 5 before, **1** after (A, with both limits). Cells at 1 and 10 MW were not run again. The single earlier win there is below the central price only.
 
 ### Not verified
 - Values with the mark ASSUMED: recovery heat flux, helium film coefficient, transverse stiffness, spacer coverage, vessel cost, CFRP, G10 and steel data, bridge balance, copper limits.
-- The many windings must not interleave across 10 kV. A dump of one winding alone is not simulated, and can put unequal axial force on the others.
+- The many windings must not interleave across 10 kV. The last section gives the dump of one winding.
 - A leak-tight G10 vessel of 2.5–5 m diameter for helium at 4 K, and the pulsed loss in the other metal parts.
 - Training, joints, leads, seismic load, helium hydraulics and fatigue tests.
 - The heat source in the fast 3D network is ideal, and the network block is 7×7 or 3×3 turns. From a 7×7 to a 9×9 block, the as-drawn detection time changes 10 %, the hot spot 1 %, and the resistive voltage approximately 55–60 % (more turns become normal).
@@ -134,3 +134,51 @@ The low and high h1 and h0 values give 0.04 and 0.135 h/m at 1.6 kg/m. The cost 
 | Hot spot of the quenched winding (detection as before) and, in case 4, of the winding with the failed switch | 150 K or less |
 
 **Prediction.** Case 1: the neighbor voltage is above 5 kV and passes. Case 2: the neighbor current increases by 30–60 %, and the load limit fails. Case 3 passes. Case 4 fails: the current of the failed winding increases many times and it quenches.
+
+## Winding cost and dump of one winding: results
+Scripts: `best_wind.py`, `best_dump.py`. Data: the JSON files with the same names.
+
+### Winding cost: A is withdrawn
+Cost in $M, with a new optimization for each winding cost.
+
+| | A, 0.8 kW/m² | A, 3 kW/m² | B, 0.8 kW/m² | B, 3 kW/m² |
+|---|---|---|---|---|
+| No winding cost | 127.4 | 125.3 | 96.1 | 94.1 |
+| Low | 131.1 | 127.4 | 98.7 | 95.5 |
+| **Central** | **139.7** | 132.2 | 104.1 | 98.6 |
+| High | 162.3 | 145.9 | 119.6 | 107.9 |
+| Lowest competitor, low / central prices | 132.9 / 164.6 | the same | 91.8 / 106.3 | the same |
+
+- **By the rule, A is withdrawn.** With the central cost and 0.8 kW/m², it is 5.1 % above the low price. Thus, no cell of the 45 is below the low price under the rule.
+- With the central cost, A is below the low price only with 3 kW/m², by 0.5 %. That design has no bath that recovers.
+- Cells below the central price, with low / central / high winding cost: 3 / 3 / 1 of 45 (0.8 kW/m²), and 4 / 3 / 1 (3 kW/m²).
+- At 0.8 kW/m², the central cost changes A from 88 windings and 2,722 km to 43 windings and 1,179 km. The direct winding work is $4.0M. The overhead factors and the changed design add the remaining part of the $12.3M.
+- Prediction: the direction, the withdrawal, the fewer windings and the low and high results were correct. The size was wrong ($12.3M, not $4–8M).
+
+### Dump: the trip must be simultaneous and redundant
+Values are for A with the central cost and 0.8 kW/m² (43 windings, 302 A), on the fine grid. The pass and fail results of cases 1–4 are the same for the repaired A, A low and B central. `best_dump.json` gives their values.
+
+| Case | Voltage, kV | Load | Copper, MPa | Hot spot, K | Result |
+|---|---|---|---|---|---|
+| 1. One dumps, converters hold the others | 9.1 | 0.68 | 189 | 25 | pass |
+| 2. One dumps, the others short-circuited (end / middle winding) | – | **1.44 / 1.11** | **295 / 287** | 23 | **fail** |
+| 3. All dump together | 10.0 | 0.68 | 188 | 36 | pass |
+| 4. All dump, one switch stays closed (end / middle) | **10.2 / 10.2** | 0.70 | **586 / 1,042** | 136 / **173** | **fail** |
+| 5. Case 4 with four switches in series, one fails (added) | 10.0 | 0.84 | **223** | 53 | **fail** |
+| 6. One dumps, the others trip 20 ms later (added) | **11.9** | 0.83 | **222** | 43 | **fail** |
+
+- The coupling between adjacent windings is 0.91. When one winding dumps, the flux stays and the neighbors take the current: +105 % at the end, and +61 % in the middle.
+- In case 4, the failed winding takes 3.8 times (end) and 4.9 times (middle) the current. It becomes normal in 26–73 ms. The voltage inside it is 8.6–10.9 kV.
+- Axial force is not a problem: compression is 12 MPa or less and there is no tension, in all cases. For the repaired A, it is 29 MPa.
+- Cases 5 and 6 were added after the first results. Thus, they have no predictions.
+- **Added scan.** Case 5 passes with 12 and with 20 series switches (196 and 192 MPa), and fails with 8 (201 MPa). Its voltage with 12 switches is 10.005 kV at 1,200 steps, which is at the 10 kV limit (tolerance 0.1 %). Case 6 with a delay of 5 ms has 198 MPa and 10.4 kV. With a delay of 2 ms, it has 191 MPa and 10.2 kV. The copper stress passes at 5 ms or less, but the voltage limit fails at each delay.
+- **Thus:** the design needs converters that hold the current or a simultaneous trip, a delay of milliseconds, and at least 12 series switches for each winding. A dump resistor with 10 % lower voltage was not run. None of these has a cost in the model.
+- Prediction: case 1 and case 3 were correct. Case 2 failed as predicted, but the end winding has more than the predicted 30–60 %. Case 4 failed as predicted.
+
+**Checks.** The total energy agrees with the cost model in 0.1 %, and the smallest eigenvalue of the inductance matrix is positive. With a finer grid, load changes 1–2 %, copper stress 2–4 %, and loss flux up to 75 %. The flux stays below the limit (511 W/m² at most). Case 4 changes 0.1 % or less in copper stress between 6,000 and 12,000 steps. With 400 steps it is not converged, thus the table uses the fine steps. Case 6 uses 4,000 steps. Cases 1–3 use 400.
+
+**Limits of the dump model.**
+- Windings are stacked and not interleaved. Nested windings were not valid in this model.
+- Case 4 has an adiabatic conductor without helium. It does not follow the quench of the neighbors, the heat flow or the voltage between turns.
+- There is no shield, vessel, eddy or resistive-switch effect.
+- The limits for copper, recovery and voltage are ASSUMED. No measured winding rate was found.
