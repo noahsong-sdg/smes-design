@@ -42,3 +42,59 @@ A change "wins" only if, with central values, the duty is below the **low** comp
 
 **Prediction for L5:** with independent devices the rate of case 4 is below 1e-6 for each year. Common cause (2 %) gives 1e-4 to 1e-2 for each year, and controls it.
 **Prediction for L6:** SMES A is below the lowest competitor in 15–35 % of the samples with the built-magnet uncertainty, and in 30–50 % without it.
+
+# Results
+
+Data: `lim_*.json`. "A" is 100 MW, 3 s, 1e8 cycles. "B" is 100 MW, 1 s, 1e8 cycles. Costs are $M for 20 years. The competitor is $132.9M (low) and $164.6M (central) for A, and $91.8M and $106.3M for B.
+
+| # | Result | Prediction | Rule |
+|---|---|---|---|
+| 1 | Option T: A $143.4M, B $107.3M (0.8 kW/m²). The saving for A is $2.8M. Dump cases 1, 3, 5 and 6 pass for the four designs. Cases 2 and 4 fail, as with option S. | **correct** | not a win |
+| 2 | The table in "Change 2" gives the difference for 18 cases. It moves by $5M or more in 7 cases (B silicon, A SiC, B IGCT), up to $9M against SMES (A, SiC) and $18M in favour (B, IGCT). | change below $5M: **missed**. No sign flip: correct, except B with IGCT and wear ($20M against a gap of $15.5M, ASSUMED data). Oversize on both sides: correct for silicon and IGCT, **missed** for SiC. | not a win |
+| 3 | Cable-in-conduit, with an open flow channel. A: $126.5M (2 ms), **$134.5M (10 ms)**, $149.4M (40 ms), $166.4M (100 ms). B: $96.8M, $103.4M, $113.8M, $123.6M. At a lower load (0.6 of the limit): A $130.3M at 2 ms. | within $15M at 10 ms: correct, and it is **$9M below** the small conductor. Above it at 40 ms: correct for the two cells. | A wins at 2 ms only. The value of 2 ms is not shown, see "Cable". |
+| 4 | Cost for each 100 MW, before learning: 100 MW 143, 10 MW 203, 5 MW 240 (3 s). After 100 units at 85 %: 116, 147, 168. Width limit 3.6 m: 206 and 148 for 10 MW. | **correct** | not a win. The learning is on SMES only, thus the comparison with the competitor is one-sided. |
+| 5 | Small conductor: one of 45 cells wins at 300 MW and one at 1,000 MW (3 s, 1e8 cycles: $391M against $397M, and $1,222M against $1,324M). Cable at 10 ms: $358M against $397M, and $1,100M against $1,324M; 1 s at 1,000 MW: $849M against $913M. | at least one win at 1,000 MW: **correct** | **a win at cost, at large power.** No market value is in it. |
+| 6 | Reserve for the 3 s duty: SMES 341 MJ, supercapacitor bank 2,118 MJ (3/4 of its energy below the swing). For the 1 s duty: 206 and 1,215 MJ. | **wrong**: the bank has 6 times more | SMES has no advantage in reserve |
+
+## Change 2: what the time-domain model shows
+- The cheapest supercapacitor bank is so large for the cycle life that its voltage swing is 5 % (A) and 3 % (B). Its converter is sized for P and not for 2P.
+- Cost of converter loss plus oversize, SMES minus supercapacitor, $M (base model: A −2.0, B −2.4):
+
+| Limit | A Si | A SiC | A IGCT | B Si | B SiC | B IGCT |
+|---|---|---|---|---|---|---|
+| Junction 125 C | −2.8 | +3.7 | −5.6 | −3.6 | −2.0 | −6.9 |
+| Swing below 30 K | −4.5 | +3.7 | −4.0 | −7.5 | −2.0 | −8.9 |
+| Wear model, 1e8 cycles | −4.7 | +7.4 | −1.8 | −10.9 | −2.0 | −20.3 |
+
+- In a silicon module, the IGBT carries the loss in one direction of power and the diode in the other. Thus, each half-cycle moves the loss from one chip to the other. The swing is 40–66 K at the thermal limit. The SMES chopper, the supercapacitor converter and the inverter all have this.
+- For 1e8 cycles, the wear model asks for a converter 3–6 times larger on both sides, which adds about $40M to each. The model fits have data above about 30–45 K. Below 30 K, the true life is longer. Thus, the true cost is between the 30 K value (oversize 1.25–3, +$9–13M) and this value.
+- A MOSFET (SiC) conducts in the two directions in one chip. The swing is 1–12 K. No oversize for wear is necessary. The SiC price (3 times) is ASSUMED.
+- Data: FZ1500R33HE3 and FMF800DC-66BEW data sheets, read from the PDF. The IGCT values are ASSUMED.
+- A common correction: study 5 used a switching energy 265 times too small. See `RESULTS.md`.
+
+## Cable: what decides it
+- The loss at 10 ms: hysteresis 106 W, coupling 255 W, jacket 10 W at A. The coupling-loss time n·tau decides the result, and it is an input.
+- The strand network (L3) gives the same result as the analytic two-strand loop. A 240-strand cable has n·tau = 2 ms with 0.6 µΩ·m, 10 ms with 0.12 µΩ·m (long pitches); with short pitches 0.14 and 0.03 µΩ·m. A last stage of 4 petals on a 400 mm pitch needs 14 and 2.9 µΩ·m, thus petal barriers.
+- The sources I read: the PF insert (45 kA class) had 15 ms, then more than 40 ms after 10,000 cycles. POLO (NbTi, pulsed) had local rates of 240 T/s with no quench, but the report has no n·tau value. The 2 ms value is ASSUMED.
+- The temperature margin at the load limit of the project (0.7) is 0.2–0.5 K after the helium rise. A usual margin is 1 K or more (my judgement, no source). At load 0.6, A costs $130.3M at 2 ms and $137.8M at 10 ms.
+- Fine grid: field −3 % (2 and 10 ms) and −10 % (40 ms, conservative). Quench (no helium flow, no heat loss to the jacket wall): 58–73 K, changes by less than 2 % with the mesh. Bound of the helium pressure: 16–20 MPa. No 1D flow simulation was made. Thus, **L2 is not complete**.
+- The model gives a magnet of $9.7M for 1,063 MJ (10 ms). The fit of built magnets gives a much higher cost, see L6.
+- The A winner has one winding at 18–20 kA. A failed dump is a loss of the full protection, with no other winding to help. Redundancy for this is not in the cost.
+
+## Deep simulations
+- **L1**: step halved changes loss and temperature by less than 0.1 %. Passes.
+- **L3**: passes (2e-16).
+- **L4**: 3D winding of option T: copper 108 MPa (model 200), range 24 MPa. The last mesh step changes hoop values by less than 1 %, passes. The small axial edge stress (0.2 MPa) is not converged. The reason for the difference: the model uses the largest local force, and the true winding shares it. A higher model limit (350 MPa, 3D 165 MPa) gives A $137.1M and B $104.2M. This test was added after L4, and the dump check was not repeated for it.
+- **L5**: rate of case 4, with a half-year test: 1.9e-3 each year with independent failures, **1,900 times the prediction (1e-6)**. The cause is the 2-of-3 trip link (1 % failures per channel-year), not the switches. With 2 % common cause: 5.8e-3 (prediction 1e-4 to 1e-2: correct). With monthly tests: 7e-4. Check at 10 times the rate: closed form 0.0987, 1e6 samples 0.0991. Thus, common cause does not control it alone.
+- **L6**: probability that SMES is below the lowest competitor, 4,000 samples. A small conductor: **43 %** with cost built from parts (prediction 30–50: correct), **5 %** with the built-magnet cost (prediction 15–35: wrong). Cable at 10 ms: 62 % and 4 %. B: 8 % and 0.8 % (small), 15 % and 0.3 % (cable). The half-samples differ by 2 points or less. Largest drivers for A: the supercapacitor price, the winding cost, converter loss, the auxiliary cost, the cryostat cost. The bands are ASSUMED, and the fit of built magnets is for mostly one-of-a-kind machines of research programmes.
+- **L7**: waits for the sweep.
+
+## Market test (change 5, not done)
+The duty is equal full-power cycles at 100–1,000 MW for 1e8 cycles. I have no record of a customer with this duty. Microsoft and others report that power swings of 0.1–20 Hz matter. That makes the duty possible, but it does not show the cycle count or the price. The test needs real load traces at the 100 MW scale and a price for the swing.
+
+## Conclusion
+1. The user's correction is right. The converter is on both sides, thus it does not select the winner. The winding, the loss and the bank price do.
+2. The best lever is the cable with low coupling loss. At 10 ms it removes $9M from A, and at 2 ms A goes below the low competitor price.
+3. The second lever is power. At 300–1,000 MW and 3 s, A-class plants go below the low price.
+4. Uncertainty of the magnet price is larger than all levers. With the cost of built magnets, SMES loses in 95 % of the samples. A bid for the winding is worth more than another simulation.
+5. The supercapacitor life at 1e8 cycles is an extrapolation. No test near it was found.

@@ -1,10 +1,11 @@
 """Current-source converter with the coil as its DC link, against a chopper and voltage-source inverter. Switching-level model.
 
 Space-vector PWM at 1,080 Hz on a 60 Hz grid with an LC filter; ideal devices; device loss from drops (ASSUMED 3 V for each device) and
-switching energy (ASSUMED 10 mJ per kV per kA per commutation, IGBT and SGCT equal).
+switching energy 7.15 J at 1,800 V x 1,500 A (data sheet FZ1500R33HE3: turn-on, turn-off, recovery), SGCT equal (ASSUMED).
 """
 import json, math
 import numpy as np
+E_SW = 7.15 / (1800 * 1500)
 P, f, fs = 18.9e6, 60.0, 1080.0; w = 2 * math.pi * f
 
 
@@ -36,9 +37,9 @@ def loss(s, I_frac, p_rms_frac, sgct):
     """Mean loss per unit of P. Working voltage 1.8 kV for each device in series."""
     n = lambda V: 1 / 1800.0; dV = 3.0
     ref = 2 * dV / 1800 * I_frac / s + 2 * dV / 1800 * 1.1 * p_rms_frac * .9 * 2 / math.sqrt(3)          # chopper always on; inverter with its current
-    sw_ref = .010 / 1e6 * (500 * I_frac / s + 3 * 2 * fs * .55 * p_rms_frac * 2 / math.sqrt(3))
+    sw_ref = E_SW * (500 * I_frac / s + 3 * 2 * fs * .55 * p_rms_frac * 2 / math.sqrt(3))
     c = (2 if sgct else 4) * dV / 1800 * I_frac * 2 / math.sqrt(3) / .95 / s
-    sw_c = .010 / 1e6 * 4 * fs * .64 * I_frac * 2 / math.sqrt(3) / .95 / s
+    sw_c = E_SW * 4 * fs * .64 * I_frac * 2 / math.sqrt(3) / .95 / s
     return ref + sw_ref, c + sw_c
 
 

@@ -30,7 +30,7 @@ def winding_usd(wind, length, kg_m, m):
 PROT = dict(low=(95, 2, .8, 12, 1.2, 100, 500, 1, 1.3, 5e3), central=(105, 3, .7, 12, 1.6, 300, 1500, 2, 1.5, 15e3), high=(110, 5, .6, 20, 2., 1e3, 5e3, 4, 1.8, 4e4))
 
 
-def evaluate(x, E_u, P, N_yr, f, usd_mult=None, usd_m=0., q_rec=3e3, vent=1e-3, cryo=2., rrr=1., struct="steel", wind=None, prot=None, scu_max=200e6):
+def evaluate(x, E_u, P, N_yr, f, usd_mult=None, usd_m=0., q_rec=3e3, vent=1e-3, cryo=2., rrr=1., struct="steel", wind=None, prot=None, scu_max=200e6, r_max=1e9):
     r1, al, be, I, Acu, m, V, s, fs = x; Acu = Acu * 1e-6; V = V * 1e3; m = np.round(m); q = [np.exp(k.ev(np.log(al), np.log(be))) for k in S.SP]
     E = E_u / (1 - s * s); NI = np.sqrt(E / (q[0] * r1)); B = 1.035 * q[1] * NI / r1; jc = np.maximum(5700e6 * (1 - B / 10.5), 1e5); Ac = I / (A.LOAD_FRAC * jc / 3); Nt = NI / I; L = math.pi * r1 * (1 + al); area = (al - 1) * 2 * be * r1 ** 2
     a = np.sqrt(Acu + Ac); turn = (a + .3e-3) * (a + .3e-3 + vent); fp = Nt * turn / area; Vc = Nt * Ac * L; Bm = .5 * (1 - s) * q[4] * NI / r1; g = 4 * Bm * f                       # swing 2 Bm in half a period
@@ -47,13 +47,13 @@ def evaluate(x, E_u, P, N_yr, f, usd_mult=None, usd_m=0., q_rec=3e3, vent=1e-3, 
     pcs = .7 * 250e-3 * P + .3 * 250e-3 * P / s; conv = M.CHOP_LOSS * P / s * np.sqrt(.5 * (1 + s * s)) + M.INV_LOSS * 2 * thru / 8.76
     pr_usd, pr_w, Vop, Vd = 0., 0., V, V
     if prot:
-        o, lev = prot.split(); p0, fa, use, ns, drop, res, var, red, ratio, trip = PROT[lev]; k = ns if o == "S" else 2 * red
-        pr_usd = m * k * p0 * fa * np.maximum(I / (450 * use), .25) + E / 1e6 * (res if o == "S" else var) + m * trip; pr_w = m * k * drop * I; conv = conv + pr_w
-        if o == "S": Vd = .9 * V
+        o, lev = prot.split(); p0, fa, use, ns, drop, res, var, red, ratio, trip = PROT[lev]; k = ns if o == "S" else 2 * red; hw = k + (12 if o == "T" else 0)          # T: 12 thyristor levels, off in operation, plus the redundant valve levels
+        pr_usd = m * hw * p0 * fa * np.maximum(I / (450 * use), .25) + E / 1e6 * (var if o == "V" else res) + m * trip; pr_w = m * k * drop * I; conv = conv + pr_w
+        if o in "ST": Vd = .9 * V
         else: Vop = V / ratio
     tau = 2 * E / (m * Vd * I); Th = np.interp(I * I * (2. + tau / 2) / AcuT ** 2, M._Zg, M._Tg)
     capex = C.MULT * (mag + land + pcs + M.CONTROLS_USD + M.SECTION_USD * m + cap + pr_usd); opex = (wp + conv) * 8.76 * .1 + .02 * capex + .05 * cap
-    cons = np.array([1 - fp - fs, 1 - sz / 60e6, m * Vop * s * I / P - 1, 1 - Th / M.T_HOT_MAX, 1 - Req / A.FENCE_MAX_M, 1 - B / 9.5, 1 - flux / q_rec, 1 - Ac / 2e-6, 1 - scu / scu_max, 1 - smag * (1 - s * s) / 90e6, 1 - sst * (1 - s * s) / srange, 1 - sst / smax])
+    cons = np.array([1 - fp - fs, 1 - sz / 60e6, m * Vop * s * I / P - 1, 1 - Th / M.T_HOT_MAX, 1 - Req / A.FENCE_MAX_M, 1 - B / 9.5, 1 - flux / q_rec, 1 - Ac / 2e-6, 1 - scu / scu_max, 1 - smag * (1 - s * s) / 90e6, 1 - sst * (1 - s * s) / srange, 1 - sst / smax, 1 - (r1 * al + .15) / r_max])
     return dict(tco=capex + 20 * opex, cons=cons, E=E, B=B, NI=NI, Wac=Wac, hy=hy, st=st, ed=ed, Q=Q, mag=mag, parts=parts, capex=capex, Th=Th, Req=Req, Vc=Vc, fs=fs, Nt=Nt, Ac=Ac, L=L, flux=flux, scu=scu, smag=smag, sst=sst, a=a, fp=fp, sz=sz, km=Nt * L / 1e3, t_copper=Nt * L * Acu * 8.96, tau=tau, wp=wp, conv=conv, prot_usd=pr_usd + 0 * E, prot_w=pr_w + 0 * E)
 
 

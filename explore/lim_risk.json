@@ -1,0 +1,32 @@
+{
+ "windings": 39,
+ "check": {
+  "scale": 10.0,
+  "closed": 0.09871755577474534,
+  "mc": 0.099072,
+  "dev": 0.0035904882619199885
+ },
+ "rate_per_year beta 0": 0.00193621536830425,
+ "rate_per_year beta 0.02": 0.005754786163318448,
+ "rate_per_year beta 0.1": 0.020947611289485933,
+ "trip_part_beta0": 0.00193621536830425,
+ "monthly test, beta 0.02": 0.0007027118804107036,
+ "reserve": {
+  "A": {
+   "smes_stored_MJ": 754.7093946130888,
+   "smes_reserve_MJ": 341.0320459598165,
+   "smes_s_at_full_then_falling": 3.4103204595981653,
+   "sc_bank_MJ": 3124.4844768589614,
+   "sc_reserve_MJ": 2118.363357644221,
+   "ratio": 6.211625513614712
+  },
+  "B": {
+   "smes_stored_MJ": 375.21465973388797,
+   "smes_reserve_MJ": 206.41099480041595,
+   "smes_s_at_full_then_falling": 2.06410994800416,
+   "sc_bank_MJ": 1719.9579914296335,
+   "sc_reserve_MJ": 1214.968493572225,
+   "ratio": 5.8861617073596735
+  }
+ }
+}
