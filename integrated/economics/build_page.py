@@ -532,7 +532,7 @@ V.update(wb_n=str(WB["n"]), wb_text=wb_text, wb_lim=wb_lim, arc_nb=f1(_nb["tco_m
          be_c=f1(a0["break_even"]), be_k=f1(a1["break_even"]), dc_note=dc_note, conv_note=conv_note, verdict=verdict, arc_rule=arc_rule, arc_head=arc_head, break_note=break_note, ens_win=ens_win, ctl_win=ctl_win,
          rule_note=rule_note, win_note=win_note, tape_note=tape_note, perfect_note=perfect_note, gs_text=gs_text,
          gu_smes=f1(gu["smes"]["tco_musd"]), gu_sc=f1(gu["supercap_k1_5"]), gu_dsmes=f1(gu["smes"]["tco_musd"] - smes_c["tco_musd"]), gu_dsc=f1(gu["supercap_k1_5"] - sc_c["tco_musd"]),
-         c_E=f"{C_BEST['E_range_MJ']:.0f}", c_pp=f1(C_BEST["grid_pp5_MW"]), slab=f1(smes_c["B_peak_T"] ** 2 / (2 * 4e-7 * math.pi) / 1e6), sc_spread=f"{100 * (sc_c['cal_share']):.0f}",
+         c_E=f"{C_BEST['E_range_MJ']:.0f}", c_pp=f1(C_BEST["grid_pp5_MW"]), slab=f1(round(smes_c["B_peak_T"], 1) ** 2 / (2 * 4e-7 * math.pi) / 1e6), sc_spread=f"{100 * (sc_c['cal_share']):.0f}",
          fitC=f"{FIT['ols']['C0']:.3f}", fitp=f"{FIT['ols']['p']:.3f}", fit40=f"{FIT['CPI'] * FIT['ols']['C0'] * 40 ** FIT['ols']['p']:.1f}", magx2=f"{MAG / SC_STORE['k1.5@12000']:.1f}")
 (HERE / "page_values.json").write_text(json.dumps(V, indent=1))
 

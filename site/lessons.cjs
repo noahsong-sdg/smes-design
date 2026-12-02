@@ -39,7 +39,7 @@ module.exports = [
     "The grid power is the load after a low-pass filter with corner \\(f_c\\) and a ramp limit.",
     "The store supplies \\(P_s(t) = P_\\text{load}(t) - P_\\text{grid}(t)\\). Its peak power is \\(\\max |P_s|\\).",
     "Its usable energy is the range of the running integral: \\(E_u = \\max_t \\int_0^t P_s\\,dt' - \\min_t \\int_0^t P_s\\,dt'\\).",
-    "Changes faster than \\(f_c\\) go to the store. Slower changes go to the grid. A change of amplitude \\(P\\) at frequency \\(f\\) moves approximately \\(P/(2\\pi f)\\) of energy. Thus, a lower corner needs a larger store.",
+    "Changes faster than \\(f_c\\) go to the store. Slower changes go to the grid. A swing of amplitude \\(P\\) at frequency \\(f\\) gives a usable energy range of \\(P/(\\pi f)\\). Thus, a lower corner needs a larger store.",
   ],
   approx: "A first-order filter. The store has no loss. The load trace is synthetic.",
   symbols: "f_c: low-pass corner, Hz. P_s: store power, W. E_u: usable energy range, J.",
