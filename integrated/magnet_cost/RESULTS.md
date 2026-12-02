@@ -18,7 +18,7 @@ This file uses the ASD-STE100 rules. Code, file names and commands are not chang
 One of the 24 magnets between 10 and 130 MJ costs less than $1.5M (2026 $).
 
 ## Break-even
-`apply.py` calculates the magnet cost at which SMES and the supercapacitor (k 1.5, $12k/kWh) have the same 20-year cost, on each duty and converter basis. `integrated/architectures/RESULTS.md` has the table. The break-even is $1.3M–1.6M. The median of built magnets is 17 to 32 times the break-even. In each row, the break-even is below the 5 % quantile.
+`apply.py` calculates the magnet cost at which SMES and the supercapacitor (k 1.5, $12k/kWh) have the same 20-year cost, on each duty and converter basis. `integrated/architectures/RESULTS.md` has the table. The break-even is $0.79M–1.14M. This is below the bottom-up cost of the design itself in each row. The median of built magnets is 31 to 52 times the break-even. In each row, the break-even is much below the 5 % quantile.
 
 ## Limits
 - Almost all the magnets are single detector magnets. They were not made in series for a price. A production magnet can cost less. The data cannot show how much less.

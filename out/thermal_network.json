@@ -34,9 +34,9 @@
   "previous_power_design_Q20_W": 461.41849635355885,
   "previous_power_design_Q60_W": 1945.164014349436,
   "trip": {
-    "cold_mass_kg": 30361.646286725183,
-    "T_cs_K": 26.48,
-    "ride_through_s": 5214.0,
+    "cold_mass_kg": 2434.926982793978,
+    "T_cs_K": 41.599999999999994,
+    "ride_through_s": 3880.0,
     "note": "time from total cryocooler loss to current-sharing at the 20 K load; dump must be triggered before this"
   }
 }

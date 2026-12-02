@@ -14,7 +14,7 @@ Large AI training clusters exhibit rapid, synchronized multi-megawatt power swin
 3. **REBCO transverse delamination mitigation**, verified against 3D Code_Aster Phase B2 mechanics within 1.3 % ($\sigma_r$) and 0.2 % ($\sigma_z$).
 4. **3D FiQuS `Pancake3D` quench verification**, resolving an anomalous 0.18 s inductive-ramp decay to 104-mm solid RRR=100 copper terminal sleeves and extracting exact Gmsh MSH 4.2 per-turn azimuthal normal-zone propagation velocities (NZPV).
 
-Across both synthetic and measured workloads, 20 K REBCO toroids lose to supercapacitors in every tested case (`$16.5–27.3M` vs. `$8.8–18.3M`). More decisively, while a compact 4.2 K NbTi solenoid narrowly matches supercapacitors on the conservative synthetic trace at `1.0×` bottom-up hardware pricing (`$17.5M` vs. `$18.3M`), **re-optimizing the NbTi solenoid directly on the 12 measured Elsayed et al. (2026) traces reverses the sign: NbTi loses to supercapacitors in 16 of 16 measured runs (`12 split + 4 shared DC-bus`) even at `1.0×` bottom-up magnet cost**, because real 63–69 % lower cycling throughput erases SMES's cycle-life advantage. With median built-magnet pricing (Green & Strauss, 2007), NbTi costs `$27.1–38.8M` (`3.1×–6.0×` supercapacitors).
+Across both synthetic and measured workloads, 20 K REBCO toroids lose to supercapacitors in every tested case (`$16.5–27.3M` vs. `$8.8–18.3M`). More decisively, a compact 4.2 K NbTi solenoid narrowly loses to supercapacitors on the conservative synthetic trace even at `1.0×` bottom-up hardware pricing (`$18.4M` vs. `$18.3M`; after the audit corrections it loses on both duties and all three converter bases by `$0.15–1.16M`). **Re-optimizing the NbTi solenoid directly on the 12 measured Elsayed et al. (2026) traces widens the gap: NbTi loses to supercapacitors in 16 of 16 measured runs (`12 split + 4 shared DC-bus`) even with a `$0` magnet**, because real 63–69 % lower cycling throughput erases SMES's cycle-life advantage. With median built-magnet pricing (Green & Strauss, 2007), NbTi costs `$28.4–38.8M` (`3.5×–7.2×` supercapacitors).
 
 ---
 
@@ -25,12 +25,12 @@ All competing storage technologies are sized on an identical 20 MW AI cluster du
 | Architecture (Synthetic Central Duty: 19.7 MJ, 16.9 MW, 22.9 GWh/yr) | 20-yr TCO (`split` basis) | Magnet + Cryostat TCO | Converter + Ops TCO | Built-Magnet Median TCO (Green–E) |
 |---|---:|---:|---:|---:|
 | **REBCO toroid (20 K, 6.0 T)** | **$27.3M** | $14.2M | $13.1M | — |
-| **Compact NbTi solenoid (4.2 K, 6.4 T, CFRP band)** | **$17.5M** | $0.9M | $16.6M | **$50.6M** |
+| **Compact NbTi solenoid (4.2 K, 5.5 T, CFRP band)** | **$18.4M** | $1.0M | $17.4M | **$44.9M** |
 | **Substation supercapacitor ($12k/kWh, $k=1.5$)** | **$18.3M** | $7.1M (bank) | $11.1M | — |
 | **Dedicated LFP ($k=1.0$ / $k=1.25$)** | $48.2M / $24.5M | — | — | — |
 | **Shared LFP battery (marginal, $k=1.13$)** | **$9.4M** | — | — | — |
 
-The central economic lesson is structural: **the power converter and 20-year electricity/O&M already consume `$11–17M` (`split` basis)**, leaving almost no headroom for magnet capital cost. On a shared DC bus (`dcbus`), both NbTi and supercapacitors drop by ~$8.8M (`$8.7M` vs. `$9.5M` on the central duty; `$10.3M` vs. `$10.2M` on the compliant duty), preserving the same narrow margin.
+The central economic lesson is structural: **the power converter and 20-year electricity/O&M already consume `$11–17M` (`split` basis)**, leaving almost no headroom for magnet capital cost. On a shared DC bus (`dcbus`), both NbTi and supercapacitors drop by ~$8.8M (`$9.6M` vs. `$9.5M` on the central duty; `$11.1M` vs. `$10.2M` on the compliant duty), preserving the same narrow margin in favour of supercapacitors.
 
 Across 34 built superconducting solenoids (Green & Strauss, 2007, CPI-adjusted to 2026), a ~100 MJ magnet has a 90 % prediction interval of **`$6.0M–$100.5M`** (median **`$24.6M`**) against the bottom-up estimate of `$0.9M`. Across all six duty × converter-basis combinations, the NbTi break-even magnet cost falls in the bottom `0.1 %` of the built-magnet distribution.
 
@@ -56,18 +56,18 @@ Running the exact same `archs.evaluate_solenoid` differential-evolution optimize
 
 | Workload (Elsayed et al., 2026) | Scaling / Basis | $E_{\text{range}}$ (MJ) | Thru (GWh/yr) | NbTi bottom-up ($M) | Supercap $k=1.5$ ($M) | NbTi − SC ($M) | Break-even mag. factor | NbTi Green–E median ($M) | REBCO toroid ($M) | Shared LFP ($M) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Synthetic central** | — / `split` | **19.7** | **22.9** | **17.5** | **18.3** | **−0.8** | **1.4×** | **50.6** | **27.3** | **9.4** |
-| B200 LLM seq2048 | `sync` / `split` | 12.2 | 8.23 | **9.29** | **8.95** | **+0.34** | 0.56× | 30.59 | 17.16 | 3.63 |
-| B200 LLM seq2048 | `sync` / `dcbus` | 12.2 | 8.23 | **5.16** | **4.83** | **+0.34** | 0.61× | 28.17 | — | — |
-| B200 LLM seq2048 | `indep` / `split` | 1.7 | 1.31 | **2.62** | **1.73** | **+0.89** | $< 0$ | 7.63 | 4.04 | 0.46 |
-| B200 LLM seq4096 | `sync` / `split` | 11.9 | 8.46 | **9.50** | **9.14** | **+0.36** | 0.55× | 30.85 | 17.16 | 3.74 |
-| B200 LLM seq4096 | `sync` / `dcbus` | 11.9 | 8.46 | **5.25** | **4.89** | **+0.35** | 0.58× | 27.90 | — | — |
-| H100 LLM seq2048 | `sync` / `split` | 10.7 | 7.20 | **9.85** | **9.21** | **+0.63** | 0.20× | 30.89 | 17.08 | 3.12 |
-| H100 LLM seq2048 | `sync` / `dcbus` | 10.7 | 7.20 | **5.41** | **4.78** | **+0.63** | 0.22× | 27.06 | — | — |
-| B200 Image gen | `sync` / `split` | 14.1 | 2.35 | **12.07** | **9.86** | **+2.21** | $< 0$ | 38.79 | 20.08 | 1.07 |
-| B200 Image gen | `sync` / `dcbus` | 14.1 | 2.35 | **6.66** | **4.45** | **+2.22** | $< 0$ | 32.44 | — | — |
+| **Synthetic central** | — / `split` | **19.7** | **22.9** | **18.4** | **18.3** | **+0.15** | **0.89×** | **44.9** | **27.3** | **9.4** |
+| B200 LLM seq2048 | `sync` / `split` | 12.2 | 8.23 | **9.82** | **8.95** | **+0.87** | $< 0$ | 32.55 | 17.16 | 3.63 |
+| B200 LLM seq2048 | `sync` / `dcbus` | 12.2 | 8.23 | **5.69** | **4.83** | **+0.86** | $< 0$ | 28.48 | — | — |
+| B200 LLM seq2048 | `indep` / `split` | 1.7 | 1.31 | **2.84** | **1.73** | **+1.10** | $< 0$ | 8.71 | 4.04 | 0.46 |
+| B200 LLM seq4096 | `sync` / `split` | 11.9 | 8.46 | **10.02** | **9.14** | **+0.88** | $< 0$ | 33.07 | 17.16 | 3.74 |
+| B200 LLM seq4096 | `sync` / `dcbus` | 11.9 | 8.46 | **5.78** | **4.89** | **+0.88** | $< 0$ | 29.64 | — | — |
+| H100 LLM seq2048 | `sync` / `split` | 10.7 | 7.20 | **10.30** | **9.21** | **+1.08** | $< 0$ | 32.83 | 17.08 | 3.12 |
+| H100 LLM seq2048 | `sync` / `dcbus` | 10.7 | 7.20 | **5.86** | **4.78** | **+1.08** | $< 0$ | 28.39 | — | — |
+| B200 Image gen | `sync` / `split` | 14.1 | 2.35 | **12.15** | **9.86** | **+2.29** | $< 0$ | 38.83 | 20.08 | 1.07 |
+| B200 Image gen | `sync` / `dcbus` | 14.1 | 2.35 | **6.75** | **4.45** | **+2.31** | $< 0$ | 32.02 | — | — |
 
-**Decisive result:** Even at `1.0×` bottom-up hardware pricing (and even on a shared DC bus), the compact NbTi solenoid loses to supercapacitors in **16 of 16** measured runs (`+$0.32M` to `+$2.22M`). Under independent-job scaling (`indep`) or image generation (`2.35 GWh/yr`), even a free (`$0`) superconducting magnet loses because fixed cryocooler, control, and converter overhead exceeds the entire supercapacitor TCO.
+**Decisive result:** Even at `1.0×` bottom-up hardware pricing (and even on a shared DC bus), the compact NbTi solenoid loses to supercapacitors in **16 of 16** measured runs (`+$0.85M` to `+$2.31M`). In every measured run, even a free (`$0`) superconducting magnet loses, because fixed cryocooler, control, and converter overhead exceeds the entire supercapacitor TCO.
 
 ---
 

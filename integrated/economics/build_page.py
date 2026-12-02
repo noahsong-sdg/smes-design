@@ -474,13 +474,15 @@ conv_note = ("The converter bases " + ("change" if any(min(v) < 0 < max(v) for v
 KEEP = all(lower.values())                                    # decision rule of CONVERTER.md
 rng = f"from −${-min(diffs):.1f}M to +${max(diffs):.1f}M" if min(diffs) < 0 < max(diffs) else f"from ${min(diffs):.1f}M to ${max(diffs):.1f}M"
 verdict = ("The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has a lower cost than the substation supercapacitor, but only with its bottom-up magnet cost."
-           if KEEP else "The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has approximately the cost of the substation supercapacitor, but only with its bottom-up magnet cost.")
+           if KEEP else "The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has approximately the cost of the substation supercapacitor, but only with its bottom-up magnet cost." if min(diffs) <= 0 else
+           "The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid costs slightly more than the substation supercapacitor with its bottom-up magnet cost, and much more with the cost of built magnets.")
 arc_rule = ("It has the lower cost on each duty and converter basis that the project compared." if KEEP else
             f"The NbTi cost minus the supercapacitor cost is {rng}, over the duties and the converter bases. The sign changes with the duty and not with the converter basis. Thus, the project does not say which one costs less.")
 if not KEEP and not (min(diffs) < 0 < max(diffs)):
     arc_rule = f"On each compared duty and basis, the NbTi solenoid costs more ({rng})."
 arc_head = ("In the bottom-up model, a compact NbTi solenoid at 4.2 K costs less than the supercapacitor." if KEEP else
-            "In the bottom-up model, a compact NbTi solenoid at 4.2 K costs less than the supercapacitor on one duty and more on the other.")
+            ("In the bottom-up model, a compact NbTi solenoid at 4.2 K costs more than the supercapacitor on each duty and converter basis." if min(diffs) > 0 else
+             "In the bottom-up model, a compact NbTi solenoid at 4.2 K costs less than the supercapacitor on one duty and more on the other."))
 a0 = app_row("central", "split"); a1 = app_row("compliant", "split")
 n_below = sum(1 for a in APP if a["cond"] == "NbTi_4K" and a["break_even"] >= a["built_median"]); n_nb = sum(a["cond"] == "NbTi_4K" for a in APP)
 break_note = (f"In {n_nb - n_below} of the {n_nb} NbTi cases, the break-even is less than the median of the built magnets. "

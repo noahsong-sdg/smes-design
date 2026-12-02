@@ -55,14 +55,14 @@ The third run optimises a rejected row on the 576-filament grid, and the sweep r
 
 The limits are the same as before: 3 % of the winners, 2 % of the median cost, and 5 % infeasible designs. Infeasible designs do not count as winners. If `fine` fails for the built-cost designs, the project does not report the 5 % quantile share or the median share.
 
-**Result of the checks (third run): passed.** `wide_band_check.json` has the values.
+**Result of the checks (fourth run): passed.** `wide_band_check.json` has the values. The third run also passed.
 
 | Check | Winner changed (bottom-up / 5 % quantile / median) | Median cost change (bottom-up / built) | Infeasible (bottom-up / built) | |
 |---|---|---|---|---|
-| fine, 600 rows | 0.2 % / 0 % / 0 % | −0.1 % / 0.0 % | 0 % / 1.5 % | passed |
-| conv, 100 rows | 0 % / 0 % / 0 % | −0.2 % / −0.1 % | 0 % / 0 % | passed |
+| fine, 600 rows | 0.2 % / 0 % / 0 % | −0.1 % / 0.0 % | 0 % / 0.7 % | passed |
+| conv, 100 rows | 0 % / 0 % / 0 % | −0.1 % / 0.0 % | 0 % / 0 % | passed |
 
-Nine built-cost designs fail a constraint at 2304 filaments. The largest failure is 24 %. The cause is the steep fall of the NbTi critical current near 10 T. None of the nine changes a winner.
+Four built-cost designs fail a constraint at 2304 filaments. None of the four changes a winner.
 
 ## Fourth run: corrections to the model (written and committed before the run)
 An independent check of the code found errors in the model of the third run and in later changes to it. The fourth run uses these corrections:
@@ -87,36 +87,37 @@ The duty cache and each row carry a code number. Rows from different code cannot
 
 **Rule.** The checks and limits are the same as for the third run: winner changes 3 %, median cost 2 %, infeasible designs 5 %. The results of the third run are replaced and not kept, whatever the result of this run.
 
-## Results (third run, 600 samples)
-The table gives the share of the samples in which the NbTi solenoid costs less than the supercapacitor. A share is not a probability.
+## Results (fourth run, 600 samples)
+The table gives the share of the samples in which the NbTi solenoid costs less than the supercapacitor. A share is not a probability. The results of the third run are replaced (bottom-up 26.2 %, 5 % quantile 5.7 %, median 0 %).
 
 | Facility | Bottom-up | Built magnets, 5 % quantile | Built magnets, median |
 |---|---|---|---|
-| 5 MW | 12.5 % | 0 % | 0 % |
+| 5 MW | 8.3 % | 0 % | 0 % |
 | 20 MW | 19.2 % | 0.8 % | 0 % |
 | 50 MW | 23.3 % | 0.8 % | 0 % |
-| 100 MW | 40.0 % | 4.2 % | 0 % |
-| 200 MW | 35.8 % | 22.5 % | 0 % |
-| **All** | **26.2 %** (157) | **5.7 %** (34) | **0 %** (0) |
+| 100 MW | 39.2 % | 4.2 % | 0 % |
+| 200 MW | 38.3 % | 24.2 % | 0 % |
+| **All** | **25.7 %** (154) | **6.0 %** (36) | **0 %** (0) |
 
-A controller that complies exists in all the samples. With the built-magnet median, the lowest ratio of the NbTi cost to the supercapacitor cost is 1.24, and the median ratio is 3.21.
+A controller that complies exists in all the samples. With the built-magnet median, the lowest ratio of the NbTi cost to the supercapacitor cost is 1.21, and the median ratio is 3.14.
 
-### Comparison with the predictions
-1. Bottom-up share 35–65 %: **missed.** It is 26.2 %.
-2. Built-magnet median less than 5 %: **correct.** It is 0 %.
-3. Built-magnet 5 % quantile 10–35 %: **missed.** It is 5.7 %.
-4. The share increases with facility size on all three magnet costs: **missed.** The bottom-up share decreases from 100 to 200 MW, the 5 % quantile share is the same at 20 and 50 MW, and the median share is 0 at each size.
-5. Largest drivers: **missed.** The supercapacitor price is the first (rank coefficient −0.71). The cryocooler price is the second (+0.23), and not the facility size (−0.18) or the converter price (−0.18).
+### Comparison with the fourth-run predictions
+1. Bottom-up share 10–24 %: **missed.** It is 25.7 %. The corrections changed the share by less than I predicted.
+2. Built-magnet 5 % quantile share 2–6 %: **correct.** It is 6.0 %.
+3. Built-magnet median share 0 %: **correct.**
+4. AC loss factor in the five largest drivers of the bottom-up ratio: **correct.** It is the fourth (rank coefficient +0.20).
+
+The largest drivers of the bottom-up ratio are the supercapacitor price (−0.67), the facility size (−0.28), the cryocooler price (+0.22), the AC loss factor (+0.20) and the converter price (−0.17).
 
 ### Answers that change the conclusion
 - **Magnet cost decides the result.** At the median of built magnets, no answer in the bands to all the other questions makes NbTi cost less.
 - **Supercapacitor price.** NbTi costs less only above $5.0k/kWh (bottom-up) or $15.3k/kWh (5 % quantile). These are the lowest prices in the samples that NbTi wins.
-- **Facility size.** 32 of the 34 wins at the 5 % quantile are at 100 or 200 MW.
+- **Facility size.** 34 of the 36 wins at the 5 % quantile are at 100 or 200 MW.
 
 ### Limits
-- **Extrapolation.** 25 of the 34 wins at the 5 % quantile, and half of the bottom-up wins, store more than 2,600 MJ. This is the largest magnet in the data. In the samples where the built-cost design is in the data range, NbTi wins 2.0 % at the 5 % quantile.
-- **Conductor.** 72 % of the bottom-up wins and 97 % of the 5 % quantile wins have a current of more than 10 kA. The largest currents are 108 and 170 kA. The model has no joint, cable-loss or stability data for these currents.
-- **Fringe field.** The fence radius of the bottom-up wins is 17 / 63 / 135 m (10 % / median / 90 %).
-- **Limits of the search.** 204 rows have a design at a limit of a variable, almost always the number of sections (200).
+- **Extrapolation.** 27 of the 36 wins at the 5 % quantile, and 53 % of the bottom-up wins, store more than 2,600 MJ. This is the largest magnet in the data. In the samples where the built-cost design is in the data range, NbTi wins 1.9 % at the 5 % quantile.
+- **Conductor.** 58 % of the bottom-up wins and 94 % of the 5 % quantile wins have a current of more than 10 kA. The largest currents are 63 kA (bottom-up) and 100 kA (5 % quantile). The model has no joint, cable-loss or stability data for these currents.
+- **Fringe field.** The fence radius of the bottom-up wins is 22 / 68 / 133 m (10 % / median / 90 %).
+- **Limits of the search.** 257 rows have a design at a limit of a variable, almost always the number of sections (200).
 - **One design for two costs.** The 5 % quantile uses the design that is optimised for the median cost. A design optimised for the quantile could cost less.
 - **Structure.** All designs use steel. On the central duty, CFRP costs approximately $0.2M less.

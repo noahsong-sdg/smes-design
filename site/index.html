@@ -189,46 +189,6 @@ ol.src li{margin:.25em 0;word-break:break-word}
 .eq-note{font-size:.88rem;color:var(--muted);margin-top:-4px}
 .katex{font-size:1.08em}
 
-/* interactive frontier explorer & new verification panels */
-.explorer{background:var(--surface);border:1px solid var(--line);padding:22px 24px;margin:28px 0 36px}
-.explorer h3{margin:4px 0 6px;font-size:22px}
-.explorer .exp-sub{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:74ch}
-.exp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
-.exp-controls{display:grid;gap:14px}
-.exp-ctl label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:5px}
-.exp-ctl label strong{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
-.exp-ctl input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
-.exp-ctl select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:9px 10px;font:inherit;font-size:14px;min-height:42px}
-.pill-row{display:flex;gap:6px;flex-wrap:wrap}
-.pill-row button{padding:6px 12px;min-height:36px;font-size:13px;border:1px solid var(--line);background:var(--bg)}
-.pill-row button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--raise)}
-.exp-out{display:grid;gap:16px}
-.exp-bars{display:grid;gap:12px}
-.exp-bar-row{display:grid;gap:4px}
-.exp-bar-hd{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
-.exp-bar-hd b{font-weight:500;color:var(--ink)}
-.exp-bar-hd span{color:var(--muted)}
-.exp-track{height:22px;background:var(--bg);border:1px solid var(--line);position:relative;overflow:hidden}
-.exp-fill{height:100%;transition:width .16s ease}
-.exp-fill.nbti{background:var(--cryo)}
-.exp-fill.toroid{background:var(--smes)}
-.exp-fill.sc{background:var(--sc)}
-.exp-fill.lfp{background:var(--lfp)}
-.exp-verdict{border-left:3px solid var(--accent);background:var(--bg);padding:12px 14px;font-size:14px;line-height:1.55}
-.exp-verdict b{color:var(--accent)}
-.exp-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.exp-metric{background:var(--bg);border:1px solid var(--line);padding:10px 12px}
-.exp-metric output{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.25}
-.exp-metric span{font-size:12px;color:var(--muted)}
-.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:20px 0 32px}
-.ev-card{background:var(--surface);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-.ev-card h3{margin:0;font-size:19px}
-.ev-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
-.ev-card .ev-stat{font-size:26px;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.2}
-.bridge-card{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--source);padding:16px 20px;margin:0 0 26px;max-width:860px}
-.bridge-card h3{margin:4px 0 6px;font-size:19px}
-.bridge-card p{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:72ch}
-.bridge-card code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;color:#cfd8c9}
 
 footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:13px;
   padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
@@ -241,7 +201,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
   .course{grid-template-columns:1fr}
   .course>nav{position:static}
   .lesson-grid{grid-template-columns:1fr;gap:10px}
-  .exp-grid{grid-template-columns:1fr}
   nav.toc ol{columns:1}
   .found output{font-size:30px}
 }
@@ -266,7 +225,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
 </div>
 <h2 id="solenoid">The lowest-cost design</h2>
 <figure class="hero"><img src="media/solenoid.jpg" width="1600" height="750" loading="lazy" alt="Render of a compact solenoid magnet in a cryostat cut away in steps, with field lines through its bore."></figure>
-<p class="caveat" style="border-color:var(--source)">One NbTi solenoid at 4.2 K. The render uses the winding of an earlier optimisation run: radius 0.80–1.04 m, height 0.82 m, 6.4 T peak, 39 MJ. The present optimum has a radius of 1.16–1.33 m, a height of 1.16 m, 6.4 T peak and 99 MJ, with a CFRP band. Around the winding, with steps cut away: the helium vessel, the 80 K shield and the vacuum vessel. Two 4 K cryocoolers are on the turret. The cryostat dimensions are an illustration. The field lines come from a coarse Biot–Savart calculation. The bottom-up cost of magnet and cryostat is $0.9M. Built magnets of this energy cost $6.0–100.5M (90 % interval).</p>
+<p class="caveat" style="border-color:var(--source)">One NbTi solenoid at 4.2 K. The render uses the winding of an earlier optimisation run: radius 0.80–1.04 m, height 0.82 m, 6.4 T peak, 39 MJ. The present optimum has a radius of 1.42–1.60 m, a height of 1.27 m, 5.5 T peak and 118 MJ, with a CFRP band. Around the winding, with steps cut away: the helium vessel, the 80 K shield and the vacuum vessel. Two 4 K cryocoolers are on the turret. The cryostat dimensions are an illustration. The field lines come from a coarse Biot–Savart calculation. The bottom-up cost of magnet and cryostat is $1.0M. Built magnets of this energy cost $6.7–112.6M (90 % interval).</p>
 <h2>Animations</h2>
 <div class="films">
 <figure class="film"><video src="media/cutaway.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>Cutaway</b>The vessel becomes translucent and the assembly moves apart. Thus, you can see the coils and supports. Illustration.</figcaption></figure>
@@ -276,84 +235,15 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
 <div class="found">
 <div><output>$27.3M</output><span>REBCO toroid, 20-year cost on the synthetic duty</span></div>
 <div><output>$18.3M</output><span>Substation supercapacitor, central case</span></div>
-<div><output>$17.5M</output><span>NbTi solenoid with its bottom-up magnet cost. The same design with the median cost of built magnets: $50.6M.</span></div>
+<div><output>$18.4M</output><span>NbTi solenoid with its bottom-up magnet cost. The same design with the median cost of built magnets: $55.5M.</span></div>
 <div><output>117–1,745×</output><span>Increase in cycling loss from 3 T to 25 T, over the sensitivity scenarios</span></div>
 </div>
-<p style="max-width:720px">The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has approximately the cost of the substation supercapacitor, but only with its bottom-up magnet cost. The NbTi cost minus the supercapacitor cost is from −$0.8M to +$0.4M, over the duties and the converter bases. The sign changes with the duty and not with the converter basis. Thus, the project does not say which one costs less. A magnet quote, a converter quote, a supercapacitor quote and a cell test can decide the result.</p>
-<div class="explorer" id="frontier-explorer" aria-labelledby="exp-h">
-  <p class="eyebrow">Interactive Frontier Explorer</p>
-  <h3 id="exp-h">When does SMES beat supercapacitors?</h3>
-  <p class="exp-sub">Anchored directly to this project's optimised 20-year TCO models (synthetic central, synthetic ERCOT-compliant, and four measured 20-ms 8-GPU traces from Elsayed et al., 2026). Move the sliders to test magnet hardware cost, supercapacitor pricing, converter basis and cluster scale.</p>
-  <div class="exp-grid">
-    <div class="exp-controls">
-      <div class="exp-ctl">
-        <label for="exp-duty">Workload / telemetry source</label>
-        <select id="exp-duty"><option value="syn_central">Synthetic central (20 MW, fc = 0.2 Hz)</option><option value="syn_compliant">Synthetic ERCOT-compliant (20 MW, fc = 0.05 Hz)</option><option value="b200_sync">Measured B200 LLM 8-GPU (Elsayed 2026, sync)</option><option value="h100_sync">Measured H100 LLM 8-GPU (Elsayed 2026, sync)</option><option value="img_sync">Measured B200 Image Gen 8-GPU (Elsayed 2026, sync)</option><option value="b200_indep">Measured B200 LLM 8-GPU (Elsayed 2026, indep. jobs)</option></select>
-      </div>
-      <div class="exp-ctl">
-        <label for="exp-mag">Magnet cost factor (1× bottom-up; 6.7× 5th-pct built; 27× median built) <strong id="exp-mag-val">1.0×</strong></label>
-        <input id="exp-mag" type="range" min="1" max="15" step="0.2" value="1">
-      </div>
-      <div class="exp-ctl">
-        <label for="exp-sc">Supercapacitor bank price (central $12k/kWh) <strong id="exp-sc-val">$12.0k/kWh</strong></label>
-        <input id="exp-sc" type="range" min="4" max="30" step="0.5" value="12">
-      </div>
-      <div class="exp-ctl">
-        <label for="exp-mw">AI cluster scale (reference 20 MW) <strong id="exp-mw-val">20 MW</strong></label>
-        <input id="exp-mw" type="range" min="10" max="100" step="5" value="20">
-      </div>
-      <div class="exp-ctl">
-        <label>Converter accounting basis</label>
-        <div class="pill-row" role="group" aria-label="Converter basis">
-          <button type="button" data-basis="split" aria-pressed="true">Split (default)</button>
-          <button type="button" data-basis="whole" aria-pressed="false">Whole-plant</button>
-          <button type="button" data-basis="dcbus" aria-pressed="false">Shared DC bus</button>
-        </div>
-      </div>
-    </div>
-    <div class="exp-out">
-      <div class="exp-bars" id="exp-bars">
-        <div class="exp-bar-row"><div class="exp-bar-hd"><b>NbTi solenoid (4.2 K)</b><span id="exp-v-nbti">$17.5M</span></div><div class="exp-track"><div class="exp-fill nbti" id="exp-b-nbti" style="width:64%"></div></div></div>
-        <div class="exp-bar-row"><div class="exp-bar-hd"><b>Substation supercapacitor (k = 1.5)</b><span id="exp-v-sc">$18.3M</span></div><div class="exp-track"><div class="exp-fill sc" id="exp-b-sc" style="width:67%"></div></div></div>
-        <div class="exp-bar-row"><div class="exp-bar-hd"><b>REBCO toroid (20 K)</b><span id="exp-v-tor">$27.3M</span></div><div class="exp-track"><div class="exp-fill toroid" id="exp-b-tor" style="width:100%"></div></div></div>
-        <div class="exp-bar-row"><div class="exp-bar-hd"><b>Shared LFP battery (marginal, k = 1.13)</b><span id="exp-v-lfp">$9.4M</span></div><div class="exp-track"><div class="exp-fill lfp" id="exp-b-lfp" style="width:34%"></div></div></div>
-      </div>
-      <div class="exp-verdict" id="exp-verdict"><b>NbTi solenoid leads supercapacitors by $0.8M</b> at 1.0× bottom-up magnet cost. Break-even magnet factor: 1.9× (still well below built-magnet median 27×).</div>
-      <div class="exp-metrics">
-        <div class="exp-metric"><output id="exp-m-be">1.9×</output><span>NbTi break-even magnet factor</span></div>
-        <div class="exp-metric"><output id="exp-m-e">19.7 MJ</output><span>Required energy swing</span></div>
-        <div class="exp-metric"><output id="exp-m-thru">22.9 GWh/yr</output><span>Annual cycling throughput</span></div>
-        <div class="exp-metric"><output id="exp-m-pp5">14.8 MW</output><span>Grid 5-s pp swing (ERCOT ≤ 10)</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-<h2>Recent engineering studies</h2>
-<div class="evidence-grid">
-  <div class="ev-card">
-    <p class="eyebrow">Measured GPU telemetry</p>
-    <h3>Elsayed et al. (2026) 8-GPU replay</h3>
-    <div class="ev-stat">12.2 MJ / 8.2 GWh/yr</div>
-    <p>Real 20-ms B200 &amp; H100 LLM traces demand 38–46 % less energy swing and 63–69 % less annual throughput than the synthetic trace, even in lockstep <code>sync</code>. Both REBCO toroids (12/12) and DE-optimised NbTi solenoids (16/16, split &amp; DC-bus, even at 1× bottom-up magnet cost: $9.29M vs $8.95M) lose to supercapacitors.</p>
-  </div>
-  <div class="ev-card">
-    <p class="eyebrow">Phase D mechanics</p>
-    <h3>REBCO delamination mitigation</h3>
-    <div class="ev-stat">38.5 → -0.43 MPa</div>
-    <p>Axisymmetric orthotropic FE reproduces Code_Aster's 39 MPa radial tension within 1.3 %. Matching epoxy CTE to steel alone still leaves 14.4 MPa Lorentz pull-off at a bonded inner wall. A dry/slip liner with a 20 mm 316LN or CFRP overband makes radial stress strictly compressive everywhere while cutting hoop stress by 39–60 %.</p>
-  </div>
-  
-</div>
+<p style="max-width:720px">The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid costs slightly more than the substation supercapacitor with its bottom-up magnet cost, and much more with the cost of built magnets. On each compared duty and basis, the NbTi solenoid costs more (from $0.2M to $1.1M). A magnet quote, a converter quote, a supercapacitor quote and a cell test can decide the result.</p>
 <div class="next"><a class="btn" href="#lesson-energy">Start the course</a><a class="btn" href="#economics">Read the economics</a><a class="btn" href="#scope">Read the scope</a></div>
 </section>
 <section class="view" id="course" aria-labelledby="course-h">
 <div class="intro"><p class="eyebrow">02 / Course</p><h2 class="h1" id="course-h">From field to cost, in eight lessons.</h2>
 <p>Each lesson gives one idea that the cost study uses. Each lesson uses the numbers from this project. At the end of each lesson, make a prediction and do a calculation. Then, examine your answer. Each lesson also has an observation to make and an error to find.</p></div>
-<div class="bridge-card">
-  <p class="eyebrow">Prerequisite laboratory / Wilson Ch. 3 Magnetics</p>
-  <h3>Field Lab: solenoid geometry, Fabry factor and load lines</h3>
-  <p>Before moving from coil fields to 20-year SMES system cost, explore interactive solenoid geometry, field homogeneity, conductor grading, and critical-surface load lines in the companion <strong>Field Lab</strong> workbench (paired with Martin Wilson's <em>Superconducting Magnets</em>, Ch. 3). Local sibling workspace: <code>portfolio-polish/field-lab</code> (run <code>npm run serve</code> to open on <code>http://127.0.0.1:8765</code>).</p>
-</div>
 <div class="course">
 <nav aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#lesson-energy"><span>01</span>Store energy in a magnetic field</a></li><li><a href="#lesson-duty"><span>02</span>Change a training trace into a storage duty</a></li><li><a href="#lesson-tco"><span>03</span>Calculate the cost of a store for twenty years</a></li><li><a href="#lesson-cryo"><span>04</span>Calculate the cost of cold</a></li><li><a href="#lesson-aging"><span>05</span>Calculate supercapacitor aging</a></li><li><a href="#lesson-hysteresis"><span>06</span>Scale the cycling loss with field</a></li><li><a href="#lesson-ni"><span>07</span>Supply power from a no-insulation coil</a></li><li><a href="#lesson-cost"><span>08</span>Examine a bottom-up magnet cost</a></li></ol></nav>
 <div>
@@ -451,7 +341,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);fo
 <div><dt>Approximations</dt><dd>No discount rate. Prices are sensitivity scenarios, not quotes. The split of 175 and 75 is an assumption.</dd></div>
 <div><dt>Symbols</dt><dd>C_hw: hardware cost. P_wall: continuous wall power, kW. C_repl: replacement cost. S: storage-side rating, kVA. V_high, V_low: voltage limits of the design swing.</dd></div>
 <div><dt>In this project</dt><dd>Toroid: $13.1M converter and controls + $14.2M magnet = $27.3M. Supercapacitor: $11.1M + $7.1M bank = $18.3M. The storage-side rating is 1.68 times the power for the toroid and 1.08 times for the supercapacitor.</dd></div>
-<div><dt>Limit</dt><dd>The result depends on the converter basis. If the full price applies to the storage-side rating, the toroid costs $28.4M and the supercapacitor $17.3M. On a DC bus, they cost $18.5M and $9.5M.</dd></div>
+<div><dt>Limit</dt><dd>The result depends on the converter basis. If the full price applies to the storage-side rating, the toroid costs $30.3M and the supercapacitor $18.8M. On a DC bus, they cost $18.5M and $9.5M.</dd></div>
 </dl>
 </div><div>
 <form class="check" data-kind="choice" data-answer="1" data-why="With zero tape cost, the model gives $18.6M for the toroid. The supercapacitor costs $18.3M. The converter and controls alone cost $13.1M.">
@@ -656,18 +546,18 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div><dt>Before you start</dt><dd>Lessons 1 and 3. Power-law fits on log axes.</dd></div>
 <div><dt>Question</dt><dd>Which evidence is necessary to decide the cost of the lowest-cost magnet?</dd></div>
 </dl>
-<p>The lowest-cost SMES design is a compact NbTi solenoid at 4.2 K and 6.4 T. Its bottom-up cost for magnet and cryostat is $0.9M.</p>
+<p>The lowest-cost SMES design is a compact NbTi solenoid at 4.2 K and 5.5 T. Its bottom-up cost for magnet and cryostat is $1.0M.</p>
 <ol class="steps"><li>A bottom-up magnet cost includes conductor, structure and cryostat (cryocoolers and converters are priced separately). It does not include engineering, tooling, supports, tests and assembly.</li><li>Green and Strauss published the cost of 34 built superconducting solenoids. A straight line on log axes gives, in 2026 dollars: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>≈</mo><mn>1.56</mn><mo>×</mo><mn>0.775</mn><mtext> </mtext><msup><mi>E</mi><mn>0.655</mn></msup></mrow><annotation encoding="application/x-tex">C \approx 1.56 \times 0.775\,E^{0.655}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.56</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">0.775</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.655</span></span></span></span></span></span></span></span></span></span></span></span>, in $M with E in MJ.</li><li>The scatter about the line is large. Thus, give an interval for one new magnet, not only the line. A 90 % interval covers a factor of approximately 4 up and down.</li><li>The break-even cost is the magnet cost at which SMES and the supercapacitor have the same total. Each dollar of hardware also has 40 % of maintenance in 20 years. Thus: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mtext>be</mtext></msub><mo>=</mo><msub><mi>C</mi><mtext>bottom-up</mtext></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mtext>TCO</mtext><mtext>sc</mtext></msub><mo>−</mo><msub><mtext>TCO</mtext><mtext>SMES</mtext></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>1.4</mn></mrow><annotation encoding="application/x-tex">C_\text{be} = C_\text{bottom-up} + (\text{TCO}_\text{sc} - \text{TCO}_\text{SMES})/1.4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">be</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">bottom-up</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord text"><span class="mord">TCO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">sc</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord text"><span class="mord">TCO</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">SMES</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/1.4</span></span></span></span>.</li></ol>
 <dl class="facts">
 <div><dt>Approximations</dt><dd>The sample has mostly single detector magnets. A price index of 1.56 from 2007 to 2026 is an assumption. The errors of ln C are normal.</dd></div>
 <div><dt>Symbols</dt><dd>C: magnet and cryostat cost, $M. E: stored energy, MJ. C_be: break-even cost.</dd></div>
-<div><dt>In this project</dt><dd>The magnet holds 99 MJ. The bottom-up cost is $0.9M. The built magnets give $6.0–100.5M, with a median of $24.6M. The break-even is $1.4M on the central duty. At the median, the SMES total is $50.6M. The supercapacitor costs $18.3M.</dd></div>
+<div><dt>In this project</dt><dd>The magnet holds 118 MJ. The bottom-up cost is $1.0M. The built magnets give $6.7–112.6M, with a median of $27.5M. The break-even is $0.9M on the central duty. At the median, the SMES total is $55.5M. The supercapacitor costs $18.3M.</dd></div>
 <div><dt>Limit</dt><dd>Detector magnets have costs that a production SMES possibly does not have. Only a vendor quote gives a real cost.</dd></div>
 </dl>
 </div><div>
 <form class="check" data-kind="choice" data-answer="0" data-why="The two estimates are models. Only a quote from a magnet manufacturer measures the cost to build it.">
 <fieldset style="border:0;padding:0;margin:0"><legend>Predict</legend>
-<p class="q">The bottom-up cost is $0.9M. The fit gives $6.0–100.5M. Which evidence can decide the cost?</p>
+<p class="q">The bottom-up cost is $1.0M. The fit gives $6.7–112.6M. Which evidence can decide the cost?</p>
 <label><input type="radio" name="p-cost" value="0">A firm vendor quote for an NbTi magnet and cryostat of this energy.</label><label><input type="radio" name="p-cost" value="1">A finer optimiser grid.</label><label><input type="radio" name="p-cost" value="2">The mean of the two estimates.</label>
 </fieldset>
 <button type="submit">Examine prediction</button><p role="status"></p>
@@ -700,7 +590,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div class="kpis">
   <div class="kpi"><b>$27.3M</b><span>REBCO toroid SMES, 20-year cost</span></div>
   <div class="kpi"><b>$18.3M</b><span>Substation supercapacitor, central case</span></div>
-  <div class="kpi"><b>$17.5M</b><span>NbTi solenoid SMES, bottom-up magnet cost ($25–157M with the cost of built magnets, 90 % interval)</span></div>
+  <div class="kpi"><b>$18.4M</b><span>NbTi solenoid SMES, bottom-up magnet cost ($26–175M with the cost of built magnets, 90 % interval)</span></div>
   <div class="kpi"><b>20 / 320</b><span>sensitivity scenarios in which the REBCO toroid costs less than the supercapacitor (not a probability)</span></div>
 </div>
 
@@ -717,14 +607,14 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </ol></nav>
 
 <h2 id="bottom">1. Result</h2>
-<p><strong>The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid has approximately the cost of the substation supercapacitor, but only with its bottom-up magnet cost.</strong></p>
+<p><strong>The REBCO toroid costs more than supercapacitors. A compact NbTi solenoid costs slightly more than the substation supercapacitor with its bottom-up magnet cost, and much more with the cost of built magnets.</strong></p>
 <ul>
 <li><strong>Central case:</strong> the REBCO toroid costs $27.3M. A substation supercapacitor costs $18.3M. The difference is $9.0M. Over all sensitivity scenarios, the toroid costs $20.4–29.6M. The supercapacitor costs $16.7–25.0M.</li>
 <li><strong>The converter is a large part of each cost, and the two options do not pay the same.</strong> The converter costs $13.1M for the toroid and $11.1M for the supercapacitor. The stage on the storage side must carry the largest current and hold the largest voltage, and these do not occur together. The optimiser selects the lowest current for each magnet. It selects 0.59 of the full current for the toroid. The magnet costs $14.2M and the supercapacitor bank $7.1M.</li>
 <li><strong>A DC bus or a site battery costs less.</strong> On an 800 V DC bus, the supercapacitor costs $9.5M and the toroid $18.5M. A site that already has a large battery pays only for the added wear: $9.4–29.0M.</li>
 <li><strong>The proposed ERCOT rule increases the difference.</strong> With the central controller, the grid sees 14.8 MW peak-to-peak. The limit is 10 MW. To comply, the store needs 2.6 times more energy: toroid $35.6M, supercapacitor $19.4M. If the rule has no filter, the toroid costs $43.5M and the supercapacitor $20.2M. The toroid does not cost less than the supercapacitor on any of 32 synthetic traces.</li>
 <li><strong>The other factors do not help the toroid.</strong> Over the range of the coupling time constant, the toroid costs $26.6–27.5M. If there is no fallback, downtime adds $1.4M to the difference. A safe weld margin adds $1.2–2.4M. A 25 T field increases the cycling loss by 117–1,745 times.</li>
-<li><strong>A compact NbTi solenoid is near the supercapacitor, if the magnet has its bottom-up cost.</strong> It costs $17.5M on the central duty and $19.5M on the compliant duty. The NbTi cost minus the supercapacitor cost is from −$0.8M to +$0.4M, over the duties and the converter bases. The sign changes with the duty and not with the converter basis. Thus, the project does not say which one costs less. Its bottom-up magnet cost is $0.9M. The built magnets of the same energy cost $6.0–100.5M (90 % interval, median $24.6M). At the median, the total of this same design is $50.6M.</li>
+<li><strong>A compact NbTi solenoid is near the supercapacitor, but costs slightly more, if the magnet has its bottom-up cost.</strong> It costs $18.4M on the central duty and $20.3M on the compliant duty. On each compared duty and basis, the NbTi solenoid costs more (from $0.2M to $1.1M). Its bottom-up magnet cost is $1.0M. The built magnets of the same energy cost $6.7–112.6M (90 % interval, median $27.5M). At the median, the total of this same design is $55.5M.</li>
 </ul>
 
 <h2 id="sims">2. Method</h2>
@@ -780,9 +670,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p><strong>The converter basis changes the result.</strong> The central basis (split) has a grid inverter on the delivered power and a storage-side stage on its rating. A second basis (whole) charges the full price on the storage-side rating. A third basis (DC bus) has no grid inverter. <code>integrated/economics/CONVERTER.md</code> gives the models and the predictions.</p>
 <div class="scroll"><table>
 <thead><tr><th>Basis</th><th>REBCO toroid $M</th><th>NbTi solenoid, bottom-up $M</th><th>Supercapacitor $M</th></tr></thead>
-<tbody><tr><td>split (central)</td><td>27.3</td><td>17.5</td><td>18.3</td></tr><tr><td>whole</td><td>28.4</td><td>17.0</td><td>17.3</td></tr><tr><td>DC bus</td><td>18.5</td><td>8.7</td><td>9.5</td></tr></tbody></table></div>
+<tbody><tr><td>split (central)</td><td>27.3</td><td>18.4</td><td>18.3</td></tr><tr><td>whole</td><td>30.3</td><td>19.3</td><td>18.8</td></tr><tr><td>DC bus</td><td>18.5</td><td>9.6</td><td>9.5</td></tr></tbody></table></div>
 <p>Only batteries and capacitors can go <em>in</em> the rack. Each GPU generation that puts storage in the rack makes the facility duty smaller.</p>
-<p>The global sensitivity study varies 27 inputs together and optimises the two options again for each sample (<code>integrated/economics/GLOBAL-SENSITIVITY.md</code>). On the central duty, NbTi minus supercapacitor has a 5 %–95 % range of -2.0 to +15.2 $M, with a median of +4.9. NbTi costs less in 16.5 % of 200 samples. On the compliant duty, NbTi minus supercapacitor has a 5 %–95 % range of -0.2 to +27.6 $M, with a median of +9.1. NbTi costs less in 5.5 % of 200 samples. The ranges are assumptions. Thus, a share of the samples is not a probability.</p>
+<p>The global sensitivity study varies 27 inputs together and optimises the two options again for each sample (<code>integrated/economics/GLOBAL-SENSITIVITY.md</code>). On the central duty, NbTi minus supercapacitor has a 5 %–95 % range of -1.2 to +16.6 $M, with a median of +6.2. NbTi costs less in 9.5 % of 200 samples. On the compliant duty, NbTi minus supercapacitor has a 5 %–95 % range of +0.6 to +28.3 $M, with a median of +10.3. NbTi costs less in 4.0 % of 200 samples. The ranges are assumptions. Thus, a share of the samples is not a probability.</p>
 <p>For the toroid, four inputs are important:</p>
 <ol>
 <li><strong>Tape price:</strong> each $1/m adds $0.35M to the toroid.</li>
@@ -862,21 +752,21 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>The axisymmetric coils use a filament-loop model for field and inductance. This model agrees with analytic results within 0.1 %. The iron designs use a gap-and-yoke model. All designs use the same cost rules and the same optimiser budget as the toroid (<code>integrated/architectures/</code>).</p>
 <div class="scroll"><table>
 <thead><tr><th></th><th>Architecture</th><th>Central, $M</th><th>ERCOT-compliant, $M</th><th>Central, with the median cost of built magnets, $M</th></tr></thead>
-<tbody><tr><td>A</td><td>REBCO toroid, 20 K, welded case (calibrated baseline)</td><td>27.3</td><td>35.6</td><td>38.2</td></tr><tr><td>B</td><td>NbTi solenoid, 4.2 K, unshielded, fenced 0.5 mT zone</td><td>17.5</td><td>19.5</td><td>50.6</td></tr><tr><td>B</td><td>MgB2 solenoid, 10 K</td><td>20.3</td><td>24.5</td><td>42.0</td></tr><tr><td>B</td><td>REBCO solenoid, 20 K</td><td>21.4</td><td>26.3</td><td>40.9</td></tr><tr><td>B</td><td>MgB2 solenoid, 20 K</td><td>23.0</td><td>29.2</td><td>39.8</td></tr><tr><td>B</td><td>REBCO solenoid, 65 K</td><td>85.5</td><td>142.1</td><td>85.5</td></tr><tr><td>C</td><td>NbTi actively shielded pair</td><td>18.2</td><td>20.6</td><td>46.6</td></tr><tr><td>C</td><td>REBCO actively shielded pair</td><td>23.4</td><td>29.3</td><td>39.0</td></tr><tr><td>D</td><td>Factory-built shielded modules (best N = 2)</td><td>19.2</td><td>21.9</td><td>54.9</td></tr><tr><td>E</td><td>Iron-bounded air gap, NbTi coil, warm laminated iron</td><td>37.6</td><td>63.8</td><td>38.8</td></tr><tr><td>E</td><td>Iron-bounded air gap, warm copper coil</td><td>85.8</td><td>157.2</td><td>85.8</td></tr><tr><td>F</td><td>Force-balanced coil (toroid, 1.75× conductor, 0.4× structure)</td><td>31.1</td><td>42.0</td><td>38.8</td></tr>
+<tbody><tr><td>A</td><td>REBCO toroid, 20 K, welded case (calibrated baseline)</td><td>27.3</td><td>35.6</td><td>38.2</td></tr><tr><td>B</td><td>NbTi solenoid, 4.2 K, unshielded, fenced 0.5 mT zone</td><td>18.4</td><td>20.3</td><td>55.5</td></tr><tr><td>B</td><td>MgB2 solenoid, 10 K</td><td>20.9</td><td>25.0</td><td>43.1</td></tr><tr><td>B</td><td>REBCO solenoid, 20 K</td><td>21.4</td><td>26.3</td><td>40.7</td></tr><tr><td>B</td><td>MgB2 solenoid, 20 K</td><td>23.3</td><td>29.4</td><td>40.1</td></tr><tr><td>B</td><td>REBCO solenoid, 65 K</td><td>85.5</td><td>142.1</td><td>85.5</td></tr><tr><td>C</td><td>NbTi actively shielded pair</td><td>19.5</td><td>21.8</td><td>52.4</td></tr><tr><td>C</td><td>REBCO actively shielded pair</td><td>23.4</td><td>29.3</td><td>39.1</td></tr><tr><td>D</td><td>Factory-built shielded modules (best N = 2)</td><td>21.3</td><td>23.7</td><td>61.3</td></tr><tr><td>E</td><td>Iron-bounded air gap, NbTi coil, warm laminated iron</td><td>38.5</td><td>64.3</td><td>39.8</td></tr><tr><td>E</td><td>Iron-bounded air gap, warm copper coil</td><td>85.8</td><td>157.2</td><td>85.8</td></tr><tr><td>F</td><td>Force-balanced coil (toroid, 1.75× conductor, 0.4× structure)</td><td>31.1</td><td>42.0</td><td>38.8</td></tr>
 <tr><td>—</td><td>Substation supercapacitor (reference)</td><td>18.3</td><td>19.4</td><td></td></tr>
 </tbody></table></div>
-<p><strong>In the bottom-up model, a compact NbTi solenoid at 4.2 K costs less than the supercapacitor on one duty and more on the other.</strong> A coil of approximately 6.4 T stores 99 MJ and needs little conductor, because NbTi costs only $1–2/kA·m. It has no welds. Its lowest current is 0.84 of the full current. Thus, its converter is small. Its magnet and cryostat have a bottom-up cost of $0.9M.</p>
+<p><strong>In the bottom-up model, a compact NbTi solenoid at 4.2 K costs more than the supercapacitor on each duty and converter basis.</strong> A coil of approximately 5.5 T stores 118 MJ and needs little conductor, because NbTi costs only $1–2/kA·m. It has no welds. Its lowest current is 0.87 of the full current. Thus, its converter is small. Its magnet and cryostat have a bottom-up cost of $1.0M.</p>
 <p><strong>The magnet cost.</strong> The bottom-up cost does not include engineering, tooling, supports, tests and assembly. Green and Strauss published the cost of 34 built superconducting solenoids. This project made a new fit to those data, with E in MJ:</p>
 <div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>≈</mo><mn>1.56</mn><mo>×</mo><mn>0.775</mn><mtext> </mtext><msup><mi>E</mi><mn>0.655</mn></msup><mspace width="1em"/><mo stretchy="false">(</mo><mtext>M$ of 2026</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C \approx 1.56 \times 0.775\,E^{0.655} \quad (\text{M\$ of 2026})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.56</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">0.775</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.655</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">M$ of 2026</span></span><span class="mclose">)</span></span></span></span></span></div>
 <p class="eq-note">1.56 is an assumed price index from 2007 to 2026. The scatter is large: a factor of approximately 4 up or down covers 90 % of the magnets. Thus, the fit cannot give one cost. It gives an interval.</p>
 <div class="scroll"><table>
 <thead><tr><th>Duty</th><th>Basis</th><th>Magnet</th><th>Energy</th><th>Bottom-up $M</th><th>Break-even $M</th><th>Built magnets: 5 % / median / 95 % $M</th></tr></thead>
-<tbody><tr><td>Central</td><td>split (central)</td><td>NbTi</td><td>99 MJ</td><td>0.88</td><td>1.44</td><td>6.0 / 24.6 / 100.5</td></tr><tr><td>Central</td><td>split (central)</td><td>REBCO 20 K</td><td>59 MJ</td><td>3.50</td><td>1.25</td><td>4.3 / 17.4 / 70.9</td></tr><tr><td>Central</td><td>whole</td><td>NbTi</td><td>154 MJ</td><td>1.16</td><td>1.37</td><td>8.0 / 32.8 / 135.1</td></tr><tr><td>Central</td><td>DC bus</td><td>NbTi</td><td>101 MJ</td><td>0.89</td><td>1.44</td><td>6.1 / 24.9 / 101.8</td></tr><tr><td>Compliant</td><td>split (central)</td><td>NbTi</td><td>205 MJ</td><td>1.42</td><td>1.33</td><td>9.5 / 39.5 / 164.1</td></tr><tr><td>Compliant</td><td>split (central)</td><td>REBCO 20 K</td><td>126 MJ</td><td>5.75</td><td>0.76</td><td>7.0 / 28.8 / 118.1</td></tr><tr><td>Compliant</td><td>whole</td><td>NbTi</td><td>307 MJ</td><td>1.88</td><td>1.59</td><td>12.3 / 51.5 / 216.1</td></tr><tr><td>Compliant</td><td>DC bus</td><td>NbTi</td><td>207 MJ</td><td>1.44</td><td>1.36</td><td>9.6 / 39.7 / 164.9</td></tr></tbody></table></div>
-<p>The break-even is the magnet cost at which SMES and the supercapacitor (k 1.5, $12k/kWh) have the same total. In 6 of the 6 NbTi cases, the break-even is less than the median of the built magnets. On the central duty, 0.1 % of the fitted distribution is below the break-even. Most of the 34 magnets are single detector magnets. A magnet made in series can cost less. Only a vendor quote gives a real cost. <code>integrated/magnet_cost/RESULTS.md</code> gives the data, the fit and its limits.</p>
+<tbody><tr><td>Central</td><td>split (central)</td><td>NbTi</td><td>118 MJ</td><td>0.98</td><td>0.87</td><td>6.7 / 27.5 / 112.6</td></tr><tr><td>Central</td><td>split (central)</td><td>REBCO 20 K</td><td>58 MJ</td><td>3.47</td><td>1.23</td><td>4.3 / 17.3 / 70.3</td></tr><tr><td>Central</td><td>whole</td><td>NbTi</td><td>175 MJ</td><td>1.26</td><td>0.90</td><td>8.6 / 35.6 / 147.3</td></tr><tr><td>Central</td><td>DC bus</td><td>NbTi</td><td>115 MJ</td><td>0.97</td><td>0.86</td><td>6.6 / 27.1 / 111.2</td></tr><tr><td>Compliant</td><td>split (central)</td><td>NbTi</td><td>218 MJ</td><td>1.47</td><td>0.79</td><td>9.9 / 41.1 / 170.8</td></tr><tr><td>Compliant</td><td>split (central)</td><td>REBCO 20 K</td><td>128 MJ</td><td>5.80</td><td>0.83</td><td>7.1 / 29.0 / 119.1</td></tr><tr><td>Compliant</td><td>whole</td><td>NbTi</td><td>323 MJ</td><td>1.94</td><td>1.14</td><td>12.6 / 53.2 / 223.6</td></tr><tr><td>Compliant</td><td>DC bus</td><td>NbTi</td><td>219 MJ</td><td>1.47</td><td>0.79</td><td>9.9 / 41.2 / 171.4</td></tr></tbody></table></div>
+<p>The break-even is the magnet cost at which SMES and the supercapacitor (k 1.5, $12k/kWh) have the same total. In 6 of the 6 NbTi cases, the break-even is less than the median of the built magnets. On the central duty, 0.0 % of the fitted distribution is below the break-even. Most of the 34 magnets are single detector magnets. A magnet made in series can cost less. Only a vendor quote gives a real cost. <code>integrated/magnet_cost/RESULTS.md</code> gives the data, the fit and its limits.</p>
 <p><strong>The stress.</strong> An axisymmetric finite-element run of each lowest-cost solenoid gives a hoop stress and an axial stress below the limits of the cost model (<code>sim/phaseD_solenoid</code>). For some REBCO and MgB<sub>2</sub> coils, the axial formula of the cost model is up to 9 % too low. Their stress is much less than the limit. The run has no cool-down stress and uses assumed winding moduli.</p>
 <p>The other architectures cost more with each cost method:</p>
 <ul>
-<li><strong>Iron gap:</strong> needs 2,529 t of laminated iron. A gap in iron holds a maximum of approximately 1.6 MJ/m³.</li>
+<li><strong>Iron gap:</strong> needs 2,502 t of laminated iron. A gap in iron holds a maximum of approximately 1.6 MJ/m³.</li>
 <li><strong>Modules:</strong> each module adds its own leads, cryocoolers and controls.</li>
 <li><strong>Force-balanced coils:</strong> decrease the steel. The steel was not a large cost.</li>
 <li><strong>REBCO at 65 K:</strong> the conductor costs approximately 20 times more per kA·m.</li>
@@ -925,9 +815,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <h2 id="flip">8. What can change the result</h2>
 <ul>
-<li><strong>A quote for an NbTi magnet and cryostat of 99 MJ.</strong> Below $1.4M installed, the NbTi solenoid costs less than the substation supercapacitor on the central duty. With the two on a DC bus, the cost of NbTi against the supercapacitor is $8.7M against $9.5M on the central duty. It is $10.3M against $10.2M on the compliant duty.</li>
+<li><strong>A quote for an NbTi magnet and cryostat of 118 MJ.</strong> Below $0.9M installed, the NbTi solenoid costs less than the substation supercapacitor on the central duty. With the two on a DC bus, the cost of NbTi against the supercapacitor is $9.6M against $9.5M on the central duty. It is $11.1M against $10.2M on the compliant duty.</li>
 <li><strong>A quote for a multi-MW supercapacitor.</strong> At $7k/kWh it costs $16.9M. At $25k/kWh it costs $21.5M.</li>
-<li><strong>A quote for the converter.</strong> The converter bases do not change the sign of the NbTi difference on a duty. They change its size: -0.8 to -0.3 $M on the central duty and +0.1 to +0.4 $M on the compliant duty.</li>
+<li><strong>A quote for the converter.</strong> The converter bases do not change the sign of the NbTi difference on a duty. They change its size: +0.2 to +0.5 $M on the central duty and +1.0 to +1.1 $M on the compliant duty.</li>
 <li><strong>A cell test.</strong> If shallow cycles cause full wear, the supercapacitor cost increases to $19.7M at $12k/kWh.</li>
 <li><strong>The text of the grid rule.</strong> A rule with no filter needs more energy. This makes SMES worse.</li>
 <li><strong>A measured load trace.</strong> <code>measured.py</code> is ready to calculate the duty from a measured trace.</li>
@@ -936,10 +826,10 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <h3 id="wide">8.1 All the open answers, varied together</h3>
 <p>There are no quotes. Thus, the project calculated the result for a wide band of possible answers. Each of 600 samples has its own facility size, grid rule, power trace, converter basis and prices, over the full range of each one. The optimiser designs a new NbTi solenoid for each sample and each magnet cost. The table gives the share of the samples in which SMES costs less than the supercapacitor.</p>
-<div class="scroll"><table><thead><tr><th>Facility</th><th>Bottom-up magnet cost</th><th>Built magnets, 5 % quantile</th><th>Built magnets, median</th><th>Bottom-up, bank $3k–6k/kWh</th><th>Bottom-up, bank $6k–11k/kWh</th><th>Bottom-up, bank $11k–21k/kWh</th><th>Bottom-up, bank $21k–40k/kWh</th></tr></thead><tbody><tr><td>5 MW</td><td>12 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>8 %</td><td>41 %</td></tr><tr><td>20 MW</td><td>19 %</td><td>1 %</td><td>0 %</td><td>0 %</td><td>7 %</td><td>11 %</td><td>51 %</td></tr><tr><td>50 MW</td><td>23 %</td><td>1 %</td><td>0 %</td><td>0 %</td><td>12 %</td><td>20 %</td><td>71 %</td></tr><tr><td>100 MW</td><td>40 %</td><td>4 %</td><td>0 %</td><td>0 %</td><td>6 %</td><td>51 %</td><td>93 %</td></tr><tr><td>200 MW</td><td>36 %</td><td>22 %</td><td>0 %</td><td>3 %</td><td>3 %</td><td>48 %</td><td>93 %</td></tr><tr><td><strong>All</strong></td><td><strong>26 %</strong></td><td><strong>6 %</strong></td><td><strong>0 %</strong></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
-<p>With the bottom-up magnet cost, SMES costs less in 26 % of the samples. With the 5 % quantile of built magnets, it costs less in 6 %. With their median, it costs less in 0 of 600 samples. The two strongest inputs of the bottom-up result are the supercapacitor price (rank coefficient -0.71) and the cryocooler price (+0.23).</p>
+<div class="scroll"><table><thead><tr><th>Facility</th><th>Bottom-up magnet cost</th><th>Built magnets, 5 % quantile</th><th>Built magnets, median</th><th>Bottom-up, bank $3k–6k/kWh</th><th>Bottom-up, bank $6k–11k/kWh</th><th>Bottom-up, bank $11k–21k/kWh</th><th>Bottom-up, bank $21k–40k/kWh</th></tr></thead><tbody><tr><td>5 MW</td><td>8 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>0 %</td><td>3 %</td><td>31 %</td></tr><tr><td>20 MW</td><td>19 %</td><td>1 %</td><td>0 %</td><td>0 %</td><td>4 %</td><td>7 %</td><td>57 %</td></tr><tr><td>50 MW</td><td>23 %</td><td>1 %</td><td>0 %</td><td>0 %</td><td>12 %</td><td>15 %</td><td>75 %</td></tr><tr><td>100 MW</td><td>39 %</td><td>4 %</td><td>0 %</td><td>0 %</td><td>6 %</td><td>51 %</td><td>90 %</td></tr><tr><td>200 MW</td><td>38 %</td><td>24 %</td><td>0 %</td><td>3 %</td><td>9 %</td><td>52 %</td><td>93 %</td></tr><tr><td><strong>All</strong></td><td><strong>26 %</strong></td><td><strong>6 %</strong></td><td><strong>0 %</strong></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>With the bottom-up magnet cost, SMES costs less in 26 % of the samples. With the 5 % quantile of built magnets, it costs less in 6 %. With their median, it costs less in 0 of 600 samples. The two strongest inputs of the bottom-up result are the supercapacitor price (rank coefficient -0.67) and the facility size (-0.28).</p>
 <p>The shares show which answers change the result. They are not probabilities, because the ranges are assumptions. The supercapacitor price range is $3k–40k/kWh. <code>integrated/economics/WIDE-BAND.md</code> gives the ranges, the predictions, the two rejected runs and the limits.</p>
-<p>Limits: 25 of the 34 wins at the 5 % quantile store more than 2,600 MJ, the largest magnet in the cost data. In the samples with a design in the data range, SMES costs less in 2.0 %. Most of the wins need a conductor current of more than 10 kA, for which the model has no test data.</p>
+<p>Limits: 27 of the 36 wins at the 5 % quantile store more than 2,600 MJ, the largest magnet in the cost data. In the samples with a design in the data range, SMES costs less in 1.9 %. Most of the wins need a conductor current of more than 10 kA, for which the model has no test data.</p>
 
 <h2 id="sources">9. Sources</h2>
 <ol class="src">
@@ -1019,14 +909,14 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 
 <p>This gives hundreds of MJ of pulsed storage from a magnet that is already necessary. A model of this needs a much larger coil design. This project does not have that model.</p>
-<h2 id="alt-2">A single-coil quench (<code>mujoco_sim.py</code>, <code>out/mujoco.json</code>)</h2><figure class="hero" style="margin:18px 0"><img src="media/quench.jpg" width="1600" height="750" loading="lazy" alt="The toroid with one coil glowing red while the others stay copper-coloured."><figcaption>Coil 0 (red) quenches and its dump switch does not operate. The cold mass moves 4.4 mm toward it. The render shows the motion 20 times larger. Motion data from the MuJoCo run.</figcaption></figure>
+<h2 id="alt-2">A single-coil quench (<code>mujoco_sim.py</code>, <code>out/mujoco.json</code>)</h2>
 <p><strong>Model.</strong> The cold mass is on 12 G10 bipod struts. Each of its 18 coils is on radial and vertical spring keys. The stiffness values come from Code_Aster. At full current, a force of 0.48 MN pulls each coil toward the axis. The forces cancel. One 20 s run includes:</p>
 <ul>
 <li>Lorentz cycling (0.7–1.0 I₀ at 0.5 Hz);</li>
 <li>a 0.3 g / 0.2 g earthquake;</li>
 <li>a quench of coil 0 when its dump switch does not operate. This is the worst credible fault. The per-coil currents come from the coupled circuit model (<code>quench_circuit.py</code>).</li>
 </ul>
-<p>When one coil loses current, its force does not cancel. Thus, the cold mass moves toward that coil.</p>
+<p>The forces come from an 18 × 18 Biot–Savart matrix (<code>out/quench_force_matrix.json</code>). The force of a toroid on itself is an internal force. Thus, its sum is zero at all currents, also when one coil has a different current. An external force on the cold mass comes only from the earthquake. The quench changes the forces between the coils.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -1044,14 +934,18 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </tr>
 <tr>
 <td><strong>Quench, dump switch does not operate</strong></td>
-<td>the cold mass moves <strong>4.4 mm</strong>; the struts carry <strong>132 kN</strong> laterally</td>
+<td>calculated net force on the cold mass: zero. Toroidal force between coil 0 and each adjacent coil: <strong>0.21 MN</strong>. With the varistor only: 0.24 MN</td>
+</tr>
+<tr>
+<td>Strut set, maximum lateral force</td>
+<td>22 kN, from the earthquake</td>
 </tr>
 <tr>
 <td>Strut capacity</td>
 <td>buckling 1.38 MN, compression 2.0 MN per strut</td>
 </tr>
 </tbody></table></div>
-<p>The quench sets the support loads, not the earthquake. The struts hold the quench load with a large margin. The leads and the cryocooler links must bend by some millimetres.</p>
+<p>The earthquake sets the strut loads, not the quench. The structure between adjacent coils must hold the toroidal force. This model does not calculate the stress from that force.</p>
 <p>This is a spring-and-mass model. It is not a test. The stiffness values are from finite-element runs, not from measurements.</p>
 <h2 id="alt-3">SMES units that companies built</h2>
 <ul>
@@ -1087,7 +981,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>The decision that the work can support: &quot;Does SMES smooth AI-cluster power at lower 20-year cost than supercapacitors?&quot; The answers:</p>
 <ul>
 <li><strong>REBCO toroid:</strong> no. It costs more on each controller case and on each synthetic trace.</li>
-<li><strong>NbTi solenoid:</strong> the project cannot decide. With its bottom-up magnet cost, it is near the supercapacitor. With the median cost of built magnets, it costs more. The duty changes the sign of the difference, and the converter basis changes its size. The economics page gives the values.</li>
+<li><strong>NbTi solenoid:</strong> it costs more than the supercapacitor, but the margin in the bottom-up model is small. With its bottom-up magnet cost, it costs $0.15–1.16M more than the supercapacitor on each duty and converter basis. With the median cost of built magnets, it costs much more. In the global sensitivity study, it costs less in 9.5 % (central duty) and 4.0 % (compliant duty) of the samples. The economics page gives the values.</li>
 </ul>
 <p>Physical validation and design authority are not available for these answers.</p>
 <h2 id="scope-2">Four separate levels of trust</h2>
@@ -1194,7 +1088,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>Quench protection (MIITs, hot spot)</td>
 <td>Graduate</td>
 <td>derive, calculate, challenge</td>
-<td>FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns). The verified MSH 4.2 parser (<code>nz_length.py</code>) extracts per-turn azimuthal NZPV of 0.19–0.22 m/s (3.2 mm² Cu) and 0.59 m/s (1.0 mm² Cu), with 6-turn radial spread across 0.1 mm Kapton; no measurement confirms it. The 0.18 s decay mystery is resolved to 104-mm solid copper terminal sleeves (<code>RESULTS_NI_lag.md</code>).</td>
+<td>FiQuS Pancake3D runs a reduced coil (one pancake, 6 turns, one coarse mesh). It gives a calculated normal-zone speed of 0.19–0.34 m/s along one turn (3.2 mm² Cu). No mesh study and no measurement confirm it.</td>
 </tr>
 <tr>
 <td>No-insulation coil power limit</td>
@@ -1212,7 +1106,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>Load trace and grid rule</td>
 <td>Engineering</td>
 <td>calculate</td>
-<td>Replayed both the synthetic trace and four measured 20-ms 8-GPU traces from Elsayed et al. (2026) (<code>MEASURED-TRACES.md</code>, 12 scaling runs). Facility-level multi-rack synchronisation remains an assumption.</td>
+<td>One synthetic trace and four measured 8-GPU node traces (Elsayed et al., 2026). The scaling from one node to a facility is an assumption.</td>
 </tr>
 <tr>
 <td>Proton shielding</td>
@@ -1224,7 +1118,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <td>Structural dynamics after a quench</td>
 <td>Graduate</td>
 <td>calculate</td>
-<td>A MuJoCo spring model. Stiffness comes from Code_Aster.</td>
+<td>A MuJoCo spring model with Biot–Savart coil forces. The net force of the toroid on itself is zero. Stiffness comes from Code_Aster.</td>
 </tr>
 </tbody></table></div>
 <h2 id="scope-4">What the learner can do</h2>
@@ -1237,11 +1131,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h2 id="scope-5">Gaps with the highest value</h2>
 <ol>
 <li><strong>No quotes.</strong> The magnet, converter and supercapacitor prices decide the result. <code>integrated/SOURCES.md</code> shows the constants that have no source. <code>integrated/economics/GLOBAL-SENSITIVITY.md</code> shows which of them are important.</li>
-<li><strong>Cluster-scale measured telemetry.</strong> Single-node 20-ms 8-GPU traces from Elsayed et al. (2026) are now replayed in <code>integrated/economics/MEASURED-TRACES.md</code> (raw CSVs kept outside the repo per CC BY-NC-ND 4.0); real node duties are 38–46 % lower in energy swing and 63–69 % lower in throughput than the synthetic trace, and both REBCO toroids (12/12) and DE-optimised compact NbTi solenoids (16/16 across <code>split</code> and <code>dcbus</code>, even at 1× bottom-up magnet cost) lose to supercapacitors. Full multi-rack cluster synchronisation telemetry is still needed.</li>
+<li><strong>Cluster-scale measured load trace.</strong> The project calculated the duty of four measured 8-GPU node traces (Elsayed et al., 2026). The LLM nodes have a smaller energy swing than the synthetic trace. The cost comparison on these traces is in a new run. No measured trace of a full facility is available.</li>
 <li><strong>The shallow-cycle aging exponent k.</strong> A two-month cell test measures it. It decides the supercapacitor and LFP costs.</li>
 <li><strong>The coupling time constant τ.</strong> A sample measurement on striated tape sets it. Its effect on cost is small on the present trace.</li>
-<li><strong>A full-size quench model.</strong> The FiQuS model has 6 turns; its terminal-sleeve eddy physics (<code>0.18 s</code>), MSH 4.2 3D NZPV (<code>0.19–0.59 m/s</code>), and corrected non-shorting-terminal rerun (<code>a_ins_3p2_res_term</code>: detection <code>73.5 ms</code>, hybrid hot spot <code>224 K</code> vs <code>239 K</code> shorted, azimuthal NZPV <code>0.336 m/s</code>) are now complete (<code>sim/phaseC_quench/RESULTS.md</code>). A full-size multi-pancake coil model is still needed for design authority.</li>
-<li><strong>Transverse tension in REBCO (mitigated in FE, untested in hardware).</strong> <code>sim/phaseD_solenoid/DELAMINATION.md</code> reproduces Code_Aster&#39;s 39 MPa tension within 1.3 % and shows that matching epoxy CTE to steel alone still leaves 14.4 MPa Lorentz pull-off at a bonded inner wall, whereas a dry/slip liner with a 20 mm 316LN or CFRP overband makes σ_r ≤ −0.41 MPa strictly compressive everywhere. A cyclic pancake coupon test is still required to validate fretting life.</li>
+<li><strong>A full-size quench model.</strong> The FiQuS model has 6 turns and one mesh. With a resistive terminal layer, the calculated hot spot is 224 K, more than the 150 K limit. A mesh study and a full coil model are necessary.</li>
+<li><strong>Transverse tension in REBCO.</strong> Code_Aster calculates approximately 40 MPa, which is in the delamination range. <code>sim/phaseD_solenoid/DELAMINATION.md</code> calculates that a pack without case walls and with a band stays in compression by 0.4 MPa. That axisymmetric model has no contact and no toroidal effect. A 3D model and a test must confirm it.</li>
 <li><strong>Radiation dose.</strong> The shield result is transmission only. A Geant4 run with materials would give dose.</li>
 </ol>
 <h2 id="scope-6">Software status</h2>
@@ -1295,68 +1189,5 @@ document.querySelectorAll('form.check').forEach(function(f){
 window.addEventListener('hashchange',route);
 route();
 window.addEventListener('load',function(){if(location.hash)route()});
-// Interactive Frontier Explorer
-(function(){
-  var duties=[{"id":"syn_central","label":"Synthetic central (20 MW, fc = 0.2 Hz)","E_MJ":19.7,"P_MW":16.9,"thru_GWh":22.9,"pp5_MW":14.8,"nbti_mag":1.26,"nbti_other":16.24,"tor_mag":14.2,"tor_other":13.1,"sc_bank":7.1,"sc_other":11.1,"lfp_sh":9.4,"basis_delta_nbti":{"split":0,"whole":-0.52,"dcbus":-8.78},"basis_delta_sc":{"split":0,"whole":-1,"dcbus":-8.8},"basis_delta_tor":{"split":0,"whole":1.1,"dcbus":-8.8}},{"id":"syn_compliant","label":"Synthetic ERCOT-compliant (20 MW, fc = 0.05 Hz)","E_MJ":51,"P_MW":16.9,"thru_GWh":22.9,"pp5_MW":7.7,"nbti_mag":1.5,"nbti_other":18,"tor_mag":22.5,"tor_other":13.1,"sc_bank":8.3,"sc_other":11.1,"lfp_sh":9.4,"basis_delta_nbti":{"split":0,"whole":-0.06,"dcbus":-9.19},"basis_delta_sc":{"split":0,"whole":-0.5,"dcbus":-9.2},"basis_delta_tor":{"split":0,"whole":1.1,"dcbus":-9.2}},{"id":"b200_sync","label":"Measured B200 LLM 8-GPU (Elsayed 2026, sync)","E_MJ":12.23,"P_MW":8.33,"thru_GWh":8.23,"pp5_MW":15.52,"nbti_mag":0.78,"nbti_other":8.51,"tor_mag":8.92,"tor_other":8.24,"sc_bank":3.49,"sc_other":5.46,"lfp_sh":3.63,"basis_delta_nbti":{"split":0,"whole":-0.12,"dcbus":-4.12},"basis_delta_sc":{"split":0,"whole":-0.45,"dcbus":-4.12},"basis_delta_tor":{"split":0,"whole":0.49,"dcbus":-4.12}},{"id":"h100_sync","label":"Measured H100 LLM 8-GPU (Elsayed 2026, sync)","E_MJ":10.73,"P_MW":9.23,"thru_GWh":7.2,"pp5_MW":15.73,"nbti_mag":0.79,"nbti_other":9.06,"tor_mag":8.88,"tor_other":8.2,"sc_bank":3.59,"sc_other":5.62,"lfp_sh":3.12,"basis_delta_nbti":{"split":0,"whole":-0.13,"dcbus":-4.44},"basis_delta_sc":{"split":0,"whole":-0.49,"dcbus":-4.44},"basis_delta_tor":{"split":0,"whole":0.53,"dcbus":-4.44}},{"id":"img_sync","label":"Measured B200 Image Gen 8-GPU (Elsayed 2026, sync)","E_MJ":14.06,"P_MW":12.28,"thru_GWh":2.35,"pp5_MW":12.27,"nbti_mag":1.01,"nbti_other":11.06,"tor_mag":10.44,"tor_other":9.64,"sc_bank":3.85,"sc_other":6.02,"lfp_sh":1.07,"basis_delta_nbti":{"split":0,"whole":-0.16,"dcbus":-5.41},"basis_delta_sc":{"split":0,"whole":-0.6,"dcbus":-5.41},"basis_delta_tor":{"split":0,"whole":0.65,"dcbus":-5.41}},{"id":"b200_indep","label":"Measured B200 LLM 8-GPU (Elsayed 2026, indep. jobs)","E_MJ":1.73,"P_MW":1.17,"thru_GWh":1.31,"pp5_MW":2.52,"nbti_mag":0.19,"nbti_other":2.43,"tor_mag":2.1,"tor_other":1.94,"sc_bank":0.68,"sc_other":1.06,"lfp_sh":0.46,"basis_delta_nbti":{"split":0,"whole":-0.04,"dcbus":-1.22},"basis_delta_sc":{"split":0,"whole":-0.09,"dcbus":-0.8},"basis_delta_tor":{"split":0,"whole":0.1,"dcbus":-0.8}}];
-  var sel=document.getElementById('exp-duty');
-  var rMag=document.getElementById('exp-mag'), rSc=document.getElementById('exp-sc'), rMw=document.getElementById('exp-mw');
-  if(!sel||!rMag||!rSc||!rMw)return;
-  var pills=[].slice.call(document.querySelectorAll('#frontier-explorer .pill-row button'));
-  var basis='split';
-  function fmtM(x){return '$'+x.toFixed(1)+'M'}
-  function update(){
-    var d=duties.filter(function(x){return x.id===sel.value})[0]||duties[0];
-    var magX=parseFloat(rMag.value), scPrice=parseFloat(rSc.value), mw=parseFloat(rMw.value);
-    var scale=mw/20.0;
-    document.getElementById('exp-mag-val').textContent=magX.toFixed(1)+'×';
-    document.getElementById('exp-sc-val').textContent='$'+scPrice.toFixed(1)+'k/kWh';
-    document.getElementById('exp-mw-val').textContent=mw.toFixed(0)+' MW';
-    // Magnet hardware scales weakly sublinearly (E^0.655); PCS & bank scale linearly with power/energy
-    var magScale=Math.pow(scale,0.655);
-    var nbti=Math.max(0.2,(d.nbti_mag*magX*magScale)+((d.nbti_other+d.basis_delta_nbti[basis])*scale));
-    var tor=Math.max(0.4,(d.tor_mag*magX*magScale)+((d.tor_other+d.basis_delta_tor[basis])*scale));
-    var sc=Math.max(0.2,(d.sc_bank*(scPrice/12.0)*scale)+((d.sc_other+d.basis_delta_sc[basis])*scale));
-    var lfp=Math.max(0.1,d.lfp_sh*scale);
-    var mx=Math.max(nbti,tor,sc,lfp,1);
-    document.getElementById('exp-v-nbti').textContent=fmtM(nbti);
-    document.getElementById('exp-v-sc').textContent=fmtM(sc);
-    document.getElementById('exp-v-tor').textContent=fmtM(tor);
-    document.getElementById('exp-v-lfp').textContent=fmtM(lfp);
-    document.getElementById('exp-b-nbti').style.width=(100*nbti/mx).toFixed(1)+'%';
-    document.getElementById('exp-b-sc').style.width=(100*sc/mx).toFixed(1)+'%';
-    document.getElementById('exp-b-tor').style.width=(100*tor/mx).toFixed(1)+'%';
-    document.getElementById('exp-b-lfp').style.width=(100*lfp/mx).toFixed(1)+'%';
-    // Break-even magnet multiplier where NbTi == Supercapacitor
-    var nbtiFixed=(d.nbti_other+d.basis_delta_nbti[basis])*scale;
-    var nbtiMagUnit=Math.max(0.05,d.nbti_mag*magScale);
-    var be=(sc-nbtiFixed)/nbtiMagUnit;
-    document.getElementById('exp-m-be').textContent=be>0?(be.toFixed(1)+'×'):'None';
-    document.getElementById('exp-m-e').textContent=(d.E_MJ*scale).toFixed(1)+' MJ';
-    document.getElementById('exp-m-thru').textContent=(d.thru_GWh*scale).toFixed(1)+' GWh/yr';
-    var pp5=d.pp5_MW*scale;
-    document.getElementById('exp-m-pp5').textContent=pp5.toFixed(1)+' MW'+(pp5<=10?' (OK)':' (>10)');
-    var diff=sc-nbti;
-    var vEl=document.getElementById('exp-verdict');
-    if(diff>0.05){
-      vEl.innerHTML='<b>NbTi solenoid beats supercapacitors by '+fmtM(diff)+'</b> ('+fmtM(nbti)+' vs '+fmtM(sc)+'). Break-even magnet factor: '+(be>0?be.toFixed(1)+'×':'n/a')+' (built-magnet 5th pct is 6.7×; median is 27×). Shared LFP marginal cost: '+fmtM(lfp)+'.';
-    }else if(diff<-0.05){
-      vEl.innerHTML='<b>Supercapacitors beat NbTi solenoid by '+fmtM(-diff)+'</b> ('+fmtM(sc)+' vs '+fmtM(nbti)+'). REBCO toroid is '+fmtM(tor)+'. '+(be>0?'NbTi needs magnet factor ≤ '+be.toFixed(1)+'× to break even.':'Even at zero magnet cost, converter + cryo ops exceed supercapacitors.');
-    }else{
-      vEl.innerHTML='<b>Tie between NbTi solenoid and supercapacitors</b> ('+fmtM(nbti)+' vs '+fmtM(sc)+'). Shared LFP marginal cost: '+fmtM(lfp)+'.';
-    }
-  }
-  sel.addEventListener('change',update);
-  rMag.addEventListener('input',update);
-  rSc.addEventListener('input',update);
-  rMw.addEventListener('input',update);
-  pills.forEach(function(b){
-    b.addEventListener('click',function(){
-      basis=b.dataset.basis;
-      pills.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      update();
-    });
-  });
-  update();
-})();
 })();</script>
 </body></html>

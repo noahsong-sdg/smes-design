@@ -37,37 +37,37 @@ All TCO values are 20-year totals in $M (`split` converter basis, central prices
 
 ## 3. Compact NbTi 4.2 K solenoid optimisation on the measured traces (`measured_nbti.py`)
 
-The compact NbTi 4.2 K solenoid (Architecture B, CFRP hoop band) is the only SMES design that matched supercapacitors on the synthetic central trace (`$17.5M` vs `$18.3M` at bottom-up magnet pricing). `measured_nbti.py` ran the exact same `archs.evaluate_solenoid` differential-evolution optimiser and Green–Strauss built-magnet check (`measured_nbti.json`) across all 12 measured cases (`split` converter basis) plus all 4 lockstep `sync` cases on a shared DC bus (`dcbus`):
+The compact NbTi 4.2 K solenoid (Architecture B, CFRP hoop band) is the SMES design nearest to the supercapacitor on the synthetic central trace (`$18.4M` vs `$18.3M` at bottom-up magnet pricing, after the audit corrections). `measured_nbti.py` ran the exact same `archs.evaluate_solenoid` differential-evolution optimiser and Green–Strauss built-magnet check (`measured_nbti.json`) across all 12 measured cases (`split` converter basis) plus all 4 lockstep `sync` cases on a shared DC bus (`dcbus`):
 
 | Trace | Scaling | Basis | NbTi bottom-up ($M) | Supercap $k=1.5$ ($M) | NbTi − SC ($M) | Break-even magnet factor | NbTi built-magnet median (Green–E, $M) | $B_{\text{peak}}$ (T) / $E$ (MJ) |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| **Synthetic central** | — | `split` | **17.5** | **18.3** | **−0.8** | **1.4×** | **50.6** | 6.4 T / 99 MJ |
-| B200 LLM seq2048 | `sync` | `split` | **9.29** | **8.95** | **+0.34** | **0.56×** | **30.59** | 6.1 T / 50.4 MJ |
-| B200 LLM seq2048 | `sync` | `dcbus` | **5.16** | **4.83** | **+0.34** | **0.61×** | **28.17** | 6.3 T / 56.8 MJ |
-| B200 LLM seq2048 | `jitter` | `split` | **9.17** | **8.84** | **+0.32** | **0.60×** | **30.94** | 6.5 T / 52.2 MJ |
-| B200 LLM seq2048 | `indep` | `split` | **2.62** | **1.73** | **+0.89** | $< 0$ (loses at $0) | **7.63** | 6.7 T / 5.5 MJ |
-| B200 LLM seq4096 | `sync` | `split` | **9.50** | **9.14** | **+0.36** | **0.55×** | **30.85** | 6.1 T / 50.6 MJ |
-| B200 LLM seq4096 | `sync` | `dcbus` | **5.25** | **4.89** | **+0.35** | **0.58×** | **27.90** | 6.2 T / 55.4 MJ |
-| B200 LLM seq4096 | `jitter` | `split` | **9.40** | **9.04** | **+0.35** | **0.59×** | **31.88** | 6.6 T / 54.9 MJ |
-| B200 LLM seq4096 | `indep` | `split` | **2.78** | **1.87** | **+0.90** | $< 0$ (loses at $0) | **8.72** | 6.5 T / 7.2 MJ |
-| H100 LLM seq2048 | `sync` | `split` | **9.85** | **9.21** | **+0.63** | **0.20×** | **30.89** | 6.6 T / 49.6 MJ |
-| H100 LLM seq2048 | `sync` | `dcbus` | **5.41** | **4.78** | **+0.63** | **0.22×** | **27.06** | 6.3 T / 51.8 MJ |
-| H100 LLM seq2048 | `jitter` | `split` | **9.69** | **9.08** | **+0.61** | **0.27×** | **31.64** | 6.8 T / 52.9 MJ |
-| H100 LLM seq2048 | `indep` | `split` | **3.14** | **2.26** | **+0.88** | $< 0$ (loses at $0) | **9.37** | 6.6 T / 7.7 MJ |
-| B200 Image gen | `sync` | `split` | **12.07** | **9.86** | **+2.21** | $< 0$ (loses at $0) | **38.79** | 6.7 T / 71.4 MJ |
-| B200 Image gen | `sync` | `dcbus` | **6.66** | **4.45** | **+2.22** | $< 0$ (loses at $0) | **32.44** | 6.7 T / 67.6 MJ |
-| B200 Image gen | `jitter` | `split` | **11.54** | **9.42** | **+2.12** | $< 0$ (loses at $0) | **36.74** | 6.7 T / 65.3 MJ |
-| B200 Image gen | `indep` | `split` | **2.42** | **1.39** | **+1.03** | $< 0$ (loses at $0) | **8.55** | 6.5 T / 7.5 MJ |
+| **Synthetic central** | — | `split` | **18.4** | **18.3** | **+0.15** | **0.89×** | **44.9** | — / 118 MJ |
+| B200 LLM seq2048 | `sync` | `split` | **9.82** | **8.95** | **+0.87** | $< 0$ (loses at $0) | **32.55** | 5.9 T / 55.7 MJ |
+| B200 LLM seq2048 | `sync` | `dcbus` | **5.69** | **4.83** | **+0.86** | $< 0$ (loses at $0) | **28.48** | 5.8 T / 55.9 MJ |
+| B200 LLM seq2048 | `jitter` | `split` | **9.69** | **8.84** | **+0.85** | $< 0$ (loses at $0) | **32.96** | 5.8 T / 57.7 MJ |
+| B200 LLM seq2048 | `indep` | `split` | **2.84** | **1.73** | **+1.10** | $< 0$ (loses at $0) | **8.71** | 5.7 T / 7.1 MJ |
+| B200 LLM seq4096 | `sync` | `split` | **10.02** | **9.14** | **+0.88** | $< 0$ (loses at $0) | **33.07** | 5.7 T / 56.9 MJ |
+| B200 LLM seq4096 | `sync` | `dcbus` | **5.78** | **4.89** | **+0.88** | $< 0$ (loses at $0) | **29.64** | 5.6 T / 60.0 MJ |
+| B200 LLM seq4096 | `jitter` | `split` | **9.91** | **9.04** | **+0.87** | $< 0$ (loses at $0) | **32.98** | 5.5 T / 57.0 MJ |
+| B200 LLM seq4096 | `indep` | `split` | **3.01** | **1.87** | **+1.14** | $< 0$ (loses at $0) | **9.81** | 5.4 T / 8.8 MJ |
+| H100 LLM seq2048 | `sync` | `split` | **10.30** | **9.21** | **+1.08** | $< 0$ (loses at $0) | **32.83** | 5.4 T / 55.0 MJ |
+| H100 LLM seq2048 | `sync` | `dcbus` | **5.86** | **4.78** | **+1.08** | $< 0$ (loses at $0) | **28.39** | 5.5 T / 55.0 MJ |
+| H100 LLM seq2048 | `jitter` | `split` | **10.13** | **9.08** | **+1.05** | $< 0$ (loses at $0) | **32.18** | 5.8 T / 53.2 MJ |
+| H100 LLM seq2048 | `indep` | `split` | **3.41** | **2.26** | **+1.15** | $< 0$ (loses at $0) | **10.87** | 5.7 T / 10.2 MJ |
+| B200 Image gen | `sync` | `split` | **12.15** | **9.86** | **+2.29** | $< 0$ (loses at $0) | **38.83** | 6.2 T / 71.1 MJ |
+| B200 Image gen | `sync` | `dcbus` | **6.75** | **4.45** | **+2.31** | $< 0$ (loses at $0) | **32.02** | 6.5 T / 65.5 MJ |
+| B200 Image gen | `jitter` | `split` | **11.63** | **9.42** | **+2.21** | $< 0$ (loses at $0) | **37.12** | 6.4 T / 66.4 MJ |
+| B200 Image gen | `indep` | `split` | **2.54** | **1.39** | **+1.15** | $< 0$ (loses at $0) | **9.04** | 6.3 T / 8.2 MJ |
 
 ## 4. Findings and decision impact
 
 1. **The synthetic central trace is conservative (harder than real measured nodes).** Even under lockstep `sync` scaling, the three measured 8-GPU LLM traces have 38 %–46 % lower energy range (`10.7–12.2 MJ` vs `19.7 MJ`), 45 %–51 % lower peak buffer power (`8.3–9.2 MW` vs `16.9 MW`), and 63 %–69 % lower annual energy throughput (`7.2–8.5 GWh/yr` vs `22.9 GWh/yr`).
-2. **Both SMES architectures lose to supercapacitors on every measured trace.** The REBCO toroid loses in **12 of 12** measured cases (`1.8–3.1×` higher TCO), and the optimised compact NbTi solenoid loses in **16 of 16** measured runs (`12 split + 4 dcbus`) — **even at `1.0×` bottom-up magnet cost** (`+$0.32M` to `+$2.22M`, requiring a break-even magnet multiplier of only `0.20×–0.61×` on LLM `sync`/`jitter`, and failing even with a `$0` free magnet on Image Gen and all `indep` cases). With built-magnet median costs (Green–E), NbTi costs `$27.1–38.8M` (`sync`/`jitter`), or `3.1–6.0×` more than supercapacitors.
-3. **Lower measured throughput removes SMES's cycle-life advantage.** On the synthetic trace (`22.9 GWh/yr`), cycle replacements push supercapacitors slightly above bottom-up NbTi and push dedicated LFP ($k = 1.0$) to `$48.2M`. On real measured traces (`2.3–8.5 GWh/yr`), supercapacitors need far fewer replacements, dedicated LFP at $k = 1.25$ beats the REBCO toroid in 12 of 12 cases, and shared LFP ($k = 1.13$) costs `$3.1–3.7M` (`sync`/`jitter`) and `$0.27–0.67M` (`indep`).
+2. **Both SMES architectures lose to supercapacitors on every measured trace.** The REBCO toroid loses in **12 of 12** measured cases (`1.8–3.1×` higher TCO). The optimised compact NbTi solenoid loses in **16 of 16** measured runs (`12 split + 4 dcbus`) by `+$0.85M` to `+$2.31M`, **even with a `$0` magnet**: the cryogenic, converter and loss costs alone are higher than the supercapacitor total. With built-magnet median costs (Green–E), NbTi costs `$28.4–38.8M` (`sync`/`jitter`), or `3.5–7.2×` more than supercapacitors.
+3. **Lower measured throughput removes SMES's cycle-life advantage.** On the synthetic trace (`22.9 GWh/yr`), cycle replacements bring supercapacitors close to bottom-up NbTi and push dedicated LFP ($k = 1.0$) to `$48.2M`. On real measured traces (`2.3–8.5 GWh/yr`), supercapacitors need far fewer replacements, dedicated LFP at $k = 1.25$ beats the REBCO toroid in 12 of 12 cases, and shared LFP ($k = 1.13$) costs `$3.1–3.7M` (`sync`/`jitter`) and `$0.27–0.67M` (`indep`).
 4. **Facility-level synchronisation matters more than single-node workload.** `sync` and `jitter` (50 ms s.d.) differ by less than 4 %, because the 0.2 Hz low-pass filter already rejects > 5 Hz jitter. By contrast, `indep` (uncorrelated node jobs) cuts required storage energy by 5×–7× and drops 5-second grid peak-to-peak swing to `2.4–3.8 MW` (below the 10 MW ERCOT LLWG limit for a 50 MW facility).
 
 ## 5. Limits
 
 - Each CSV measures one 8-GPU node (`~3–5.3 kW` mean), not a full 20 MW cluster; facility-level synchronisation (`sync`, `jitter`, `indep`) remains an assumption until multi-rack cluster telemetry is available.
 - Each record is 15 minutes long and is tiled across the duty window; rare multi-hour checkpoint or job-restart events are not captured in a 15-minute window.
-- Four low-energy `indep`/edge runs had fine-grid (`4×NF`) feasibility margin just below zero (`tco_fine` within 0.1 % of `tco`); all reported `sync`/`jitter` `dcbus` and `LLM_B200_seq4096`/`H100`/`Image_gen` `split` runs passed both coarse and fine feasibility.
+- Five of the 16 NbTi runs (B200 seq2048 `sync` `dcbus` and `jitter`, B200 seq4096 `sync` `split` and `dcbus`, Image gen `indep`) fail a constraint on the fine grid (`4×NF`). The other 11 pass on both grids. All 16 lose to the supercapacitor, so this does not change the result.

@@ -42,13 +42,13 @@ On the `whole` basis, I predict that the supercapacitor has the lowest cost by $
 | Quantity | Prediction | Result | |
 |---|---|---|---|
 | REBCO toroid, central, split | $23.5–25.5M, s_min 0.55–0.70 | $27.27M, s_min 0.59 | cost **missed**; current window correct |
-| NbTi solenoid, central, split | $15.8–17.0M, s_min 0.70–0.85 | $17.48M, s_min 0.84 | cost **missed** by $0.5M; current window correct |
+| NbTi solenoid, central, split | $15.8–17.0M, s_min 0.70–0.85 | $18.41M | cost **missed** by $1.4M |
 | Supercapacitor, central, split | $16.0–17.0M | $18.26M | **missed** |
-| NbTi minus supercapacitor, central, split | −$1.0M to +$1.0M | −$0.8M | correct |
-| `whole`, central: supercapacitor lower by $1M–4M | | NbTi lower by $0.3M | **missed** |
+| NbTi minus supercapacitor, central, split | −$1.0M to +$1.0M | +$0.15M | correct |
+| `whole`, central: supercapacitor lower by $1M–4M | | supercapacitor lower by $0.51M | **missed** (less than $1M) |
 
 Exploratory runs with a fixed current window were visible when the predictions were written. Thus, "correct" is not a strong result.
 
-On the compliant duty, the supercapacitor costs less: by $0.1M on the split basis and $0.4M on the whole basis.
+The values are from the run after the audit corrections (NbTi loss factor, converter loss symmetry, joints, exact coil forces). On the compliant duty, the supercapacitor costs less: by $0.97M on the split basis and $1.16M on the whole basis.
 
-**Decision rule.** The sign changes with the duty. The statement "NbTi costs less than the supercapacitor in the bottom-up model" is withdrawn. The second part of the rule does not apply, because the sign does not change with the basis. Thus, the project does not use the replacement statement of the rule. The statement becomes "NbTi costs less on the central duty and more on the compliant duty, by not more than $0.8M".
+**Decision rule.** NbTi has the higher cost on the two duties and the three bases. The statement "NbTi costs less than the supercapacitor in the bottom-up model" is withdrawn. The statement becomes "in the bottom-up model, NbTi costs $0.15–1.16M more than the supercapacitor on each duty and basis".
