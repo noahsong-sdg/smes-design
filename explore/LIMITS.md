@@ -162,3 +162,32 @@ ITER TF (Nb3Sn, 11.8 T): conductor, winding pack and insertion together cost app
 - A is still a minority case: 14–18 % with the pre-written method, 6–12 % in the sensitivity cases. B stays below 5 %.
 - To make SMES the expected lower-cost option in A, the magnet must cost $53–62 for each kA·m, all included, or less. The model gives $22–35. The industrial median gives approximately $140. ITER gives $254. Thus, the result depends on one question: can a series NbTi storage magnet at 2.8 T cost less than 0.2–0.25 times ITER for each kA·m? A real quote, or a built series, answers it. This study does not.
 - Data limits: three points, one of them PF with a different process. The case of the ITER TF coil has no public price (ASSUMED €0–30M). The exchange rates and price indices are ASSUMED.
+
+# Should-cost factory model (written before the model)
+
+**Question:** what does a factory need to build the SMES magnet as a series of modules, step by step? The result is a price without contingency. Unlike the cost fits, it shows which step sets the cost.
+
+**Steps and drivers** (`should_cost.py`; each rate has a band, sampled log-uniform; ASSUMED where no source is given):
+1. Superconductor: kA·m at the critical current / load fraction × $ for each kA·m. NbTi at 4–5 T, 4.2 K: approximately $1 for each kA·m (2022 review; MRI paper). Band $0.8–3.
+2. Copper: kg × (metal $9–13 + process $4–15).
+3. Cable or jacket work: $ for each m. Wire in channel: $1–4. Cable-in-conduit 20 kA: $100–400.
+4. Labour, for each module: H = k × (L / v + α · M^0.7). L is the conductor length of the module (m). v is the winding speed, 60 m/h × (10 mm² / conductor section)^0.5, between 3 and 400 m/h. M is the cold mass of the module (t). α = 100 h for each t^0.7. Learning: 85–90 % for each doubling of the units on one line.
+5. Labour rate: EU-19 manufacturing, €32.20/h (2016), plus support staff (16 %, EuroCirCol method), plus indirect costs (25 % on labour and tooling, EuroCirCol). SMES: $55–110/h with all included.
+6. Structure: steel kg × $15–40 for each kg, fabricated. Cryostat: m² × $3,000–8,000.
+7. Tooling and factory: lines × $4–15M. The number of lines is the number that builds the order in 2 years. All of the cost goes to this one order.
+8. Engineering and qualification, with a prototype module: $3–15M for each new design.
+9. Cold test of each module: $40–150k.
+10. Margin and G&A: 10–20 %.
+
+**Calibration:** k is set on the LHC dipole. EuroCirCol scaled the FCC-hh target from LHC: parts 420 k€ = LHC + 30 %, and coil and assembly 600 k€ = LHC × 1.2–2.2. Thus, at the LHC, labour and tooling cost 270–500 k€ (2016) for each dipole. LHC dipole: 4.7 km of cable (ASSUMED from 80 turns for each aperture), section 22 mm², cold mass 27.5 t, 1,232 units on 3 lines.
+
+**Test, outside the calibration:** the ITER TF winding pack. Contract: €156M for 10 (labour, tooling, engineering; no conductor). Inputs: 4.63 km of conductor, section 1,500 mm², 110 t, 10 units, 1 line.
+
+**Predictions:**
+- The model gives 0.4–1.0 times the ITER winding-pack price. It is low, because it does not have the Nb3Sn heat treatment or the radial-plate work.
+- Option T (39 modules): $25–45M at the median. Cable at 10 ms: $20–40M. Both are above the central break-even ($22.5M and $23.5M).
+- The probability that the should-cost is below the central break-even is 10–30 % for each design.
+- L6 for A with the should-cost in place of the fit: 10–25 %.
+- The largest steps are labour and NRE for option T (long thin conductor), and cable work and structure for the cable design.
+
+**Rule:** if the model is not in a factor of 0.33–3 of the ITER winding-pack price, the result for SMES is "model not validated". The result is then given only as a lower bound.
