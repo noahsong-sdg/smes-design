@@ -1,0 +1,408 @@
+{
+ "iter_filter": {
+  "share_pass": 0.039771,
+  "wp_ratio": [
+   0.14582612550768845,
+   0.21375032706844577,
+   0.3250741793191799
+  ]
+ },
+ "option T": {
+  "all": {
+   "total": [
+    32535838.618492648,
+    51198398.98391405,
+    126101967.01948635
+   ],
+   "min": 19570424.82569313,
+   "p_below_low": 0.0,
+   "p_below_central": 4.9e-05
+  },
+  "iter_pass": {
+   "total": [
+    58672227.73149836,
+    128561078.78777002,
+    245924568.6275994
+   ],
+   "min": 33356530.08974933,
+   "p_below_low": 0.0,
+   "p_below_central": 0.0,
+   "n": 39771
+  },
+  "corner_written": {
+   "total": 39164439.57183929,
+   "wp_ratio": 0.10277243335011382,
+   "pick": {
+    "psc": 0.8,
+    "cu_metal": 9.0,
+    "cu_proc": 4.0,
+    "wic": 1.0,
+    "cicc": 100.0,
+    "LR": 0.95,
+    "rate": 55.0,
+    "steel": 15.0,
+    "cryo": 3000.0,
+    "tool": 4000000.0,
+    "nre": 3000000.0,
+    "cold": 40000.0,
+    "margin": 0.1,
+    "lhc_target": 270000.0,
+    "other": 0.7
+   },
+   "parts": {
+    "superconductor": 889531.8654038021,
+    "copper": 924776.7618817411,
+    "cable or jacket work": 1101938.396950785,
+    "labour": 9582748.957626114,
+    "structure": 934785.2774970282,
+    "cryostat": 875719.4328428606,
+    "other materials": 734535.2821970166,
+    "tooling and factory": 16000000.0,
+    "engineering and prototype": 3000000.0,
+    "cold test": 1560000.0,
+    "margin and G&A": 3560403.5974399373
+   },
+   "lines": 4.0
+  },
+  "corner_wide": {
+   "total": 15786675.329148456,
+   "wp_ratio": 0.09324078460274439,
+   "pick": {
+    "psc": 0.8,
+    "cu_metal": 9.0,
+    "cu_proc": 4.0,
+    "wic": 1.0,
+    "cicc": 100.0,
+    "LR": 0.95,
+    "rate": 55.0,
+    "steel": 15.0,
+    "cryo": 3000.0,
+    "tool": 4000000.0,
+    "nre": 3000000.0,
+    "cold": 40000.0,
+    "margin": 0.1,
+    "lhc_target": 270000.0,
+    "other": 0.7,
+    "alpha": 300.0,
+    "crew": 1.0,
+    "people": 12.0,
+    "shifts": 3.0,
+    "years": 5.0,
+    "tshare": 0.05,
+    "post": 1.0
+   },
+   "parts": {
+    "superconductor": 889531.8654038021,
+    "copper": 924776.7618817411,
+    "cable or jacket work": 1101938.396950785,
+    "labour": 4130236.00972536,
+    "structure": 934785.2774970282,
+    "cryostat": 875719.4328428606,
+    "other materials": 734535.2821970166,
+    "tooling and factory": 200000.0,
+    "engineering and prototype": 3000000.0,
+    "cold test": 1560000.0,
+    "margin and G&A": 1435152.3026498612
+   },
+   "lines": 1.0
+  },
+  "winners": {
+   "psc": {
+    "median": 1.040977564693824,
+    "all_median": 1.5489207343887492
+   },
+   "cu_metal": {
+    "median": 10.238885753619934,
+    "all_median": 10.815013401658877
+   },
+   "cu_proc": {
+    "median": 6.1558585396017325,
+    "all_median": 7.758425135403698
+   },
+   "wic": {
+    "median": 1.335331860467947,
+    "all_median": 2.000882412588706
+   },
+   "cicc": {
+    "median": 185.76207217402433,
+    "all_median": 200.07187362010575
+   },
+   "LR": {
+    "median": 0.9219264807889289,
+    "all_median": 0.8749500672637163
+   },
+   "rate": {
+    "median": 57.52364577365803,
+    "all_median": 77.76455680188647
+   },
+   "steel": {
+    "median": 20.667638457277455,
+    "all_median": 24.480365902654192
+   },
+   "cryo": {
+    "median": 3854.782980111596,
+    "all_median": 4901.566159588377
+   },
+   "tool": {
+    "median": 7795675.461290257,
+    "all_median": 7743189.534027415
+   },
+   "nre": {
+    "median": 3277311.149803783,
+    "all_median": 6708279.350088352
+   },
+   "cold": {
+    "median": 46303.4752506328,
+    "all_median": 77341.36311579065
+   },
+   "margin": {
+    "median": 0.11930016801176985,
+    "all_median": 0.15001047171589232
+   },
+   "lhc_target": {
+    "median": 289940.40024345054,
+    "all_median": 367402.64439110225
+   },
+   "other": {
+    "median": 0.9285888414773253,
+    "all_median": 1.024514568132211
+   },
+   "alpha": {
+    "median": 96.21493058691404,
+    "all_median": 94.87738834697514
+   },
+   "crew": {
+    "median": 1.3622648901845806,
+    "all_median": 2.0014386767439163
+   },
+   "people": {
+    "median": 9.000085609860854,
+    "all_median": 6.929667069141746
+   },
+   "shifts": {
+    "median": 2.134359132725492,
+    "all_median": 1.9985769956242692
+   },
+   "years": {
+    "median": 4.234758902874894,
+    "all_median": 3.5024732874681925
+   },
+   "tshare": {
+    "median": 0.07396828341140783,
+    "all_median": 0.22360985198322691
+   },
+   "post": {
+    "median": 1.0,
+    "all_median": 1.0
+   }
+  },
+  "winners_tshare_below_0.3": 0.9795918367346939,
+  "winners_post": 1.0,
+  "winners_iter_ratio": [
+   0.10410675623862475,
+   0.13569718153448543,
+   0.17749219005205644
+  ],
+  "p_below_central_tshare<0.15": 0.00011713270045354871,
+  "p_below_central_tshare>0.5": 0.0
+ },
+ "cable 10 ms": {
+  "all": {
+   "total": [
+    25974438.712380853,
+    36333873.58239919,
+    54046303.332727045
+   ],
+   "min": 17008897.95123995,
+   "p_below_low": 0.0,
+   "p_below_central": 0.013431
+  },
+  "iter_pass": {
+   "total": [
+    37434423.5645733,
+    50577212.94566462,
+    75590545.79220079
+   ],
+   "min": 25195291.109285332,
+   "p_below_low": 0.0,
+   "p_below_central": 0.0,
+   "n": 39771
+  },
+  "corner_written": {
+   "total": 22976512.150238056,
+   "wp_ratio": 0.10277243335011382,
+   "pick": {
+    "psc": 0.8,
+    "cu_metal": 9.0,
+    "cu_proc": 4.0,
+    "wic": 1.0,
+    "cicc": 100.0,
+    "LR": 0.95,
+    "rate": 55.0,
+    "steel": 15.0,
+    "cryo": 3000.0,
+    "tool": 4000000.0,
+    "nre": 3000000.0,
+    "cold": 40000.0,
+    "margin": 0.1,
+    "lhc_target": 270000.0,
+    "other": 0.7
+   },
+   "parts": {
+    "superconductor": 1113556.5334224429,
+    "copper": 454122.81183314,
+    "cable or jacket work": 2235078.8215957307,
+    "labour": 2983233.4483206635,
+    "structure": 446211.2481095991,
+    "cryostat": 1006069.823638801,
+    "other materials": 89465.63147785193,
+    "tooling and factory": 8000000.0,
+    "engineering and prototype": 3000000.0,
+    "cold test": 1560000.0,
+    "margin and G&A": 2088773.831839826
+   },
+   "lines": 2.0
+  },
+  "corner_wide": {
+   "total": 13516555.452142596,
+   "wp_ratio": 0.09324078460274439,
+   "pick": {
+    "psc": 0.8,
+    "cu_metal": 9.0,
+    "cu_proc": 4.0,
+    "wic": 1.0,
+    "cicc": 100.0,
+    "LR": 0.95,
+    "rate": 55.0,
+    "steel": 15.0,
+    "cryo": 3000.0,
+    "tool": 4000000.0,
+    "nre": 3000000.0,
+    "cold": 40000.0,
+    "margin": 0.1,
+    "lhc_target": 270000.0,
+    "other": 0.7,
+    "alpha": 300.0,
+    "crew": 1.0,
+    "people": 12.0,
+    "shifts": 3.0,
+    "years": 5.0,
+    "tshare": 0.05,
+    "post": 1.0
+   },
+   "parts": {
+    "superconductor": 1113556.5334224429,
+    "copper": 454122.81183314,
+    "cable or jacket work": 2235078.8215957307,
+    "labour": 2183272.8136884286,
+    "structure": 446211.2481095991,
+    "cryostat": 1006069.823638801,
+    "other materials": 89465.63147785193,
+    "tooling and factory": 200000.0,
+    "engineering and prototype": 3000000.0,
+    "cold test": 1560000.0,
+    "margin and G&A": 1228777.7683766
+   },
+   "lines": 1.0
+  },
+  "winners": {
+   "psc": {
+    "median": 1.1756801711124547,
+    "all_median": 1.5489207343887492
+   },
+   "cu_metal": {
+    "median": 10.805539194046498,
+    "all_median": 10.815013401658877
+   },
+   "cu_proc": {
+    "median": 7.32822481597032,
+    "all_median": 7.758425135403698
+   },
+   "wic": {
+    "median": 1.994824532543677,
+    "all_median": 2.000882412588706
+   },
+   "cicc": {
+    "median": 128.60336392025613,
+    "all_median": 200.07187362010575
+   },
+   "LR": {
+    "median": 0.90966842215041,
+    "all_median": 0.8749500672637163
+   },
+   "rate": {
+    "median": 65.65362718919675,
+    "all_median": 77.76455680188647
+   },
+   "steel": {
+    "median": 22.917043956876373,
+    "all_median": 24.480365902654192
+   },
+   "cryo": {
+    "median": 4299.960833598651,
+    "all_median": 4901.566159588377
+   },
+   "tool": {
+    "median": 6751093.22431816,
+    "all_median": 7743189.534027415
+   },
+   "nre": {
+    "median": 3663727.3992183134,
+    "all_median": 6708279.350088352
+   },
+   "cold": {
+    "median": 54699.54729423882,
+    "all_median": 77341.36311579065
+   },
+   "margin": {
+    "median": 0.1346781974360353,
+    "all_median": 0.15001047171589232
+   },
+   "lhc_target": {
+    "median": 314726.4115928136,
+    "all_median": 367402.64439110225
+   },
+   "other": {
+    "median": 1.0195978966336734,
+    "all_median": 1.024514568132211
+   },
+   "alpha": {
+    "median": 113.0321647805907,
+    "all_median": 94.87738834697514
+   },
+   "crew": {
+    "median": 1.979662899916738,
+    "all_median": 2.0014386767439163
+   },
+   "people": {
+    "median": 7.472429280086389,
+    "all_median": 6.929667069141746
+   },
+   "shifts": {
+    "median": 2.129569994983412,
+    "all_median": 1.9985769956242692
+   },
+   "years": {
+    "median": 3.6698676836218636,
+    "all_median": 3.5024732874681925
+   },
+   "tshare": {
+    "median": 0.10028515306260107,
+    "all_median": 0.22360985198322691
+   },
+   "post": {
+    "median": 1.0,
+    "all_median": 1.0
+   }
+  },
+  "winners_tshare_below_0.3": 0.9313528404437496,
+  "winners_post": 0.7331546422455514,
+  "winners_iter_ratio": [
+   0.11891435508625081,
+   0.15409779287715814,
+   0.21185144538315087
+  ],
+  "p_below_central_tshare<0.15": 0.026161452445485622,
+  "p_below_central_tshare>0.5": 0.0007701227004482288
+ }
+}

@@ -243,3 +243,37 @@ At the LHC, each 27.5 t dipole needed 5,700–10,000 h. An SMES module has 1.7�
 - With all 1,000,000 samples: 0.5–5 % below the central break-even for each design. 0 % below the low break-even.
 - With the ITER filter: below 0.5 %, because the samples that pass the filter have high labour.
 - In the samples below the break-even, the tooling share is low (below 0.3) in more than 80 %.
+
+### Results (`should_cost.py --wide`; data in `should_cost_wide.json`; run time 1 s)
+
+The code now has one function for the random samples and the corners. The default run and `--post` give the same values as before.
+
+| | option T | cable 10 ms |
+|---|---|---|
+| All 1,000,000 samples: 5 / 50 / 95 % | $33M / $51M / $126M | $26M / $36M / $54M |
+| Lowest sample | $19.6M | $17.0M |
+| Below the central break-even | 0.005 % (49 samples) | 1.3 % |
+| Below the low break-even | 0 % | 0 % |
+| Corner, bands as written | $39.2M | $23.0M |
+| Corner, wide model choices | $15.8M | $13.5M |
+| Samples that pass the ITER filter (4.0 %): 5 / 50 / 95 % | $59M / $129M / $246M | $37M / $51M / $76M |
+| ITER filter: lowest sample, share below the central break-even | $33.4M, 0 % | $25.2M, 0 % |
+
+**The samples below the central break-even** (option T, then the cable):
+- The order pays a small share of the tooling: below 0.3 in 98 % and 93 % of these samples (median 0.07 and 0.10). Thus, the factory exists.
+- Low engineering ($3.3M and $3.7M, median), low cold test, low margin, low labour rate ($58/h and $66/h).
+- The LHC calibration is at its low end ($290k and $315k for each dipole).
+- Option T: all use the variant form of the labour formula. Thus, none uses the form as written.
+- **In these samples, the model gives only 0.10–0.21 times the ITER winding-pack price.** The corners give 0.09–0.10. The scenarios in which SMES reaches the break-even are the scenarios that the ITER test rejects most strongly.
+
+**Against the predictions:**
+- Corner as written: option T above the central break-even (**correct**, $39.2M). Cable below it (**correct**, $23.0M, but only $0.5M below; the prediction was approximately $19M).
+- Wide corner: both below (**correct**, $15.8M and $13.5M; predicted approximately $16M and $15M).
+- 0.5–5 % below the central break-even with all samples: **correct for the cable (1.3 %). Not correct for option T (0.005 %).** 0 % below the low break-even: **correct**.
+- With the ITER filter: below 0.5 % (**correct**, 0 % for both).
+- Tooling share below 0.3 in more than 80 % of the samples below the break-even: **correct** (98 % and 93 %).
+
+**What this changes:**
+- Each input in the bands can reach the break-even only when all of them are at the favourable end together, and the order uses an existing factory. The cable design is nearer: 1.3 % of all samples.
+- No sample that passes the ITER test reaches the break-even. The lowest such samples are $33M (option T) and $25M (cable). The central break-even is $22.5M and $23.5M.
+- Thus, the scan does not remove the gap. It shows the conditions that a real offer must meet: an existing factory (tooling share below approximately 0.1), engineering below approximately $4M, labour below approximately $65/h, and assembly hours at the low end of the LHC experience. The ITER data say that this combination is not what large superconducting magnets have cost so far.
