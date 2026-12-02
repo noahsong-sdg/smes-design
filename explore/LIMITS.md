@@ -117,3 +117,48 @@ The duty is equal full-power cycles at 100–1,000 MW for 1e8 cycles. I have no 
 - Reverse test: the break-even is below the ITER price for each kA·m by a factor of 2–10. Thus, ITER-class manufacture is too expensive, and a simpler NbTi process at a lower field is necessary.
 
 **Rule:** if fewer than three points have a source for both cost and energy, the result is "not decided by data". The D-SMES row is an upper bound for its magnet, because the price includes the converter and the cooler.
+
+## Results (`ref_class.py`, `ref_l6.py`; data in `ref_class.json`, `ref_l6.json`)
+
+**Ratio to the median of the built-magnet fit** (2026 USD, rates ASSUMED as above):
+
+| Point | Energy | Cost | Fit median | Ratio (band) |
+|---|---|---|---|---|
+| LHC dipole | 7 MJ | $1.50M | $4.33M | 0.35 (0.34–0.35) |
+| ITER TF coil | 2,280 MJ | $104M | $191M | 0.54 (0.42–0.70) |
+| ITER PF2–5 (4 coils) | 2,530 MJ | $411M | $205M | 2.0 (1.3–3.0) |
+| D-SMES (whole system, upper bound) | 2 MJ | $1.36M | $1.73M | 0.78 (0.49–1.24) |
+
+**Industrial level:** the median of the three magnet points is 0.54. The spread is 0.93 in ln, from the three points and their bands. Three points have a source for cost and energy. Thus, the rule permits a result, but the result has a large uncertainty. The PF point is high. Its price includes tooling and a first-of-a-kind NbTi cable-in-conduit process.
+
+**Change to the method:** the first script used the mean of the log ratios. The method above says the median. The results use the median. The mean (0.72) and the level without the PF point (0.43) are sensitivity cases.
+
+**L6 again: probability that SMES costs less than the lowest competitor** (4,000 paired samples, the same samples as L6):
+
+| Cell | Design | Model cost | Built fit (L6) | Industrial, median 0.54 | Mean 0.72 | Without PF 0.43, spread 0.33 |
+|---|---|---|---|---|---|---|
+| A | option T | 43 % | 5 % | **18 %** | 12 % | 12 % |
+| A | cable 10 ms | 62 % | 4 % | **14 %** | 9 % | 6 % |
+| B | option T | 8 % | 0.8 % | **5 %** | 3 % | 0.7 % |
+| B | cable 10 ms | 15 % | 0.3 % | **3 %** | 2 % | 0.2 % |
+
+**Reverse test, cell A** (d TCO / d magnet cost = 2.18):
+
+| Design | Model magnet cost | Break-even, low / central competitor | $ for each kA·m at break-even | Industrial median | Industrial median / central break-even |
+|---|---|---|---|---|---|
+| option T (364,000 kA·m) | $12.8M | $8.0M / $22.5M | 22 / 62 | $50M | 2.2 |
+| cable 10 ms (447,000 kA·m) | $9.7M | $9.0M / $23.5M | 20 / 53 | $63M | 2.7 |
+
+ITER TF (Nb3Sn, 11.8 T): conductor, winding pack and insertion together cost approximately $254 for each kA·m (2026 USD). This is 4.1 to 4.8 times the central break-even and 12 to 13 times the low break-even. The ITER conductor is Nb3Sn at a high field. Thus, this comparison is an upper bound for NbTi at 2.8 T.
+
+**Against the predictions:**
+- Points at 0.15–0.5 times the fit median: **not correct.** LHC is in the range (0.35). ITER TF is just above it (0.54). ITER PF is at 2.0.
+- L6 for A from 5 % to 15–35 %: **correct for option T (18 %)**. **Just below the range for the cable (14 %).** In the two sensitivity cases, it is 6–12 %, below the range.
+- B below 10 %: **correct** in all cases (0.2–5 %).
+- Break-even below ITER by a factor of 2–10: **correct for the central competitor (4.1–4.8). Not correct for the low competitor (12–13).**
+
+**What this changes:**
+- Series manufacture is a better reference class than one-of-a-kind magnets. It lowers the magnet cost by a factor of approximately 2 (0.43–0.72). It does not remove the gap. At the industrial median, the magnet costs 2.2–2.7 times the central break-even.
+- A is still a minority case: 14–18 % with the pre-written method, 6–12 % in the sensitivity cases. B stays below 5 %.
+- To make SMES the expected lower-cost option in A, the magnet must cost $53–62 for each kA·m, all included, or less. The model gives $22–35. The industrial median gives approximately $140. ITER gives $254. Thus, the result depends on one question: can a series NbTi storage magnet at 2.8 T cost less than 0.2–0.25 times ITER for each kA·m? A real quote, or a built series, answers it. This study does not.
+- Data limits: three points, one of them PF with a different process. The case of the ITER TF coil has no public price (ASSUMED €0–30M). The exchange rates and price indices are ASSUMED.
