@@ -1,0 +1,6 @@
+# Magnets made in series or under contract by industry. Each value has its source or the mark ASSUMED. Money in million of the stated currency and year.
+# name,units,E_MJ_lo,E_MJ_hi,cost_lo,cost_hi,currency,year,scope,source
+LHC main dipole,1232,6.9,7.1,1160,1160,kCHF,2003,"magnet: (dipoles 2/3 of magnets) x (magnets 50 % of 4.3 billion CHF) / 1232; includes cable and parts that CERN bought","CERN Courier 2018 (cost shares); 7 MJ: arXiv 2611.10041"
+ITER TF coil,19,2280,2280,44,74,MEUR,2012,"conductor 350/19 + winding pack 156/10 + cold test and insertion 100/10 + case (Japan) ASSUMED 0 to 30","ITER newsline 14/1625 (conductor), F4E 2010 (winding packs), F4E 2014 (insertion), 41 GJ / 18: ITER design table"
+ITER PF2-PF5 coils (NbTi),4,2000,3200,180,300,MEUR,2015,"CNIM 80 + tooling 30 + engineering 27.5 + NbTi conductor ASSUMED 40 to 160; energy: share of 4 GJ for PF2-5 ASSUMED 50-80 %","F4E 2014 to 2016 press items; ITER (PF 4 GJ)"
+D-SMES unit (whole system),6,1,3,0.65,0.8,MUSD,2000,"whole trailer system: magnet, converter, cryocooler; energy ASSUMED 1 to 3 MJ (3 MJ micro-SMES class)","Renewable Energy World / EEPower (price 650-800 k$ for each unit)"

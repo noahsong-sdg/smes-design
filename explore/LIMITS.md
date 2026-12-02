@@ -98,3 +98,22 @@ The duty is equal full-power cycles at 100–1,000 MW for 1e8 cycles. I have no 
 3. The second lever is power. At 300–1,000 MW and 3 s, A-class plants go below the low price.
 4. Uncertainty of the magnet price is larger than all levers. With the cost of built magnets, SMES loses in 95 % of the samples. A bid for the winding is worth more than another simulation.
 5. The supercapacitor life at 1e8 cycles is an extrapolation. No test near it was found.
+
+# Reference class of industrial magnets (written before the fit)
+
+**Question:** is the built-magnet fit (34 magnets, mostly one-of-a-kind research and detector magnets) the correct reference class for a series storage magnet?
+
+**Data:** `industrial.csv`: LHC dipole (1,232 units), ITER TF coil (19), ITER PF2–5 (4, NbTi cable-in-conduit), D-SMES (6 units in one order, whole system). Each row has a band, the sources, and the parts with the mark ASSUMED. Exchange rates and price indices are ASSUMED (CHF 2003 → USD 0.74; EUR → USD 1.3; USD index to 2026: 2000 1.88, 2003 1.75, 2012 1.40, 2015 1.36).
+
+**Method:**
+1. Each industrial point, against the median of the built-magnet fit at the same energy: ratio and band.
+2. A refit with the slope of the built-magnet fit and the industrial level (median of the log ratios); the spread is the spread of the four points plus the band.
+3. L6 again, with this cost in place of the built-magnet fit.
+4. Reverse test: the largest magnet cost at which A (option T and cable at 10 ms) reaches the low and the central competitor price. Convert it to $ for each kA·m of conductor and compare with the ITER prices for conductor and winding for each kA·m.
+
+**Predictions:**
+- The four industrial points are at 0.15–0.5 times the median of the built-magnet fit.
+- With the industrial level, L6 for A rises from 5 % to 15–35 %. B stays below 10 %.
+- Reverse test: the break-even is below the ITER price for each kA·m by a factor of 2–10. Thus, ITER-class manufacture is too expensive, and a simpler NbTi process at a lower field is necessary.
+
+**Rule:** if fewer than three points have a source for both cost and energy, the result is "not decided by data". The D-SMES row is an upper bound for its magnet, because the price includes the converter and the cooler.
