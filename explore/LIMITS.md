@@ -191,3 +191,38 @@ ITER TF (Nb3Sn, 11.8 T): conductor, winding pack and insertion together cost app
 - The largest steps are labour and NRE for option T (long thin conductor), and cable work and structure for the cable design.
 
 **Rule:** if the model is not in a factor of 0.33–3 of the ITER winding-pack price, the result for SMES is "model not validated". The result is then given only as a lower bound.
+
+## Results (`should_cost.py`; data in `should_cost.json`; variant `should_cost.py --post`, `should_cost_post.json`)
+
+**Calibration:** at the LHC, labour is 5,700–10,000 h for each dipole (90 % interval). The calibrated k is 12–24. Thus, the LHC needed 12–24 times the hours of the simple formula.
+
+**Test on the ITER TF winding pack: the model fails.** The model gives 0.17–0.29 times the contract price (41,000–68,000 h for each pack). The rule needs 0.33–3. Thus, the result for SMES is "model not validated".
+
+**Defect found after the run:** one constant k multiplies the winding term and the assembly term. The LHC assembly work (collars, yoke, shell) is heavy. Thus, k also makes the winding of the thin option-T wire 17 times slower (approximately 4 m/h). The variant `--post` (made after the run, not a pre-written method) uses k only on the assembly term and a crew of 2 for winding. It also fails the ITER test (0.15–0.26).
+
+**Price of the magnet without contingency, cell A** (median, 90 % interval):
+
+| Design | Model in TCO | Should-cost, as written | Variant `--post` | Central break-even | $ for each kA·m (as written) |
+|---|---|---|---|---|---|
+| option T | $12.8M | $118M (78–182) | $68M (49–97) | $22.5M | 323 (214–499) |
+| cable 10 ms | $9.7M | $56M (40–81) | $50M (37–67) | $23.5M | 125 (89–182) |
+
+No sample is below the central break-even in either version. The largest parts are tooling and factory (3–6 lines at $4–15M each, all on one order) and labour. These two have no source. The tooling band is the largest driver (correlation 0.7–0.8).
+
+**Result that does not need the factory model:** materials, from the model and the same bands, are $9.3M (option T) and $9.8M (cable). The central break-even leaves this much for the labour and tooling of all 39 modules:
+- Central NRE, test and margin: $0.6M (option T) and $1.0M (cable). This is approximately 200–300 h for each module, with no tooling.
+- Low NRE ($3M), test ($40k for each module) and margin (10 %): $6.6M and $7.0M. This is approximately 2,100–2,200 h for each module at $80/h, with no tooling.
+
+At the LHC, each 27.5 t dipole needed 5,700–10,000 h. An SMES module has 1.7–3.5 t of cold mass. Thus, 2,100 h for each module is possible for a small module. But there is then no money for tooling or a factory. This is the requirement: **the order must use an existing magnet factory and its tooling, with low NRE.** The ITER test shows that heavy, one-of-a-kind work costs more than the LHC scale, not less.
+
+**Against the predictions:**
+- 0.4–1.0 times the ITER winding-pack price: **not correct** (0.17–0.29).
+- Option T $25–45M and cable $20–40M: **not correct** ($118M and $56M; variant $68M and $50M).
+- 10–30 % below the central break-even: **not correct** (0 %).
+- L6 again: **not done.** The rule says that a model that is not validated gives only a bound.
+- Largest steps (labour and NRE for option T; cable work and structure for the cable): **not correct.** Tooling and labour are the largest for both designs.
+
+**What this changes:**
+- The factory model does not give a usable price. It fails its test, and its largest part has no source.
+- In the direction of the error, the model under-predicts the ITER work by a factor of 3.5–6. If that error also applies to SMES, the real cost is higher still. It does not move SMES nearer to break-even.
+- The one firm result is the requirement above: at most approximately $7M for all labour and tooling, or approximately 2,100 h for each module with no new factory. A magnet manufacturer can say yes or no to this with one question. A simulation cannot.
