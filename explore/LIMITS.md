@@ -226,3 +226,20 @@ At the LHC, each 27.5 t dipole needed 5,700–10,000 h. An SMES module has 1.7�
 - The factory model does not give a usable price. It fails its test, and its largest part has no source.
 - In the direction of the error, the model under-predicts the ITER work by a factor of 3.5–6. If that error also applies to SMES, the real cost is higher still. It does not move SMES nearer to break-even.
 - The one firm result is the requirement above: at most approximately $7M for all labour and tooling, or approximately 2,100 h for each module with no new factory. A magnet manufacturer can say yes or no to this with one question. A simulation cannot.
+
+## Scenario scan (written before the run)
+
+**Question:** the table above gives quantiles of 4,000 random samples. Random samples seldom put all inputs at their favourable ends together. Is there any combination in the bands that reaches the break-even? Which combinations?
+
+**Method** (`should_cost.py --wide`):
+1. 1,000,000 samples. The same bands, plus model choices that were fixed before: assembly constant α 30–300 h for each t^0.7; winding crew 1–3; learning 80–95 %; 4–12 people for each line; 1–3 shifts; delivery in 2–5 years; the share of the tooling cost that the order pays, 0.05–1 (0.05 = an existing factory); the form of the labour formula (as written, or the variant).
+2. Corners: each input at the end that gives the lower SMES price. First with the bands as written, then with the wide model choices.
+3. ITER filter: keep only the samples in which the model is in 0.33–3 times the ITER winding-pack price.
+4. For each design: the share below the low and central break-even, all samples and filtered samples. Which inputs are at their favourable end in the samples below the break-even.
+
+**Predictions:**
+- Corner with the bands as written: option T stays above the central break-even (the line rule adds tooling). The cable goes below it (approximately $19M).
+- Corner with the wide choices: both designs go below the central break-even (approximately $16M and $15M).
+- With all 1,000,000 samples: 0.5–5 % below the central break-even for each design. 0 % below the low break-even.
+- With the ITER filter: below 0.5 %, because the samples that pass the filter have high labour.
+- In the samples below the break-even, the tooling share is low (below 0.3) in more than 80 %.
