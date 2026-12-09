@@ -29,3 +29,7 @@ integrated/economics/wide_band_duties.pkl
 
 # Regenerable Schur matrix for the host-side seam solve.
 sim/phaseB7_ring/.cache/
+
+# 81 MB local Rosetta NumPy Docker build overlay kept on disk, not tracked in Git
+sim/phaseB2_aster/wheels/
+
