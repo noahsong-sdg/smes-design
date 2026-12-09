@@ -21,7 +21,7 @@ def one(nm, I, Acond, Acu, B, dBdt_rms, Vc, model_W, s):
     out.append(row)
 
 
-rows = [json.loads(q) for q in open("/Users/noahs/Library/Caches/smes-run/integrated/economics/wide_band.jsonl")]; win = [r for r in rows if r["bu"]["viol"] < .01 and r["bu"]["tco"] < r["sc"]]
+rows = [json.loads(q) for q in open(S.ROOT / "integrated/economics/wide_band.jsonl")]; win = [r for r in rows if r["bu"]["viol"] < .01 and r["bu"]["tco"] < r["sc"]]
 Ic = np.array([r["bu"]["x"]["I_kA"] for r in win]); print("sweep rows", len(rows), "SMES wins", len(win), "I > 10 kA:", int((Ic > 10).sum()), "max", Ic.max() if len(Ic) else None)
 for r in duty if (duty := json.load(open("duty_map_same.json"))["rows"]) else []:
     s = r["smes_bottom_up"]

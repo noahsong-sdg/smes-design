@@ -58,8 +58,16 @@ def L_free(n=40, m=24):
 
 
 if __name__ == "__main__":
+    import argparse
+    from pathlib import Path
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-file", required=True, type=Path)
+    args = parser.parse_args()
+    from campaign_paths import is_retained
+    if is_retained(args.output_file.resolve()):
+        parser.error("retained evidence is read-only; choose a separate analysis output")
     out = dict(L_free_uH=L_free() * 1e6, boxes=[])
     for R, Z in ((0.4318, 0.102), (0.4318, 0.5), (1.0, 0.8), (2.0, 2.0), (4.0, 4.0)):
         out["boxes"].append(dict(R_m=R, Z_m=Z, L_uH=L_box(R, Z) * 1e6, L_uH_fine=L_box(R, Z, 40) * 1e6))
         print(out["boxes"][-1], flush=True)
-    print(out["L_free_uH"]); json.dump(out, open("air_domain.json", "w"), indent=1)
+    print(out["L_free_uH"]); json.dump(out, args.output_file.open("w"), indent=1)

@@ -1,5 +1,7 @@
 # Phase B3: stress and fatigue of the flat pack of the power design (Code_Aster 17.4)
 
+Storage migration: original meshes, solver outputs and failed-run diagnostics are preserved in `/Users/noahs/omega-data/smes/phaseB3_power/retained/`. Small published snapshots and SHA-256 relocation receipt are in `data/catalog/phaseB3_power/`. Current explicit run/analysis commands are documented in [data/README.md](../../data/README.md); historical filenames below refer to that retained bundle.
+
 This file uses the ASD-STE100 rules. Code, file names and commands are not changed.
 
 The design is power_design.design(20e3, 3.0, 40):
@@ -10,7 +12,7 @@ The design is power_design.design(20e3, 3.0, 40):
 
 The model is a quarter sector (mirrors at y=0, z=0 and φ=10°), with a TETRA10 mesh: 44,361 elements and 83,697 nodes.
 
-To do the run again: `python mesh_b3.py; python lorentz3.py; python make_cases.py; ../phaseB2_aster/run.sh mu0; python post3.py mu0; python summarize.py`.
+To repeat processing, use the explicit `--run-dir` and separate `--output-dir` commands in [data/README.md](../../data/README.md). A new FE solve requires a separately prepared writable run directory.
 
 ## Model differences and assumptions
 - **The friction run failed.** The μ=0.25 Coulomb run (mu025) did not converge in its first increment. The step was decreased 5 times. All results come from the frictionless **mu=0** run. Thus, the slip values are an **upper limit**.

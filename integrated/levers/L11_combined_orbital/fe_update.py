@@ -1,6 +1,6 @@
 """Re-optimise ring_rt with what the B7 ring FE (sim/phaseB7_ring) measured, instead of the L01 assumptions.
 
-The FE answered three L01 assumptions (sim/phaseB7_ring/calib.json, results_mu0.json):
+The FE answered three L01 assumptions (data/catalog/phaseB7_ring/calib.json, results_mu0.json):
   * Kf 1.5 on the p99 of fit x 1.15. The body outside the bolt zones has worst local Goodman SF 1.34 against the fit's
     1.73 at Kf 1, so Kf_body_eff = 1.29 on the BARE fit. The fillet is not the hot spot (SF 1.74).
   * The cover seam. Gross-section stress along the bolt lines, with a joint detail factor KJ = 160/112 = 1.43
@@ -18,7 +18,7 @@ import json, math, os, sys
 from multiprocessing import Pool
 from pathlib import Path
 HERE = Path(__file__).parent
-CAL = json.loads((HERE.parents[2] / "sim/phaseB7_ring/calib.json").read_text())
+CAL = json.loads((HERE.parents[2] / "data/catalog/phaseB7_ring/calib.json").read_text())
 SF_RULE, SF_SEAM, KF_BODY = CAL["sf_rule_bare_fit_Kf1"], CAL["seam_gross"]["SF_min_Kf1"], CAL["body"]["Kf_body_eff(min)"]
 Q_C = CAL["seam_shear"]["q_max_over_sigfit_t"]
 

@@ -2,8 +2,8 @@
 
   /Applications/Blender.app/Contents/MacOS/Blender -b -P render/cutaway.py -- [--preview]
 
-Reads out/*.stl (made by model.py) and params.json, then renders PNG frames to
-render/frames/. The mp4 is encoded with ffmpeg afterwards (see render/make_video.sh).
+Reads $SMES_ASSET_ROOT/cad/*.stl (made by model.py) and params.json, then renders PNG frames to
+$SMES_ASSET_ROOT/render/frames/. The mp4 is encoded with ffmpeg afterwards (see render/make_video.sh).
 
 Storyboard (24 fps, 18 s):
   0-3 s    full assembly, translucent vessel, slow orbit
@@ -21,8 +21,12 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "out"
-FRAMES = ROOT / "render" / "frames"
+sys.path.insert(0, str(ROOT))
+from asset_paths import CAD_DIR, RENDER_DIR, writable_directory
+RENDER_DIR = writable_directory(RENDER_DIR)
+RENDER_DIR.mkdir(parents=True, exist_ok=True)
+OUT = CAD_DIR
+FRAMES = RENDER_DIR / "frames"
 P = json.loads((ROOT / "params.json").read_text())
 R = P["major_radius_m"]
 a = P["minor_radius_m"]

@@ -26,17 +26,17 @@ A_CU = 3.2e-6
 
 
 def _load_z_table():
-    ns = {}
-    code = (HERE / "analyze.py").read_text().split("rows = []")[0]
-    exec(code, ns)
-    return ns["rd"], ns["Tg"], ns["Zg"], ns["T_adiab"]
+    from quench_model import rd, Tg, Zg, T_adiab
+    return rd, Tg, Zg, T_adiab
 
 
 def main():
+    from campaign_paths import arguments
+    args = arguments(analysis=True)
     rd, Tg, Zg, T_adiab = _load_z_table()
     Zof = lambda T: float(np.interp(T, Tg, Zg))
 
-    sol = HERE / "runs" / "a_ins_3p2_res_term" / "Geometry_1" / "Mesh_1" / "Solution_a_ins_3p2_res_term"
+    sol = args.campaign_dir / "runs" / "a_ins_3p2_res_term" / "Geometry_1" / "Mesh_1" / "Solution_a_ins_3p2_res_term"
     t_csv = sol / "maximumTemperature(TimeSeriesPlot)-TimeTableFormat.csv"
     v_csv = sol / "VoltageBetweenTerminals-TimeTableFormat.csv"
     i_csv = sol / "CurrentThroughCoil_quenchDetection-TimeTableFormat.csv"
@@ -85,7 +85,7 @@ def main():
         res["nzpv"] = {k: v for k, v in info.items() if k != "rows"}
 
     # Side-by-side reference from shorted-terminal a_ins_3p2_m200
-    old_path = HERE / "results_m200.json"
+    old_path = args.campaign_dir / "results_m200.json"
     if old_path.exists():
         old_a = [r for r in json.loads(old_path.read_text()) if r["case"] == "a_ins_3p2"][0]
         res["comparison_vs_shorted_a_ins_3p2_m200"] = dict(
@@ -94,7 +94,7 @@ def main():
             old_Thot_hybrid_K=old_a["Thot_hybrid"],
         )
 
-    out_path = HERE / "results_res_term.json"
+    out_path = args.output_dir / "results_res_term.json"
     out_path.write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps(res, indent=1, default=float))
 

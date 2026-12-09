@@ -19,7 +19,7 @@ This file uses the ASD-STE100 rules. Code, file names and YAML are not changed.
 | 0.7 | 84 | 2.8762e-04 | 2.9305e-04 | −1.9 % |
 | 0.9 | 108 | 9.1555e-04 | 1.0326e-03 | −11.3 % |
 
-![FiQuS against Norris](fiqus_vs_norris.png)
+![FiQuS against Norris](../../data/catalog/phaseA_fiqus/fiqus_vs_norris.png)
 
 The differences are as expected:
 - At low F, the result is a little higher than Norris. The mesh and the power law make the flux front less sharp. Norris is the Bean model (n → ∞).
@@ -27,18 +27,17 @@ The differences are as expected:
 - Other causes are the finite thickness (d/w = 2.5e-4, very small) and the single element through the thickness.
 
 ## Procedure to do the runs again
+
+Use a fresh writable campaign outside the source and retained evidence. `base.yaml` and the custom constant-Jc template remain checked-in source inputs.
+
 ```bash
-cd sim/phaseA_fiqus
-./run_all.sh          # 4 Docker runs in parallel (approximately 12 min in total with amd64 emulation)
-/Users/noahs/omega/explorations/smes-design/.venv/bin/python analyze.py   # table and plot
+sim/phaseA_fiqus/run_all.sh /absolute/fresh/campaign
+.venv/bin/python sim/phaseA_fiqus/analyze.py --campaign-dir /absolute/fresh/campaign --output-dir /absolute/separate/analysis
 ```
 
-A single run is `./run_one.sh <Ia_amps>`. It replaces AMP in `base.yaml` and writes `inputs/strip_<A>.yaml`. The outputs go to `runs/I<A>/`. The Docker command is:
-```bash
-docker run --rm --platform linux/amd64 -v "$PWD":/work \
-  -v "$PWD/CAC_CC_constJc_template.pro":/usr/local/lib/python3.11/site-packages/fiqus/pro_templates/combined/CAC_CC_constJc_template.pro:ro \
-  -w /work smes/fiqus python3.11 /work/run_fiqus.py /work/inputs/strip_<A>.yaml /work/runs/I<A>
-```
+A single run is `sim/phaseA_fiqus/run_one.sh /absolute/fresh/campaign <Ia_amps>`. It replaces AMP in source `base.yaml` and writes campaign `inputs/strip_<A>.yaml`; solver outputs go to campaign `runs/I<A>/`. Docker mounts source read-only at `/source`, the selected campaign writable at `/work`, and the custom template read-only into FiQuS. The unchanged tolerance-patched driver runs from `/source/run_fiqus.py`.
+
+Original generated YAML, raw solver fields, logs and historical outputs are retained byte-for-byte in `/Users/noahs/omega-data/smes/phaseA_fiqus/retained/`. The archived evidence marker prevents new calculations from overwriting this bundle. Published table/plot and its location identity are in `../../data/catalog/phaseA_fiqus/`. Analysis can read retained data with the same explicit arguments and a separate output directory. The current-source pre-migration table and plot replayed exactly with the old source data absent; no new FE solve ran. Relocation changes neither the benchmark assumptions nor scientific status.
 
 ## Problems and corrections (no Dockerfile changes)
 1. **The settings file is missing.** `python -m fiqus.MainFiQuS` needs `site-packages/tests/settings.SYSTEM.yaml`. Thus, `run_fiqus.py` gives `DataSettings(GetDP_path='/usr/local/bin/getdp')` directly.

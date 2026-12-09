@@ -121,3 +121,48 @@ The largest drivers of the bottom-up ratio are the supercapacitor price (−0.67
 - **Limits of the search.** 257 rows have a design at a limit of a variable, almost always the number of sections (200).
 - **One design for two costs.** The 5 % quantile uses the design that is optimised for the median cost. A design optimised for the quantile could cost less.
 - **Structure.** All designs use steel. On the central duty, CFRP costs approximately $0.2M less.
+
+## Current execution and retained reporting
+
+The saved fourth-run JSON/JSONL files above are historical evidence. They are not
+an append target for a new sample count or changed producer. A Latin-hypercube
+sample's integer index changes meaning when its total sample count changes;
+matching `k` and a code tag alone is insufficient for resuming work.
+
+New execution requires an explicit edition directory outside the source and
+retained campaigns. The sweep and its checks use separate fresh directories:
+
+```sh
+.venv/bin/python integrated/economics/wide_band.py 600 --run-dir /absolute/work/sweep
+.venv/bin/python integrated/economics/wide_band_check.py \
+  --rows /absolute/work/sweep/wide_band.jsonl --run-dir /absolute/work/checks
+```
+
+The sweep edition binds the sample count, exact sampled parameters and producer
+identity. The producer includes the model's `optimize.json` and field-surrogate
+inputs and numerical library versions; a changed model input invalidates duty
+cache reuse. Checks additionally bind the exact base JSONL bytes. Every reused
+row must match its sampled parameters, code and edition. An interrupted partial
+edition can resume only the missing matching rows. Duplicate, stale or unbound
+rows are rejected before worker/cache construction. A directory-wide kernel lock
+excludes concurrent sweep/check writers; an unowned pre-existing pickle is never
+adopted or deserialized. Existing historical rows are never relabeled or replaced.
+
+Reporting is a separate read-only path that prints JSON to stdout. It neither
+starts workers nor opens/builds the duty cache or runs an optimizer:
+
+```sh
+.venv/bin/python integrated/economics/wide_band.py 600 \
+  --summarize-only integrated/economics/wide_band.jsonl
+.venv/bin/python integrated/economics/wide_band_check.py \
+  --rows integrated/economics/wide_band.jsonl \
+  --summarize-only integrated/economics/wide_band_check.jsonl
+```
+
+New-edition reports require their edition sidecars; a check report validates its
+exact base-result digest even if indices and parameters still match. The explicit
+legacy compatibility path accepts only the retained fourth-run base/check byte
+identities, and reproduces their saved summaries without rewriting artifacts.
+This is reproducible reporting, not independent scientific qualification or
+approval of a newly executed campaign. Solver/optimizer work was not required to
+validate these ownership changes.

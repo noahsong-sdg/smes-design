@@ -1,0 +1,11 @@
+{
+  "campaign": "phaseA_fiqus",
+  "retained": "/Users/noahs/omega-data/smes/phaseA_fiqus/retained",
+  "receipt": "/Users/noahs/omega-data/smes/phaseA_fiqus/MIGRATION-RECEIPT.json",
+  "files": 94,
+  "bytes": 156464456,
+  "replay": {
+    "results_table.md": true,
+    "fiqus_vs_norris.png": true
+  }
+}

@@ -182,6 +182,9 @@ def summarize(pos_path: Path, th: float, tcs: float = 30.8, heater_off_s: float 
 
 def main():
     D, th, out = Path(sys.argv[1]), float(sys.argv[2]), Path(sys.argv[3])
+    from campaign_paths import is_retained
+    if is_retained(out.resolve()):
+        raise SystemExit("retained evidence is read-only; choose a separate analysis output")
     tcs = float(sys.argv[4]) if len(sys.argv) > 4 else 30.8
     heater_off = float(sys.argv[5]) if len(sys.argv) > 5 else 5.55
     info = summarize(D / "Temperature-DefaultFormat.pos", th, tcs, heater_off_s=heater_off)

@@ -1,7 +1,11 @@
-import gmsh, math, sys, json
-from geom3 import *
-h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.016
-out_name = sys.argv[2] if len(sys.argv) > 2 else "b3.msh"
+import math, sys, json
+from geom3 import load_geometry
+from paths import arguments
+args = arguments(mesh=True)
+globals().update(load_geometry(args.run_dir / "design.json"))
+h = args.size
+out_name = str(args.mesh_path)
+import gmsh
 gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0)
 o = gmsh.model.occ; BIG = 10.0
 def ring(r_out, r_in, ylen):
@@ -70,4 +74,4 @@ gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0); gmsh.option.setNumb
 gmsh.model.mesh.generate(3); gmsh.model.mesh.setOrder(2)
 gmsh.option.setNumber("Mesh.MshFileVersion", 2.2); gmsh.write(out_name)
 st = {"h": h, "tet10": len(gmsh.model.mesh.getElementsByType(11)[0]), "nodes": len(gmsh.model.mesh.getNodes()[0])}
-print(st); json.dump(st, open(out_name.replace(".msh", "_stats.json"), "w")); gmsh.finalize()
+print(st); json.dump(st, open(args.stats_path, "w")); gmsh.finalize()

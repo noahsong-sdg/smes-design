@@ -2,7 +2,7 @@
 
   blender -b -P render/hero.py -- [--shot NAME] [--samples N] [--preview]
 Shots: arc (low, close along 4 coils), coil (macro on one coil face), top (high 3/4 on the whole ring).
-Writes render/hero_<shot>.png (raw); post with render/hero_post.py (grain, vignette).
+Writes $SMES_ASSET_ROOT/render/hero_<shot>.png (raw); post with render/hero_post.py (grain, vignette).
 """
 import json
 import math
@@ -14,7 +14,11 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "out" / "b123d"
+sys.path.insert(0, str(ROOT))
+from asset_paths import CAD_DIR, RENDER_DIR, writable_directory
+RENDER_DIR = writable_directory(RENDER_DIR)
+RENDER_DIR.mkdir(parents=True, exist_ok=True)
+SRC = CAD_DIR / "b123d"
 P = json.loads((ROOT / "params.json").read_text())
 RD = json.loads((ROOT / "render" / "reel_data.json").read_text())
 R, a = P["major_radius_m"], P["minor_radius_m"]
@@ -36,7 +40,7 @@ except Exception:
     sc.cycles.device = "CPU"
 sc.render.resolution_x, sc.render.resolution_y = (960, 540) if PREVIEW else (1920, 1080)
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - High Contrast"
-sc.render.filepath = str(ROOT / "render" / f"hero_{SHOT}.png")
+sc.render.filepath = str(RENDER_DIR / f"hero_{SHOT}.png")
 w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
 w.node_tree.nodes["Background"].inputs[0].default_value = (0, 0, 0, 1)
 

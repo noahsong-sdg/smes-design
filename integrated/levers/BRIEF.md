@@ -1,7 +1,7 @@
 # Steelman levers: shared brief
 
-Project: toroidal REBCO SMES, /Users/noahs/omega/explorations/smes-design (local git; NEVER add a remote or push; do NOT commit — the coordinator commits).
-Python: /Users/noahs/omega/explorations/smes-design/.venv/bin/python
+Project: toroidal REBCO SMES, /Users/noahs/omega/smes-design (local git; NEVER add a remote or push; do NOT commit — the coordinator commits).
+Python: /Users/noahs/omega/smes-design/.venv/bin/python
 
 Integrated model: integrated/model.py `evaluate(x, app)` (apps: ai_smoothing, navy_pulse, orbital_dc, energy_10MJ).
 Optimiser: integrated/optimize.py (differential evolution, penalty constraints). Results: integrated/optimize.json. Cross-check: integrated/check.py (16/16 pass).

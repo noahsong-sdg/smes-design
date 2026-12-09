@@ -109,7 +109,7 @@ At 10 MJ, the NbTi design at 4.2 K has the lower hardware cost. But its cryocool
 
 ## 6. Procedure to do the analysis again
 
-1. Open a terminal in the folder `explorations/smes-design`.
+1. Open a terminal in the folder `smes-design`.
 2. Make sure that the folder `.venv` is installed.
 3. If necessary, change the inputs in `sizing.py`.
 4. Run this command: `.venv/bin/python calibrate.py`.

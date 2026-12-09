@@ -1,0 +1,9 @@
+DEBUT(LANG='EN')
+import code_aster, inspect
+from code_aster.Objects import MumpsSolver, AssemblyMatrixDisplacementReal, FieldOnNodesReal
+for c in (MumpsSolver, FieldOnNodesReal):
+    print('CLS', c.__name__, [m for m in dir(c) if not m.startswith('_')])
+for m in ('factorize', 'solve'):
+    print('DOC', m, getattr(MumpsSolver, m).__doc__)
+print('DOC setValues', FieldOnNodesReal.setValues.__doc__)
+FIN()

@@ -1,0 +1,146 @@
+{
+  "campaign": "phaseB4_navy",
+  "retained_directory": "/Users/noahs/omega-data/smes/phaseB4_navy/retained",
+  "analysis_directory": "/Users/noahs/omega-data/smes/phaseB4_navy/analysis/replay-20261208",
+  "verification": "SHA256 byte identity for every relocated file; current post3 mu0 and summarize JSON exactly equal pre-migration replay with original payload paths absent; no FE solve",
+  "files": [
+    {
+      "old": "sim/phaseB4_navy/b3.msh",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/b3.msh",
+      "bytes": 22003627,
+      "sha256": "0154432cf6533af8e408645a4ed9714efc6d49df173222e5d6476d2a373eadad"
+    },
+    {
+      "old": "sim/phaseB4_navy/b3_stats.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/b3_stats.json",
+      "bytes": 45,
+      "sha256": "19686b1d484c7b3f65ee9630c481611de4d9fea9a2e82fab705e898ccbaa3799"
+    },
+    {
+      "old": "sim/phaseB4_navy/design.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/design.json",
+      "bytes": 247,
+      "sha256": "505aaa09e56bcfe7a7a9867d85f85ef6a889efc7e8f11578895377308694d2c9"
+    },
+    {
+      "old": "sim/phaseB4_navy/geom.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/geom.json",
+      "bytes": 210,
+      "sha256": "e746b72c9cbfc26ed05b09fc1e2e17790909bb8de95c067d2d239dfebd9d3522"
+    },
+    {
+      "old": "sim/phaseB4_navy/lorentz_grid.npz",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/lorentz_grid.npz",
+      "bytes": 4236920,
+      "sha256": "51b4416c89c983eb3ec7ae1a781cef593a18ada7d2e170ef0f7a6a7b3cdff3a5"
+    },
+    {
+      "old": "sim/phaseB4_navy/lorentz_info.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/lorentz_info.json",
+      "bytes": 686,
+      "sha256": "14df56d958f859f61b244e12b21b055bdfb9577e6c53775ba4e521d712ad024c"
+    },
+    {
+      "old": "sim/phaseB4_navy/mu0.comm",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/mu0.comm",
+      "bytes": 6858,
+      "sha256": "8e4869f859369388bc57d9426ab41366b14d0ef1d6cda9835f510d83da181e66"
+    },
+    {
+      "old": "sim/phaseB4_navy/mu0.export",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/mu0.export",
+      "bytes": 139,
+      "sha256": "f2185a820ee03ea478658d48810c7d6434f9e8b25c0131bb55097b99d76d1263"
+    },
+    {
+      "old": "sim/phaseB4_navy/mu0.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/mu0.log",
+      "bytes": 144384,
+      "sha256": "76f82efc2554f087751dd5d3a682ef2e911c72cd1b9015f6ce2e26b22a9dcd2c"
+    },
+    {
+      "old": "sim/phaseB4_navy/mu0.mess",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/mu0.mess",
+      "bytes": 134799,
+      "sha256": "7af9730a1cb9cbe204e250ae00832b62393a2c1f23fb8904be35d4e96d965353"
+    },
+    {
+      "old": "sim/phaseB4_navy/mu025.comm",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/mu025.comm",
+      "bytes": 6861,
+      "sha256": "27784e0c59d01e3eb7478a05e478a781c40637978d034da0354babde85a68411"
+    },
+    {
+      "old": "sim/phaseB4_navy/mu025.export",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/mu025.export",
+      "bytes": 143,
+      "sha256": "7f3eddd2648a27db27f9ed0e31cf55b642782cab72145ee26614df32f235371d"
+    },
+    {
+      "old": "sim/phaseB4_navy/out_mu0.npz",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/out_mu0.npz",
+      "bytes": 224799890,
+      "sha256": "ed51e0d8f3bfdc3c55e315ede54c8c3f18e90d824c615c26ba448bc9eda5db0c"
+    },
+    {
+      "old": "sim/phaseB4_navy/plot_mu0.png",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/plot_mu0.png",
+      "bytes": 294833,
+      "sha256": "bd4ae3c591476f88e88ecbe6b002443046531911ca50e5c8fbd3221121b904e3"
+    },
+    {
+      "old": "sim/phaseB4_navy/post.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/post.log",
+      "bytes": 6838,
+      "sha256": "0ff034ba8b90f8daff56645cbcdf4ad629575df15fbf7efe32440b1ea11d4a8c"
+    },
+    {
+      "old": "sim/phaseB4_navy/results.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/results.json",
+      "bytes": 13401,
+      "sha256": "253ddfebd2c0faa792a498feafe4f5aecfa4043e6d31656b1f96f573c24904c0"
+    },
+    {
+      "old": "sim/phaseB4_navy/results_mu0.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/results_mu0.json",
+      "bytes": 6837,
+      "sha256": "53e665e894c6f591cb454eee57d365dd7b21fc82face2669ce4890fab66c7360"
+    },
+    {
+      "old": "sim/phaseB4_navy/sum.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/sum.log",
+      "bytes": 4389,
+      "sha256": "c4f4476c5009b5690f495a5a750979923694b2d29ab8f88dfbdfe2c739249769"
+    },
+    {
+      "old": "sim/phaseB4_navy/x.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB4_navy/retained/x.json",
+      "bytes": 350,
+      "sha256": "90731ba089853952725f3e09eafa5e8e71c9b149c44aa253cfeb3c56299399fb"
+    }
+  ],
+  "replay_comparison": [
+    {
+      "file": "results_mu0.json",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB4_navy/baseline-20261208/results_mu0.json",
+      "replay": "/Users/noahs/omega-data/smes/phaseB4_navy/analysis/replay-20261208/results_mu0.json",
+      "sha256": "53e665e894c6f591cb454eee57d365dd7b21fc82face2669ce4890fab66c7360",
+      "byte_identical": true
+    },
+    {
+      "file": "results.json",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB4_navy/baseline-20261208/results.json",
+      "replay": "/Users/noahs/omega-data/smes/phaseB4_navy/analysis/replay-20261208/results.json",
+      "sha256": "253ddfebd2c0faa792a498feafe4f5aecfa4043e6d31656b1f96f573c24904c0",
+      "byte_identical": true
+    },
+    {
+      "file": "plot_mu0.png",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB4_navy/baseline-20261208/plot_mu0.png",
+      "replay": "/Users/noahs/omega-data/smes/phaseB4_navy/analysis/replay-20261208/plot_mu0.png",
+      "sha256": "bd4ae3c591476f88e88ecbe6b002443046531911ca50e5c8fbd3221121b904e3",
+      "byte_identical": true
+    }
+  ],
+  "source_baseline_backup": "/Users/noahs/Developer/backups/omega-structural-migration-20261208/omega/smes-design/sim/phaseB4_navy"
+}

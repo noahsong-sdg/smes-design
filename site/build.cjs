@@ -1,17 +1,18 @@
-// This script builds site/index.html. The page has the renders, a short course, the two writings and the scope memo.
-// The hash selects the view (#machine, #course, #lesson-<id>, #economics, #uses, #scope, or an element id in a view).
-// If the browser runs no script, the page shows all views in sequence.
-// This script changes the math to static KaTeX HTML. The page runs no math code.
-// Usage, from the repository root, after build_page.py: node site/build.cjs
+// Render the site and standalone page from one freshly computed economics snapshot.
+// CLI: node site/build.cjs [--output-dir DIR]. No argument preserves published paths.
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
 const ECON = path.join(ROOT, "integrated", "economics");
 const { tex, katexCss, renderDelimited } = require(path.join(ECON, "render_math.cjs"));
 const { marked } = require(path.join(ECON, "node_modules", "marked"));
-const lessons = require("./lessons.cjs");
+const createLessons = require("./lessons.cjs");
+const { publish, python } = require(path.join(ECON, "publication.cjs"));
 
-const V = JSON.parse(fs.readFileSync(path.join(ECON, "page_values.json"), "utf8"));
+function renderSite(economicsSnapshot) {
+const V = economicsSnapshot.values;
+const lessons = createLessons(V);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Escape the text. Render the \( \) and \[ \] spans.
 const prose = (s) => s.split(/(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/).map((part, i) =>
@@ -117,8 +118,7 @@ const course = `
 </section>`;
 
 // ---------- 03 economics: the <main> part of the built page. The math is already rendered. ----------
-const econPage = fs.readFileSync(path.join(ECON, "smes_economics.html"), "utf8");
-let econ = econPage.match(/<main[^>]*>([\s\S]*)<\/main>/)[1];
+let econ = economicsSnapshot.body;
 econ = econ.replace(/href="(?:\.\.\/\.\.\/)?COMPETITIVE-ANALYSIS\.(?:html|md)"/g, 'href="#uses"');
 econ = econ.replace(/href="(?:\.\.\/\.\.\/)?SCOPE\.md"/g, 'href="#scope"');
 const economics = `
@@ -231,10 +231,36 @@ if (/\\\(|\\\[/.test(html.replace(/<annotation[\s\S]*?<\/annotation>/g, "").repl
 }
 // The artifact host adds its own document skeleton. A local browser needs this one.
 const at = html.indexOf("<header>");
-fs.writeFileSync(path.join(__dirname, "index.html"), `<!doctype html>
+return { index: `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${html.slice(0, at)}</head><body>
 ${html.slice(at)}</body></html>
-`);
-fs.writeFileSync(path.join(__dirname, "artifact.html"), html);
-console.log(`site/index.html ${(html.length / 1024).toFixed(0)} KB, ${lessons.length} lessons, ${maths.length} memo equations`);
+`, artifact: html, lessonCount: lessons.length, memoEquationCount: maths.length };
+}
+
+function build(outputDir) {
+  const snapshot = JSON.parse(execFileSync(python(), [path.join(ECON, "build_page.py"), "--json"], {
+    encoding: "utf8", maxBuffer: 16 * 1024 * 1024,
+  }));
+  const result = renderSite(snapshot);
+  const siteDir = outputDir ? path.resolve(outputDir) : __dirname;
+  const economicsDir = outputDir ? siteDir : ECON;
+  publish({
+    [path.join(economicsDir, "page_values.json")]: snapshot.values_json,
+    [path.join(economicsDir, "smes_economics.html")]: snapshot.html,
+    [path.join(siteDir, "index.html")]: result.index,
+    [path.join(siteDir, "artifact.html")]: result.artifact,
+  });
+  console.log(`site/index.html ${(result.artifact.length / 1024).toFixed(0)} KB, ${result.lessonCount} lessons, ${result.memoEquationCount} memo equations`);
+  return result;
+}
+
+module.exports = { renderSite, build };
+
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  if (args.length && (args.length !== 2 || args[0] !== "--output-dir")) {
+    throw new Error("usage: node site/build.cjs [--output-dir DIR]");
+  }
+  build(args[1]);
+}

@@ -71,3 +71,6 @@ The literature reports that REBCO tape propagation velocity is a few cm/s and se
 - The FiQuS dump never fired, so the dump is post-hoc and adiabatic.
 - The propagation velocity comes from inverting the voltage, not from the temperature field.
 - Reduced model: 6 turns, one pancake.
+
+
+Campaign storage: original inputs, solver outputs, partial/failed logs and published snapshots are retained byte-for-byte at `/Users/noahs/omega-data/smes/phaseC_quench/retained/`. Project snapshots and the location identity are in `../../data/catalog/phaseC_quench/`. Relocation does not change the scientific status above. See `../../data/README.md` for explicit data/output arguments.

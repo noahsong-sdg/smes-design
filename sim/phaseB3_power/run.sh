@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: ./run.sh path/to/file.export   (paths inside export are /work/...)
-cd "$(dirname "$0")"
-docker run --rm -v "$PWD":/work -w /work smes/aster-rosetta \
-  bash -c 'source /opt/activate.sh 2>/dev/null; export PATH=/opt/spack/opt/spack/linux-zen2/code-aster-17.4.0-ecm2bfgr5obydotnlte6xilvggppqnap/bin:$PATH; export PYTHONPATH=/opt/npfix:$PYTHONPATH; run_aster '"$1"
+# B3–B6 share the same explicit source/read-only and writable-run contract.
+set -euo pipefail
+source_dir=$(cd "$(dirname "$0")" && pwd -P)
+exec bash "$source_dir/../run_power.sh" "$source_dir" "$@"

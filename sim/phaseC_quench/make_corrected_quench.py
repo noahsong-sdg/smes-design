@@ -10,8 +10,11 @@ before firing the identical 200 W x 50 ms heater at t = 3.0 s.
 Usage: python make_corrected_quench.py -> runs/a_ins_3p2_res_term.yaml
 """
 import yaml
+from campaign_paths import arguments
+ARGS = arguments(analysis=False)
+CAMPAIGN = str(ARGS.campaign_dir)
 
-d = yaml.safe_load(open("inputs/a_ins_3p2.yaml"))
+d = yaml.safe_load(open(f"{CAMPAIGN}/inputs/a_ins_3p2.yaml"))
 n = "a_ins_3p2_res_term"
 d["general"]["magnet_name"] = n
 d["run"].update(type="start_from_yaml", solution=n, overwrite=True)
@@ -31,6 +34,6 @@ tcfg["adaptiveSteppingSettings"].update(
     breakPoints_input=[2.0, 3.0, 3.05],
 )
 
-out = f"runs/{n}.yaml"
+out = f"{CAMPAIGN}/runs/{n}.yaml"
 yaml.safe_dump(d, open(out, "w"), sort_keys=False)
 print("wrote", out)

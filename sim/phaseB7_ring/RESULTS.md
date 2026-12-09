@@ -33,7 +33,7 @@ This run is a model of the ring architecture at the L11 ring_rt optimum. It test
 
 **Run.** RESI 1e-5, 34 Newton iterations, 1.75 h. It needed six attempts. The Log section gives the model changes.
 
-To do the run again: `python mesh_b7.py 0.024 b7.msh; python lorentz3.py; python make_cases.py; ./run.sh /work/mu0.export; python post7.py mu0; python seam_nominal.py; python calib.py`
+For current reproduction commands, use [README.md](README.md): select a separate writable run for preparation and solvers, and a new analysis output directory for each postprocessor. The retained solver evidence is analysis-only.
 
 ## 1. Is the welded-case stress fit correct for the ring? **Yes, in the body.**
 
@@ -148,7 +148,7 @@ The weakest point of the body is at mid-height on the inner wall, where the nose
   - The second run used forced iterative refinement. It stopped between columns 200 and 400 with a residual of 1.03192e-6. The rate was 27 s for each solve. Thus, a full run needs approximately 42 h.
   - The next step is a solve that calculates its own residual and refines it below the limit, with a saved restart point.
 
-To do the run again: `python ss_mesh.py; ./run.sh /work/ss_mat.export; python ss_dual.py 0 0.3 0.2; python ss_dual_post.py 03; python ss_dual_post.py 02`. The H matrix takes approximately 9 min (SuperLU). The μ 0.3 and μ 0.2 solves take approximately 20 min each.
+For current seam-model execution and content-identified cache locations, see [README.md](README.md). Run preparation and any explicitly authorized solve in a separate writable run; use distinct fresh destinations for each analysis. Historical timing: the H matrix takes approximately 9 min (SuperLU); the μ 0.3 and μ 0.2 solves take approximately 20 min each.
 
 ## Stop criterion: **partly triggered**
 - **Body: passes.** SF 1.34 against the assumed 1.00.

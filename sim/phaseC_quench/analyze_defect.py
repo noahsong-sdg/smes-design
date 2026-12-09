@@ -4,10 +4,13 @@ Monte Carlo over noise. Then hybrid hot spot: FiQuS T at detection + adiabatic d
 NZPV from the voltage rise: V = I rho_eff l / A_cond, l = 2 v t  ->  v = (dV/dt) A_cond / (2 I rho_eff).
 usage: python analyze_defect.py -> results_defect.json, defect.png"""
 import numpy as np, json, os, math
+from campaign_paths import arguments
+ARGS = arguments(analysis=True)
+CAMPAIGN = str(ARGS.campaign_dir)
+ANALYSIS = str(ARGS.output_dir)
+from quench_model import *
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-import sys; sys.argv = sys.argv[:1] + ["m200"]
-exec(open("analyze.py").read().split("rows = []")[0])   # Z(T) (B3 copy), rho_cu, rd
-D = "runs/a_defect/Geometry_1/Mesh_1/Solution_defect"; TAU = 0.278; SIG = 0.05; VTH = max(0.1, 3 * SIG); HOLD = 0.01
+D = f"{CAMPAIGN}/runs/a_defect/Geometry_1/Mesh_1/Solution_defect"; TAU = 0.278; SIG = 0.05; VTH = max(0.1, 3 * SIG); HOLD = 0.01
 A_CU = 3.2e-6; TH, H = 1.127e-3, 4e-3; A_COND = TH * H
 # turn composition (relative thickness, from the YAML): Cu .710, Hastelloy .266, Ag .016 -> parallel resistivity
 def rho_hast(T): return 1.24e-6    # ~flat, 1.22-1.26e-6 Ohm m at 20-300 K
@@ -56,8 +59,8 @@ res = dict(defect="Jc x0.30 over 2 cm of turn 3 (FiQuS localDefects; active from
            MIITs_onset_to_detect=miits_pre, MIITs_total=miits, Thot_hybrid_K=Thot, T_adiab_same_MIITs_K=T_adiab(miits, A_CU),
            Tpeak_fiqus_noDump=float(T[:, 1].max()), A_cu_for_150K_uniform_adiabatic_mm2=A150_b3 * 1e6,
            A_cu_for_150K_with_local_preheat_mm2=A150_local * 1e6, NZPV_from_voltage=nz, NZPV_wilson_adiabatic_m_per_s=v_wilson,
-           wall_s=float(open("runs/a_defect.time").read().split("=")[1]) if os.path.exists("runs/a_defect.time") else None)
-json.dump(res, open("results_defect.json", "w"), indent=1, default=float)
+           wall_s=float(open(f"{CAMPAIGN}/runs/a_defect.time").read().split("=")[1]) if os.path.exists(f"{CAMPAIGN}/runs/a_defect.time") else None)
+json.dump(res, open(f"{ANALYSIS}/results_defect.json", "w"), indent=1, default=float)
 fig, ax = plt.subplots(3, 1, figsize=(7, 9), sharex=True)
 ax[0].plot(T[:, 0], T[:, 1]); td = np.linspace(0, 1.5, 300)
 ax[0].plot(t_det + td, np.interp(Zof(Tdet) + Idet**2 * TAU / 2 * (1 - np.exp(-2 * td / TAU)) / A_CU**2, Zg, Tg), "--", label="hybrid with dump")
@@ -67,5 +70,5 @@ ax[2].plot(tg, dv + np.random.default_rng(1).normal(0, SIG, tg.size), lw=.3, c="
 ax[2].plot(V[:, 0], V[:, 1] - v0, label="FiQuS"); ax[2].axhline(VTH, c="r", ls=":"); ax[2].axvline(t_det, c="r")
 ax[2].set_ylim(-0.3, 2); ax[2].set_ylabel("V - baseline (V)"); ax[2].set_xlabel("t (s)"); ax[2].legend()
 for a in ax: a.grid(alpha=.3)
-plt.tight_layout(); plt.savefig("defect.png", dpi=140)
+plt.tight_layout(); plt.savefig(f"{ANALYSIS}/defect.png", dpi=140)
 print(json.dumps(res, indent=1, default=lambda v: float('%.4g' % v)))

@@ -1,5 +1,7 @@
 # Phase B5: stress check of the orbital_dc optimum, and the fourth anchor of the stress fit (Code_Aster 17.4)
 
+Storage migration: original meshes, solver outputs and failed-run diagnostics are preserved in `/Users/noahs/omega-data/smes/phaseB5_orbital/retained/`. Small published snapshots and SHA-256 relocation receipt are in `data/catalog/phaseB5_orbital/`. Current explicit run/analysis commands are documented in [data/README.md](../../data/README.md); historical filenames below refer to that retained bundle.
+
 This file uses the ASD-STE100 rules. Code, file names and commands are not changed.
 
 **Purpose.** This is a blind test of the three-anchor stress fit, σ = C·p·(a/t)^β·(pa/a)^γ. That fit went exactly through B2, B3 and B4. The prediction of the fit was written into `design.json` before the run.
@@ -18,7 +20,7 @@ This point is different from the anchors in some ways: n = 24 (the anchors have 
 - Run time: 3.2 h.
 - The first run stopped at the CPU-time limit (its log is in the git history). Code_Aster reported 6.3 h for one Newton iteration. The container measured 1187 s. Probably, the host went to sleep and the run got the time. The second run used `caffeinate`.
 
-To do the run again:
+To repeat processing, use the explicit `--run-dir` and separate `--output-dir` commands in [data/README.md](../../data/README.md). A new FE solve requires a separately prepared writable run directory.
 `python mesh_b3.py 0.016; python lorentz3.py; python make_cases.py; ./run.sh /work/mu0.export; python post3.py mu0; python summarize.py`
 
 **Field (magpylib, `lorentz_info.json`).**

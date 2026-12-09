@@ -1,0 +1,340 @@
+{
+  "schema": "smes-render-assets-relocation-v1",
+  "date": "2026-12-08",
+  "asset_root": "/Users/noahs/omega-data/smes/assets",
+  "files": [
+    {
+      "source": "out/coil_cases.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/coil_cases.stl",
+      "bytes": 1134084,
+      "sha256": "3c1f85ff54458917c150df7175fb895baf99435fdd678f636f766df6064f2732"
+    },
+    {
+      "source": "out/service_turret.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/service_turret.stl",
+      "bytes": 12484,
+      "sha256": "c3f9f021686625b09c10f10c75ffceb6357cab52047affc8050c00700bbf68be"
+    },
+    {
+      "source": "out/current_leads.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/current_leads.stl",
+      "bytes": 24884,
+      "sha256": "bebf89d819d1e85cc8b7b3bcc610c52799935d4348a023a711eb2fd2b258b756"
+    },
+    {
+      "source": "out/bucking_cylinder.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/bucking_cylinder.stl",
+      "bytes": 37884,
+      "sha256": "1034ce1fa87e7c128d8cc4cb18fa2f939e4ac9bf5b1f5d6306d0688f4c8fd310"
+    },
+    {
+      "source": "out/smes_assembly.step",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/smes_assembly.step",
+      "bytes": 827930,
+      "sha256": "df32a2b91a79f24f60d28635bfcffb0044a79fde62fb30724cc4e7cc3548dedb"
+    },
+    {
+      "source": "out/thermal_shield.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/thermal_shield.stl",
+      "bytes": 789984,
+      "sha256": "517172f3380af87562acc13cb76d3be4f4f3b7746646c43080182883bc79a0a3"
+    },
+    {
+      "source": "out/base.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/base.stl",
+      "bytes": 25284,
+      "sha256": "910c592e0a34f2cac5537202b7ca88a6959f01e190cb7475ad64eebdf9da802e"
+    },
+    {
+      "source": "out/cryostat.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/cryostat.stl",
+      "bytes": 793884,
+      "sha256": "2be17dffcbbc80fb6d00103949ed1dc6e43f36326571f34262ad193f60ba91e3"
+    },
+    {
+      "source": "out/smes_preview.svg",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/smes_preview.svg",
+      "bytes": 703297,
+      "sha256": "88d3b0c5dcda77ee5c8a904c84dbe950e9e0576e76518d097635b8a53df071b0"
+    },
+    {
+      "source": "out/winding_packs.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/winding_packs.stl",
+      "bytes": 680484,
+      "sha256": "3d61a05ad15bf80f3a3373fd02519374be9aa1fabdecb69d6e1fae988cd6b484"
+    },
+    {
+      "source": "out/support_legs.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/support_legs.stl",
+      "bytes": 49684,
+      "sha256": "ef5c183f3711d74e360cd5807efc2bb8b80cf63a63ae31f8aff2358ba14c09f8"
+    },
+    {
+      "source": "out/shear_panels.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/shear_panels.stl",
+      "bytes": 50484,
+      "sha256": "f2fc44c11ca1e88c5e06a9f887def6ccd82cfaa7017fbecb84e86118c390eca9"
+    },
+    {
+      "source": "out/b123d/coil_cases.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/coil_cases.stl",
+      "bytes": 26611284,
+      "sha256": "5e6e30dba92444a910493e62b5c92ea5c0d55e2e8dbda576c5f8bd7e1e32c4c8"
+    },
+    {
+      "source": "out/b123d/service_turret.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/service_turret.stl",
+      "bytes": 50284,
+      "sha256": "3cad5133c4ee2c82b383517f932f34aee9021b322c49cd7607a88e8ccfe5bfc9"
+    },
+    {
+      "source": "out/b123d/current_leads.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/current_leads.stl",
+      "bytes": 66484,
+      "sha256": "9eabcce56f422d3cc4df5298fd032c34fadaee67ec48496b756efb83019aa2f2"
+    },
+    {
+      "source": "out/b123d/bucking_cylinder.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/bucking_cylinder.stl",
+      "bytes": 44484,
+      "sha256": "b2207b4776c6622df707a5da17771b374e15b524a18ca90479a8540653189072"
+    },
+    {
+      "source": "out/b123d/smes_b123d.step",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/smes_b123d.step",
+      "bytes": 12818199,
+      "sha256": "d7b70c4bae934fa82dce31498918492b7882c192bc5f17c15f8b9a742a4ecb1d"
+    },
+    {
+      "source": "out/b123d/inner_wedges.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/inner_wedges.stl",
+      "bytes": 10884,
+      "sha256": "b7afc11a52b5e94e646f4ff05638a2e7beb5bb5b70d9692bac420f73faedb5f8"
+    },
+    {
+      "source": "out/b123d/bolts.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/bolts.stl",
+      "bytes": 14342484,
+      "sha256": "49c7e41b70e0450d8c445938f49c949e01facdaa2b9ccba641d797bd4397ae75"
+    },
+    {
+      "source": "out/b123d/thermal_shield.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/thermal_shield.stl",
+      "bytes": 1410484,
+      "sha256": "c1420dd0cc19e11ab12760b9391314dd2a36935b89b47f9e90dd5f5ea2ff4e6e"
+    },
+    {
+      "source": "out/b123d/cooling_plates.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/cooling_plates.stl",
+      "bytes": 3024084,
+      "sha256": "69d9608d7d7590cf6fe7a08f842810225bf874dbfd9ac4388ed43e0e4c7d5515"
+    },
+    {
+      "source": "out/b123d/base.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/base.stl",
+      "bytes": 37284,
+      "sha256": "9953f07364ca79fd1ea9cb89b047d2817aa1f6d78be607ff377f414c2583abf8"
+    },
+    {
+      "source": "out/b123d/cryostat.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/cryostat.stl",
+      "bytes": 1411284,
+      "sha256": "b8966fa7d3aa18060e5a3a55d3855fb1c565bfbab317a0626a9bdf47370587b1"
+    },
+    {
+      "source": "out/b123d/ports.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/ports.stl",
+      "bytes": 201684,
+      "sha256": "bdb13eb0e1922848041628d7c6a38a084dab5e9e187e84388116194e27d8d16e"
+    },
+    {
+      "source": "out/b123d/winding_packs.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/winding_packs.stl",
+      "bytes": 3628884,
+      "sha256": "897e83d902a3d62b413501a7029703bdb559594c09729ecd04fd557a819ee4d1"
+    },
+    {
+      "source": "out/b123d/support_legs.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/support_legs.stl",
+      "bytes": 199284,
+      "sha256": "ad2fe4602a59d6a74612564f88619198d981f6002f82950a73b4df7eff940f79"
+    },
+    {
+      "source": "out/b123d/shear_panels.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/shear_panels.stl",
+      "bytes": 679284,
+      "sha256": "3b82f16f4f224311c5f50eeb00f22a9cc6a7613a8bb3517ab3bc871ab3356cc7"
+    },
+    {
+      "source": "out/b123d/case_flanges.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/case_flanges.stl",
+      "bytes": 15897684,
+      "sha256": "2f14acc9bcbb62ef781082e4ee19980bfdce09c1cefb017fd049469287da6ca8"
+    },
+    {
+      "source": "out/b123d/cryocoolers.stl",
+      "destination": "/Users/noahs/omega-data/smes/assets/cad/b123d/cryocoolers.stl",
+      "bytes": 265684,
+      "sha256": "1815d27551394dbeadfb959692b53fd5d537a9be7569781981ba31ef61e68882"
+    },
+    {
+      "source": "render/chk_22.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/chk_22.png",
+      "bytes": 209641,
+      "sha256": "fc6d328a7f02aee1eb16838c05cf3511518799ca0164432b3d217e4b1b8fce24"
+    },
+    {
+      "source": "render/check.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/check.png",
+      "bytes": 156465,
+      "sha256": "5d9922248ca41a0919e057547483209dd49d9434a616fb0278a963c433aeaa79"
+    },
+    {
+      "source": "render/still_30.5.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_30.5.png",
+      "bytes": 1957685,
+      "sha256": "a0524f249beafc25dc55f4a32ad3e78d877e00681106dd11491b716659a744cb"
+    },
+    {
+      "source": "render/still_25.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_25.png",
+      "bytes": 2320181,
+      "sha256": "952ec755e73f9e4b244c43fd7bc181a8461894b6d31cc15aea209ffad439bf01"
+    },
+    {
+      "source": "render/still_5.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_5.png",
+      "bytes": 3165875,
+      "sha256": "d0fab42ebcce93b89811e74201564ad472dd6f3bbcc18dfeb1ec89706e1622a1"
+    },
+    {
+      "source": "render/hero_arc_post.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/hero_arc_post.png",
+      "bytes": 2271061,
+      "sha256": "aff9c8a96b9e50a49bbd1645cc0051e7a7ee05213da5c8e12fbdc584906cd41b"
+    },
+    {
+      "source": "render/still_20.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_20.png",
+      "bytes": 1952811,
+      "sha256": "9159b8ac1988acfd76496552f511151ebfe93db18b87037547895942a4e6e09d"
+    },
+    {
+      "source": "render/chk_31.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/chk_31.png",
+      "bytes": 162429,
+      "sha256": "6205628c262e3fde63c6b231831de92d0b374f59433a5f9a46bafe688a5b4b05"
+    },
+    {
+      "source": "render/still_35.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_35.png",
+      "bytes": 2281788,
+      "sha256": "ace63585459ec437b55f76be0db42dec24e10898a93e322a81ae3809bead55c1"
+    },
+    {
+      "source": "render/hero_arc.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/hero_arc.png",
+      "bytes": 1687459,
+      "sha256": "b656bd803c9f8dce6321dceddb0fda0e9f8d89342d8d402eb4ad0481c1497620"
+    },
+    {
+      "source": "render/still_1.5.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_1.5.png",
+      "bytes": 1581028,
+      "sha256": "1f6846a823deeca4bf0de19e069c92baf97eba49b6e3a93497c74f9da0a68e69"
+    },
+    {
+      "source": "render/smes_cutaway.mp4",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/smes_cutaway.mp4",
+      "bytes": 4029738,
+      "sha256": "b0706cb586d8f288411c50954804d295e87602a74566da75508283e75bfa2743"
+    },
+    {
+      "source": "render/chk_6.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/chk_6.png",
+      "bytes": 165488,
+      "sha256": "cef6aa70a51e616748d4b9752eeb9585117d6c4002de8003c7d3a0252c4ed13e"
+    },
+    {
+      "source": "render/hero_top_post.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/hero_top_post.png",
+      "bytes": 2066278,
+      "sha256": "423a301d91f39286aed91ccc726e18050e4e86658bc15fe2c22f70f43aa91d83"
+    },
+    {
+      "source": "render/hero_top.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/hero_top.png",
+      "bytes": 1592437,
+      "sha256": "e93c1a7b9e03a921aaf0cad76d78796d5e1c9fdae36a4ffc57de7c23bdcd4ccf"
+    },
+    {
+      "source": "render/contact.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/contact.png",
+      "bytes": 665701,
+      "sha256": "ef901e02a41c0cfe1a3dd166c5fabfcdf7097e3b6a463c6ab2703c24e78326a9"
+    },
+    {
+      "source": "render/hero_macro_post.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/hero_macro_post.png",
+      "bytes": 3347051,
+      "sha256": "177fdcd58ddf35ae43d42f8e5cf3d017da947a45db9c29acdea310284354bb40"
+    },
+    {
+      "source": "render/solenoid.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/solenoid.png",
+      "bytes": 1630732,
+      "sha256": "d562f9f1a657290ac2b643316b47f1700702cca6c1630aac01090d8d520ceaae"
+    },
+    {
+      "source": "render/still_30.5_clean.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_30.5_clean.png",
+      "bytes": 1937772,
+      "sha256": "ba46209d276be6aac5010c5b96f5d683aa454b97e563c28f99cd0a3d37d3dc82"
+    },
+    {
+      "source": "render/contact2.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/contact2.png",
+      "bytes": 1447285,
+      "sha256": "3767ae76943fc73e38ede49e50c741be191e76f9823cfa5ebe4533f7cab9668c"
+    },
+    {
+      "source": "render/hero_macro.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/hero_macro.png",
+      "bytes": 2453761,
+      "sha256": "49de6f9bdb169cbdc0d255ac955f572f01bad429fc3bd90156fd2bf273649613"
+    },
+    {
+      "source": "render/still_10.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_10.png",
+      "bytes": 1193413,
+      "sha256": "209e010854e7e1597955ccd8f79a7e632acc43cee6ddca8cc784ebb8f7e6798c"
+    },
+    {
+      "source": "render/smes_sizzle.mp4",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/smes_sizzle.mp4",
+      "bytes": 286020943,
+      "sha256": "70270567cb47397b6dd817feab08dacc5ed1e5879a14fa361e82af4b3bec8311"
+    },
+    {
+      "source": "render/contact3.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/contact3.png",
+      "bytes": 857460,
+      "sha256": "03ca50db7ec77ba3595a00b7b08b2322b9b49da913a6003dfa6cc64d85b825f7"
+    },
+    {
+      "source": "render/still_15.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/still_15.png",
+      "bytes": 1287309,
+      "sha256": "8882939b98465d5ad7b1373e309cbb3386f6588e6b729bb456c40e4446c2e66f"
+    },
+    {
+      "source": "render/solenoid_post.png",
+      "destination": "/Users/noahs/omega-data/smes/assets/render/solenoid_post.png",
+      "bytes": 2265543,
+      "sha256": "b7634add6c226af4e608761f685796437ccf6c559cb518df3212dc27011e976e"
+    }
+  ],
+  "regular_files": 55,
+  "logical_bytes": 414537444,
+  "backup_verified": true
+}

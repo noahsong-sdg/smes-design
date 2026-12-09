@@ -1,0 +1,118 @@
+# Wedged-leg friction, step 2 (Code_Aster): linear full-coil model with the nose contact REMOVED, the seam bonded, the pack
+# interfaces tied normal-only on their leg0 closed set. Exports the nose-gap response to cool-down and to Lorentz at I0 and the
+# condensed flexibility H = B K^-1 B^T on the 1897 nose slave nodes (B from leg_prep.py). Host solve: leg_dual.py.
+DEBUT(LANG='EN')
+import numpy as np, json, math
+TAG = 'leg_mat'
+G = json.load(open('/work/geom.json')); R = G['R']
+mesh = LIRE_MAILLAGE(FORMAT='GMSH', UNITE=19)
+# (slave, master); slave surfaces must share no nodes: B0 outer | B1 outer/web/fillet faces | cover middle | flange ends | nose
+ZONES = [('CH_M', 'CH_S'), ('PC_M', 'PC_S'), ('NOSE_C', 'BUCK_C')]
+SEAM = ('SM_M', 'SM_S')
+CSURF = sum([list(z) for z in ZONES], []) + list(SEAM)
+mesh = MODI_MAILLAGE(reuse=mesh, MAILLAGE=mesh, ORIE_PEAU=_F(GROUP_MA_PEAU=CSURF))
+BUND = ('B0', 'B1'); STR = ('CHAN', 'NOSE', 'BUCK', 'COVER', 'PLUGU', 'PLUGL'); VOLS = BUND + STR
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=[_F(GROUP_MA=g, NOM='N_' + g) for g in VOLS + ('SYMZ', 'UPB', 'SPRING', 'I0_M') + tuple(CSURF)])
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=VOLS, PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA=('CH_M', 'PC_M'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA='SPRING', PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+cara = AFFE_CARA_ELEM(MODELE=model, MASSIF=_F(GROUP_MA=BUND, ANGL_AXE=(90., 0.), ORIG_AXE=(R, 0., 0.)),
+                      DISCRET=_F(GROUP_MA='SPRING', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 0.)))
+dT = 20. - 293.
+ss = DEFI_MATERIAU(ELAS=_F(E=205e9, NU=0.3, ALPHA=-2.9e-3 / dT))
+wp = DEFI_MATERIAU(ELAS_ORTH=_F(E_L=35e9, E_T=35e9, E_N=110e9, NU_LT=0.3, NU_LN=0.3 * 35 / 110, NU_TN=0.3 * 35 / 110,
+                                G_LT=12e9, G_LN=12e9, G_TN=12e9, ALPHA_L=-2.9e-3 / dT, ALPHA_T=-2.9e-3 / dT, ALPHA_N=-3.0e-3 / dT))
+T1 = CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=mesh, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=20.))
+mat0 = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=STR, MATER=ss), _F(GROUP_MA=BUND, MATER=wp)))
+matT = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=STR, MATER=ss), _F(GROUP_MA=BUND, MATER=wp)),
+                     AFFE_VARC=_F(TOUT='OUI', NOM_VARC='TEMP', CHAM_GD=T1, VALE_REF=293.))
+# y: no symmetry plane now; DY=0 at two points fixes y-translation and z-rotation
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=(_F(GROUP_NO='N_SYMZ', DZ=0.), _F(GROUP_NO='N_SPRING', DY=0.)), FACE_IMPO=_F(GROUP_MA='SYMPHI', DNOR=0.))
+# bolts: upper plug (in cover) bottom-disk nodes tied to the lower plug (in flange) volume
+# B1 (outer pack layer) tied to B0 at their interface: without the y-symmetry plane a frictionless B1 has a free y mode once
+# the Lorentz load lifts it off both side walls (contact chatter in attempts 3-4). Bonded layers stiffen the pack slightly.
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=_F(DIFFE=('N_I0_M', 'N_SYMZ'), NOM='N_I0_T'))   # no double constraint with DZ=0
+# bonded seam: flange-end nodes tied to the cover + upper-plug volumes (LIAISON_MAIL masters must be volumes); not on z = 0 (DZ imposed there)
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=_F(DIFFE=('N_SM_M', 'N_SYMZ', 'N_PLUGL'), NOM='N_SM_T'))
+tie = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=(_F(GROUP_MA_MAIT='PLUGL', GROUP_NO_ESCL='N_UPB'), _F(GROUP_MA_MAIT='B0', GROUP_NO_ESCL='N_I0_T'),
+                                                 _F(GROUP_MA_MAIT=('COVER', 'PLUGU'), GROUP_NO_ESCL='N_SM_T')))
+L = np.load('/work/lorentz_grid.npz'); gp, gr, gy, gf = L['psi'], L['rho'], L['y'], L['f']
+def interp(X, Y, Z, c):
+    # grid is y >= 0; force field is mirror-symmetric in y (f_y odd)
+    u = X - R; ps = math.atan2(Z, u); rh = math.hypot(u, Z); sg = -1. if (c == 1 and Y < 0) else 1.; Y = abs(Y)
+    def idx(g, v):
+        v = min(max(v, g[0]), g[-1]); s = (v - g[0]) / (g[1] - g[0]); i = min(int(s), len(g) - 2); return i, s - i
+    i, ti = idx(gp, ps); j, tj = idx(gr, rh); k, tk = idx(gy, Y)
+    c3 = gf[i:i + 2, j:j + 2, k:k + 2, c]; c2 = c3[0] * (1 - ti) + c3[1] * ti; c1 = c2[0] * (1 - tj) + c2[1] * tj
+    return sg * float(c1[0] * (1 - tk) + c1[1] * tk)
+fx = FORMULE(VALE='interp(X,Y,Z,0)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+fy = FORMULE(VALE='interp(X,Y,Z,1)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+fz = FORMULE(VALE='interp(X,Y,Z,2)', interp=interp, NOM_PARA=['X', 'Y', 'Z'])
+lor = AFFE_CHAR_MECA_F(MODELE=model, FORCE_INTERNE=_F(GROUP_MA=BUND, FX=fx, FY=fy, FZ=fz))
+
+# ---- pack interfaces: frictionless contact linearised as normal-only ties (LIAISON_MAIL DDL='DNOR', master = volume) on the
+# slave faces closed at BOTH I0 and 0.5 I0 in leg0. Faces touching other constrained / contact sets are dropped (would make
+# the tie relations linearly dependent with the bonded B0 / seam / plug ties or the z = 0 symmetry).
+L0 = np.load('/work/out_leg0.npz'); cmp_ = list(L0['cont_cmp']); ic = cmp_.index('CONT')
+closed = (L0['cont_mask'] > 0) & (L0['cont_3'][:, ic] > 0.5) & (L0['cont_4'][:, ic] > 0.5)
+conn = mesh.getConnectivity()
+bad = set()
+for g in ('N_I0_M', 'N_SM_M', 'N_SM_S', 'N_SYMZ', 'N_UPB', 'N_PLUGL', 'N_NOSE_C', 'N_BUCK_C'):
+    bad |= set(np.array(mesh.getNodes(g), dtype=int).tolist())
+stats = {}
+for grp, newg, other in (('CH_M', 'CHT', 'N_PC_S'), ('PC_M', 'PCT', 'N_CH_S')):
+    badg = bad | set(np.array(mesh.getNodes(other), dtype=int).tolist())
+    cells = np.array(mesh.getCells(grp), dtype=int); keep = []
+    for c in cells:
+        nd = np.asarray(conn[c], dtype=int)
+        if closed[nd].all() and not (set(nd.tolist()) & badg):
+            keep.append(int(c))
+    mesh.setGroupOfCells(newg, keep); stats[grp] = (len(cells), len(keep)); print('DNOR', grp, len(cells), 'faces ->', len(keep), 'tied')
+# no PC_M face is closed in both states and free of the other ties: then that interface has no tie (an empty group stops Code_Aster)
+TIE = [_F(GROUP_MA_MAIT=m, GROUP_MA_ESCL=g, DDL=('DNOR',)) for m, g, k in (('CHAN', 'CHT', 'CH_M'), (('B0', 'B1'), 'PCT', 'PC_M')) if stats[k][1]]
+dnor = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=TIE)
+EX = (_F(CHARGE=bc), _F(CHARGE=tie), _F(CHARGE=dnor))
+r_lor = MECA_STATIQUE(MODELE=model, CHAM_MATER=mat0, CARA_ELEM=cara, EXCIT=EX + (_F(CHARGE=lor),), SOLVEUR=_F(METHODE='MUMPS', POSTTRAITEMENTS='FORCE'))
+r_th = MECA_STATIQUE(MODELE=model, CHAM_MATER=matT, CARA_ELEM=cara, EXCIT=EX, SOLVEUR=_F(METHODE='MUMPS', POSTTRAITEMENTS='FORCE'))
+def nodal(r):
+    sf = r.getField('DEPL', r.getLastIndex()).toSimpleFieldOnNodes(); v, mk = sf.toNumpy(); cc = list(sf.getComponents())
+    return np.array(v, copy=True)[:, [cc.index(c) for c in ('DX', 'DY', 'DZ')]]
+u_lor, u_th = nodal(r_lor), nodal(r_th)
+LB = np.load('/work/leg_B.npz'); S, Mi, W, E, symz = LB['S'], LB['Mi'], LB['W'], LB['E'], LB['symz']; n = len(S)
+xyz = np.array(mesh.getCoordinates().getValues()).reshape(-1, 3); assert np.abs(xyz[S] - LB['xS']).max() < 1e-12, 'node numbering'
+def Bu(u):                                    # (3n,) local relative displacement slave - interpolated master
+    rel = u[S] - (W[..., None] * u[Mi]).sum(1); return np.einsum('kcj,kj->kc', E, rel).ravel()
+g_lor, g_th = Bu(u_lor), Bu(u_th)
+print('G_EXT lor n/t max um', np.abs(g_lor[1::3]).max() * 1e6, np.abs(g_lor[0::3]).max() * 1e6, 'th', np.abs(g_th[1::3]).max() * 1e6)
+np.savez('/work/out_leg_ext.npz', u_lor=u_lor, u_th=u_th, g_lor=g_lor, g_th=g_th, xyz=xyz)
+# ---- condensed flexibility H = B K^-1 B^T with one MUMPS factorisation and 3n solves
+ASSEMBLAGE(MODELE=model, CHAM_MATER=mat0, CARA_ELEM=cara, CHARGE=(bc, tie, dnor), NUME_DDL=CO('nu'),
+           MATR_ASSE=_F(MATRICE=CO('K'), OPTION='RIGI_MECA'), VECT_ASSE=_F(VECTEUR=CO('vlor'), OPTION='CHAR_MECA', CHARGE=lor))
+
+from code_aster.Objects import LinearSolver
+nueq = nu.getEquationNumbering(); dim = len(vlor.getValues())
+dmap = np.full((len(xyz), 3), -1, int)
+for j, c in enumerate(('DX', 'DY', 'DZ')):
+    (nodes, cmps), dofs = nueq.getDOFsWithDescription([c], [], local=True); dmap[np.asarray(nodes), j] = np.asarray(dofs)
+assert (dmap[S] >= 0).all() and (dmap[Mi] >= 0).all()
+solver = LinearSolver.factory('MECA_STATIQUE', _F(METHODE='MUMPS', POSTTRAITEMENTS='FORCE')); ok = solver.factorize(K); print('FACTORIZE', ok, 'dim', dim)
+def solve(fv):
+    rhs = vlor.copy(); rhs.setValues(fv.tolist()); return np.asarray(solver.solve(rhs).getValues())
+xl = solve(np.asarray(vlor.getValues()))
+ul = np.zeros((len(xyz), 3)); m_ = dmap >= 0; ul[m_] = xl[dmap[m_]]
+print('CHECK K^-1 f_lor vs MECA_STATIQUE at nose: max |dg| um', np.abs(Bu(ul) - g_lor).max() * 1e6, 'of', np.abs(g_lor).max() * 1e6)
+H = np.zeros((3 * n, 3 * n)); import time; t0 = time.time()
+dS = dmap[S]; dM = dmap[Mi]
+for j in range(3 * n):
+    k, c = divmod(j, 3); f = np.zeros(dim)
+    f[dS[k]] += E[k, c]
+    for a in range(6):
+        np.add.at(f, dM[k, a], -W[k, a] * E[k, c])
+    x = solve(f); u = np.zeros((len(xyz), 3)); u[m_] = x[dmap[m_]]
+    H[:, j] = Bu(u)
+    if j == 4 or j % 200 == 199 or j == 3 * n - 1:
+        print('H col %d/%d %.0f s' % (j + 1, 3 * n, time.time() - t0), flush=True)
+    if j % 1000 == 999 or j == 3 * n - 1:
+        np.savez('/work/out_leg_H.npz', H=H, done=j + 1, S=S, symz=symz, dnor_stats=np.array([stats['CH_M'], stats['PC_M']]))
+print('H asym rel', np.abs(H - H.T).max() / np.abs(H).max())
+FIN()

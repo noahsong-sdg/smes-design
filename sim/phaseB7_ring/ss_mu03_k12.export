@@ -1,7 +1,0 @@
-P time_limit 30000
-P memory_limit 1200
-P ncpus 1
-P mpi_nbcpu 1
-F comm /work/ss_mu03_k12.comm D 1
-F msh /work/ss.msh D 19
-F mess /work/ss_mu03_k12.mess R 6

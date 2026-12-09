@@ -1,6 +1,9 @@
 """Peak |B| on the winding pack vs pack cross-section, power design (NI = 1.268 MA/coil, 18 coils)."""
 import math, json, numpy as np, magpylib as magpy
-from geom3 import R, a, NI, n
+from geom3 import load_geometry
+from paths import arguments
+args = arguments()
+globals().update(load_geometry(args.run_dir / "design.json"))
 def peak(prr, paa, NFr=24, NFa=24):
     def coil(th, nr, na):
         out = []
@@ -16,4 +19,4 @@ def peak(prr, paa, NFr=24, NFa=24):
 res = {}
 for name, prr, paa in [("B3 model 64x68 mm", 0.064, 0.068), ("sizing.py 50.6x101 mm", 0.0506, 0.1012), ("flat 30x170 mm", 0.030, 0.170), ("flat 20x400 mm", 0.020, 0.400)]:
     res[name] = {"J_A_per_mm2": NI / (prr * paa) / 1e6, "B_peak_T": peak(prr, paa)}; print(name, res[name])
-json.dump(res, open("peak_check.json", "w"), indent=1)
+json.dump(res, open(args.output_dir / "peak_check.json", "w"), indent=1)

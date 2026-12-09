@@ -68,6 +68,6 @@ A numerical check shows that the code solves the equations correctly. It does no
 
 ## Software status
 
-`./rebuild.sh` builds the results. `requirements.lock` holds the exact package versions. `tests/` runs unit and verification tests (including `test_nz_length.py`, `test_delamination.py`, and `test_measured.py`), and `tests/mutate.py` examines whether the core suite catches 13 deliberate defects. `hooks/pre-commit` runs the tests before each local commit. The CAD file `model.py` in the root automatically falls back to `build123d` when `cadquery` conflicts with OCP 7.8+, so both `model.py` and `model_b123d.py` run cleanly in `.venv`.
+`./rebuild.sh` builds the results. `requirements.lock` holds the exact package versions. `tests/` runs unit and verification tests (including `test_nz_length.py`, `test_delamination.py`, and `test_measured.py`), and `tests/mutate.py` examines whether the core suite catches 13 deliberate defects. `hooks/pre-commit` runs the tests before each local commit. The CAD file `model.py` uses CadQuery in `.venv`; the high-detail `model_b123d.py` uses `.venv-build123d` and `requirements-build123d.lock`. These environments isolate incompatible OCP namespace providers; see the README for setup.
 
 The scripts in `sim/` and `integrated/` calculate the results. Some old runs have no complete record: their manual edits or large output files are not in the repository. The FiQuS runs need the `smes/fiqus` Docker image. Each FiQuS quench run takes approximately 1.5 hours.

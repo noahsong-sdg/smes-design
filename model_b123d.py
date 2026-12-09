@@ -6,7 +6,8 @@ Adds the details the CadQuery model left out, so renders read as real hardware:
 - ribbed bucking cylinder, shear panels with lightening holes
 - cryostat torus with pump port, instrumentation ports and flanged turret
 - 4 two-stage GM cryocooler towers, HTS current leads, angled G10 bipod supports, base with feet
-Writes out/b123d/<part>.stl (mm) and out/b123d/smes_b123d.step.
+Writes $SMES_ASSET_ROOT/cad/b123d/<part>.stl (mm) and smes_b123d.step.
+Default asset root: ~/omega-data/smes/assets; --output-dir selects another directory.
 """
 import json
 import math
@@ -16,7 +17,11 @@ from build123d import (Box, Compound, Cylinder, Pos, Rot, Torus, export_step, ex
 
 HERE = Path(__file__).parent
 P = json.loads((HERE / "params.json").read_text())
-OUT = HERE / "out" / "b123d"
+from asset_paths import CAD_DIR, writable_directory
+import argparse
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output-dir", type=Path, default=CAD_DIR / "b123d")
+OUT = writable_directory(parser.parse_args().output_dir)
 OUT.mkdir(parents=True, exist_ok=True)
 
 mm = 1000.0

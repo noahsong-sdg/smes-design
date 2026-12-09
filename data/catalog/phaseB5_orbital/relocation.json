@@ -1,0 +1,146 @@
+{
+  "campaign": "phaseB5_orbital",
+  "retained_directory": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained",
+  "analysis_directory": "/Users/noahs/omega-data/smes/phaseB5_orbital/analysis/replay-20261208",
+  "verification": "SHA256 byte identity for every relocated file; current post3 mu0 and summarize JSON exactly equal pre-migration replay with original payload paths absent; no FE solve",
+  "files": [
+    {
+      "old": "sim/phaseB5_orbital/b3.msh",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/b3.msh",
+      "bytes": 16826745,
+      "sha256": "7941ce38513969da7d3f9ada4a04e372e19cfe5a2ddd1bf91a01e80ab07de43c"
+    },
+    {
+      "old": "sim/phaseB5_orbital/b3_stats.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/b3_stats.json",
+      "bytes": 45,
+      "sha256": "b840fef182c83ba7e189bd0f2f20c55f432b0af7ba8483a6a64b94bbd1603443"
+    },
+    {
+      "old": "sim/phaseB5_orbital/design.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/design.json",
+      "bytes": 554,
+      "sha256": "79a38cc7ebbed1ecd2c6e7049eb1917db0e834a1d26ffb2ec8010fa5d59332e3"
+    },
+    {
+      "old": "sim/phaseB5_orbital/geom.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/geom.json",
+      "bytes": 239,
+      "sha256": "b7e4032d9fe7b7fe1c6a0a68a934e756fb5ec75d68e50fc5d2fbb7b32d0365a9"
+    },
+    {
+      "old": "sim/phaseB5_orbital/lorentz_grid.npz",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/lorentz_grid.npz",
+      "bytes": 4236920,
+      "sha256": "fd86d6693248043186d35666242c836484bc09a3bbb4bd06e5c7e657e2978045"
+    },
+    {
+      "old": "sim/phaseB5_orbital/lorentz_info.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/lorentz_info.json",
+      "bytes": 683,
+      "sha256": "c837b245c67c936e093c2fb770c504769e7f2c79aabfe24afdbc6f95bedbe1bc"
+    },
+    {
+      "old": "sim/phaseB5_orbital/mu0.comm",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/mu0.comm",
+      "bytes": 6858,
+      "sha256": "8e4869f859369388bc57d9426ab41366b14d0ef1d6cda9835f510d83da181e66"
+    },
+    {
+      "old": "sim/phaseB5_orbital/mu0.export",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/mu0.export",
+      "bytes": 139,
+      "sha256": "cb79c5396436abc467cdc614fa3c855d476eb9d4f96d37d7018740c6e1b65934"
+    },
+    {
+      "old": "sim/phaseB5_orbital/mu0.mess",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/mu0.mess",
+      "bytes": 135719,
+      "sha256": "6628164c0e27d596fc915bd95b3220525b146a9203e93e7bba4c09ef235bc26f"
+    },
+    {
+      "old": "sim/phaseB5_orbital/mu025.comm",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/mu025.comm",
+      "bytes": 6861,
+      "sha256": "27784e0c59d01e3eb7478a05e478a781c40637978d034da0354babde85a68411"
+    },
+    {
+      "old": "sim/phaseB5_orbital/mu025.export",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/mu025.export",
+      "bytes": 143,
+      "sha256": "7f3eddd2648a27db27f9ed0e31cf55b642782cab72145ee26614df32f235371d"
+    },
+    {
+      "old": "sim/phaseB5_orbital/out_mu0.npz",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/out_mu0.npz",
+      "bytes": 177491135,
+      "sha256": "3ca27eaf7fba9016f18720959212eb22190738355201cef357d5b1251ee0ee9d"
+    },
+    {
+      "old": "sim/phaseB5_orbital/plot_mu0.png",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/plot_mu0.png",
+      "bytes": 217811,
+      "sha256": "6e3f8fc2c6cf00962470348456b72e8b432e3d9f1831715442d058f64b29f8b1"
+    },
+    {
+      "old": "sim/phaseB5_orbital/post.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/post.log",
+      "bytes": 6878,
+      "sha256": "1d4c509389ea05aa6c9aa0d043d63b4a8740e89f57cf43955b5f7cfd22a96491"
+    },
+    {
+      "old": "sim/phaseB5_orbital/results.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/results.json",
+      "bytes": 13745,
+      "sha256": "e98a3009816d93403b026d09859d19da73efe6ef0b816ff1c30390e83da77c2d"
+    },
+    {
+      "old": "sim/phaseB5_orbital/results_mu0.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/results_mu0.json",
+      "bytes": 6877,
+      "sha256": "19b76ddaded187ab15d37b72ecf4fc316c6b691ec99ea7bb827977b22c61d13c"
+    },
+    {
+      "old": "sim/phaseB5_orbital/run_mu0.out",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/run_mu0.out",
+      "bytes": 145396,
+      "sha256": "24169acff342b6f78ecdabd16b820fdf4c64e78871a363fcafe4e4ce2f31a16c"
+    },
+    {
+      "old": "sim/phaseB5_orbital/sum.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/sum.log",
+      "bytes": 4390,
+      "sha256": "e970178dc7d3bba58c405fe4ee63f0e744e52b3abcb403ca5778de078c438024"
+    },
+    {
+      "old": "sim/phaseB5_orbital/x.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB5_orbital/retained/x.json",
+      "bytes": 341,
+      "sha256": "c4ef6faceda8a4c8164226dbcf79ad77e5d76e6df5ffc92bf854bd8224504eac"
+    }
+  ],
+  "replay_comparison": [
+    {
+      "file": "results_mu0.json",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB5_orbital/baseline-20261208/results_mu0.json",
+      "replay": "/Users/noahs/omega-data/smes/phaseB5_orbital/analysis/replay-20261208/results_mu0.json",
+      "sha256": "19b76ddaded187ab15d37b72ecf4fc316c6b691ec99ea7bb827977b22c61d13c",
+      "byte_identical": true
+    },
+    {
+      "file": "results.json",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB5_orbital/baseline-20261208/results.json",
+      "replay": "/Users/noahs/omega-data/smes/phaseB5_orbital/analysis/replay-20261208/results.json",
+      "sha256": "e98a3009816d93403b026d09859d19da73efe6ef0b816ff1c30390e83da77c2d",
+      "byte_identical": true
+    },
+    {
+      "file": "plot_mu0.png",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB5_orbital/baseline-20261208/plot_mu0.png",
+      "replay": "/Users/noahs/omega-data/smes/phaseB5_orbital/analysis/replay-20261208/plot_mu0.png",
+      "sha256": "6e3f8fc2c6cf00962470348456b72e8b432e3d9f1831715442d058f64b29f8b1",
+      "byte_identical": true
+    }
+  ],
+  "source_baseline_backup": "/Users/noahs/Developer/backups/omega-structural-migration-20261208/omega/smes-design/sim/phaseB5_orbital"
+}

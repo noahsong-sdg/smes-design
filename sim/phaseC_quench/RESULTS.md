@@ -81,3 +81,6 @@ Dividing total hot volume by one-turn cross-section overstates single-turn NZPV 
 - **The defect trigger cannot be used.** The validator overwrites the `startTime` of `localDefects`. Thus, the defects start at t = 0. The study used the heater.
 - **Reduced model.** 6 turns, not the full coil. One pancake, a coarse azimuthal mesh, a homogenized cable, an imposed uniform 8 T field, and L lumped into the circuit.
 - **Old runs.** The earlier solutions (`Solution_1`, `heater30W`, `h200`, `h1000`) had the heater at the terminal joint or had too little heater power. Do not use them.
+
+
+Campaign storage: original inputs, solver outputs, partial/failed logs and published snapshots are retained byte-for-byte at `/Users/noahs/omega-data/smes/phaseC_quench/retained/`. Project snapshots and the location identity are in `../../data/catalog/phaseC_quench/`. Relocation does not change the scientific status above. See `../../data/README.md` for explicit data/output arguments.

@@ -1,121 +1,13 @@
-"""B3 post-processing: stresses at I0 / 0.5 I0, cycling amplitude + mean, fatigue (base metal Goodman, IIW weld),
-inter-turn slip per cycle, transverse stress in the no-tension pack."""
-import json, math, sys
-import numpy as np
-from scipy.spatial import cKDTree
-import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-from geom3 import *
-TAG = sys.argv[1] if len(sys.argv) > 1 else "mu025"
-d = np.load(f"out_{TAG}.npz"); x = d["xyz"]
-BUND = [f"B{k}" for k in range(NB)]; STRUCT = ["CASE", "NOSE", "BUCK"]
-SPRING = np.array([R + a + pr / 2 + ct, 0, 0]); far = np.linalg.norm(x - SPRING, axis=1) > 0.015
-def mask(g): return d["m_" + g].astype(bool) & far
-def T(s):
-    S = np.zeros((len(s), 3, 3))
-    for k, (i, j) in enumerate([(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)]): S[:, i, j] = S[:, j, i] = s[:, k]
-    return S
-def vm(S):
-    dev = S - np.trace(S, axis1=1, axis2=2)[:, None, None] / 3 * np.eye(3); return np.sqrt(1.5 * np.einsum("nij,nij->n", dev, dev))
-def frame(xx):
-    ps = np.arctan2(xx[:, 2], xx[:, 0] - R)
-    er = np.stack([np.cos(ps), 0 * ps, np.sin(ps)], 1); et = np.stack([-np.sin(ps), 0 * ps, np.cos(ps)], 1); ey = np.tile([0, 1., 0], (len(xx), 1))
-    return ps, er, et, ey
-q = lambda S, e1, e2: np.einsum("ni,nij,nj->n", e1, S, e2)
-st = lambda v: {"max": float(np.max(v) / 1e6), "p99": float(np.percentile(v, 99) / 1e6)}
-r = {"tag": TAG, "mu": 0.25 if TAG == "mu025" else 0.0}
-# ---------- 1. von Mises at I0 (t=2, first energize; t=4 after one swing) and 0.5 I0 (t=3)
-for g in STRUCT + BUND:
-    m = mask(g)
-    r[f"vm_{g}"] = {lab: st(d[f"vm_{g}_{t}"][m]) for lab, t in (("I0_first", 1), ("0.5I0", 2), ("I0", 3), ("0.5I0_2nd", 4))}
-r["max_disp_mm"] = {lab: float(np.linalg.norm(d[f"u_{t}"], axis=1).max() * 1e3) for lab, t in (("I0", 3), ("0.5I0", 4))}
-r["swing_disp_mm"] = float(np.linalg.norm(d["u_3"] - d["u_4"], axis=1).max() * 1e3)
-# ---------- 2. cycling: between t=3 (0.5 I0) and t=4 (I0)
-SE_BASE = 300e6      # 316LN fully reversed fatigue strength amplitude at 1e8 cycles, 77 K (assumed; 4 K ~ 350 MPa)
-UTS = 1250e6         # 316LN UTS at 77 K (4 K ~ 1500 MPa); lower (77 K) values used = conservative
-B_BASQ = -0.09       # Basquin exponent for life extrapolation
-cyc = {}
-for g in STRUCT:
-    m = mask(g); S3, S4 = T(d[f"s_{g}_3"][m]), T(d[f"s_{g}_4"][m])
-    Sa, Sm = (S4 - S3) / 2, (S4 + S3) / 2
-    sa = vm(Sa); sm = vm(Sm) * np.sign(np.trace(Sm, axis1=1, axis2=2))
-    # principal stress range for the weld (IIW uses the normal stress range)
-    dsig = np.abs(np.linalg.eigvalsh(S4 - S3)).max(axis=1)
-    seq = sa / np.clip(1 - np.clip(sm, 0, None) / UTS, 1e-6, None)        # Goodman equivalent fully-reversed amplitude
-    i = int(np.argmax(seq))
-    cyc[g] = {"sigma_a_max_MPa": float(sa.max() / 1e6), "at_max_sigma_a": {"sigma_m_MPa": float(sm[np.argmax(sa)] / 1e6), "xyz": x[m][np.argmax(sa)].round(3).tolist()},
-              "goodman_eq_amp_max_MPa": float(seq[i] / 1e6), "at_goodman_max": {"sigma_a_MPa": float(sa[i] / 1e6), "sigma_m_MPa": float(sm[i] / 1e6), "xyz": x[m][i].round(3).tolist()},
-              "principal_stress_range_max_MPa": float(dsig.max() / 1e6), "principal_range_xyz": x[m][np.argmax(dsig)].round(3).tolist(),
-              "sigma_a_p99_MPa": float(np.percentile(sa, 99) / 1e6)}
-    cyc[g]["base_metal_stress_SF_1e8"] = float(SE_BASE / seq[i])
-    cyc[g]["base_metal_life_cycles"] = float(min(1e8 * (SE_BASE / seq[i]) ** (1 / -B_BASQ), 1e30))
-r["cycling_0.5I0_to_I0"] = cyc
-def iiw_life(ds, fat):
-    dsd = fat * (2e6 / 1e7) ** (1 / 3)
-    return 2e6 * (fat / ds) ** 3 if ds >= dsd else 1e7 * (dsd / ds) ** 22
-def iiw_allow(N, fat):
-    dsd = fat * (2e6 / 1e7) ** (1 / 3)
-    return fat * (2e6 / N) ** (1 / 3) if N <= 1e7 else dsd * (1e7 / N) ** (1 / 22)
-YEARS = 20
-weld = {}
-ds_case = cyc["CASE"]["principal_stress_range_max_MPa"]
-for duty, per_yr in (("5M_per_yr", 5e6), ("34k_per_yr", 34e3)):
-    N = per_yr * YEARS; weld[duty] = {"N_required": N}
-    for fat in (71, 90):
-        Nl = iiw_life(ds_case, fat)
-        weld[duty][f"FAT{fat}"] = {"allow_range_MPa": iiw_allow(N, fat), "stress_SF": iiw_allow(N, fat) / ds_case, "life_cycles": Nl, "life_SF": Nl / N}
-    eq = cyc["CASE"]["goodman_eq_amp_max_MPa"] * 1e6
-    weld[duty]["base_metal_case"] = {"stress_SF": float(SE_BASE * (1e8 / N) ** -B_BASQ / eq) if N < 1e8 else float(SE_BASE / eq),
-                                     "life_SF": cyc["CASE"]["base_metal_life_cycles"] / N}
-r["fatigue"] = {"case_weld_principal_range_MPa": ds_case, "note": "IIW: Delta-sigma at 2e6 = FAT, m=3 to 1e7, m=22 beyond (no mean-stress credit; residual stress assumed high)", **weld}
-# ---------- 3. slip per cycle at interfaces (t=3 vs t=4)
-def surf(g, cond):
-    m = d["m_" + g].astype(bool) & cond; return np.where(m)[0]
-rh = np.hypot(x[:, 0] - R, x[:, 2])
-pairs = {f"I{k}": (surf(f"B{k+1}", np.abs(rh - rho_k[k + 1]) < 1e-6), surf(f"B{k}", np.abs(rh - rho_k[k + 1]) < 1e-6), "rho") for k in range(NB - 1)}
-pairs["IO"] = (surf(f"B{NB-1}", np.abs(rh - rho_k[NB]) < 1e-6), surf("CASE", np.abs(rh - rho_k[NB]) < 1e-6), "rho")
-pairs["SD"] = (surf(f"B{NB-1}", np.abs(x[:, 1] - pa / 2) < 1e-6), surf("CASE", (np.abs(x[:, 1] - pa / 2) < 1e-6) & (rh > rho_k[1] - 1e-6) & (rh < rho_k[NB] + 1e-6)), "y")
-slip = {}
-for name, (sl, ma, nd) in pairs.items():
-    if len(sl) == 0 or len(ma) == 0: continue
-    _, j = cKDTree(x[ma]).query(x[sl]); mj = ma[j]
-    rel = lambda t: d[f"u_{t}"][sl] - d[f"u_{t}"][mj]
-    du = rel(4) - rel(3)
-    ps, er, et, ey = frame(x[sl]); n_ = er if nd == "rho" else ey
-    dn = (du * n_).sum(1); dt = du - dn[:, None] * n_
-    gap = lambda t: (rel(t) * n_).sum(1) * (1 if nd == "rho" else 1)   # + = slave moves outward (opening for rho interfaces)
-    s = np.linalg.norm(dt, axis=1)
-    slip[name] = {"slip_range_per_cycle_max_um": float(s.max() * 1e6), "slip_range_p95_um": float(np.percentile(s, 95) * 1e6),
-                  "slip_amplitude_max_um": float(s.max() / 2 * 1e6), "at_psi_deg": float(np.degrees(ps[np.argmax(s)])),
-                  "normal_opening_max_um": {lab: float(gap(t).max() * 1e6) for lab, t in (("I0", 3), ("0.5I0", 4))}}
-r["slip"] = slip
-# ---------- 4. transverse stress in pack (tape normal = rho)
-tr = {}
-for g in BUND:
-    m = mask(g); ps, er, et, ey = frame(x[m])
-    tr[g] = {}
-    for lab, t in (("I0", 3), ("0.5I0", 4)):
-        S = T(d[f"s_{g}_{t}"][m]); srr = q(S, er, er); shh = q(S, et, et); syy = q(S, ey, ey)
-        tr[g][lab] = {"sigma_rho_max_MPa": float(srr.max() / 1e6), "sigma_rho_min_MPa": float(srr.min() / 1e6),
-                      "sigma_rho_tension_p99_MPa": float(np.percentile(srr, 99) / 1e6),
-                      "sigma_hoop_max_MPa": float(shh.max() / 1e6), "sigma_y_max_MPa": float(syy.max() / 1e6)}
-r["pack_transverse"] = tr
-json.dump(r, open(f"results_{TAG}.json", "w"), indent=1)
-# plots
-fig, ax = plt.subplots(1, 3, figsize=(16, 4.5))
-for g in BUND:
-    m = mask(g); ps, er, et, ey = frame(x[m])
-    for t, c in ((3, "C0"), (4, "C1")):
-        ax[0].scatter(np.degrees(ps), q(T(d[f"s_{g}_{t}"][m]), er, er) / 1e6, s=1, c=c)
-ax[0].axhline(0, color="k", lw=.5); ax[0].set_xlabel("psi (deg, 180 = inner leg)"); ax[0].set_ylabel("sigma_rho (MPa)"); ax[0].set_title("pack tape-normal stress: I0 (blue), 0.5 I0 (orange)")
-for g, c in zip(STRUCT, ("C0", "C1", "C2")):
-    m = mask(g); S3, S4 = T(d[f"s_{g}_3"][m]), T(d[f"s_{g}_4"][m])
-    ax[1].scatter(x[m][:, 2] * 1e3, vm((S4 - S3) / 2) / 1e6, s=1, c=c, label=g)
-ax[1].legend(markerscale=8); ax[1].set_xlabel("z (mm)"); ax[1].set_ylabel("sigma_a (MPa)"); ax[1].set_title("alternating von Mises, 0.5 I0 <-> I0")
-for name, (sl, ma, nd) in pairs.items():
-    if len(sl) == 0 or len(ma) == 0: continue
-    _, j = cKDTree(x[ma]).query(x[sl]); mj = ma[j]; du = (d["u_4"][sl] - d["u_4"][mj]) - (d["u_3"][sl] - d["u_3"][mj])
-    ps, er, et, ey = frame(x[sl]); n_ = er if nd == "rho" else ey; dt = du - (du * n_).sum(1)[:, None] * n_
-    ax[2].scatter(np.degrees(ps), np.linalg.norm(dt, axis=1) * 1e6, s=2, label=name)
-ax[2].legend(markerscale=5); ax[2].set_xlabel("psi (deg)"); ax[2].set_ylabel("slip range per cycle (um)"); ax[2].set_title("interface slip per power swing")
-fig.suptitle(f"B3 power design, {TAG}"); fig.tight_layout(); fig.savefig(f"plot_{TAG}.png", dpi=110)
-print(json.dumps(r, indent=1))
+"""Analyze one selected run into a new, complete output edition."""
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from power_campaign import analyze
+from geom3 import load_geometry
+from paths import arguments
+
+if __name__ == "__main__":
+    args = arguments(analysis=True, tag=True)
+    result = analyze(args.run_dir, args.output_dir, load_geometry, 'B5 orbital', args.tag)
+    print(json.dumps(result, indent=1))

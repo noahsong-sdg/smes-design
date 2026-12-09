@@ -66,7 +66,7 @@ for i in range(1, tt.size):  # explicit time stepping of gamma c_p dT/dt = rho J
 V["V4_hotspot"] = {"closed_form_T_K": 150.0, "time_stepped_T_K": float(T[-1]), "A_cu_mm2": A_cu * 1e6}
 
 # ---------------------------------------------------------------- V5
-aster = json.loads((HERE / "sim/phaseB2_aster/b2/results.json").read_text())["comb_bonded"]
+aster = json.loads((HERE / "data/catalog/phaseB2_aster/results.json").read_text())["comb_bonded"]
 Bn = P["B_nominal_T"]
 p_mag = Bn**2 / (2 * MU0)  # magnetic pressure at the inner leg
 hoop = p_mag * A.a / P["winding_pack_radial_m"] / 2  # thin-ring order-of-magnitude

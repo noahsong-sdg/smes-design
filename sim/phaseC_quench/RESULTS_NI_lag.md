@@ -78,3 +78,6 @@ Because ωτ ≫ 1, the spiral current barely follows the 0.5 Hz swing. The whol
 - The spiral current is not available as a FiQuS output; it is inferred from the impedance.
 - The model inductance is about 12× low because the terminal layer short-circuits the two end turns.
 - One pancake, 6 turns. The full-coil numbers come from the analytic L ∥ R model, with an assumed cable height and no inter-pancake coupling.
+
+
+Campaign storage: original inputs, solver outputs, partial/failed logs and published snapshots are retained byte-for-byte at `/Users/noahs/omega-data/smes/phaseC_quench/retained/`. Project snapshots and the location identity are in `../../data/catalog/phaseC_quench/`. Relocation does not change the scientific status above. See `../../data/README.md` for explicit data/output arguments.

@@ -1,5 +1,7 @@
 # Phase B4: stress check of the navy_pulse optimum (Code_Aster 17.4)
 
+Storage migration: original meshes, solver outputs and failed-run diagnostics are preserved in `/Users/noahs/omega-data/smes/phaseB4_navy/retained/`. Small published snapshots and SHA-256 relocation receipt are in `data/catalog/phaseB4_navy/`. Current explicit run/analysis commands are documented in [data/README.md](../../data/README.md); historical filenames below refer to that retained bundle.
+
 This file uses the ASD-STE100 rules. Code, file names and commands are not changed.
 
 The geometry is the navy_pulse/cowound optimum from integrated/optimize.json (2-anchor stress fit):
@@ -10,7 +12,7 @@ The geometry is the navy_pulse/cowound optimum from integrated/optimize.json (2-
 
 The scripts are the B3 scripts. geom3 reads design.json. TETRA10 mesh at h = 10 mm. The 6 mm mesh (709k nodes) needed too much memory. Frictionless (mu=0), with the same load sequence as B3.
 
-To do the run again: `python mesh_b3.py 0.010; python lorentz3.py; python make_cases.py; ./run.sh /work/mu0.export; python post3.py mu0; python summarize.py`.
+To repeat processing, use the explicit `--run-dir` and separate `--output-dir` commands in [data/README.md](../../data/README.md). A new FE solve requires a separately prepared writable run directory.
 
 **Field (magpylib):** B_peak 10.08 T, B_perp 6.58 T. The integrated model gave 10.31 / 6.97. Thus, the model is 2–6 % conservative.
 

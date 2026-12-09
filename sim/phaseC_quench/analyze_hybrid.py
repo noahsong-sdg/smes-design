@@ -2,19 +2,22 @@
 VoltageBetweenTerminals, held 10 ms), then an adiabatic Z-integral continuation of the dump (I0 e^-t/tau, tau=0.278 s)
 from the FiQuS hot-spot temperature at detection. Usage: python analyze_hybrid.py [SOL]"""
 import numpy as np, json, sys, os
+from campaign_paths import arguments
+ARGS = arguments(analysis=True)
+CAMPAIGN = str(ARGS.campaign_dir)
+ANALYSIS = str(ARGS.output_dir)
+from quench_model import *
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-sys.argv = sys.argv[:1] + ["m200"] if len(sys.argv) < 2 else sys.argv
-exec(open("analyze.py").read().split("rows = []")[0])   # reuse Z(T) model + CASES
-SOL = sys.argv[1]; TAU = 0.278; I0 = 2000.; VTH = 0.1; TDISC = 0.01
+SOL = ARGS.values[0] if ARGS.values else "m200"; TAU = 0.278; I0 = 2000.; VTH = 0.1; TDISC = 0.01
 Zof = lambda T: float(np.interp(T, Tg, Zg))
 out = []; fig, ax = plt.subplots(3, 1, figsize=(7, 9), sharex=True)
 for c, (lab, A) in CASES.items():
-    D = f"runs/{c}/Geometry_1/Mesh_1/Solution_{SOL}"
+    D = f"{CAMPAIGN}/runs/{c}/Geometry_1/Mesh_1/Solution_{SOL}"
     T = rd(f"{D}/maximumTemperature(TimeSeriesPlot)-TimeTableFormat.csv"); V = rd(f"{D}/VoltageBetweenTerminals-TimeTableFormat.csv")
     I = rd(f"{D}/CurrentThroughCoil_quenchDetection-TimeTableFormat.csv")
     v0 = float(np.median(V[(V[:, 0] > 5.2) & (V[:, 0] < T_HEAT), 1])); dv = V[:, 1] - v0
     above = np.where((V[:, 0] >= T_HEAT) & (dv > VTH))[0]
-    wall = float(open(f"runs/{c}_{SOL}.time").read().split("=")[1]) if os.path.exists(f"runs/{c}_{SOL}.time") else None
+    wall = float(open(f"{CAMPAIGN}/runs/{c}_{SOL}.time").read().split("=")[1]) if os.path.exists(f"{CAMPAIGN}/runs/{c}_{SOL}.time") else None
     r = dict(case=c, label=lab, Tpeak_fiqus_noDump=float(T[:, 1].max()), V_baseline=v0, wall_s=wall,
              MIITs_B3=I0**2 * (0.1 + TAU / 2), T_B3_adiabatic=T_adiab(I0**2 * (0.1 + TAU / 2), A))
     if len(above):
@@ -39,5 +42,5 @@ ax[0].axhline(150, ls=":", c="k"); ax[0].set_ylabel("hot-spot T (K)"); ax[0].set
 ax[1].set_ylabel("coil current (A)"); ax[2].axhline(VTH, ls=":", c="r"); ax[2].set_ylabel("V_terminals - baseline (V)")
 ax[2].set_xlabel("time after heater start (s)"); ax[0].set_xlim(-0.1, 1.5)
 for a in ax: a.grid(alpha=.3); a.legend(fontsize=7)
-plt.tight_layout(); plt.savefig(f"quench_{SOL}.png", dpi=140); json.dump(out, open(f"results_{SOL}.json", "w"), indent=1)
+plt.tight_layout(); plt.savefig(f"{ANALYSIS}/quench_{SOL}.png", dpi=140); json.dump(out, open(f"{ANALYSIS}/results_{SOL}.json", "w"), indent=1)
 for r in out: print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})

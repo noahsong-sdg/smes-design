@@ -2,9 +2,10 @@
 
   /Applications/Blender.app/Contents/MacOS/Blender -b -P render/sizzle.py -- [--preview] [--still SECONDS] [--clean]
 
-Inputs: out/b123d/*.stl (model_b123d.py), render/reel_data.json (prep_reel.py: magpylib field lines and
+Inputs: $SMES_ASSET_ROOT/cad/b123d/*.stl (model_b123d.py), render/reel_data.json (prep_reel.py: magpylib field lines and
 proton tracks), out/mujoco_track.json (mujoco_sim.py: cold-mass motion after a single-coil quench).
-Frames go to render/reel_frames/; encode with render/make_reel.sh.
+Frames go to $SMES_ASSET_ROOT/render/reel_frames/; encode with render/make_reel.sh.
+Select a fresh writable SMES_ASSET_ROOT; the default retained root is protected.
 
 Shots (24 fps, 36 s):
   0-3    title over a glowing coil close-up
@@ -26,8 +27,12 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "out" / "b123d"
-FR = ROOT / "render" / "reel_frames"
+sys.path.insert(0, str(ROOT))
+from asset_paths import CAD_DIR, RENDER_DIR, writable_directory
+RENDER_DIR = writable_directory(RENDER_DIR)
+RENDER_DIR.mkdir(parents=True, exist_ok=True)
+SRC = CAD_DIR / "b123d"
+FR = RENDER_DIR / "reel_frames"
 P = json.loads((ROOT / "params.json").read_text())
 RD = json.loads((ROOT / "render" / "reel_data.json").read_text())
 MJ = json.loads((ROOT / "out" / "mujoco_track.json").read_text())
@@ -348,7 +353,7 @@ if not clean:
 # ---------------------------------------------------------------- render
 FR.mkdir(parents=True, exist_ok=True)
 if still is not None:
-    sc.frame_set(S(still)); sc.render.filepath = str(ROOT / "render" / f"still_{still:g}{'_clean' if clean else ''}.png")
+    sc.frame_set(S(still)); sc.render.filepath = str(RENDER_DIR / f"still_{still:g}{'_clean' if clean else ''}.png")
     bpy.ops.render.render(write_still=True)
 else:
     if preview:

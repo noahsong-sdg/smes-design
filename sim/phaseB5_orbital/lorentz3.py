@@ -1,7 +1,10 @@
 """f = J x B in coil 0 (power design). Own coil 32 x 34 filaments, field sampled at staggered cell corners; other 17 coils 4 x 4."""
 import math, json, time
 import numpy as np, magpylib as magpy
-from geom3 import *
+from geom3 import load_geometry
+from paths import arguments
+args = arguments()
+globals().update(load_geometry(args.run_dir / "design.json"))
 def coil(th, NFr, NFa):
     offr = (np.arange(NFr) + 0.5) / NFr * pr - pr / 2; offa = (np.arange(NFa) + 0.5) / NFa * pa - pa / 2
     out = []
@@ -24,7 +27,7 @@ Fq = np.array([(f[..., i] * W).sum() for i in range(3)])
 info = {"J0_A_per_mm2": J0 / 1e6, "NI_MA": NI / 1e6, "inward_force_per_coil_MN": float(-4 * Fq[0] / 1e6),
         "quarter_force_N_xyz": Fq.tolist(), "B_max_in_pack_T": float(np.linalg.norm(B, axis=-1).max()),
         "f_max_MN_per_m3": float(np.linalg.norm(f, axis=-1).max() / 1e6)}
-print(json.dumps(info, indent=1)); json.dump(info, open("lorentz_info.json", "w"), indent=1)
+print(json.dumps(info, indent=1)); json.dump(info, open(args.output_dir / "lorentz_info.json", "w"), indent=1)
 er = np.stack([np.cos(P_), 0 * P_, np.sin(P_)], -1)
 Bperp = np.abs((B * er).sum(-1)); Bpar = np.abs(B[..., 1]); Bmag = np.linalg.norm(B, axis=-1)
 edge = (np.abs(Y - pa / 2) < 1e-9)
@@ -32,5 +35,5 @@ info.update({"tape_normal": "coil radial (rho)", "B_perp_max_T": float(Bperp.max
   "B_perp_max_at_edge_T": float(Bperp[edge].max()), "B_par_at_edge_where_Bperp_max_T": float(Bpar[edge].flat[np.argmax(Bperp[edge])]),
   "B_at_Bmax": {"Bperp": float(Bperp.flat[np.argmax(Bmag)]), "Bpar": float(Bpar.flat[np.argmax(Bmag)]), "psi_deg": float(np.degrees(P_.flat[np.argmax(Bmag)])), "y_m": float(Y.flat[np.argmax(Bmag)])},
   "field_angle_from_tape_plane_at_Bperp_max_deg": float(np.degrees(np.arctan2(Bperp.flat[np.argmax(Bperp)], np.hypot(Bpar.flat[np.argmax(Bperp)], (B*np.stack([-np.sin(P_),0*P_,np.cos(P_)],-1)).sum(-1).flat[np.argmax(Bperp)]))))})
-print(json.dumps(info, indent=1)); json.dump(info, open("lorentz_info.json", "w"), indent=1)
-np.savez("lorentz_grid.npz", psi=psi, rho=rho, y=yy, f=f, B=B)
+print(json.dumps(info, indent=1)); json.dump(info, open(args.output_dir / "lorentz_info.json", "w"), indent=1)
+np.savez(args.output_dir / "lorentz_grid.npz", psi=psi, rho=rho, y=yy, f=f, B=B)

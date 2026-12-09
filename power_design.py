@@ -10,7 +10,7 @@ Why the energy design is wrong for power:
   filaments divides w_f by n.
 - Lower peak field means a bigger coil but less tape per kA (Ic rises), smaller swings, lower stress.
 
-CAUTION (B3 magpylib check, sim/phaseB3_power/peak_check.json): sizing.py reuses the 8 T energy design's
+CAUTION (B3 magpylib check, data/catalog/phaseB3_power/peak_check.json): sizing.py reuses the 8 T energy design's
 peak_factor, which does not hold here. At 1.27 MA per coil the pack's own field dominates: a compact
 64x68 mm pack reaches 8.0 T. The "3 T" design needs a flat ~20 x 400 mm pack (J ~ 158 A/mm^2) to really be 3 T.
 That pack fits the ~0.66 m inner-leg chord. Tape count is unchanged (Ic-limited); case/structure volume grows.

@@ -1,9 +1,10 @@
 """Parametric CAD model of a modular toroidal SMES, driven by params.json.
 
-Uses CadQuery when compatible with the installed OCP kernel, and automatically falls back to
-build123d (the same OCCT kernel) when OCP 7.8+ is installed alongside build123d.
+Uses CadQuery in the primary .venv environment. It can also run with build123d
+in .venv-build123d when CadQuery is absent. The incompatible OCP providers must
+not be installed together; see README.md for the two environment commands.
 
-Run sizing.py first. Outputs to ./out:
+Run sizing.py first. Outputs to $SMES_ASSET_ROOT/cad (default ~/omega-data/smes/assets/cad):
   smes_assembly.step  (assembly, open in Fusion/SolidWorks/FreeCAD)
   <part>.stl          (one per part)
   smes_preview.svg    (when CadQuery is active)
@@ -15,7 +16,8 @@ import math
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OUT = HERE / "out"
+from asset_paths import CAD_DIR, writable_directory
+OUT = CAD_DIR
 
 
 def _load_params() -> dict:
@@ -84,7 +86,7 @@ def _build_with_cadquery(cq, P: dict, out_dir: Path, write_files: bool = True) -
         "current_leads": (leads, cq.Color(0.72, 0.45, 0.20)),
     }
     if write_files:
-        out_dir.mkdir(exist_ok=True)
+        out_dir.mkdir(parents=True, exist_ok=True)
         asm = cq.Assembly(name="SMES")
         for name, (shape, color) in parts.items():
             asm.add(shape, name=name, color=color)
@@ -157,7 +159,7 @@ def _build_with_build123d(P: dict, out_dir: Path, write_files: bool = True) -> d
         "current_leads": leads,
     }
     if write_files:
-        out_dir.mkdir(exist_ok=True)
+        out_dir.mkdir(parents=True, exist_ok=True)
         all_shapes = []
         for name, shapes in parts.items():
             comp = Compound(children=shapes)
@@ -169,6 +171,8 @@ def _build_with_build123d(P: dict, out_dir: Path, write_files: bool = True) -> d
 
 def build_model(out_dir: Path = OUT, write_files: bool = True) -> dict:
     """Build the toroidal SMES CAD assembly using CadQuery if compatible, else build123d."""
+    if write_files:
+        out_dir = writable_directory(out_dir)
     P = _load_params()
     try:
         import cadquery as cq  # type: ignore
@@ -178,5 +182,9 @@ def build_model(out_dir: Path = OUT, write_files: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    info = build_model(OUT, write_files=True)
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    args = parser.parse_args()
+    info = build_model(args.output_dir, write_files=True)
     print(f"built with {info['backend']}:", ", ".join(info["parts"]))

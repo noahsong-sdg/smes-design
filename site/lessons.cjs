@@ -3,11 +3,11 @@
 // Each item in `sources` is a section of the two writings (view#anchor).
 // prereq: what the learner must know first. question: what the learner can answer at the end.
 // approx: the approximations in the derivation. The `why` text of each check is the answer criteria.
-// All project results come from integrated/economics/page_values.json (build_page.py writes it).
+// Project results are supplied by the same in-memory economics snapshot as the site body.
 // investigate: an observation that the learner makes, and how to read it. evidence: what supports or opposes the model.
 // error: an incorrect statement for the learner to diagnose. The answer stays closed until the learner opens it.
-const V = require("../integrated/economics/page_values.json");
-module.exports = [
+module.exports = function createLessons(V) {
+return [
 {
   id: "energy", title: "Store energy in a magnetic field",
   prereq: "Magnetic field B, inductance L and the energy of an inductor.",
@@ -183,3 +183,4 @@ module.exports = [
   sources: [["economics#arch", "Radically different magnets, competed"], ["economics#sources", "Sources"], ["solenoid", "The lowest-cost design, rendered"]],
 },
 ];
+};

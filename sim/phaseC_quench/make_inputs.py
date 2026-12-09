@@ -1,6 +1,9 @@
 """Generate FiQuS Pancake3D input YAMLs for the SMES coil-module quench cases.
 Run on host: python3 make_inputs.py  -> inputs/<case>.yaml"""
 import yaml, os, copy, sys
+from campaign_paths import arguments
+ARGS = arguments(analysis=False)
+CAMPAIGN = str(ARGS.campaign_dir)
 NT = int(os.environ.get("NT", 6))            # turns in reduced pancake
 T_RAMP, T_HOLD = 5.0, 5.5                    # ramp 0->2 kA in 5 s; heater fires at 5.5 s
 T_END = float(os.environ.get("T_END", 7.5))
@@ -83,7 +86,7 @@ def case(name, cu, contact):
     return d
 INS = {"resistivity": "perfectlyInsulating", "material": {"name": "Kapton"}}
 NI  = {"resistivity": float(os.environ.get("RHO_CT", 1e-3)), "material": {"name": "Stainless Steel"}}  # metal-insulation
-os.makedirs("inputs", exist_ok=True)
+os.makedirs(f"{CAMPAIGN}/inputs", exist_ok=True)
 for n, c in [("a_ins_3p2", INS), ("b_ins_1p0", INS), ("c_NI_3p2", NI)]:
-    yaml.safe_dump(case(n, CU_LAYER[n], c), open(f"inputs/{n}.yaml", "w"), sort_keys=False)
-print("written", os.listdir("inputs"))
+    yaml.safe_dump(case(n, CU_LAYER[n], c), open(f"{CAMPAIGN}/inputs/{n}.yaml", "w"), sort_keys=False)
+print("written", os.listdir(f"{CAMPAIGN}/inputs"))

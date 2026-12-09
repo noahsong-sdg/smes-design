@@ -1,0 +1,146 @@
+{
+  "campaign": "phaseB6_deeppack",
+  "retained_directory": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained",
+  "analysis_directory": "/Users/noahs/omega-data/smes/phaseB6_deeppack/analysis/replay-20261208",
+  "verification": "SHA256 byte identity for every relocated file; current post3 mu0 and summarize JSON exactly equal pre-migration replay with original payload paths absent; no FE solve",
+  "files": [
+    {
+      "old": "sim/phaseB6_deeppack/b3.msh",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/b3.msh",
+      "bytes": 23775870,
+      "sha256": "8b62deb02eaf6b1c775f3ae4917d66b3ed71d802f7870c052e4286ac7fafc6d1"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/b3_stats.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/b3_stats.json",
+      "bytes": 46,
+      "sha256": "da4d9f0388543cae57db9394232a74144bbc2b054c5444580f28edbb12aec5bc"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/design.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/design.json",
+      "bytes": 1130,
+      "sha256": "55fca86395d4e8de541ea0522d7b593c8ee0afeb133aed6fd13ba5dcf0d89196"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/geom.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/geom.json",
+      "bytes": 241,
+      "sha256": "d7a534748537d6e050126e9b84534dec0c7a3ed639dabd2ab79a59c7659dee4b"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/lorentz.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/lorentz.log",
+      "bytes": 994,
+      "sha256": "671f03c907ed1b9bfe66792c85862969a370a709d9b2ca0f1a39f169dc63a87c"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/lorentz_grid.npz",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/lorentz_grid.npz",
+      "bytes": 4236920,
+      "sha256": "6bf9172a0753b8d7bc93e14ac647ef311c8559be078c2cb626c1253e3629953b"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/lorentz_info.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/lorentz_info.json",
+      "bytes": 681,
+      "sha256": "ad0b498d8a0f03504c65cd30022688fb8b5e8826ee21967c4d2fe7880162a46d"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/mu0.comm",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/mu0.comm",
+      "bytes": 6858,
+      "sha256": "8e4869f859369388bc57d9426ab41366b14d0ef1d6cda9835f510d83da181e66"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/mu0.export",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/mu0.export",
+      "bytes": 139,
+      "sha256": "cb79c5396436abc467cdc614fa3c855d476eb9d4f96d37d7018740c6e1b65934"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/mu0.mess",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/mu0.mess",
+      "bytes": 135913,
+      "sha256": "4052bef311cd959a040f01777b8e2eaaa2e7ce70dd2162c33e5f73445fe5f91e"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/mu025.comm",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/mu025.comm",
+      "bytes": 6861,
+      "sha256": "27784e0c59d01e3eb7478a05e478a781c40637978d034da0354babde85a68411"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/mu025.export",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/mu025.export",
+      "bytes": 143,
+      "sha256": "7f3eddd2648a27db27f9ed0e31cf55b642782cab72145ee26614df32f235371d"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/out_mu0.npz",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/out_mu0.npz",
+      "bytes": 245405885,
+      "sha256": "1a187f08d342a98d71da1b82d0c4b1ec7724e05ab1e7de119bb711f5a431dd68"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/plot_mu0.png",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/plot_mu0.png",
+      "bytes": 212172,
+      "sha256": "864398916ed1ca39c4cbc2e96a15670e98c85c204e86e70eb2f6dc1e09b6578e"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/post.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/post.log",
+      "bytes": 6854,
+      "sha256": "4a901a02e3f5c08848d143620ea4300acbcdffa417cd92b54d9c4e81c95204e9"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/results.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/results.json",
+      "bytes": 14305,
+      "sha256": "a3de1a39fa7353fc06008ec314aa09b7d7f3a42d6fd202cc75a9731e0ff6bdd2"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/results_mu0.json",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/results_mu0.json",
+      "bytes": 6853,
+      "sha256": "f5787d3caa0c2af36f9d2b78310381961795e1e7685e69e3b95d0fd34f182b8b"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/run_mu0.out",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/run_mu0.out",
+      "bytes": 145591,
+      "sha256": "95b9ce365c82044dad666d0130421f764769af6e108f1e6e0846f6b58fc42e90"
+    },
+    {
+      "old": "sim/phaseB6_deeppack/sum.log",
+      "new": "/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/sum.log",
+      "bytes": 4380,
+      "sha256": "01f8256180a13465fb43b61fcf7cdd672d0c0b711cd6477cf0610d1c7d89844d"
+    }
+  ],
+  "replay_comparison": [
+    {
+      "file": "results_mu0.json",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB6_deeppack/baseline-20261208/results_mu0.json",
+      "replay": "/Users/noahs/omega-data/smes/phaseB6_deeppack/analysis/replay-20261208/results_mu0.json",
+      "sha256": "f5787d3caa0c2af36f9d2b78310381961795e1e7685e69e3b95d0fd34f182b8b",
+      "byte_identical": true
+    },
+    {
+      "file": "results.json",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB6_deeppack/baseline-20261208/results.json",
+      "replay": "/Users/noahs/omega-data/smes/phaseB6_deeppack/analysis/replay-20261208/results.json",
+      "sha256": "a3de1a39fa7353fc06008ec314aa09b7d7f3a42d6fd202cc75a9731e0ff6bdd2",
+      "byte_identical": true
+    },
+    {
+      "file": "plot_mu0.png",
+      "baseline": "/Users/noahs/omega-data/smes/phaseB6_deeppack/baseline-20261208/plot_mu0.png",
+      "replay": "/Users/noahs/omega-data/smes/phaseB6_deeppack/analysis/replay-20261208/plot_mu0.png",
+      "sha256": "864398916ed1ca39c4cbc2e96a15670e98c85c204e86e70eb2f6dc1e09b6578e",
+      "byte_identical": true
+    }
+  ],
+  "source_baseline_backup": "/Users/noahs/Developer/backups/omega-structural-migration-20261208/omega/smes-design/sim/phaseB6_deeppack"
+}

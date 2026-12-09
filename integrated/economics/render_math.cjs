@@ -33,13 +33,31 @@ const renderDelimited = (html) =>
   html.replace(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g,
     (_, d, i) => (d !== undefined ? tex(d, true) : tex(i, false)));
 
-module.exports = { tex, katexCss, renderDelimited };
+function renderDocument(html) {
+  html = renderDelimited(html);
+  if (!html.includes('id="katex-css"')) html = html.replace("</head>", `<style id="katex-css">${katexCss()}</style>\n</head>`);
+  return html;
+}
+
+function renderEconomics(html) {
+  html = renderDocument(html);
+  const mains = [...html.matchAll(/<main\b[^>]*>([\s\S]*?)<\/main>/g)];
+  if (mains.length !== 1) throw new Error("economics page requires one main body");
+  return { html, body: mains[0][1] };
+}
+
+module.exports = { tex, katexCss, renderDelimited, renderDocument, renderEconomics };
 
 if (require.main === module) {
-  for (const f of process.argv.slice(2)) {
-    let html = renderDelimited(fs.readFileSync(f, "utf8"));
-    if (!html.includes('id="katex-css"')) html = html.replace("</head>", `<style id="katex-css">${katexCss()}</style>\n</head>`);
-    fs.writeFileSync(f, html);
-    console.log(`${f}: math rendered`);
+  if (process.argv[2] === "--json") {
+    process.stdout.write(JSON.stringify(renderEconomics(JSON.parse(fs.readFileSync(0, "utf8")).html)));
+  } else {
+    const entries = {}, originals = {};
+    for (const file of process.argv.slice(2)) {
+      originals[file] = fs.readFileSync(file, "utf8");
+      entries[file] = renderDocument(originals[file]);
+    }
+    if (Object.keys(entries).length) require("./publication.cjs").publish(entries, originals);
+    for (const file of Object.keys(entries)) console.log(`${file}: math rendered`);
   }
 }

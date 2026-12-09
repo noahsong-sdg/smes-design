@@ -1,0 +1,31 @@
+DEBUT(LANG='EN')
+import numpy as np, json, math
+G = json.load(open('/work/ss_geom.json'))
+mesh = LIRE_MAILLAGE(FORMAT='GMSH', UNITE=19)
+mesh = MODI_MAILLAGE(reuse=mesh, MAILLAGE=mesh, ORIE_PEAU=_F(GROUP_MA_PEAU=('SEAM_S', 'SEAM_M')))
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh, CREA_GROUP_NO=[_F(GROUP_MA=g, NOM='N_' + g) for g in ('SEAM_S', 'SEAM_M', 'BOT')])
+model = AFFE_MODELE(MAILLAGE=mesh, AFFE=(_F(GROUP_MA=('COVER', 'WALL', 'SEAM_S', 'SEAM_M'), PHENOMENE='MECANIQUE', MODELISATION='3D'),
+                                         _F(GROUP_MA='CSPR', PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+cara = AFFE_CARA_ELEM(MODELE=model, DISCRET=_F(GROUP_MA='CSPR', CARA='K_T_D_N', VALE=(1.0e6, 1.0e6, 1.0e6)))
+mat = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=_F(TOUT='OUI', MATER=DEFI_MATERIAU(ELAS=_F(E=205e9, NU=0.3))))
+bc = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=_F(GROUP_NO='N_BOT', DX=0., DY=0., DZ=0.))
+A_cov = G['t'] * (G['E'] + G['W'] + 2 * G['OVH'])
+load = AFFE_CHAR_MECA(MODELE=model, FORCE_INTERNE=_F(GROUP_MA='COVER', FX=1e5 / A_cov, FY=-1e5 / A_cov))
+xyz = np.array(mesh.getCoordinates().getValues()).reshape(-1, 3)
+S = np.array(mesh.getNodes('N_SEAM_S'), dtype=int)
+half = S[xyz[S, 0] < G['L'] / 2]
+mesh.setGroupOfNodes('HALF', [int(i) for i in half])
+for case, kw in (('MA', dict(GROUP_MA_ESCL='SEAM_S')), ('NO', dict(GROUP_NO_ESCL='HALF')), ('BOTH', dict(GROUP_MA_ESCL='SEAM_S', GROUP_NO_ESCL='HALF'))):
+    try:
+        tie = AFFE_CHAR_MECA(MODELE=model, LIAISON_MAIL=_F(GROUP_MA_MAIT='COVER', DDL=('DNOR',), **kw))
+        r = MECA_STATIQUE(MODELE=model, CHAM_MATER=mat, CARA_ELEM=cara, EXCIT=(_F(CHARGE=bc), _F(CHARGE=tie), _F(CHARGE=load)))
+        sf = r.getField('DEPL', r.getLastIndex()).toSimpleFieldOnNodes(); vv, mm = sf.toNumpy(); u = np.array(vv, copy=True)[:, :3]
+        M = np.array(mesh.getNodes('N_SEAM_M'), dtype=int)
+    except Exception as e:
+        print('PROBE', case, 'FAILED', e); continue
+    # nearest master node pairing (coincident surfaces, same x-z)
+    d2 = ((xyz[S][:, None, [0, 2]] - xyz[M][None, :, [0, 2]]) ** 2).sum(-1); j = M[d2.argmin(1)]
+    rel = u[S] - u[j]; inh = np.isin(S, half)
+    print('PROBE nan', case, np.isnan(u).any(1).sum(), np.isnan(u[S]).any(1).sum(), np.isnan(u[j]).any(1).sum(), np.nanmax(np.abs(u)))
+    print('PROBE', case, 'rel_y half/other max', np.nanmax(np.abs(rel[inh, 1])), np.nanmax(np.abs(rel[~inh, 1])), 'rel_x mean', np.nanmean(rel[:, 0]), 'cover ux', np.nanmean(u[j,0]), 'n', len(S))
+FIN()

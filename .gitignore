@@ -1,4 +1,5 @@
 .venv/
+.venv-build123d/
 __pycache__/
 # third-party binaries (re-download per sim/Dockerfile.fiqus)
 sim/cerngetdp/
@@ -25,3 +26,6 @@ node_modules/
 site/artifact.html
 # cache of wide_band.py
 integrated/economics/wide_band_duties.pkl
+
+# Regenerable Schur matrix for the host-side seam solve.
+sim/phaseB7_ring/.cache/

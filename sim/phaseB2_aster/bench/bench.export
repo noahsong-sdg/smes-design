@@ -1,7 +1,0 @@
-P time_limit 600
-P memory_limit 4000
-P ncpus 1
-P mpi_nbcpu 1
-F comm /work/bench/bench.comm D 1
-F msh /work/bench/bench.msh D 19
-F mess /work/bench/bench.mess R 6

@@ -4,9 +4,12 @@ supercapacitor price and life, AC loss, fatigue cycles, cryogenic, structure and
 The solenoid is optimised two times for each sample: with the bottom-up magnet cost, and with the median cost of the 34 built magnets at its
 stored energy (magnet_cost/fit.py; that cost is one magnet and cryostat, installed, no further contingency).
 A share of the samples is not a probability: the ranges are judgement.
-  python wide_band.py [n]      duties -> wide_band_duties.pkl (cache, not in git), rows -> wide_band.jsonl (restarts), summary -> wide_band.json
+  python wide_band.py [n] --run-dir /absolute/new-edition
+  python wide_band.py [n] --summarize-only /path/to/wide_band.jsonl
+Duties, resumable rows and summary belong to the explicit edition; reporting prints without writes.
 """
-import hashlib, json, math, os, pickle, sys, time, warnings
+import argparse, fcntl, hashlib, json, math, os, pickle, sys, time, warnings
+from contextlib import contextmanager
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
@@ -22,7 +25,23 @@ A, C, AS, M = G.A, G.C, G.AS, G.M
 I_ = HERE.parent
 SRC = [HERE / "wide_band.py", HERE / "global_sensitivity.py", HERE / "sensitivity.py", HERE / "ai_smoothing.py", I_ / "model.py", I_ / "architectures/archs.py",
        I_ / "architectures/common.py", I_ / "architectures/axisym.py", I_ / "magnet_cost/fit.py", I_ / "magnet_cost/data.csv"]
-CODE = hashlib.sha256(b"".join(f.read_bytes() for f in SRC)).hexdigest()[:12]      # the cache and each row carry it: no mixture of code versions
+SRC += [I_.parent / "reliability.py", I_ / "optimize.json", I_ / "field_surrogate.npz"]
+
+
+def producer_identity(paths=SRC):
+    # The ordered source list is itself sealed by this file; missing optional
+    # surrogate data and numerical-library changes are different producers too.
+    from importlib.metadata import version
+    inputs = [hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None for path in paths]
+    return hashlib.sha256(json.dumps(dict(inputs=inputs,
+        runtime={name: version(name) for name in ("numpy", "scipy", "rainflow")}),
+        sort_keys=True).encode()).hexdigest()
+
+
+PRODUCER = producer_identity()
+CODE = PRODUCER[:12]
+HISTORICAL_ROWS_SHA256 = "758a4c0c2723f29c322670111b0e0e682c9aa5a24cac5de276bc7dae23df74d0"
+
 
 
 LIMITS = dict(r1=(0.1, 20.0), alpha=(1.01, 10.0), beta=(0.02, 8.0), n_sect=(1, 200), V_kV=(0.5, 10.0), s_min=(0.15, 0.98))
@@ -79,12 +98,14 @@ def full(job):
                      _e=d["_e"][::50].copy(), _Ps=d["_Ps"][::50].copy(), _cyc=d["_cyc"])
 
 
-def build_duties(pool):
-    f = HERE / "wide_band_duties.pkl"
+def build_duties(pool, directory):
+    f = Path(directory) / "wide_band_duties.pkl"
     if f.exists():
         code, pick, D = pickle.loads(f.read_bytes())
         if code == CODE:
             return pick, D
+    if pool is None:
+        raise ValueError("Duty construction requires a worker pool; reporting never constructs duties")
     jobs = [(i, tr, fc, r) for i in range(N_TRACE) for tr in (0, 1) for fc in FC for r in RAMP]
     m = dict(pool.map(metrics, jobs, chunksize=4)); pick = {}
     for i in range(N_TRACE):
@@ -193,23 +214,124 @@ def init(d):
     DUTY = d
 
 
-def main(n):
-    f = HERE / "wide_band.jsonl"
-    if f.exists() and {json.loads(l).get("code") for l in f.read_text().splitlines()} - {CODE}:
-        sys.exit("wide_band.jsonl has rows from other code: delete it first")
-    done = {json.loads(l)["k"] for l in f.read_text().splitlines()} if f.exists() else set(); t0 = time.time()
-    nw = int(os.environ.get("SMES_WORKERS", 4))
-    with Pool(nw) as pool:
-        duties = build_duties(pool)
-    print("duties", len(duties[1]), "%.0f s" % (time.time() - t0), flush=True)
-    todo = [s for s in samples(n) if s[0] not in done]
-    with Pool(nw, init, (duties,)) as pool, open(f, "a") as h:
-        for c, r in enumerate(pool.imap_unordered(one, todo)):
-            h.write(json.dumps(r, default=float) + "\n"); h.flush()
-            if c % 25 == 0: print(c + 1, "/", len(todo), "%.0f s" % (time.time() - t0), flush=True)
-    R = [json.loads(l) for l in f.read_text().splitlines()]; R = sorted((r for r in R if r["k"] < n), key=lambda r: r["k"])
-    o = summary(R, n); (HERE / "wide_band.json").write_text(json.dumps(dict(ranges=PAR, scales=SCALES, rules=list(RULES), n_traces=N_TRACE, summary=o), indent=1, default=float)); print(json.dumps(o, indent=1, default=float)[:4000])
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def read_rows(path):
+    return [json.loads(line) for line in Path(path).read_text().splitlines()]
+
+
+def validate_rows(rows, jobs, code=None, edition=None):
+    """An index is reusable only for its exact sampled parameters and producer."""
+    expected = dict(jobs); seen = set()
+    for row in rows:
+        k = row["k"]
+        if type(k) is not int or k not in expected or k in seen or row["p"] != expected[k]:
+            raise ValueError("Sweep row has a duplicate index or different sampled parameters")
+        if code is not None and row.get("code") != code:
+            raise ValueError("Sweep row belongs to another producer")
+        if edition is not None and row.get("edition") != edition:
+            raise ValueError("Sweep row belongs to another edition")
+        seen.add(k)
+    if rows and len({row.get("code") for row in rows}) != 1:
+        raise ValueError("Sweep rows mix producer versions")
+    return seen
+
+
+@contextmanager
+def edition_directory(directory, filename, specification):
+    """Own one writable edition; never append into historical unbound output."""
+    directory = Path(directory).resolve()
+    project = HERE.resolve().parents[1]
+    if directory == project or project in directory.parents or any(
+        (parent / ".retained-campaign").exists() for parent in (directory, *directory.parents)
+    ):
+        raise ValueError("Use a fresh run directory outside source and retained evidence")
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / ".wide-band.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError("Another process owns this sweep edition") from error
+        manifest = directory / (filename + "-edition.json")
+        if manifest.exists():
+            if json.loads(manifest.read_text()) != specification:
+                raise ValueError("Sweep edition differs; choose a new run directory")
+        else:
+            if any((directory / name).exists() for name in (filename + ".jsonl", filename + ".json", "wide_band_duties.pkl")):
+                raise ValueError("Unbound rows/cache have no edition ownership; report rows read-only, do not resume")
+            with manifest.open("x") as stream:
+                json.dump(specification, stream, sort_keys=True)
+        yield directory, hashlib.sha256(canonical(specification)).hexdigest()
+
+
+def retained_rows(path, n, *, raw=None):
+    """Read a historical unbound sweep or verify a new edition's sidecar."""
+    path = Path(path)
+    raw = path.read_bytes() if raw is None else raw
+    rows = [json.loads(line) for line in raw.decode().splitlines()]
+    manifest = path.parent / "wide_band-edition.json"
+    if manifest.exists() or any("edition" in row for row in rows):
+        spec = json.loads(manifest.read_text())
+        jobs = samples(n)
+        if (spec.get("schema") != "wide-band-edition-v1" or spec.get("n") != n or
+            spec.get("sample_sha256") != hashlib.sha256(canonical(jobs)).hexdigest()):
+            raise ValueError("Retained sweep edition differs from its declared samples")
+        validate_rows(rows, jobs, spec["producer_sha256"][:12], hashlib.sha256(canonical(spec)).hexdigest())
+    elif hashlib.sha256(raw).hexdigest() != HISTORICAL_ROWS_SHA256:
+        raise ValueError("Unbound legacy rows differ from the retained historical sweep")
+    return rows
+
+
+def report(rows, n):
+    jobs = samples(n)
+    if validate_rows(rows, jobs) != set(range(n)):
+        raise ValueError("A complete report requires every declared sample")
+    rows = sorted(rows, key=lambda row: row["k"])
+    return dict(ranges=PAR, scales=SCALES, rules=list(RULES), n_traces=N_TRACE, summary=summary(rows, n))
+
+
+def main(n, run_dir, *, rows_path=None):
+    if type(n) is not int or n <= 0:
+        raise ValueError("Sample count must be a positive integer")
+    if rows_path is not None:
+        # Historical reporting reads only serialized rows, never a duty cache or pool.
+        result = report(retained_rows(rows_path, n), n)
+        print(json.dumps(result, indent=1, default=float))
+        return result
+    if producer_identity() != PRODUCER:
+        raise ValueError("Producer inputs changed after import; start a new process and edition")
+    jobs = samples(n)
+    spec = dict(schema="wide-band-edition-v1", n=n, producer_sha256=PRODUCER,
+                sample_sha256=hashlib.sha256(canonical(jobs)).hexdigest())
+    with edition_directory(run_dir, "wide_band", spec) as (directory, edition):
+        f = directory / "wide_band.jsonl"
+        rows = read_rows(f) if f.exists() else []
+        done = validate_rows(rows, jobs, CODE, edition)
+        todo = [sample for sample in jobs if sample[0] not in done]
+        t0 = time.time(); nw = int(os.environ.get("SMES_WORKERS", 4))
+        if todo:
+            with Pool(nw) as pool:
+                duties = build_duties(pool, directory)
+            print("duties", len(duties[1]), "%.0f s" % (time.time() - t0), flush=True)
+            with Pool(nw, init, (duties,)) as pool, f.open("a") as stream:
+                for count, row in enumerate(pool.imap_unordered(one, todo)):
+                    row["edition"] = edition
+                    stream.write(json.dumps(row, default=float) + "\n"); stream.flush()
+                    if count % 25 == 0:
+                        print(count + 1, "/", len(todo), "%.0f s" % (time.time() - t0), flush=True)
+        result = report(read_rows(f), n)
+        (directory / "wide_band.json").write_text(json.dumps(result, indent=1, default=float))
+        print(json.dumps(result["summary"], indent=1, default=float)[:4000])
+        return result
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 600)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("n", nargs="?", type=int, default=600)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--run-dir", type=Path, help="fresh explicit writable edition outside source")
+    mode.add_argument("--summarize-only", type=Path, metavar="ROWS_JSONL", help="read retained rows; print report without writes or computation")
+    args = parser.parse_args()
+    main(args.n, args.run_dir, rows_path=args.summarize_only)

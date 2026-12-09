@@ -1,5 +1,7 @@
 # Phase B6: deep-pack anchor at pr/a 0.30 (Code_Aster 17.4)
 
+Storage migration: original meshes, solver outputs and failed-run diagnostics are preserved in `/Users/noahs/omega-data/smes/phaseB6_deeppack/retained/`. Small published snapshots and SHA-256 relocation receipt are in `data/catalog/phaseB6_deeppack/`. Current explicit run/analysis commands are documented in [data/README.md](../../data/README.md); historical filenames below refer to that retained bundle.
+
 This file uses the ASD-STE100 rules. Code, file names and commands are not changed.
 
 **Purpose.** This is a blind test of the four-anchor fit σ = C·p·(a/t)^β·(pr/a)^γ, with a pack deeper than all earlier anchors. That fit says that a deeper pack decreases the case stress. Thus, all four-anchor optima went to pr/a ≈ 0.20, the edge of the data. The two predictions were written into `design.json` before the run.
@@ -19,7 +21,7 @@ The design:
 - Contact: frictionless. The load sequence is the same as B3–B5.
 - Run time: 6.4 h, with `caffeinate`.
 
-To do the run again:
+To repeat processing, use the explicit `--run-dir` and separate `--output-dir` commands in [data/README.md](../../data/README.md). A new FE solve requires a separately prepared writable run directory.
 `python mesh_b3.py 0.014; python lorentz3.py; python make_cases.py; ./run.sh /work/mu0.export; python post3.py mu0; python summarize.py`
 
 **Field.** The pack maximum is 9.03 T. A direct magpylib calculation with Richardson extrapolation (NF 18/36) gives 9.03 T. The extended field surrogate gives 9.04 T.

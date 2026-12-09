@@ -1,7 +1,0 @@
-P time_limit 80000
-P memory_limit 5000
-P ncpus 6
-P mpi_nbcpu 1
-F comm /work/mu0.comm D 1
-F msh /work/b7.msh D 19
-F mess /work/mu0.mess R 6
