@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who absorbs the swing</title>
+<meta name="claude:search" content="A click-through animated technical explainer on buffering the fast power swings of an AI data centre with a superconducting magnet or a supercapacitor bank: GPU synchronisation, frequency splitting, magnetic energy, why capacitors age and superconductors do not, hoop stress, the chopper, cost and uncertainty.">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Grenze+Gotisch:wght@400;600&family=Chakra+Petch:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#000;color:#f1f3f2;overflow:hidden;font:16px/1.5 'Chakra Petch',system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+h1{position:fixed;left:clamp(20px,6vw,96px);top:clamp(20px,6vh,64px);margin:0;max-width:min(60vw,900px);font:400 clamp(18px,2.1vw,30px)/1.2 Michroma,sans-serif;letter-spacing:.02em;text-transform:uppercase;pointer-events:none}
+.cap{position:fixed;z-index:2;padding:18px 20px 16px;border-left:1px solid #2a2e2c;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.82));backdrop-filter:blur(6px);right:clamp(20px,5vw,72px);bottom:clamp(52px,9vh,100px);width:min(440px,calc(100vw - 40px));pointer-events:auto;cursor:pointer;transition:opacity .4s;text-shadow:0 0 12px #000,0 0 4px #000}
+.cap h2{margin:0 0 .35em;font:600 clamp(26px,2.6vw,34px)/1.1 'Grenze Gotisch',serif;letter-spacing:.01em}
+.cap p{margin:0;font:400 16.5px/1.55 Newsreader,Georgia,serif;color:#d6dbd8}
+.cap .eq{margin-top:.8em;font:italic 300 16px/1.5 'JetBrains Mono',monospace;color:#3dff9a}
+.fig{position:fixed;right:clamp(20px,5vw,72px);top:clamp(20px,6vh,64px);text-align:right;color:#8a908d;font-size:13px;pointer-events:none}
+.fig b{display:block;color:#f1f3f2;font:400 clamp(24px,3.2vw,44px)/1.1 Michroma,sans-serif;font-variant-numeric:tabular-nums}
+.w{display:inline-block}
+@keyframes rise{to{opacity:1;transform:none}}
+h1 .w,.fig .w{animation:none;opacity:1;transform:none}
+.hud{position:fixed;left:clamp(20px,6vw,96px);bottom:22px;color:#8a908d;font:400 13px 'JetBrains Mono',sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.chap{position:fixed;inset:0;z-index:9;background:#000;display:none;padding:clamp(24px,6vh,64px) clamp(20px,6vw,96px);overflow:auto}
+.chap.on{display:block}.chap h3{font:400 13px 'JetBrains Mono';color:#8a908d;letter-spacing:.2em;margin:12px 0 6px}
+.chap a{display:block;font:400 clamp(15px,1.4vw,19px)/1.9 'Chakra Petch';color:#c3c9c6;text-decoration:none;cursor:pointer}.chap a:hover,.chap a.cur{color:#3dff9a}
+.chap a span{color:#8a908d;font:12px 'JetBrains Mono';margin-left:10px}
+.act{position:fixed;left:clamp(20px,6vw,96px);top:clamp(6px,2.4vh,26px);font:400 13px 'JetBrains Mono';letter-spacing:.14em;color:#8a908d;pointer-events:none;text-transform:uppercase}
+.notes{position:fixed;left:0;right:0;bottom:0;padding:18px 24px;background:rgba(16,18,24,.95);font-size:16px;display:none}
+.notes.on{display:block}
+.hint{position:fixed;right:clamp(20px,5vw,72px);bottom:40px;color:#8a908d;font-size:13px;transition:opacity 1s;pointer-events:none}
+.nudge{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;background:rgba(0,0,0,.88);border:1px solid #2a3a32;padding:6px 12px;color:#3dff9a;font:400 13px 'JetBrains Mono',monospace;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 0 8px #000}
+.resume{position:fixed;z-index:6;right:64px;top:clamp(120px,18vh,160px);max-width:440px;background:rgba(0,0,0,.9);border:1px solid #2a2e2c;color:#8a908d;padding:10px 14px;text-align:left;cursor:pointer;font:400 12px 'JetBrains Mono',monospace;letter-spacing:.1em}
+.resume b{display:block;margin:4px 0;color:#f1f3f2;font:400 14px Michroma,sans-serif;letter-spacing:0}.resume span{color:#3dff9a}.resume:hover{border-color:#3dff9a55}
+@media(max-width:700px){.fig{display:none}.hint{right:auto;left:clamp(20px,6vw,96px);bottom:4px}.resume{right:20px;left:20px}}
+.cap .capt{display:none;font:400 12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#8a908d;text-transform:uppercase}
+.cap.min h2,.cap.min p,.cap.min .eq,.cap.auto h2,.cap.auto p,.cap.auto .eq{display:none}.cap.min .capt,.cap.auto .capt{display:block}.cap.min,.cap.auto{padding:8px 14px}
+.cap.min .capt::after{content:'  +';color:#3dff9a}.cap.hold{opacity:0;pointer-events:none}
+.legend{position:fixed;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);display:none;background:rgba(0,0,0,.95);border:0;padding:18px 22px;min-width:min(340px,calc(100vw - 32px));font:400 13px 'Chakra Petch',sans-serif;color:#c3c9c6;cursor:pointer}
+.legend.on{display:block}.legend small{display:block;margin-bottom:8px;font:400 13px 'JetBrains Mono';letter-spacing:.06em;color:#8a908d}
+.legend div{padding:2px 0}.legend kbd{display:inline-block;min-width:42px;font:400 13px 'JetBrains Mono';color:#f1f3f2}.legend .hl kbd{color:#3dff9a}.legend .hl{color:#f1f3f2}.legend em{display:block;margin-top:10px;font:normal 12px 'JetBrains Mono';color:#8a908d}
+.doors{position:fixed;z-index:4;right:clamp(20px,5vw,72px);top:clamp(150px,22vh,190px);display:none;flex-direction:column;align-items:flex-end;gap:4px;max-width:min(440px,calc(100vw - 40px))}
+.doors.on{display:flex}/* folded doors: a chip in the bottom strip beside the keys hint (no scene draws there); hover opens the list upward */
+.doors.fold{top:auto;bottom:34px;right:calc(clamp(20px,5vw,72px) + 64px);flex-direction:column-reverse;max-height:calc(100vh - 140px);background:rgba(0,0,0,.92);padding:4px 8px;border:1px solid #2a2e2c}.doors.fold>button{display:none}.doors.fold:hover>button,.doors.fold:focus-within>button{display:block}.doors.fold:hover{border-color:#3dff9a55}.doors.fold small{cursor:default}.doors{max-height:calc(100vh - 430px);overflow:auto}.doors button{white-space:nowrap;font-size:13px;padding:3px 10px}.doors button i{display:inline!important;margin-left:8px}.doors small{font:400 12px 'JetBrains Mono';letter-spacing:.12em;color:#8a908d;text-transform:uppercase}
+.doors button{background:rgba(0,0,0,.85);border:1px solid #2a2e2c;color:#c3c9c6;font:400 14px 'Chakra Petch',sans-serif;padding:6px 12px;cursor:pointer;text-align:left}
+.doors button i{display:block;font:normal 12px 'JetBrains Mono';color:#8a908d;letter-spacing:.1em}.doors button:hover{border-color:#3dff9a88;color:#f1f3f2}
+.doors button.brk{border-style:dashed}.doors .dq{font:400 14px 'Chakra Petch',sans-serif;color:#c3c9c6;max-width:300px}.doors.fin{max-height:calc(100vh - 430px);overflow:auto;gap:1px;max-width:440px;padding-right:4px}.doors.fin button{border:0;background:none;padding:0;font-size:13px;line-height:16px;text-align:right;white-space:nowrap}.doors.fin button i{display:inline;margin-left:8px;font-size:11px}.doors.fin button:hover{color:#3dff9a}.doors button.app{border-color:#2a2e2c;border-style:dotted}.doors button.seen{color:#8a908d}.doors button.hot{border-color:#ff4d5e;color:#f1f3f2}.doors button.hot i{color:#ff4d5e}
+.wg{position:fixed;z-index:3;right:48px;top:10px;display:flex;align-items:center;gap:8px;font:400 12px 'JetBrains Mono',monospace;color:#8a908d;pointer-events:none;letter-spacing:.04em}
+.wg button{pointer-events:auto;background:none;border:0;border-bottom:1px solid #5b615e;color:#c3c9c6;font:400 12px 'JetBrains Mono',monospace;padding:0;margin-left:6px;cursor:pointer}.wg button:hover{color:#3dff9a;border-color:#3dff9a}
+.wg .bk{display:inline-block;width:34px;height:4px;background:#1c201e}.wg .bk i{display:block;height:100%}
+.scale{position:fixed;z-index:3;left:clamp(20px,6vw,96px);bottom:44px;display:none;background:#000;padding:2px 6px;font:400 13px 'JetBrains Mono',monospace;color:#8a908d;pointer-events:none;max-width:calc(100vw - 40px)}
+.scale.on{display:block}.scale small{color:#8a908d;font-size:13px}.scale b{color:#f1f3f2;font-weight:400}
+.clock{position:fixed;z-index:6;left:50%;top:8px;transform:translateX(-50%);display:none;font:400 13px 'JetBrains Mono',monospace;color:#3dff9a;pointer-events:none}.clock.on{display:block}
+.recall{position:fixed;z-index:7;right:clamp(20px,5vw,72px);top:clamp(80px,14vh,130px);width:min(440px,calc(100vw - 32px));background:#000;border:1px solid #2a2e2c;border-left:2px solid #3dff9a;padding:20px 22px}
+.recall small{font:400 12px 'JetBrains Mono';letter-spacing:.12em;color:#8a908d;text-transform:uppercase}.recall b{display:block;margin:8px 0;font:400 19px/1.4 Newsreader,Georgia,serif;color:#f1f3f2}
+.recall p{margin:0 0 10px;font:400 16px/1.5 Newsreader,Georgia,serif;color:#3dff9a}.recall button{background:none;border:1px solid #2a2e2c;color:#c3c9c6;font:400 12px 'JetBrains Mono';padding:6px 14px;cursor:pointer}.recall button:hover{border-color:#3dff9a}
+.chap .lg{font:400 12px 'JetBrains Mono';color:#8a908d;margin-bottom:6px}.chap .lg i{display:inline-block;width:10px;height:10px;border:1px solid #5b615e;margin:0 4px 0 12px;vertical-align:-1px}
+.chap .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px;align-items:start}.chap .aco h3{margin:6px 0 4px;padding-bottom:4px;border-bottom:1px solid #2a2e2c}
+.chap .aco .col{flex:none;padding-top:4px;gap:1px}.chap .aco .col::before{display:none}.chap a.kid{margin-left:12px;font-size:12px!important;padding:1px 4px 1px 8px!important}.chap a.kid span{font-size:11px!important}
+.chap .lg i.vis{background:#3dff9a;border-color:#3dff9a}.chap .lg i.skip{border-style:dashed}.chap .lg i.wrong{border-color:#ff4d5e;border-width:2px}
+.chap{padding:20px clamp(20px,4vw,64px)!important}
+.chap .gr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:flex-start;padding-bottom:4px;border-top:1px solid #2a2e2c}
+.chap .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:8px;position:relative}.chap .col::before{content:'';position:absolute;top:-4px;left:10px;width:7px;height:7px;border-radius:50%;background:#2a2e2c}
+.chap a.nd{display:block;font:400 13px/1.2 'Chakra Petch';padding:3px 4px 3px 8px;border-left:2px solid #2a2e2c;color:#8a908d;position:relative}.chap a.nd span{display:block;margin:0;font-size:12px}
+.chap a.nd.spine{color:#c3c9c6;font-size:14px}.chap a.nd.objection,.chap a.nd.breakit{margin-left:14px;font-size:13px}
+.chap a.nd.objection::before,.chap a.nd.breakit::before{content:'';position:absolute;left:-14px;top:-12px;height:calc(50% + 12px);width:11px;border-left:1px solid #3a3f3c;border-bottom:1px solid #3a3f3c;pointer-events:none}.chap a.nd.breakit{border-left-style:dashed}
+.chap a.nd.vis{border-left-color:#3dff9a;color:#f1f3f2}.chap a.nd.skip{border-left-style:dotted;opacity:.6}.chap a.nd.wrong{box-shadow:inset 0 0 0 1px #ff4d5e}.chap a.nd.cur{color:#3dff9a}
+@media(max-width:700px){.chap .gr{flex-direction:column;overflow:visible}.chap .col{flex:none;width:100%}.wg{top:34px;bottom:auto}.scale{bottom:40px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.doors{top:auto;bottom:calc(50vh + 10px)}}
+
+#begin{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22vh;background:rgba(0,0,0,.55);cursor:pointer}
+#begin div{font:400 16px Michroma,sans-serif;color:#f1f3f2;text-align:center;letter-spacing:.04em}#begin small{display:block;margin-top:10px;font:400 13px 'JetBrains Mono',monospace;color:#8a908d;letter-spacing:.04em}
+#begin:hover div{color:#3dff9a}
+@media(prefers-reduced-motion:reduce){.w{animation:none;opacity:1;transform:none}}
+</style></head><body>
+<canvas id="cv" aria-label="Animated scene. Click, or press the right arrow, to play the next beat."></canvas>
+<h1 id="ttl"></h1>
+<div class="fig" id="fig"></div>
+<div class="cap" title="tap to minimise"><div class="capt" id="capt"></div><h2 id="hd"></h2><p id="tx"></p><div class="eq" id="eq"></div></div>
+<div class="hud" id="hud"></div>
+<div class="hint" id="hint">? keys</div><div class="legend" id="legend"></div><div class="doors" id="doors"></div><div class="wg" id="wg"></div><div class="scale" id="scale"></div><div class="clock" id="clock"></div>
+<div id="live"></div>
+<div class="chap" id="chap"></div><div class="act" id="act"></div>
+<div class="notes" id="notes"></div><div class="nudge" id="nudge"></div>
+<script>
+// Shared core: state, helpers, and the scene registry. Scenes live in scenes/*.js.
+const cv=document.getElementById('cv'),c=cv.getContext('2d'),$=id=>document.getElementById(id);
+let W,H;function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}addEventListener('resize',size);size();
+const G='#3dff9a',B='#4aa8ff',O='#ff8a3d',Rd='#ff4d5e',D='#5b615e',INK='#f1f3f2',MU='#c3c9c6';
+const ease=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let s=0,b=0,tb=0,last=performance.now();
+const k=(bt,t0,t1)=>b>bt?1:b<bt?0:ease((tb-t0)/(t1-t0));
+const mix=(a,z,t)=>a+(z-a)*t, cl=(x,a=0,z=1)=>Math.max(a,Math.min(z,x));
+const hs=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function txt(str,x,y,col='#a3a9a6',al='left',sz=13,a=1,font="'Chakra Petch',sans-serif"){if(a<=0)return;if(col===D)col='#8a908d';if(sz<18)sz=Math.round(sz*(W<700?1.1:1.3));c.globalAlpha=Math.min(1,a);c.fillStyle=col;c.font=`${sz}px ${font}`;c.textAlign=al;c.fillText(str,x,y);c.globalAlpha=1}
+const eqn=(str,x,y,col=G,sz=20,a=1,al='left')=>txt(str,x,y,col,al,sz,a,'italic Newsreader,Georgia,serif');
+function line(pts,col,a=1,lw=1.5){if(a<=0)return;c.globalAlpha=Math.min(1,a);c.strokeStyle=col;c.lineWidth=lw;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.globalAlpha=1}
+function dot(x,y,r,col,a=1){if(a<=0)return;c.globalAlpha=Math.min(1,a);c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.2832);c.fill();c.globalAlpha=1}
+function glow(x,y,r,col,a){if(a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=Math.min(1,a);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1}
+function arrow(x1,y1,x2,y2,col,a=1,lw=1.5){const an=Math.atan2(y2-y1,x2-x1),h=6;line([[x1,y1],[x2,y2]],col,a,lw);line([[x2-h*Math.cos(an-.5),y2-h*Math.sin(an-.5)],[x2,y2],[x2-h*Math.cos(an+.5),y2-h*Math.sin(an+.5)]],col,a,lw)}
+function pr(x,y,z,cx,cy,sc,rot,tilt=.42){const cr=Math.cos(rot),sr=Math.sin(rot),X=x*cr-z*sr,Z=x*sr+z*cr,Y=y*Math.cos(tilt)-Z*Math.sin(tilt),Z2=y*Math.sin(tilt)+Z*Math.cos(tilt),p=4/(4+Z2*.3);return[cx+X*sc*p,cy-Y*sc*p,Z2]}
+const L=()=>({x:Math.max(24,W*.07),w:Math.min(W*.86,W<700?W-48:W*.56)});
+const narrow=()=>W<700;
+
+const P=x=>{const ph=(x*2.6)%1,dip=ph>.72?(ph<.8?-.85:-.85*(1-(ph-.8)/.2)**3):0;return .62+.18*Math.sin(x*.35)+.28*(dip+.42)+.03*Math.sin(x*17)};
+const SL=x=>{let a=0;for(let j=-8;j<=8;j++)a+=P(x+j*.05);return a/17};
+
+const ACTS=[[-9,'I · the problem'],[2,'II · the answer'],[6,'III · why: the physics'],[10,'IV · how we know']];const actOf=k=>ACTS.filter(a=>k>=a[0]).pop()[1];
+const SC=[];function scene(key,o){o.key=key;SC.push(o)}
+</script>
+<script src="live/model.js"></script>
+<script src="live/traces.js"></script>
+<script src="live/realtraces.js"></script>
+<script src="live/landscape.js"></script>
+<script src="live/panel.js"></script>
+<script src="core/aud.js"></script>
+<script src="core/sim.js"></script>
+<script src="core/state.js"></script>
+<script src="core/pred.js"></script>
+<script src="core/gap.js"></script>
+<script src="core/world.js"></script>
+<script src="scenes/00-open.js"></script>
+<script src="scenes/01a-drag-swing.js"></script>
+<script src="scenes/01-sync.js"></script>
+<script src="scenes/02-split.js"></script>
+<script src="scenes/03-field.js"></script>
+<script src="scenes/04-wear.js"></script>
+<script src="scenes/05-hoop.js"></script>
+<script src="scenes/06-chopper.js"></script>
+<script src="scenes/07-cost.js"></script>
+<script src="scenes/08-uncertainty.js"></script>
+<script src="scenes/09-where.js"></script>
+<script src="scenes/10-window.js"></script>
+<script src="scenes/x-traces.js"></script>
+<script src="scenes/x-loads-favor-smes.js"></script>
+<script src="scenes/x-conductor-layout.js"></script>
+<script src="scenes/x-tape-price.js"></script>
+<script src="scenes/x-wear-model.js"></script>
+<script src="scenes/x-converter-fairness.js"></script>
+<script src="scenes/x-voltage.js"></script>
+<script src="scenes/x-gridrules.js"></script>
+<script src="scenes/x-rackcaps.js"></script>
+<script src="scenes/x-discount.js"></script>
+<script src="scenes/x-bands.js"></script>
+<script src="scenes/x-flywheels-lfp.js"></script>
+<script src="scenes/x-first-principles.js"></script>
+<script src="scenes/x-real-magnets.js"></script>
+<script src="scenes/x-ride-through.js"></script>
+<script src="scenes/x-hybrid.js"></script>
+<script src="scenes/x-nbti-build.js"></script>
+<script src="scenes/x-validation.js"></script>
+<script src="scenes/x-audits.js"></script>
+<script src="scenes/x-framing.js"></script>
+<script src="scenes/x-what-must-be-true.js"></script>
+<script src="scenes/z-world.js"></script>
+<script src="scenes/b-quench.js"></script>
+<script src="scenes/b-hoop.js"></script>
+<script src="scenes/b-overcharge.js"></script>
+<script>
+// ---------- structure tables (one place to edit) ----------
+// Spine: the integer keys (cold open -2, drag the swing -1, then 0..12). Everything else is a detour.
+// Order: I problem (-2..1), II answer (2..5), III physics (6..9), IV how we know (10..12, finale 12).
+const SPINE=k=>Number.isInteger(k);
+const kindOf=sc=>SPINE(sc.key)?'spine':/^break it/i.test(sc.t)?'break it':'objection';
+// Short path (the default): spine scene key -> the beat indices it walks. Beats left out stay on the full path,
+// and their text is folded into the speaker notes of the kept beat before them.
+const SHORT={'-2':[0],'-1':[0],0:[1,2,3],1:[1,2,3],2:[0,2,3],3:[0,1,3],4:[0,2,3],5:[1,3,4],
+ 6:[1,2,4],7:[1,6,7],8:[1,2,4],9:[3,4],10:[0,2],11:[0,1],12:[0,1,2,3,4]};
+// Side studies: study key -> [spine key, spine beat it opens from (and after), the question it answers].
+// On the short path a door appears from that beat to the end of the scene; it never blocks →.
+const STUDY={2.5:[2,3,'Are we pricing the converters fairly?'],2.6:[2,3,'Would a higher voltage help the coil?'],
+ 2.7:[2,3,'What will the grid actually demand?'],2.8:[2,3,'Can we rig the load for the magnet?'],
+ 3.5:[3,3,'What if we are wrong about everything?'],
+ 4.5:[4,2,'What if tape gets cheap?'],4.6:[4,3,'What do real magnets cost?'],4.7:[4,3,'What would we actually build?'],
+ 7.5:[7,6,'How do we count the wear?'],7.6:[7,7,'What if we overcharge a cell?'],
+ 8.3:[8,2,'How close is the coil to a quench?'],8.2:[8,4,'What if the steel band gives way?'],8.5:[8,4,'Which magnet shape, which wire?'],
+ 10.1:[10,0,'Does it hold on real traces?'],10.7:[10,0,'Do we even need storage?'],
+ 10.3:[10,2,'What if money later counts less?'],10.75:[10,2,'Could the racks smooth themselves?'],
+ 10.8:[10,2,'What about flywheels and batteries?'],10.85:[10,2,'What if the grid sags?'],10.9:[10,2,'Why not use both stores?']};
+// Appendix: reachable only from the chapter map and the finale's link.
+const APPENDIX=[10.2];
+const FIN_BEAT=1; // the finale beat (guess recap) that also lists the side studies the reader skipped
+const parentOf=k=>STUDY[k]?STUDY[k][0]:Math.floor(k);
+const inShort=(k,j)=>{const a=SHORT[k];return!a||a.includes(j)};
+// Pitch path: [scene key, beat heading regex, label]. Matched by key and heading so beat edits do not break it.
+const PITCH=[[-2,/./,'hook'],[0,/lock|step/i,'sync'],[1,/buffer takes|the rest/i,'split'],[2,/today/i,'cost'],
+ [3,/pin an input|rank/i,'tornado'],[4,/match the bus/i,'match the bus'],[4,/decisive|scale/i,'where it wins'],[5,/lead shrinks|closes|window/i,'the window'],
+ [6,/20 MW coil/i,'energy'],[7,/clock/i,'wear'],[9,/duty/i,'chopper'],[12,/flip/i,'what must be true'],[12,/opening/i,'the opening'],[12,/now you try/i,'now you try']];
+// Spaced recall: [scene key, question, answer, beat that taught it]. Only beats the reader saw are asked.
+const RECALL=[
+ [0,'Why does a hall of synchronised GPUs swing so much harder than random loads?','Every chip waits for the same all-reduce, so the swings add like N instead of √N. Nothing cancels.',2],
+ [0,'About how much of our 20 MW site moves fast?','About 12.5 MW top to bottom, 62 % of the site.',2],
+ [1,'Which part of the swing goes to the grid, and which to the buffer?','Below about 1 Hz the grid follows it. The rest, about ±3 MW with zero mean, goes to the buffer.',2],
+ [1,'How do you size the buffer’s energy from the residual?','Take the running sum of the residual; the gap between its highest and lowest point (about 19.7 MJ design duty; the coil stores 52.6 MJ, of which 29.6 MJ is usable).',3],
+ [6,'Where does a magnet’s stored energy live?','In the field, mostly in the bore. The wire holds almost none.',1],
+ [6,'Double the coil current. What happens to the stored energy?','It quadruples: E = ½ L I².',2],
+ [7,'Why does a supercap age while a superconductor does not?','Solvent breaks down on the carbon and the deposit closes pores, so area and capacitance fall. A superconductor has R = 0, so nothing scatters.',5],
+ [7,'What does each +10 °C do to supercap life?','Roughly halves it.',6],
+ [8,'What holds the winding against the magnetic pressure?','A band of structural steel in hoop tension, against about 21 MPa at 7.3 T.',2],
+ [9,'What does the chopper’s duty cycle D set?','The average coil voltage: above ½ the coil charges, below ½ it discharges, at ½ it holds.',3],
+ [2,'At today’s prices, which store is cheaper over 20 years, and by about how much?','Supercaps, by about $1.6M.',3],
+ [3,'Which single input drives most of the spread in the gap?',()=>{try{const r=SIM.mc(1500),q=r.rank.find(z=>z.k==='magx');return'The magnet cost, about '+Math.round(q.share*100)+' % of the spread (computed now from the four-input Monte Carlo).'}catch(e){return'The magnet cost, about 40 % of the spread.'}},1]];
+const ACT_PLACE={'I · the problem':'hall','II · the answer':'yard','III · why: the physics':'lattice','IV · how we know':'grid'};
+// Transit chapters: act boundaries plus the Act III sub-chapters. A forward step across one plays a zoom-world transit.
+const CHAPS=[[-9,'I · the load','hall'],[2,'II · the answer','yard'],[6,'III · energy in a field','coil'],[7,'III · wear','cell'],[8,'III · the hardware','winding'],[10,'IV · how we know','grid']];
+const chapOf=k=>CHAPS.filter(a=>k>=a[0]).pop();
+const COIL_L=6.35; // H, the 20 MW headline design (live/headline_design.py); used for the scale strip
+// ---------- path building ----------
+SC.sort((a,z)=>a.key-z.key);const flat=[];
+// depth: 'short' (default) or 'full'. ?path=full|short in the URL wins over the stored choice.
+const pathQ=new URLSearchParams(location.search).get('path');
+let depth=STATE.mode==='pitch'?'full':pathQ==='full'||pathQ==='short'?pathQ:STATE.ls.get('swing.path','short'),detour=null,retTo=null;
+if(depth!=='full'&&depth!=='short')depth='short';
+function build(){flat.length=0;
+ if(STATE.mode==='pitch'){PITCH.forEach(([k,re])=>{const i=SC.findIndex(q=>q.key===k);if(i<0)return;let j=-1;for(const alt of re.source.split('|')){const r2=new RegExp(alt,re.flags);j=SC[i].beats.findIndex(bt=>r2.test(bt.h||''));if(j>=0)break}if(j<0)j=0;/* alternatives in order of preference */if(!flat.some(f=>f[0]===i&&f[1]===j))flat.push([i,j])});return}
+ SC.forEach((sc,i)=>{const app=APPENDIX.includes(sc.key);if(sc.key===detour)sc.beats.forEach((_,j)=>flat.push([i,j]));
+  else if(depth==='full'&&!app)sc.beats.forEach((_,j)=>flat.push([i,j]));
+  else if(SPINE(sc.key))sc.beats.forEach((_,j)=>{if(inShort(sc.key,j))flat.push([i,j])})})}
+// short-path notes: the text of beats the short path skips, folded into the kept beat before them
+function foldNotes(i,j){if(depth!=='short'||!SPINE(SC[i].key)||!SHORT[SC[i].key])return'';const sc=SC[i],out=[];
+ for(let q=j+1;q<sc.beats.length&&!inShort(sc.key,q);q++)out.push(sc.beats[q].h+': '+(sc.beats[q].p||''));
+ if(j===SHORT[sc.key][0])for(let q=0;q<j;q++)out.unshift(sc.beats[q].h+': '+(sc.beats[q].p||''));
+ return out.length?'\n\nOn the full path this scene also says:\n'+out.join('\n'):''}
+// pathPos(): position and length within the path the reader is on (a study counts on its own)
+function pathPos(){if(retTo){const i=flat[pos][0];const st=flat.findIndex(f=>f[0]===i);return[pos-st+1,SC[i].beats.length]}
+ const n=flat.length;return[pos+1,n]}
+build();
+// warn when a PITCH heading regex no longer matches its scene (beat edits would silently fall back to beat 0)
+PITCH.forEach(([k,re,lab])=>{const sc=SC.find(q=>q.key===k);if(!sc)console.warn('PITCH: no scene',k,lab);else if(re.source!=='.'&&!sc.beats.some(bt=>re.test(bt.h||'')))console.warn('PITCH: regex',re,'matches no beat in scene',k,'('+lab+')')});
+let pos=0,shownT=-1,shownB='',shownK=null,qSkip=-1;
+// atPos(k,j): the path position of scene key k, beat j, on the current path; else the nearest beat of that scene,
+// else the study's door beat on its parent, else the next scene after k.
+function atPos(k,j){let best=-1,bd=1e9;flat.forEach((f,p)=>{if(SC[f[0]].key===k){const d=Math.abs(f[1]-j)+(f[1]<j?.5:0);if(d<bd){bd=d;best=p}}});
+ if(best>=0)return best;if(!SPINE(k)&&STUDY[k])return atPos(STUDY[k][0],STUDY[k][1]);
+ const p=flat.findIndex(f=>SC[f[0]].key>k);return p<0?flat.length-1:p}
+const AT='swing.at',AT0=STATE.ls.get(AT,null); // AT0: the resume point from before this load
+function words(el,str){el.textContent='';(str||'').split(' ').forEach((wd,i)=>{const sp=document.createElement('span');sp.className='w';sp.style.animationDelay=(i*.04)+'s';sp.textContent=wd;el.append(sp,' ')})}
+const BC=window.BroadcastChannel?new BroadcastChannel('swing-presenter'):null;
+function show(){[s,b]=flat[pos];const sc=SC[s],bt=sc.beats[b];if($('act'))$('act').textContent=actOf(sc.key)+(STATE.mode==='pitch'?' · pitch':retTo?' · side study':depth==='short'?' · short path':' · full path');
+ if(shownT!==s){words($('ttl'),sc.t);shownT=s}
+ const ql=!!(bt.q&&!PRED.locked(bt.q)),sk=s+'.'+b+(ql?'q':'');
+  if(shownB!==sk){const pp=ql&&bt.pq!=null?bt.pq:bt.p,ff=ql?(bt.fq||['?','guess first']):bt.f,ee=ql&&bt.pq!=null?'':bt.e;
+   words($('hd'),bt.h);$('hd').style.display=bt.h?'':'none';words($('tx'),pp);$('eq').textContent=ee||'';$('fig').innerHTML='';const n=document.createElement('b');n.textContent=ff[0];$('fig').append(n,ff[1]);$('notes').textContent=(bt.n||'')+foldNotes(s,b);shownB=sk;$('capt').textContent=bt.h||''}
+ {const[pp,pn]=pathPos();$('hud').textContent=(retTo?'side study  ·  ':'')+pp+' / '+pn}
+ {const bs=STATE.ls.get('swing.bseen.o4',{}),kk=sc.key+'.'+b;if(!bs[kk]){bs[kk]=1;STATE.ls.set('swing.bseen.o4',bs)}}if(shownK!==sc.key){STATE.seen(sc.key);shownK=sc.key;if(sc.key!==-2)teach()}STATE.write(pos+1);STATE.ls.set(AT,{k:sc.key,b,h:pos+1,depth,t:Date.now()});doors();present();
+ if(!STATE.ls.get('swing.gapskip',0)){const qi=sc.key===2?sc.beats.findIndex(q=>q.q===GAP.revealId):-1;if(sc.key>2||(sc.key===2&&b>qi&&qi>=0))STATE.ls.set('swing.gapskip',1)}}
+// gotoKey: a study opened from inside another study closes the outer one; its return target stays the spine beat
+// the outer study was opened from (one return target, no stack).
+function gotoKey(key,beat=0){let i=SC.findIndex(q=>q.key===key);if(i<0)return;if(cardEl){cardEl.remove();cardEl=null}
+ let from=retTo?{...retTo}:null;if(retTo&&key!==detour){retTo=null;detour=null;build()}
+ if(!flat.some(f=>f[0]===i)){if(STATE.mode==='pitch')return;retTo=from||{key:SC[s].key,beat:b};detour=key;build()}
+ let p=flat.findIndex(f=>f[0]===i&&f[1]>=Math.min(beat,SC[i].beats.length-1));if(p<0)p=flat.findIndex(f=>f[0]===i);if(p<0)return;XF.snap();pos=p;tb=0;show()}
+function endDetour(){if(!retTo)return;const r=retTo;retTo=null;detour=null;build();const i=SC.findIndex(q=>q.key===r.key);const p=flat.findIndex(f=>f[0]===i&&f[1]===r.beat);XF.snap();pos=Math.max(0,p);tb=99;show()}
+function setDepth(dp){if(STATE.mode==='pitch')return;const k0=SC[s].key,b0=b;depth=dp;STATE.ls.set('swing.path',dp);
+ if(!retTo){detour=null}build();pos=atPos(k0,b0);shownB='';show();nudge(dp==='short'?'short path: side studies become doors':'full path: every side study inline')}
+// q-gating: a beat with q:'id' holds until PRED.locked(id); a second press of next skips it.
+function go(d){if(TR){afterTransit();return}
+ const bt=SC[s].beats[b];if(d>0&&bt.q&&!PRED.locked(bt.q)){
+  // a press counts toward the gate only once the slider is on screen (held → cannot skip a guess it never saw);
+  // scenes that never draw a PRED slider release after 4 s
+  if(!PRED.shown(bt.q)&&tb<4){nudge('guess first: the slider is coming');return}
+  if(qSkip!==pos){qSkip=pos;nudge((PRED.touched&&!PRED.touched(bt.q)?'drag the handle first':'lock your guess first')+' (press → again to lock where it sits)');return}
+  if(PRED.lockDefault(bt.q))nudge('no guess dragged: locked the slider where it sat as your guess')}
+ if(d>0&&bt.q===GAP.revealId&&!PRED.locked(bt.q))STATE.ls.set('swing.gapskip',1);
+ if(retTo&&((d>0&&b===SC[s].beats.length-1)||(d<0&&b===0))){endDetour();return}
+ const np=Math.max(0,Math.min(flat.length-1,pos+d));if(np===pos)return;
+ const sc0=s,a0=actOf(SC[s].key),c0=chapOf(SC[s].key);pos=np;qSkip=-1;if(flat[pos][0]!==sc0)XF.snap();tb=d<0||RM?99:0;show();
+ const a1=actOf(SC[s].key),c1=chapOf(SC[s].key);if(d>0&&c1!==c0&&STATE.mode!=='pitch')transit(a0,a1,c0,c1)}
+function nudge(m){const n=$('nudge');n.textContent=m;n.style.opacity=1;clearTimeout(nudge.t);nudge.t=setTimeout(()=>n.style.opacity=0,1800)}
+// ---------- act-boundary transit through the zoom world, then a recall card ----------
+let TR=null;
+function transit(a0,a1,c0,c1){const newAct=a1!==a0;if(!window.ZW||RM){if(newAct)recallAt(a1);return}
+ TR={from:(c0&&c0[2])||ACT_PLACE[a0]||'grid',to:(c1&&c1[2])||ACT_PLACE[a1]||'grid',t0:performance.now(),label:c1?c1[1]:a1,act:a1,newAct,dur:newAct?2.4:1.8};window.AUD&&AUD.whoosh(newAct?1:1.4)}
+function afterTransit(){const a=TR?TR.act:actOf(SC[s].key),na=TR?TR.newAct:true;TR=null;XF.snap();tb=0;words($('ttl'),SC[s].t);shownB='';show();if(na)recallAt(a)}
+// yours(): one line of the reader's own state for the transit: locked guesses and the coil.
+function yours(){const all=PRED.all(),ks=Object.keys(all).filter(k=>all[k].locked),wd=WORLD,coil=wd.quenched?'quenched':wd.scar>0?'scarred':'holding '+(wd.coilI/1000).toFixed(2)+' kA';
+ return[(ks.length?ks.length+' guess'+(ks.length>1?'es':'')+' locked':'no guesses locked yet')+'  ·  your coil '+coil+'  ·  bank '+Math.round(100*Math.max(0,Math.min(1,wd.bankSOH)))+' %',
+  ks.slice(-3).map(k=>{const sp=PRED.spec(k),g=all[k].guess;return(sp&&sp.unit?(+g.toPrecision(2))+' '+sp.unit:(+g.toPrecision(2))+'')}).join('   ')]}
+function drawTransit(){const u=(performance.now()-TR.t0)/1000/TR.dur;if(u>=1){afterTransit();return false}
+ let lab='';try{lab=ZW.render(TR.from,TR.to,u)}catch(e){console.error(e)}
+ const g=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.hypot(W,H)*.6);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const a=Math.min(1,u*5,(1-u)*5);txt(TR.label,W/2,H*.18,INK,'center',narrow()?16:22,a,'Michroma,sans-serif');txt('view ≈ '+lab+' across',W/2,H*.18+30,D,'center',12,a,"'JetBrains Mono',monospace");
+ const yo=yours();txt(yo[0],W/2,H*.8,MU,'center',13,a,"'JetBrains Mono',monospace");if(yo[1])txt('your guesses: '+yo[1],W/2,H*.8+24,D,'center',12,a,"'JetBrains Mono',monospace");return true}
+// ---------- spaced recall ----------
+const RK=i=>'swing.recall.'+i;
+function pickRecall(maxKey,n){const now=Date.now(),bseen=STATE.ls.get('swing.bseen.o4',{});return RECALL.map((r,i)=>({r,i,last:(STATE.ls.get(RK(i),null)||{t:0}).t})).filter(o=>o.r[0]<maxKey&&STATE.wasSeen(o.r[0])&&(o.r[3]==null||bseen[o.r[0]+'.'+o.r[3]])&&now-o.last>6e5).sort((p,q)=>p.last-q.last||p.i-q.i).slice(0,n)}
+function recallAt(actLabel){const k=SC.filter(q=>actOf(q.key)===actLabel).reduce((m,q)=>Math.min(m,q.key),99);const qs=pickRecall(k,2);if(qs.length)card(qs,'recall · before '+actLabel.split('·')[1].trim())}
+let cardEl=null;
+function card(qs,title,done){if(cardEl)cardEl.remove();let i=0,open=false;cardEl=document.createElement('div');cardEl.className='recall';document.body.append(cardEl);
+ const draw=()=>{const o=qs[i];cardEl.innerHTML=`<small>${title} · ${i+1} of ${qs.length}</small><b>${o.r[1]}</b>${open?`<p>${typeof o.r[2]==='function'?o.r[2]():o.r[2]}</p>`:''}<button>${open?(i<qs.length-1?'next question':'continue'):'show answer'}</button>`;cardEl.querySelector('button').onclick=e=>{e.stopPropagation();step()}};
+ const step=()=>{if(!open){open=true;const o=qs[i],r=STATE.ls.get(RK(o.i),{n:0});STATE.ls.set(RK(o.i),{t:Date.now(),n:r.n+1,first:r.first||Date.now()});draw();return}
+  open=false;i++;if(i>=qs.length){cardEl.remove();cardEl=null;done&&done();return}draw()};
+ cardEl.step=step;draw()}
+// ---------- doorways ----------
+function predScenes(){const m=STATE.ls.get('swing.predscene2',{}),wrong=new Set(),asked=new Set();const all=PRED.all();
+ for(const id in all){const g=PRED.get(id),k=m[id];if(k==null||!g)continue;asked.add(k);if(PRED.locked(id)&&g.truth&&Math.abs(g.guess-g.truth)/Math.abs(g.truth)>.5)wrong.add(k)}return{wrong,asked}}
+function doors(){const el=$('doors');el.innerHTML='';el.className='doors';const sc=SC[s];
+ if(retTo){const r=SC.find(q=>q.key===retTo.key),q=STUDY[sc.key];el.innerHTML=`<small>${APPENDIX.includes(sc.key)?'appendix':'side study'}</small>`+(q?`<div class="dq">${q[2]}</div>`:'');
+  const bt=document.createElement('button');bt.textContent='← back to '+(r.t||'the start');bt.onclick=e=>{e.stopPropagation();endDetour()};el.append(bt);el.classList.add('on');return}
+ if(depth!=='short'||STATE.mode==='pitch')return;
+ const{wrong}=predScenes();let ks;
+ if(sc.key===12&&b===FIN_BEAT){// finale: every side study the reader has not opened, plus the appendix link
+  ks=Object.keys(STUDY).map(Number).sort((p,q)=>p-q).filter(k=>!STATE.wasSeen(k));el.classList.add('fin');
+  el.innerHTML=`<small>${ks.length?'side studies you skipped · '+ks.length+' ▾':'you opened every side study · appendix ▾'}</small>`}
+ else{ks=Object.keys(STUDY).map(Number).filter(k=>STUDY[k][0]===sc.key&&b>=STUDY[k][1]).sort((p,q)=>p-q);if(!ks.length)return;el.innerHTML=`<small>side doors · ${ks.length} ▾ · 1–${Math.min(9,ks.length)}</small>`}
+ ks.forEach((k,n)=>{const d=SC.find(q=>q.key===k);if(!d)return;const kd=kindOf(d),bt=document.createElement('button');bt.dataset.k=k;
+  const hot=wrong.has(k);bt.className=(kd==='break it'?'brk':'')+(hot?' hot':'')+(STATE.wasSeen(k)?' seen':'');
+  bt.innerHTML=`${STUDY[k][2]} →<i>${n<9?'['+(n+1)+'] ':''}${hot?'your guess was off · ':''}${d.beats.length} beats</i>`;
+  bt.onclick=e=>{e.stopPropagation();gotoKey(k)};el.append(bt)});
+ if(sc.key===12&&b===FIN_BEAT){const ap=SC.find(q=>q.key===APPENDIX[0]);if(ap){const bt=document.createElement('button');bt.className='app';bt.innerHTML=`appendix: ${ap.t.replace(/^appendix:\s*/i,'')}<i>${ap.beats.length} beats</i>`;bt.onclick=e=>{e.stopPropagation();gotoKey(ap.key)};el.append(bt)}}
+ el.classList.add('on','fold')}
+// ---------- presenter: clock, window, sync ----------
+const clockT0=performance.now();let clockOn=STATE.mode==='pitch';
+function present(){if(!BC)return;const[i,j]=flat[pos],sc=SC[i],bt=sc.beats[j],nx=flat[pos+1],nsc=nx&&SC[nx[0]],nbt=nsc&&nsc.beats[nx[1]];let live=null;try{live=window.LIVE?LIVE.rel():null}catch(e){}
+ BC.postMessage({pos,n:flat.length,t:sc.t,h:bt.h,p:bt.p,notes:bt.n||'',next:nbt?{t:nsc.t,h:nbt.h}:null,live,label:STATE.mode==='pitch'?(PITCH.find(p=>p[0]===sc.key&&p[1].test(bt.h||''))||[,,''])[2]:'',t0:clockT0,now:performance.now(),world:{...WORLD}})}
+if(BC)BC.onmessage=e=>{const m=e.data||{};if(m.cmd==='go')go(m.d);else if(m.cmd==='hello')present()};
+function presenter(){const w=window.open('','swing-presenter','width=760,height=560');if(!w){nudge('popup blocked: allow popups for the presenter view');return}
+ w.document.open();w.document.write(`<!DOCTYPE html><title>presenter</title><style>body{margin:0;padding:20px 24px;background:#000;color:#f1f3f2;font:15px/1.5 system-ui,sans-serif}small{color:#8a908d;font:11px monospace;letter-spacing:.15em;text-transform:uppercase}h1{font:400 22px Michroma,sans-serif;margin:4px 0}#clk{float:right;font:400 34px monospace;color:#3dff9a}#nt{color:#d6dbd8;font:16px/1.6 Georgia,serif;margin:12px 0;white-space:pre-wrap}#nx{color:#8a908d}button{background:none;border:1px solid #2a2e2c;color:#f1f3f2;padding:8px 18px;margin-right:8px;font:13px monospace;cursor:pointer}#lv{font:12px monospace;color:#8a908d;margin-top:10px}</style>
+<div id="clk">00:00</div><small id="ps"></small><h1 id="hd"></h1><div id="tx"></div><div id="nt"></div><div id="nx"></div><div id="lv"></div><p><button id="bk">← back</button><button id="fw">next →</button></p>
+<script>const bc=new BroadcastChannel('swing-presenter');let t0=0,dn=0;const $=i=>document.getElementById(i);
+bc.onmessage=e=>{const m=e.data;if(!m||m.cmd)return;t0=m.t0;dn=performance.now()-m.now;$('ps').textContent=(m.label?m.label+' · ':'')+(m.pos+1)+' / '+m.n+' · '+m.t;$('hd').textContent=m.h;$('tx').textContent=m.p;$('nt').textContent=m.notes;
+ $('nx').textContent=m.next?'next: '+m.next.h+' ('+m.next.t+')':'end';$('lv').textContent=m.live?'LIVE gap '+(m.live.gap<0?'−':'+')+'$'+Math.abs(m.live.gap).toFixed(2)+'M · SMES $'+m.live.smes.toFixed(2)+'M · supercap $'+m.live.sc.toFixed(2)+'M · coil '+(m.world.coilI/1000).toFixed(2)+' kA'+(m.world.quenched?' (quenched)':''):''};
+$('bk').onclick=()=>bc.postMessage({cmd:'go',d:-1});$('fw').onclick=()=>bc.postMessage({cmd:'go',d:1});
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();bc.postMessage({cmd:'go',d:1})}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();bc.postMessage({cmd:'go',d:-1})}});
+setInterval(()=>{if(!t0)return;const s=Math.floor((performance.now()-dn-t0)/1000);$('clk').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250);
+bc.postMessage({cmd:'hello'});<\/script>`);w.document.close();clockOn=true;setTimeout(present,300)}
+// ---------- persistent HUD: WORLD glyph, scale strip, clock, caption state ----------
+const fmtE=j=>j>=1e6?(j/1e6).toFixed(j>=1e7?0:1)+' MJ':(j/1e3).toFixed(0)+' kJ';
+function hudTick(){const wd=WORLD,st=wd.quenched?'quenched':wd.scar>0?'scarred':'ok',col=wd.quenched?'#ff4d5e':wd.scar>0?'#ff8a3d':'#3dff9a',soh=Math.max(0,Math.min(1,wd.bankSOH));
+ $('wg').innerHTML=`<svg viewBox="0 0 20 14" width="20" height="14" fill="none" stroke="${col}" stroke-width="1.3"><ellipse cx="10" cy="4" rx="8" ry="2.6"/><path d="M2 4v6c0 1.4 3.6 2.6 8 2.6s8-1.2 8-2.6V4"/>${wd.quenched?'<path d="M7 6l3 3l-1 1l3 3" stroke-width="1.1"/>':''}</svg><span style="color:${col}">coil ${st}</span><span class="bk"><i style="width:${(soh*100).toFixed(0)}%;background:${soh<.8?'#ff4d5e':soh<.9?'#ff8a3d':'#8a908d'}"></i></span><span>bank ${(soh*100).toFixed(0)} %</span>${wd.quenched||wd.scar>0||wd.bankSOH<1?'<button id="wreset" title="undo quench, scar and bank wear">reset world</button>':''}`;
+ const k=SC[s]?SC[s].key:-9,eS=wd.coilI+'|'+wd.quenched;if(eS!==hudTick.e){hudTick.e=eS;hudTick.t=performance.now()}const on=k>=6&&k<10&&performance.now()-(hudTick.t||0)<4000&&!$('live').classList.contains('on')&&!TR;$('scale').classList.toggle('on',on);
+ if(on){const E=.5*COIL_L*wd.coilI*wd.coilI*(wd.quenched?0:1),car=.5*1500*30*30;
+  $('scale').innerHTML=`<small>coil now ${fmtE(E)}</small> ≈ <b>${(E/34.2e6).toFixed(1)}</b> L petrol · <b>${(E/4.184e6).toFixed(1)}</b> kg TNT · <b>${(E/20e6).toFixed(1)}</b> s of the 20 MW site`}
+ const ck=$('clock');ck.classList.toggle('on',clockOn);if(clockOn){const t=Math.floor((performance.now()-clockT0)/1000);ck.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}}
+setInterval(hudTick,250);
+$('wg').addEventListener('click',e=>{if(e.target.id!=='wreset')return;e.stopPropagation();WORLD.reset();hudTick();nudge('world reset: coil and bank restored')});
+const capEl=document.querySelector('.cap');capEl.addEventListener('click',e=>{e.stopPropagation();capEl.classList.toggle('min')});
+// ---------- legend and first-visit teaching ----------
+const LEG=[['→ ←','next, back'],['c','chapter map'],['d','path: short or full'],['1–9','open a side-study door'],['m','live model panel'],['s','sound'],['p','print your brief'],['n','speaker notes'],['v','presenter window'],['?','this legend']];
+const LEG5=['→ ←','c','d','m','s'];
+function legend(first){const el=$('legend'),L5=LEG.filter(([k])=>LEG5.includes(k));el.innerHTML=`<small>${first?'five keys worth knowing':'keys'}</small>`+(first?L5:LEG).map(([k,t])=>`<div><kbd>${k}</kbd>${t}</div>`).join('')+'<em>'+(first?'? shows all keys · ':'')+'any key or click to close</em>';el.classList.add('on')}
+function teach(){if(STATE.ls.get('swing.taught',0)||STATE.mode==='pitch')return;STATE.ls.set('swing.taught',Date.now());const h=$('hint');h.style.color='#3dff9a';h.textContent='? keys · c map · d full path';setTimeout(()=>{h.style.color='';h.textContent='? keys'},6000)}
+$('legend').addEventListener('click',e=>{e.stopPropagation();$('legend').classList.remove('on')});
+// ---------- input ----------
+const M={x:-1,y:-1,down:false,dx:0,dy:0,click:null,wheel:0};
+addEventListener('pointermove',e=>{M.dx+=e.movementX;M.dy+=e.movementY;M.x=e.clientX;M.y=e.clientY});
+cv.addEventListener('pointerdown',e=>{M.down=true;M.up=false;M.seen=0;M.x0=M.x=e.clientX;M.y0=M.y=e.clientY});
+addEventListener('pointerup',e=>{M.up=true;if(e.clientX!=null){M.x=e.clientX;M.y=e.clientY}});
+cv.addEventListener('wheel',e=>{if(MODE.wheel){e.preventDefault();M.wheel+=e.deltaY}},{passive:false});
+const MODE={wheel:false};
+function interactive(){const sc=SC[s];return sc&&sc.beats[b]&&sc.beats[b].i}
+cv.addEventListener('click',e=>{if(TR){go(1);return}if(interactive()){M.click={x:e.clientX,y:e.clientY};return}go(e.clientX<W*.2?-1:1)});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if($('legend').classList.contains('on')){$('legend').classList.remove('on');if(e.key==='?')return}
+ if(cardEl){if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();cardEl.step()}else if(e.key==='Escape'){cardEl.remove();cardEl=null}return}
+ if(e.key==='Enter'&&PRED.active()){e.preventDefault();PRED.lock(PRED.active());return}
+ if(e.key==='s'){AUD.toggle();nudge(AUD.on?'sound on':'sound off');return}if(e.key==='p'){BRIEF.open();return}
+ if(e.key==='?'){legend(false);return}if(e.key==='d'){setDepth(depth==='short'?'full':'short');return}
+ if(/^[1-9]$/.test(e.key)&&!PRED.active()){const bs=$('doors').querySelectorAll('button[data-k]');const bt=bs[+e.key-1];if(bt){e.preventDefault();bt.click()}return}if(e.key==='v'){presenter();return}
+ if(resumeEl&&e.key==='Enter'){e.preventDefault();resume(true);return}if(resumeEl)resume(false);
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}else if(e.key==='n')$('notes').classList.toggle('on')});
+// record which scene asked each prediction (for doorways and the chapter map)
+{const ask=PRED.ask,m=STATE.ls.get('swing.predscene2',{});PRED.ask=(id,o)=>{if(SC[s]&&m[id]!==SC[s].key){m[id]=SC[s].key;STATE.ls.set('swing.predscene2',m)}return ask(id,o)}}
+let T=0;function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tb+=dt;T+=dt;c.clearRect(0,0,W,H);
+ const bt=SC[s].beats[b];if(bt.q&&shownB.endsWith('q')&&PRED.locked(bt.q))show();capEl.classList.toggle('hold',(!!bt.hold&&tb<bt.hold)||!!TR);capEl.classList.toggle('auto',narrow()&&M.down&&!!interactive()&&(Math.abs(M.x-M.x0)+Math.abs(M.y-M.y0)>6));
+ const hold=!!TR;$('ttl').style.visibility=hold?'hidden':'';$('fig').style.visibility=hold?'hidden':'';
+ if(TR&&drawTransit()){XF.draw();AUD.quiet();requestAnimationFrame(frame);return}
+ if(M.down&&M.seen===0&&(M.x!==M.x0||M.y!==M.y0)){const ux=M.x,uy=M.y;M.x=M.x0;M.y=M.y0;try{SC[s].d(T)}catch(e){}c.clearRect(0,0,W,H);M.x=ux;M.y=uy}try{SC[s].d(T)}catch(e){console.error(e)}XF.draw();GAP.frame(SC[s].key,SC[s].beats[b]);AUD.quiet();if(M.down){M.seen++;if(M.up){M.down=false;M.up=false}}requestAnimationFrame(frame)}
+const h=STATE.parse()||1;{const at=AT0;pos=STATE.hadHash&&at&&at.h===h&&STATE.mode!=='pitch'?atPos(at.k,at.b):Math.max(0,Math.min(flat.length-1,h-1))}show();requestAnimationFrame(frame);
+if(STATE.oldLink)setTimeout(()=>nudge('this link is from the old scene order: starting at the top'),900);
+// Cold open: click to begin. The click is the user gesture that starts Web Audio, so the first big drop is heard.
+// Enter or space also begins with sound; Escape begins muted.
+let beginEl=null;
+if(SC[s].key===-2){beginEl=document.createElement('div');beginEl.id='begin';beginEl.innerHTML='<div>click to begin<small>sound on · esc for silent</small></div>';document.body.append(beginEl);
+ const begin=snd=>{if(!beginEl)return;beginEl.remove();beginEl=null;if(snd)AUD.toggle(true);tb=0;removeEventListener('keydown',bk,true)};
+ const bk=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();begin(false)}else if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();begin(true)}};
+ beginEl.addEventListener('click',e=>{e.stopPropagation();begin(true)});addEventListener('keydown',bk,true)}
+// Resume prompt: no beat in the URL but a last beat in localStorage. After a day away, one recall question first.
+let resumeEl=null;const lastB=STATE.prev,lastAt=AT0;
+function resume(yes){if(!resumeEl)return;resumeEl.remove();resumeEl=null;if(yes){pos=atPos(lastAt.k,lastAt.b);tb=99;XF.snap();show()}}
+function offerResume(){if(!STATE.hadHash&&lastB&&lastAt&&STATE.mode!=='pitch'&&atPos(lastAt.k,lastAt.b)>0){resumeEl=document.createElement('button');resumeEl.className='resume';
+ const rp=atPos(lastAt.k,lastAt.b),sc=SC[flat[rp][0]];resumeEl.innerHTML=`resume where you left off<b>${sc.t}</b><span>beat ${rp+1} of ${flat.length} · enter</span>`;
+ resumeEl.addEventListener('click',e=>{e.stopPropagation();resume(true)});document.body.append(resumeEl);setTimeout(()=>resume(false),12000)}}
+{const vis=STATE.ls.get('swing.visits',[]);vis.push(Date.now());STATE.ls.set('swing.visits',vis.slice(-50));
+ const away=lastB&&Date.now()-lastB.t>=864e5,q=away&&STATE.mode!=='pitch'?pickRecall(99,1):[];if(q.length)card(q,'welcome back · one from last time',offerResume);else offerResume()}
+// Chapter map: a graph of the spine with its detours, coloured by visited, skipped and predicted-wrong (STATE, PRED).
+function chapters(){const el=$('chap'),{wrong}=predScenes(),seenMax=Math.max(-9,...SC.filter(q=>STATE.wasSeen(q.key)).map(q=>q.key));
+ const par=parentOf;
+ const node=(sc,i)=>{const sn=STATE.wasSeen(sc.key),cls=['nd',kindOf(sc).replace(' ',''),sn?'vis':sc.key<seenMax?'skip':'',wrong.has(sc.key)?'wrong':'',i===s?'cur':''].join(' ');
+  return`<a data-k="${sc.key}" class="${cls}" title="${sn?'visited '+new Date(sn.last).toLocaleDateString():sc.key<seenMax?'skipped':'not yet'}">${sc.t||'Cold open'}<span>${kindOf(sc)==='spine'?(depth==='short'&&SHORT[sc.key]?SHORT[sc.key].length:sc.beats.length)+' beats':APPENDIX.includes(sc.key)?'appendix':STUDY[sc.key]&&STUDY[sc.key][2].toLowerCase()!==(sc.t||'').toLowerCase()?STUDY[sc.key][2]:kindOf(sc)}</span></a>`};
+ let h=`<div class="lg"><i class="vis"></i>visited <i class="skip"></i>skipped <i class="wrong"></i>guess off by more than 50 % <i></i>not yet · ${depth} path${STATE.mode==='pitch'?' (pitch)':''} · indented: side studies · d toggles</div>`,last='';
+ // one column per act so the whole map fits a 1280×800 screen without scrolling
+ h+='<div class="acts">';SC.forEach((sc,i)=>{if(!SPINE(sc.key))return;const a=actOf(sc.key);if(a!==last){if(last)h+='</div>';h+=`<div class="aco"><h3>${a}</h3>`;last=a}
+  const kids=SC.map((q,j)=>[q,j]).filter(([q])=>!SPINE(q.key)&&par(q.key)===sc.key);h+=`<div class="col">${node(sc,i)}${kids.map(([q,j])=>node(q,j).replace('class="nd','class="kid nd')).join('')}</div>`});
+ el.innerHTML=h+'</div></div>'}
+$('chap').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;$('chap').classList.remove('on');gotoKey(+a.dataset.k)});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;if(e.key==='c'){chapters();$('chap').classList.toggle('on')}else if(e.key==='Escape')$('chap').classList.remove('on')});
+</script></body></html>
