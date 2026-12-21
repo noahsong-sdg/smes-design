@@ -1,0 +1,6 @@
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+navy_pulse  eps0.25%_dry           mass    9.40 t  struct   6.10  kJ/kg 1.064  sig 87  weldSF 1.01  eps 0.0003  t_case 32.1  A_fill 2  feas True  (124s)
+navy_pulse  eps0.25%_bonded        mass    9.02 t  struct   5.77  kJ/kg 1.109  sig 88  weldSF 1.00  eps 0.0004  t_case 29.9  A_fill 0  feas True  (165s)
+orbital_dc  eps0.25%_dry           mass   43.03 t  struct  31.14  kJ/kg 0.930  sig 64  weldSF 1.02  eps 0.0002  t_case 59.6  A_fill 11  feas True  (147s)
+orbital_dc  eps0.25%_bonded        mass   43.74 t  struct  29.82  kJ/kg 0.914  sig 65  weldSF 1.00  eps 0.0003  t_case 59.4  A_fill 40  feas True  (103s)

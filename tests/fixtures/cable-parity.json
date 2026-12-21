@@ -1,0 +1,198 @@
+{
+  "sourceSHA256": {
+    "explore/cable.py": "3b3a19ae1c5abed4508fe818e0aab19480519a5cbfeb7855d42632ff3c037b7c",
+    "explore/duty_map_same.json": "f5bb20492b7278c2602dc7d2626cf99a8fbfce6b2f430e22575153a00c3fbb1c",
+    "integrated/economics/wide_band.jsonl": "758a4c0c2723f29c322670111b0e0e682c9aa5a24cac5de276bc7dae23df74d0"
+  },
+  "result": {
+    "rows": [
+      {
+        "name": "10 MW 1 s 1e+08",
+        "I_kA": 1.1072098316312449,
+        "strands": 3,
+        "width_mm": 1.2600000000000002,
+        "coupling_W_Rc20u": 0.11616939793852431,
+        "coupling_W_Rc100u": 0.02323387958770486,
+        "coupling_W_Rc1000u": 0.0023233879587704867,
+        "model_loss_W": 17.28332357341876,
+        "stekly_no_added_copper": 40.438832930234035,
+        "stekly": 4.0387728930676285,
+        "MQE_mJ": 1.07186935269762
+      },
+      {
+        "name": "10 MW 3 s 1e+08",
+        "I_kA": 1.1715441574138297,
+        "strands": 3,
+        "width_mm": 1.2600000000000002,
+        "coupling_W_Rc20u": 0.1523134053635422,
+        "coupling_W_Rc100u": 0.03046268107270844,
+        "coupling_W_Rc1000u": 0.0030462681072708437,
+        "model_loss_W": 34.81786270547084,
+        "stekly_no_added_copper": 42.66160441783099,
+        "stekly": 4.410018441250677,
+        "MQE_mJ": 1.0753801031922263
+      },
+      {
+        "name": "10 MW 30 s 1e+07",
+        "I_kA": 1.5138072897483839,
+        "strands": 5,
+        "width_mm": 2.1,
+        "coupling_W_Rc20u": 0.42256134942091156,
+        "coupling_W_Rc100u": 0.08451226988418233,
+        "coupling_W_Rc1000u": 0.008451226988418232,
+        "model_loss_W": 28.296440678772726,
+        "stekly_no_added_copper": 39.524699306142985,
+        "stekly": 4.891072587398182,
+        "MQE_mJ": 1.3191115573762895
+      },
+      {
+        "name": "100 MW 0.03 s 1e+09",
+        "I_kA": 10.526315826815091,
+        "strands": 18,
+        "width_mm": 7.5600000000000005,
+        "coupling_W_Rc20u": 213.46577446731226,
+        "coupling_W_Rc100u": 42.69315489346244,
+        "coupling_W_Rc1000u": 4.269315489346245,
+        "model_loss_W": 40.595792828526996,
+        "stekly_no_added_copper": 124.03244794096625,
+        "stekly": 33.11516258746328,
+        "MQE_mJ": 1.3195230741393627
+      },
+      {
+        "name": "100 MW 0.1 s 1e+09",
+        "I_kA": 10.526315815163262,
+        "strands": 18,
+        "width_mm": 7.5600000000000005,
+        "coupling_W_Rc20u": 195.76659969446794,
+        "coupling_W_Rc100u": 39.153319938893596,
+        "coupling_W_Rc1000u": 3.915331993889359,
+        "model_loss_W": 67.03400319151491,
+        "stekly_no_added_copper": 123.4972010695032,
+        "stekly": 20.34590998490653,
+        "MQE_mJ": 3.2139459486478144
+      },
+      {
+        "name": "100 MW 0.3 s 1e+08",
+        "I_kA": 10.526317135318683,
+        "strands": 25,
+        "width_mm": 10.5,
+        "coupling_W_Rc20u": 338.5431093068962,
+        "coupling_W_Rc100u": 67.70862186137924,
+        "coupling_W_Rc1000u": 6.770862186137923,
+        "model_loss_W": 42.564594936445374,
+        "stekly_no_added_copper": 87.58416626302247,
+        "stekly": 16.470502374490295,
+        "MQE_mJ": 3.247255003915738
+      },
+      {
+        "name": "100 MW 0.3 s 1e+09",
+        "I_kA": 10.526315856448148,
+        "strands": 20,
+        "width_mm": 8.4,
+        "coupling_W_Rc20u": 465.6778377902099,
+        "coupling_W_Rc100u": 93.13556755804198,
+        "coupling_W_Rc1000u": 9.3135567558042,
+        "model_loss_W": 183.99058382218053,
+        "stekly_no_added_copper": 111.04196684930943,
+        "stekly": 16.550766038987643,
+        "MQE_mJ": 4.149976561940251
+      },
+      {
+        "name": "100 MW 1 s 1e+08",
+        "I_kA": 10.908991386008825,
+        "strands": 26,
+        "width_mm": 10.920000000000003,
+        "coupling_W_Rc20u": 549.0621191654524,
+        "coupling_W_Rc100u": 109.8124238330905,
+        "coupling_W_Rc1000u": 10.981242383309048,
+        "model_loss_W": 84.90029134245485,
+        "stekly_no_added_copper": 87.39514746533969,
+        "stekly": 14.746884172770617,
+        "MQE_mJ": 4.166492553770332
+      },
+      {
+        "name": "100 MW 3 s 1e+07",
+        "I_kA": 11.773669391105662,
+        "strands": 38,
+        "width_mm": 15.960000000000003,
+        "coupling_W_Rc20u": 667.1502238003025,
+        "coupling_W_Rc100u": 133.4300447600605,
+        "coupling_W_Rc1000u": 13.343004476006051,
+        "model_loss_W": 30.252635102559097,
+        "stekly_no_added_copper": 63.66636377143324,
+        "stekly": 13.26468888988561,
+        "MQE_mJ": 3.836149982360312
+      },
+      {
+        "name": "100 MW 3 s 1e+08",
+        "I_kA": 11.482668918455577,
+        "strands": 28,
+        "width_mm": 11.76,
+        "coupling_W_Rc20u": 930.9639497554987,
+        "coupling_W_Rc100u": 186.1927899510997,
+        "coupling_W_Rc1000u": 18.619278995109973,
+        "model_loss_W": 171.58902806675843,
+        "stekly_no_added_copper": 85.87582067621028,
+        "stekly": 13.917106283339189,
+        "MQE_mJ": 4.792147494048983
+      },
+      {
+        "name": "100 MW 10 s 1e+07",
+        "I_kA": 12.967818596826925,
+        "strands": 43,
+        "width_mm": 18.06,
+        "coupling_W_Rc20u": 1239.6350171403878,
+        "coupling_W_Rc100u": 247.92700342807754,
+        "coupling_W_Rc1000u": 24.79270034280776,
+        "model_loss_W": 61.68898480184849,
+        "stekly_no_added_copper": 62.33686969308563,
+        "stekly": 12.248161353262578,
+        "MQE_mJ": 4.787330224442069
+      },
+      {
+        "name": "100 MW 30 s 1e+06",
+        "I_kA": 14.14216834074252,
+        "strands": 52,
+        "width_mm": 21.840000000000007,
+        "coupling_W_Rc20u": 282.6632826630091,
+        "coupling_W_Rc100u": 56.532656532601834,
+        "coupling_W_Rc1000u": 5.653265653260184,
+        "model_loss_W": 13.07847558594552,
+        "stekly_no_added_copper": 55.88958698153388,
+        "stekly": 10.851444421691099,
+        "MQE_mJ": 5.817532198419108
+      },
+      {
+        "name": "100 MW 30 s 1e+07",
+        "I_kA": 14.142139439079426,
+        "strands": 48,
+        "width_mm": 20.160000000000004,
+        "coupling_W_Rc20u": 1829.7636841549108,
+        "coupling_W_Rc100u": 365.95273683098213,
+        "coupling_W_Rc1000u": 36.59527368309822,
+        "model_loss_W": 122.2086412433115,
+        "stekly_no_added_copper": 61.095044690366564,
+        "stekly": 11.307620470091006,
+        "MQE_mJ": 5.950214013229281
+      },
+      {
+        "name": "100 MW 100 s 1e+06",
+        "I_kA": 16.571846378650797,
+        "strands": 65,
+        "width_mm": 27.300000000000004,
+        "coupling_W_Rc20u": 739.433623314743,
+        "coupling_W_Rc100u": 147.88672466294864,
+        "coupling_W_Rc1000u": 14.78867246629486,
+        "model_loss_W": 30.941433173016122,
+        "stekly_no_added_copper": 52.53554094824415,
+        "stekly": 10.696113727695531,
+        "MQE_mJ": 6.552762479795582
+      }
+    ],
+    "sweep": {
+      "n": 600,
+      "wins": 154,
+      "over10kA": 90
+    }
+  }
+}

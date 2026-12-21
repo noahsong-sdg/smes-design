@@ -1,0 +1,10 @@
+N=5e+06: ANL RT mean amp 241 MPa, design amp RT 121 / cryo 285 MPa; IIW FAT90 range 66.3 MPa; bolt range 32.0 MPa
+N=5e+07: ANL RT mean amp 225 MPa, design amp RT 113 / cryo 266 MPa; IIW FAT90 range 48.9 MPa; bolt range 20.2 MPa
+navy_pulse  baseline   mass   8.91 t  1.12 kJ/kg  struct  5.83 t sigma    88 MPa  Bpk 10.3 T feas True binding weld_fatigue
+navy_pulse  ring_rt    mass   7.11 t  1.41 kJ/kg  struct  4.01 t sigma   167 MPa  Bpk 10.0 T feas True binding base_fatigue
+navy_pulse  ring_cryo  mass   4.91 t  2.04 kJ/kg  struct  2.16 t sigma   388 MPa  Bpk 9.2 T feas True binding surrogate_pa
+navy_pulse  segmented  mass   8.78 t  1.14 kJ/kg  struct  5.87 t sigma   384 MPa  Bpk 9.9 T feas True binding bolt_fatigue
+orbital_dc  baseline   mass  44.83 t  0.89 kJ/kg  struct 30.86 t sigma    64 MPa  Bpk 9.8 T feas True binding fits_inner_leg
+orbital_dc  ring_rt    mass  26.09 t  1.53 kJ/kg  struct 16.07 t sigma   159 MPa  Bpk 9.8 T feas True binding base_fatigue
+orbital_dc  ring_cryo  mass  19.73 t  2.03 kJ/kg  struct 10.44 t sigma   301 MPa  Bpk 9.6 T feas False binding bolt_fatigue
+orbital_dc  segmented  mass  32.57 t  1.23 kJ/kg  struct 23.07 t sigma   365 MPa  Bpk 9.8 T feas True binding bolt_fatigue

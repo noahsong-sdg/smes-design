@@ -5,8 +5,8 @@ This directory contains solver scripts, Code_Aster command sources and report te
 Reanalyse the retained bundle without running a solver:
 
 ```sh
-.venv/bin/python sim/phaseB7_ring/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB7_ring/retained post7.py --output-dir /Users/noahs/omega-data/smes/phaseB7_ring/analysis/my-check/post mu0
-.venv/bin/python sim/phaseB7_ring/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB7_ring/retained calib.py --output-dir /Users/noahs/omega-data/smes/phaseB7_ring/analysis/my-check/calibration
+.venv/bin/python sim/phaseB7_ring/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB7_ring/retained post7.py --output-dir /Users/noahs/omega-runs/smes/phaseB7_ring/analysis/my-check/post mu0
+.venv/bin/python sim/phaseB7_ring/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB7_ring/retained calib.py --output-dir /Users/noahs/omega-runs/smes/phaseB7_ring/analysis/my-check/calibration
 ```
 
 `calib.py` and `seam_nominal.py` calculate the upper-plug bolt reaction intermediate directly from the selected run arrays, springs and geometry; they never read an old `results_mu0.json` from an output directory. Each postprocessor requires a new `--output-dir` and publishes its complete edition from claimed staging only after success. Existing completed editions cannot be reused or overwritten. Other postprocessors use the same required `--output-dir` option. All seven available retained-analysis paths were replayed after relocation; their JSON SHA-256 hashes exactly match the pre-migration analysis. This preserves numerical results and does not qualify previously failed or unconverged runs.

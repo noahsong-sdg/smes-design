@@ -13,15 +13,14 @@ from pathlib import Path
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from aster_paths import validate_working_directory
+    from smes.campaigns.aster_paths import validate_working_directory
     run_dir = validate_working_directory(Path.cwd())
     import gmsh, json, math, sys
     from geom3 import load_geometry
     geometry = load_geometry(run_dir / "design.json")
     DB, ct = (geometry[k] for k in ('DB', 'ct'))
     TOP = Path(__file__).resolve().parents[2]
-    sys.path.insert(0, str(TOP / "integrated/levers/L01_weldfree")); sys.path.insert(0, str(TOP / "integrated"))
-    import weldfree as WF
+    from smes.integrated.levers.L01_weldfree import weldfree as WF
 
     hs = float(sys.argv[1]) if len(sys.argv) > 1 else 0.005
     d, t = DB, ct

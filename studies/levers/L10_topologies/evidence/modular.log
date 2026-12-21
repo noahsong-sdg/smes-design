@@ -1,0 +1,10 @@
+orbital_dc   N=  1 feas=True a=0.375 Bpk=9.3 mass=43.1 t (0.93 kJ/kg) struct=30.8 capex=20.6 (lr10 20.6, lr20 20.6) TCO=25.0
+orbital_dc   N=  2 feas=True a=0.303 Bpk=11.2 mass=43.0 t (0.93 kJ/kg) struct=31.1 capex=25.5 (lr10 25.1, lr20 24.6) TCO=30.9
+orbital_dc   N=  4 feas=True a=0.249 Bpk=8.6 mass=47.8 t (0.84 kJ/kg) struct=31.7 capex=31.2 (lr10 29.8, lr20 28.5) TCO=37.9
+orbital_dc   N=  8 feas=True a=0.218 Bpk=8.4 mass=53.4 t (0.75 kJ/kg) struct=36.1 capex=41.3 (lr10 37.7, lr20 34.5) TCO=50.1
+orbital_dc   N= 16 feas=True a=0.182 Bpk=7.7 mass=61.7 t (0.65 kJ/kg) struct=36.8 capex=54.7 (lr10 47.3, lr20 41.4) TCO=66.6
+orbital_dc   N= 32 feas=True a=0.152 Bpk=6.3 mass=78.2 t (0.51 kJ/kg) struct=36.8 capex=78.7 (lr10 63.6, lr20 52.7) TCO=96.3
+orbital_dc   N= 64 feas=True a=0.124 Bpk=6.6 mass=104.0 t (0.38 kJ/kg) struct=39.6 capex=126.1 (lr10 91.5, lr20 69.0) TCO=155.0
+ai_smoothing N=  1 feas=True a=0.548 Bpk=5.7 mass=66.2 t (0.60 kJ/kg) struct=43.5 capex=18.9 (lr10 18.9, lr20 18.9) TCO=27.2
+ai_smoothing N=  2 feas=True a=0.467 Bpk=5.5 mass=73.5 t (0.54 kJ/kg) struct=48.2 capex=21.6 (lr10 21.2, lr20 20.8) TCO=31.3
+ai_smoothing N=  4 feas=True a=0.368 Bpk=4.6 mass=89.1 t (0.45 kJ/kg) struct=53.5 capex=24.6 (lr10 23.4, lr20 22.4) TCO=36.4

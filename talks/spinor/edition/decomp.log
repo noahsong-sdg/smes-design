@@ -1,0 +1,3 @@
+MULT 1.560 annuity 12.46
+SMES  capex 12.33 (magnet 3.39 pcs 8.21 controls 0.42 cryocooler 0.31)  opex PV 5.32 (0.427/yr; cryo 11 kW, conv loss 191 kW)  pcs repl 3.95  salvage -2.76  TCO 18.84
+SC    capex 10.27 (bank 2.18 thermal 0.12 pcs 7.58)  opex PV 5.02 (0.403/yr)  repl 4.49  salvage -2.75  TCO 17.03  life 19.5 X 7.3

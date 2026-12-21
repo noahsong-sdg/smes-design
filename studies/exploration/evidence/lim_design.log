@@ -1,0 +1,23 @@
+T A low 800.0 141.04 m 42 I 309 loss kW 31
+T A central 800.0 143.39 m 39 I 330 loss kW 82
+T A high 800.0 149.4 m 34 I 376 loss kW 205
+T A low 3000.0 133.42 m 25 I 516 loss kW 31
+T A central 3000.0 135.42 m 24 I 536 loss kW 82
+T A high 3000.0 140.92 m 22 I 591 loss kW 208
+T B low 800.0 105.32 m 38 I 309 loss kW 28
+T B central 800.0 107.32 m 35 I 334 loss kW 75
+T B high 800.0 112.28 m 30 I 387 loss kW 186
+T B low 3000.0 99.67 m 24 I 493 loss kW 28
+T B central 3000.0 101.38 m 22 I 536 loss kW 75
+T B high 3000.0 105.68 m 20 I 588 loss kW 188
+T cells below central 2 low 0
+100 MW 3 s r_max 1e+09 {'tco': 143.4, 'per_100MW': 143.4, 'low_per_100MW': np.float64(132.9), 'central_per_100MW': np.float64(164.6), 'mag': 12.8, 'learn0.95': 131.2, 'learn0.9': 122.2, 'learn0.85': 115.6} r_out 4.53
+100 MW 1 s r_max 1e+09 {'tco': 107.3, 'per_100MW': 107.3, 'low_per_100MW': np.float64(91.8), 'central_per_100MW': np.float64(106.3), 'mag': 7.8, 'learn0.95': 99.3, 'learn0.9': 93.4, 'learn0.85': 89.0} r_out 3.85
+10 MW 3 s r_max 1e+09 {'tco': 20.3, 'per_100MW': 202.7, 'low_per_100MW': np.float64(137.8), 'central_per_100MW': np.float64(169.5), 'mag': 2.4, 'learn0.95': 178.4, 'learn0.9': 160.3, 'learn0.85': 147.1} r_out 2.19
+10 MW 1 s r_max 1e+09 {'tco': 15.0, 'per_100MW': 150.3, 'low_per_100MW': np.float64(96.7), 'central_per_100MW': np.float64(111.3), 'mag': 1.6, 'learn0.95': 133.6, 'learn0.9': 121.2, 'learn0.85': 112.2} r_out 1.75
+10 MW 3 s r_max 1.8 {'tco': 20.6, 'per_100MW': 205.8, 'low_per_100MW': np.float64(137.8), 'central_per_100MW': np.float64(169.5), 'mag': 2.4, 'learn0.95': 180.7, 'learn0.9': 162.1, 'learn0.85': 148.4} r_out 1.65
+10 MW 1 s r_max 1.8 {'tco': 15.1, 'per_100MW': 150.8, 'low_per_100MW': np.float64(96.7), 'central_per_100MW': np.float64(111.3), 'mag': 1.6, 'learn0.95': 134.1, 'learn0.9': 121.7, 'learn0.85': 112.6} r_out 1.65
+5 MW 3 s r_max 1.8 {'tco': 12.0, 'per_100MW': 239.9, 'low_per_100MW': np.float64(143.2), 'central_per_100MW': np.float64(175.0), 'mag': 1.5, 'learn0.95': 208.5, 'learn0.9': 185.2, 'learn0.85': 168.2} r_out 1.65
+5 MW 1 s r_max 1.8 {'tco': 8.9, 'per_100MW': 178.9, 'low_per_100MW': np.float64(102.1), 'central_per_100MW': np.float64(116.7), 'mag': 1.0, 'learn0.95': 157.0, 'learn0.9': 140.7, 'learn0.85': 128.9} r_out 1.36
+scale 300.0 cells 45 below central [(0.3, 1000000000.0, 348, 381), (1, 100000000.0, 296, 318), (3, 100000000.0, 391, 493)] below low [(3, 100000000.0, 391, 397)]
+scale 1000.0 cells 45 below central [(0.1, 1000000000.0, 860, 897), (0.3, 1000000000.0, 1091, 1270), (1, 100000000.0, 924, 1058), (3, 100000000.0, 1222, 1641)] below low [(3, 100000000.0, 1222, 1324)]

@@ -1,0 +1,15 @@
+20 MW            ride 0.0 s  design   29.6 MJ  18.9 MW | SMES tape-only  17.19  bottom-up  18.84  SC  17.03  SMES-SC  +1.80 $M | magnet $3.29M, budget none
+20 MW            ride 0.2 s  design   33.9 MJ  21.7 MW | SMES tape-only  19.23  bottom-up  21.01  SC  18.71  SMES-SC  +2.31 $M | magnet $3.53M, budget none
+20 MW            ride 0.5 s  design   40.4 MJ  21.7 MW | SMES tape-only  19.48  bottom-up  21.26  SC  18.79  SMES-SC  +2.48 $M | magnet $3.57M, budget none
+20 MW            ride 1.0 s  design   51.3 MJ  21.7 MW | SMES tape-only  19.95  bottom-up  21.93  SC  18.93  SMES-SC  +3.00 $M | magnet $4.04M, budget none
+20 MW            ride 2.0 s  design   73.0 MJ  21.7 MW | SMES tape-only  20.73  bottom-up  23.03  SC  19.17  SMES-SC  +3.86 $M | magnet $4.93M, budget none
+100 MW lockstep  ride 0.0 s  design  147.9 MJ  94.7 MW | SMES tape-only  77.47  bottom-up  82.79  SC  83.22  SMES-SC  -0.43 $M | magnet $9.61M, budget $10.39M
+100 MW lockstep  ride 0.2 s  design  169.6 MJ 108.5 MW | SMES tape-only  87.03  bottom-up  92.71  SC  91.58  SMES-SC  +1.13 $M | magnet $10.70M, budget $8.58M
+100 MW lockstep  ride 0.5 s  design  202.2 MJ 108.5 MW | SMES tape-only  88.02  bottom-up  94.13  SC  91.99  SMES-SC  +2.15 $M | magnet $11.22M, budget $7.28M
+100 MW lockstep  ride 1.0 s  design  256.5 MJ 108.5 MW | SMES tape-only  89.60  bottom-up  96.58  SC  92.70  SMES-SC  +3.88 $M | magnet $13.84M, budget $6.14M
+100 MW lockstep  ride 2.0 s  design  365.0 MJ 108.5 MW | SMES tape-only  92.05  bottom-up 100.21  SC  93.88  SMES-SC  +6.33 $M | magnet $15.78M, budget $3.55M
+100 MW grid      ride 0.0 s  design  948.8 MJ 138.4 MW | SMES tape-only 122.85  bottom-up 137.54  SC 122.48  SMES-SC +15.06 $M | magnet $28.26M, budget none
+100 MW grid      ride 0.2 s  design  970.6 MJ 138.4 MW | SMES tape-only 123.18  bottom-up 137.88  SC 122.72  SMES-SC +15.17 $M | magnet $29.00M, budget none
+100 MW grid      ride 0.5 s  design 1003.1 MJ 138.4 MW | SMES tape-only 123.62  bottom-up 138.56  SC 123.08  SMES-SC +15.48 $M | magnet $28.61M, budget none
+100 MW grid      ride 1.0 s  design 1057.4 MJ 138.4 MW | SMES tape-only 127.03  bottom-up 139.67  SC 123.66  SMES-SC +16.01 $M | magnet $29.71M, budget none
+100 MW grid      ride 2.0 s  design 1165.9 MJ 138.4 MW | SMES tape-only 125.92  bottom-up 142.24  SC 124.77  SMES-SC +17.46 $M | magnet $32.15M, budget none

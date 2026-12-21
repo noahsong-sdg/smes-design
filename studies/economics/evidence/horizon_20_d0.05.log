@@ -1,0 +1,23 @@
+--- 20 yr, disc 0.05
+central SMES by mf [(0.0, np.float64(17.19)), (1.0, np.float64(18.84)), (2.0, np.float64(20.06)), (3.0, np.float64(21.15)), (5.0, np.float64(23.29))]
+   SC $12000 k1.0: 18.34  life 17.6  X 8.3  break-even mf 0.7013524379041755
+   SC $12000 k1.5: 17.03  life 19.5  X 7.3  break-even mf None
+   SC $12000 k2.0: 16.40  life 26.2  X 7.8  break-even mf None
+   SC $18000 k1.0: 20.44  life 16.2  X 7.8  break-even mf 2.346605579249914
+   SC $18000 k1.5: 18.36  life 19.6  X 6.0  break-even mf 0.7093149898577397
+   SC $18000 k2.0: 17.47  life 23.3  X 7.3  break-even mf 0.1725681508263807
+compliant SMES by mf [(0.0, np.float64(19.72)), (1.0, np.float64(22.08)), (2.0, np.float64(24.06)), (3.0, np.float64(25.9)), (5.0, np.float64(29.48))]
+   SC $12000 k1.0: 19.42  life 18.6  X 3.4  break-even mf None
+   SC $12000 k1.5: 18.19  life 19.9  X 3.0  break-even mf None
+   SC $12000 k2.0: 17.55  life 27.3  X 3.4  break-even mf None
+   SC $18000 k1.0: 21.57  life 17.2  X 3.2  break-even mf 0.7847831894221614
+   SC $18000 k1.5: 19.64  life 19.9  X 3.0  break-even mf None
+   SC $18000 k2.0: 18.75  life 24.6  X 3.2  break-even mf None
+harsh SMES by mf [(0.0, np.float64(20.23)), (1.0, np.float64(22.68)), (2.0, np.float64(24.64)), (3.0, np.float64(26.49)), (5.0, np.float64(30.08))]
+   SC $12000 k1.0: 20.02  life 19.5  X 3.6  break-even mf None
+   SC $12000 k1.5: 18.77  life 19.5  X 3.4  break-even mf None
+   SC $12000 k2.0: 18.10  life 29.3  X 3.6  break-even mf None
+   SC $18000 k1.0: 22.24  life 18.1  X 3.4  break-even mf 0.8206889864018451
+   SC $18000 k1.5: 20.26  life 20.7  X 2.8  break-even mf 0.01469790375529102
+   SC $18000 k2.0: 19.32  life 23.7  X 3.2  break-even mf None
+46 s

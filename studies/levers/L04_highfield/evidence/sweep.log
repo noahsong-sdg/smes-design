@@ -1,0 +1,10 @@
+kim|fit|8.05|8|fixB8         feas True  Bnom  8.02 Bpk 10.23 m   9.14 t V  4.58 m3 1.09 kJ/kg 2.18 kJ/L a/t 7.2 t 32mm a 0.227 rc 0.419 SFw 1.02 Qeff 4.8
+kim|fit|10.05|8|fixB10       feas True  Bnom 10.01 Bpk 13.25 m   8.73 t V  3.50 m3 1.15 kJ/kg 2.86 kJ/L a/t 5.2 t 40mm a 0.208 rc 0.415 SFw 1.01 Qeff 4.6
+kim|fit|12.05|8|fixB12       feas True  Bnom 12.04 Bpk 16.34 m   9.28 t V  2.77 m3 1.08 kJ/kg 3.61 kJ/L a/t 4.0 t 46mm a 0.183 rc 0.397 SFw 1.01 Qeff 4.2
+kim|fit|14.05|8|fixB14       feas False Bnom 14.04 Bpk 16.22 m   7.69 t V  2.17 m3 1.30 kJ/kg 4.60 kJ/L a/t 4.1 t 39mm a 0.159 rc 0.363 SFw 0.99 Qeff 4.0
+kim|fit|16.05|8|fixB16       feas False Bnom 16.01 Bpk 17.88 m   7.95 t V  1.91 m3 1.26 kJ/kg 5.24 kJ/L a/t 3.6 t 47mm a 0.169 rc 0.383 SFw 1.00 Qeff 3.9
+mirai|membrane|8.05|8|fixB8  feas True  Bnom  8.01 Bpk 10.69 m  14.53 t V  5.16 m3 0.69 kJ/kg 1.94 kJ/L a/t 4.4 t 55mm a 0.246 rc 0.472 SFw 1.01 Qeff 8.6
+mirai|membrane|10.05|8|fixB10 feas False Bnom 10.01 Bpk 14.70 m  17.16 t V  4.20 m3 0.58 kJ/kg 2.38 kJ/L a/t 2.4 t 82mm a 0.198 rc 0.450 SFw 0.99 Qeff 11.2
+mirai|membrane|12.05|8|fixB12 feas False Bnom 12.00 Bpk 15.45 m   8.06 t V  2.71 m3 1.24 kJ/kg 3.69 kJ/L a/t 4.8 t 40mm a 0.191 rc 0.399 SFw 0.45 Qeff 8.3
+mirai|membrane|14.05|8|fixB14 feas False Bnom 14.02 Bpk 15.89 m   4.37 t V  1.98 m3 2.29 kJ/kg 5.05 kJ/L a/t 10.2 t 18mm a 0.182 rc 0.367 SFw 0.20 Qeff 6.9
+mirai|membrane|16.05|8|fixB16 feas False Bnom 16.01 Bpk 16.42 m   4.10 t V  1.60 m3 2.44 kJ/kg 6.23 kJ/L a/t 10.5 t 15mm a 0.158 rc 0.339 SFw 0.18 Qeff 6.7

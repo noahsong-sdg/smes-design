@@ -1,0 +1,76 @@
+{
+ "E_MJ": 63.278830005625686,
+ "tape_musd": 2.0796673482583277,
+ "rest_musd": 1.2134482139266871,
+ "first_unit_musd": {
+  "median": 18.297409903929537,
+  "p05": 4.785221450086696
+ },
+ "first_unit_total_ratio": {
+  "median": 5.556261102416043,
+  "p05": 1.4530985505141685
+ },
+ "first_unit_mf": {
+  "median": 13.365005914171658,
+  "p05": 2.2296411752696597
+ },
+ "targets": {
+  "central $18k k1 (20 yr)": 2.35,
+  "no rack caps $18k k1 (40 yr)": 2.67,
+  "3 s lockstep k1.5 $12k (20 yr)": 1.63,
+  "1 s lockstep k1.5 $12k (20 yr)": 2.74,
+  "1 s lockstep k1.5 $12k (40 yr)": 3.19
+ },
+ "table": {
+  "median|central $18k k1 (20 yr)": {
+   "pr0.8": 222,
+   "pr0.85": 1659,
+   "pr0.9": 92546
+  },
+  "median|no rack caps $18k k1 (40 yr)": {
+   "pr0.8": 149,
+   "pr0.85": 963,
+   "pr0.9": 39958
+  },
+  "median|3 s lockstep k1.5 $12k (20 yr)": {
+   "pr0.8": 690,
+   "pr0.85": 7895,
+   "pr0.9": 1027067
+  },
+  "median|1 s lockstep k1.5 $12k (20 yr)": {
+   "pr0.8": 138,
+   "pr0.85": 862,
+   "pr0.9": 33703
+  },
+  "median|1 s lockstep k1.5 $12k (40 yr)": {
+   "pr0.8": 86,
+   "pr0.85": 451,
+   "pr0.9": 12394
+  },
+  "p05|central $18k k1 (20 yr)": {
+   "pr0.8": 1,
+   "pr0.85": 1,
+   "pr0.9": 1
+  },
+  "p05|no rack caps $18k k1 (40 yr)": {
+   "pr0.8": 1,
+   "pr0.85": 1,
+   "pr0.9": 1
+  },
+  "p05|3 s lockstep k1.5 $12k (20 yr)": {
+   "pr0.8": 3,
+   "pr0.85": 4,
+   "pr0.9": 8
+  },
+  "p05|1 s lockstep k1.5 $12k (20 yr)": {
+   "pr0.8": 1,
+   "pr0.85": 1,
+   "pr0.9": 1
+  },
+  "p05|1 s lockstep k1.5 $12k (40 yr)": {
+   "pr0.8": 1,
+   "pr0.85": 1,
+   "pr0.9": 1
+  }
+ }
+}

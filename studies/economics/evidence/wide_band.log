@@ -1,0 +1,2 @@
+usage: wide_band.py [-h] (--run-dir RUN_DIR | --summarize-only ROWS_JSONL) [n]
+wide_band.py: error: one of the arguments --run-dir --summarize-only is required

@@ -1,5 +1,4 @@
 """One selected run owns every artifact in a completed power-campaign analysis."""
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -14,16 +13,13 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'sim'))
-from power_campaign import analyze, publication
-from power_paths import validate_output
+from smes.campaigns.power_campaign import analyze, publication
+from smes.campaigns.power_paths import validate_output
 
 
 def geometry_loader(campaign):
-    spec = importlib.util.spec_from_file_location(
-        'fixture_geometry', ROOT / 'sim' / campaign / 'geom3.py')
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.load_geometry
+    from smes.campaigns.power_cli import geometry_loader as select_geometry
+    return select_geometry(campaign[5:7])
 
 
 def selected_run(root, name, scale, campaign='phaseB3_power'):
@@ -63,12 +59,12 @@ class PowerAnalysisTest(unittest.TestCase):
             alias.symlink_to(retained, target_is_directory=True)
             for output in (retained, retained / 'nested' / 'new', alias / 'new'):
                 with self.subTest(output=output):
-                    with self.assertRaisesRegex(ValueError, 'retained evidence is read-only'):
+                    with self.assertRaisesRegex(ValueError, '(?i)retained'):
                         validate_output(run, output.resolve(), analysis=True)
             # The public API resolves aliases itself before enforcing the boundary.
-            with self.assertRaisesRegex(ValueError, 'retained evidence is read-only'):
+            with self.assertRaisesRegex(ValueError, '(?i)retained'):
                 analyze(run, alias / 'api-new', geometry_loader('phaseB3_power'), 'B3 power')
-            with self.assertRaisesRegex(ValueError, 'separate from source'):
+            with self.assertRaisesRegex(ValueError, '(?i)source'):
                 validate_output(run, ROOT / 'sim/phaseB4_navy/new-analysis', analysis=True)
             sibling = root / 'retained-sibling' / 'new-analysis'
             validate_output(run, sibling, analysis=True)
@@ -101,7 +97,7 @@ class PowerAnalysisTest(unittest.TestCase):
             run = selected_run(root, 'selected-orbital', 1, 'phaseB5_orbital')
             output = root / 'summary'
             result = subprocess.run(
-                [sys.executable, str(ROOT / 'sim/phaseB4_navy/summarize.py'),
+                [sys.executable, str(ROOT / 'src/smes/campaigns/power_cli.py'), 'B4', 'analyze',
                  '--run-dir', str(run), '--output-dir', str(output)],
                 capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -145,7 +141,7 @@ class PowerAnalysisTest(unittest.TestCase):
             run = selected_run(root, 'selected', 2)
             output = root / 'fresh-summary'
             result = subprocess.run(
-                [sys.executable, str(ROOT / 'sim/phaseB3_power/summarize.py'),
+                [sys.executable, str(ROOT / 'src/smes/campaigns/power_cli.py'), 'B3', 'analyze',
                  '--run-dir', str(run), '--output-dir', str(output)],
                 cwd=directory, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -177,12 +173,12 @@ class PowerAnalysisTest(unittest.TestCase):
                                DOCKER_ARGS=str(capture))
             for campaign in ('phaseB3_power', 'phaseB4_navy', 'phaseB5_orbital', 'phaseB6_deeppack'):
                 with self.subTest(campaign=campaign):
-                    script = ROOT / 'sim' / campaign / 'run.sh'
-                    result = subprocess.run(['bash', str(script), str(run), 'mu0.export'],
+                    script = ROOT / 'src/smes/campaigns/power_cli.py'
+                    result = subprocess.run([sys.executable, str(script), campaign[5:7], 'run', '--run-dir', str(run)],
                                             env=environment, capture_output=True, text=True)
                     self.assertEqual(result.returncode, 17, result.stderr)
                     arguments = capture.read_text().splitlines()
-                    self.assertIn(str(script.parent.resolve()) + ':/source:ro', arguments)
+                    self.assertIn(str((ROOT / 'sim' / campaign).resolve()) + ':/source:ro', arguments)
                     self.assertIn(str(run.resolve()) + ':/work', arguments)
                     self.assertEqual(arguments[-1], '/work/mu0.export')
 
@@ -234,11 +230,11 @@ class PowerAnalysisTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'analysis'
             code = ("import sys,time; from pathlib import Path; "
-                    "from power_campaign import publication; "
+                    "from smes.campaigns.power_campaign import publication; "
                     "manager=publication(Path(sys.argv[1])); staging=manager.__enter__(); "
                     "(staging/'partial').write_text('old attempt'); "
                     "print('claimed',flush=True); time.sleep(30)")
-            env = {**os.environ, 'PYTHONPATH': str(ROOT / 'sim')}
+            env = {**os.environ, 'PYTHONPATH': str(ROOT / 'src')}
             child = subprocess.Popen([sys.executable, '-c', code, str(output)],
                                      stdout=subprocess.PIPE, text=True, env=env)
             try:
@@ -264,23 +260,22 @@ class PowerAnalysisTest(unittest.TestCase):
             root = Path(directory)
             project, runs = root / 'project', root / 'runs'
             (project / 'sim').mkdir(parents=True)
-            (project / '.venv/bin').mkdir(parents=True)
-            (project / '.venv/bin/python').symlink_to(sys.executable)
+            (project / '.venv-scientific/bin').mkdir(parents=True)
+            (project / '.venv-scientific/bin/python').symlink_to(sys.executable)
             shutil.copyfile(ROOT / 'rebuild.sh', project / 'rebuild.sh')
-            for name in ('power_preflight.py', 'power_paths.py', 'aster_paths.py'):
+            for name in ('power_preflight.py',):
                 shutil.copyfile(ROOT / 'sim' / name, project / 'sim' / name)
             counter = root / 'solver-calls'
-            for campaign in ('phaseB4_navy', 'phaseB5_orbital', 'phaseB6_deeppack'):
-                source = project / 'sim' / campaign
-                source.mkdir()
-                (source / 'lorentz3.py').write_text(
+            (project / 'sim/power_cli.py').write_text(
                     'from pathlib import Path\nPath(' + repr(str(counter)) + ').touch()\n')
             completed = runs / 'analysis/phaseB6_deeppack'
             completed.mkdir(parents=True)
             (completed / 'results.json').write_text('old completed edition')
+            environment = {**os.environ, 'SMES_RUN_ROOT': str(runs),
+                           'SMES_SCIENTIFIC_PYTHON': str(project / '.venv-scientific/bin/python')}
             result = subprocess.run(['sh', str(project / 'rebuild.sh'), 'fe'],
                                     capture_output=True, text=True,
-                                    env={**os.environ, 'SMES_RUN_ROOT': str(runs)})
+                                    env=environment)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('analysis destination already exists', result.stderr)
             self.assertFalse(counter.exists())

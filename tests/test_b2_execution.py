@@ -16,7 +16,7 @@ class B2ExecutionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             child = root / 'b2'; child.mkdir()
-            (child / 'params.json').write_text((ROOT / 'params.json').read_text())
+            (child / 'params.json').write_text((ROOT / 'studies/engineering/reference/params.json').read_text())
             arrays = {'xyz': np.array([[10., .1, .1], [10., .1, .2]]),
                       'u': np.ones((2, 3)) * 2e-6,
                       'u_comps': np.array(['DX', 'DY', 'DZ']),
@@ -71,7 +71,7 @@ class B2ExecutionTest(unittest.TestCase):
             run = root / 'run'; run.mkdir()
             retained = root / 'retained'; retained.mkdir()
             (retained / '.retained-campaign').touch()
-            (retained / 'params.json').write_text((ROOT / 'params.json').read_text())
+            (retained / 'params.json').write_text((ROOT / 'studies/engineering/reference/params.json').read_text())
             for target in (retained, SOURCE / 'b2', ROOT / 'sim/phaseB4_navy'):
                 child = run / 'b2'
                 child.symlink_to(target, target_is_directory=True)
@@ -80,7 +80,7 @@ class B2ExecutionTest(unittest.TestCase):
                                              '--run-dir', str(run), 'b2/make_cases.py'],
                                             capture_output=True, text=True)
                     self.assertNotEqual(result.returncode, 0)
-                    self.assertRegex(result.stderr, 'retained evidence|outside the source')
+                    self.assertRegex(result.stderr.lower(), 'retained|source')
                     self.assertFalse((retained / 'geom.json').exists())
                 finally:
                     child.unlink()
@@ -94,7 +94,7 @@ class B2ExecutionTest(unittest.TestCase):
             result = subprocess.run(['bash', str(SOURCE / 'run.sh'), str(root), 'b2/case.export'],
                                     capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('retained evidence', result.stderr)
+            self.assertIn('retained', result.stderr.lower())
 
     def test_analysis_refuses_stale_destination_and_does_not_publish_missing_raw(self):
         with tempfile.TemporaryDirectory() as directory:

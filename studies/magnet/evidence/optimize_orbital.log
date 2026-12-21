@@ -1,0 +1,4 @@
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+orbital_dc    cowound  obj    77.468 feas True  I_kA=15.3 B_nom_T=7.74 k=4 n=18.2 aspect=3.99
+orbital_dc    plain    obj    75.052 feas True  I_kA=11.7 B_nom_T=7.89 k=3.99 n=17.7 aspect=3.51

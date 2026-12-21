@@ -1,0 +1,8 @@
+Kf_body_eff 1.285; Kf_seam_eff KJ1.43 1.768, KJ1.78 2.200, KJ1.0 1.285; q_c 0.160
+L01_basis(recomputed)                            ring_rt  35.9 t  t_case  39.2 mm  sigma   159  joint  nan t  supercap  52.3 t  ratio 1.46  binding base_fatigue
+FE_cal, margin 1.00                              ring_rt  38.2 t  t_case  42.3 mm  sigma   133  joint  nan t  supercap  52.3 t  ratio 1.37  binding fits_inner_leg
+FE_cal, margin 1.15                              ring_rt  42.6 t  t_case  46.3 mm  sigma   133  joint  nan t  supercap  52.3 t  ratio 1.23  binding base_fatigue
+FE_cal, margin 1.15, mu 0.20                     ring_rt  42.9 t  t_case  44.1 mm  sigma   133  joint  nan t  supercap  52.3 t  ratio 1.22  binding fits_inner_leg
+no joint knockdown (KJ 1.0), margin 1.00         ring_rt  31.1 t  t_case  32.5 mm  sigma   184  joint  nan t  supercap  52.3 t  ratio 1.68  binding base_fatigue
+fitted bolts in bearing (KJ 1.78), margin 1.15   ring_rt  47.1 t  t_case  55.0 mm  sigma   108  joint  nan t  supercap  52.3 t  ratio 1.11  binding base_fatigue
+adverse: KJ 1.78, margin 1.30, production Ic     ring_rt  51.3 t  t_case  54.9 mm  sigma   108  joint  nan t  supercap  52.3 t  ratio 1.02  binding dump_voltage

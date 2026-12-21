@@ -1,0 +1,8 @@
+{
+  "outputs": {
+    "geometry.json": "25ddf7c75c8590699fbea963aba3b2fb951b7c61df40828f8641e60e1f0a868e",
+    "run-spec.json": "ebaa3c1b1d577f44a2eac8d9adba6d734467ad5ad3bca349687f0c6c66f1659f"
+  },
+  "schema": "smes-study-completion-v1",
+  "status": "complete"
+}

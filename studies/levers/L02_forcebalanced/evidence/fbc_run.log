@@ -1,0 +1,16 @@
+baseline: E=13.37 MJ  Bpk=10.31 T  A=3.97  mass=8.91 t  struct=5829 kg  parts={'struct': 5829, 'cryostat': 1206, 'cryo': 507, 'pcs': 800, 'wind': 573}  sigma_fat=88 MPa
+A= 2.0 TF  N=None  Uvir/Uan=1.034 Umem/Uvir=1.057 clos=0.010  s_th=+1.88 (an +2.00)  s_ph=-0.83 (an -1.00)  Q_tresca=2.74 Q_uni=2.78 Q_flat=6.97  navy a=0.300 R=0.60  Am=30.1 MA.m  dipole=0.00e+00
+A= 2.0 VLC N=3  Uvir/Uan=1.125 Umem/Uvir=1.030 clos=0.008  s_th=+0.74 (an +0.66)  s_ph=+0.29 (an +0.34)  Q_tresca=1.29 Q_uni=1.33 Q_flat=4.27  navy a=0.253 R=0.51  Am=25.2 MA.m  dipole=3.49e+06
+A= 2.0 FBC N=4  Uvir/Uan=1.096 Umem/Uvir=1.038 clos=0.009  s_th=+1.09 (an +1.08)  s_ph=-0.05 (an -0.08)  Q_tresca=1.58 Q_uni=1.61 Q_flat=5.43  navy a=0.269 R=0.54  Am=26.8 MA.m  dipole=3.19e+06
+A= 3.0 TF  N=None  Uvir/Uan=1.035 Umem/Uvir=1.059 clos=0.011  s_th=+1.91 (an +2.00)  s_ph=-0.85 (an -1.00)  Q_tresca=2.80 Q_uni=2.83 Q_flat=4.91  navy a=0.222 R=0.66  Am=32.4 MA.m  dipole=0.00e+00
+A= 3.0 VLC N=4  Uvir/Uan=1.073 Umem/Uvir=1.022 clos=0.009  s_th=+0.45 (an +0.38)  s_ph=+0.58 (an +0.62)  Q_tresca=0.91 Q_uni=1.05 Q_flat=1.66  navy a=0.170 R=0.51  Am=23.2 MA.m  dipole=3.53e+06
+A= 3.0 FBC N=6  Uvir/Uan=1.060 Umem/Uvir=1.035 clos=0.010  s_th=+0.95 (an +0.94)  s_ph=+0.08 (an +0.06)  Q_tresca=1.20 Q_uni=1.23 Q_flat=2.69  navy a=0.191 R=0.57  Am=26.6 MA.m  dipole=3.40e+06
+A= 4.0 TF  N=None  Uvir/Uan=1.035 Umem/Uvir=1.060 clos=0.011  s_th=+1.92 (an +2.00)  s_ph=-0.86 (an -1.00)  Q_tresca=2.82 Q_uni=2.85 Q_flat=4.22  navy a=0.188 R=0.75  Am=34.6 MA.m  dipole=0.00e+00
+A= 4.0 VLC N=6  Uvir/Uan=1.049 Umem/Uvir=1.023 clos=0.010  s_th=+0.51 (an +0.48)  s_ph=+0.51 (an +0.52)  Q_tresca=0.81 Q_uni=1.02 Q_flat=1.62  navy a=0.144 R=0.58  Am=24.1 MA.m  dipole=3.84e+06
+A= 4.0 FBC N=9  Uvir/Uan=1.044 Umem/Uvir=1.036 clos=0.011  s_th=+1.01 (an +1.02)  s_ph=+0.03 (an -0.02)  Q_tresca=1.18 Q_uni=1.20 Q_flat=2.14  navy a=0.162 R=0.65  Am=28.1 MA.m  dipole=3.69e+06
+A= 6.0 TF  N=None  Uvir/Uan=1.035 Umem/Uvir=1.060 clos=0.012  s_th=+1.93 (an +2.00)  s_ph=-0.87 (an -1.00)  Q_tresca=2.83 Q_uni=2.87 Q_flat=3.68  navy a=0.154 R=0.92  Am=38.6 MA.m  dipole=0.00e+00
+A= 6.0 VLC N=10  Uvir/Uan=1.033 Umem/Uvir=1.023 clos=0.011  s_th=+0.56 (an +0.55)  s_ph=+0.47 (an +0.45)  Q_tresca=0.72 Q_uni=1.02 Q_flat=1.59  navy a=0.117 R=0.70  Am=25.7 MA.m  dipole=4.63e+06
+A= 6.0 FBC N=14  Uvir/Uan=1.034 Umem/Uvir=1.034 clos=0.012  s_th=+0.96 (an +0.97)  s_ph=+0.08 (an +0.03)  Q_tresca=1.03 Q_uni=1.08 Q_flat=1.75  navy a=0.130 R=0.78  Am=29.8 MA.m  dipole=4.57e+06
+A=10.0 TF  N=None  Uvir/Uan=1.036 Umem/Uvir=1.060 clos=0.012  s_th=+1.93 (an +2.00)  s_ph=-0.87 (an -1.00)  Q_tresca=2.84 Q_uni=2.87 Q_flat=3.32  navy a=0.126 R=1.26  Am=45.1 MA.m  dipole=0.00e+00
+A=10.0 VLC N=17  Uvir/Uan=1.025 Umem/Uvir=1.020 clos=0.012  s_th=+0.50 (an +0.49)  s_ph=+0.52 (an +0.51)  Q_tresca=0.63 Q_uni=1.02 Q_flat=1.55  navy a=0.090 R=0.90  Am=27.4 MA.m  dipole=6.25e+06
+A=10.0 FBC N=26  Uvir/Uan=1.028 Umem/Uvir=1.034 clos=0.012  s_th=+0.98 (an +1.00)  s_ph=+0.05 (an +0.00)  Q_tresca=1.02 Q_uni=1.06 Q_flat=1.77  navy a=0.104 R=1.04  Am=33.8 MA.m  dipole=6.31e+06

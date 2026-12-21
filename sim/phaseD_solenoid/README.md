@@ -14,3 +14,8 @@ The architecture study selected solenoids with two formulas only: hoop stress JÂ
 | Designs that fail a limit of 120 MPa axial | not more than one third |
 
 **Rule.** If the FE hoop stress or the FE axial stress is more than the allowable value for the lowest-cost NbTi design, that design is not feasible. The report must then say so, and not only show a margin.
+
+## Numerical command contract
+`fe.py --diagnostic` prints the analytic rotating-ring mesh errors without an acceptance claim. The quick rebuild uses this mode because no analytic error tolerance has been admitted for this benchmark.
+
+`fe.py --verify --verify-tolerance FRACTION` requires every reported relative hoop-stress error to be finite and at most the selected nonnegative fraction (for example, 0.01 means 1%). The selected tolerance is an explicit caller criterion, not a newly established physical-validation threshold. Missing or invalid tolerances fail. Existing campaign receipts remain historical.

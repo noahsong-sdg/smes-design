@@ -2,7 +2,7 @@
 import sys
 from contextlib import ExitStack
 from pathlib import Path
-from power_paths import claim_output, validate_output
+from smes.campaigns.power_paths import claim_output, validate_output
 
 
 def preflight(run_root):

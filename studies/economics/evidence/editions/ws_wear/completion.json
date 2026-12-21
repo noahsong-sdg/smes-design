@@ -1,0 +1,8 @@
+{
+  "outputs": {
+    "run-spec.json": "c2e7da773dfa76af58b43dfc4575aefe8ab5e640417094f6eafcb508b6285d74",
+    "ws_wear.json": "7bc9698bb9501fd522446f61ff78a7197b78410294b5658baca93e548ecd812b"
+  },
+  "schema": "smes-study-completion-v1",
+  "status": "complete"
+}

@@ -1,0 +1,1041 @@
+{
+ "assumptions": {
+  "N_GPU": 12060.840322804974,
+  "n_racks": 167.51167115006908,
+  "gpu_kw": 1.8,
+  "psu_J_per_gpu": 65.0,
+  "psu_usable": 0.5,
+  "lic_shelf_J": 300000.0,
+  "lic_shelf_W": 20000.0,
+  "lic_usable": 0.75,
+  "lic_shelf_usd": [
+   8000.0,
+   15000.0,
+   30000.0
+  ],
+  "mult": 1.56,
+  "sc_usd_kwh": 12000.0,
+  "sc_k": 1.5,
+  "tape_usd_m": 18.0,
+  "bbu_cycles": [
+   1000.0,
+   3000.0
+  ],
+  "annuity": 12.462210342539992
+ },
+ "rows": [
+  {
+   "trace": "central",
+   "tier": "none",
+   "adopt": 0.0,
+   "E_MJ": 20.17121725242459,
+   "P_MW": 17.795833393590918,
+   "load_pp5_MW": 19.46388304658509,
+   "thru_GWh_yr": 23.624506684544205,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 17.79717467774136,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 17.863189336838133,
+   "smes_mf1": 19.416068932990918
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.0,
+   "E_MJ": 20.17121725242459,
+   "P_MW": 17.795833393590918,
+   "load_pp5_MW": 19.46388304658509,
+   "thru_GWh_yr": 23.624506684544205,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 17.79717467774136,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 17.863189336838133,
+   "smes_mf1": 19.416068932990918
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.25,
+   "E_MJ": 19.998086080741025,
+   "P_MW": 17.10074393430235,
+   "load_pp5_MW": 19.344926848856367,
+   "thru_GWh_yr": 23.336430569837134,
+   "rack_fc_hz": 8.458485748779,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 7370715.935994483,
+   "sc_facility_musd": 17.261922539385218,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.5,
+   "E_MJ": 19.852764907638768,
+   "P_MW": 16.980783924773807,
+   "load_pp5_MW": 19.274861428230835,
+   "thru_GWh_yr": 23.093804743543554,
+   "rack_fc_hz": 8.458485748779,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 7370715.935994483,
+   "sc_facility_musd": 17.123852446508295,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 17.24528500738678,
+   "smes_mf1": 18.796904414603887
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.75,
+   "E_MJ": 19.752852741432033,
+   "P_MW": 16.925153930030437,
+   "load_pp5_MW": 19.220845131110142,
+   "thru_GWh_yr": 22.92623448635753,
+   "rack_fc_hz": 8.458485748779,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 7370715.935994483,
+   "sc_facility_musd": 17.050108078594224,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 1.0,
+   "E_MJ": 19.71608743913386,
+   "P_MW": 16.90577745607423,
+   "load_pp5_MW": 19.220200271164625,
+   "thru_GWh_yr": 22.861195692042852,
+   "rack_fc_hz": 8.458485748779,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 7370715.935994483,
+   "sc_facility_musd": 17.024394302820518,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 17.12802708459745,
+   "smes_mf1": 18.817423641986377
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.0,
+   "E_MJ": 20.17121725242459,
+   "P_MW": 17.795833393590918,
+   "load_pp5_MW": 19.46388304658509,
+   "thru_GWh_yr": 23.624506684544205,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 17.79717467774136,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 17.863189336838133,
+   "smes_mf1": 19.416068932990918
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.25,
+   "E_MJ": 19.523286004841214,
+   "P_MW": 16.96008741656042,
+   "load_pp5_MW": 18.887264845413764,
+   "thru_GWh_yr": 22.094995272643715,
+   "rack_fc_hz": 1.3158664493151366,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 430791.25963769935,
+   "sc_facility_musd": 16.876864169201124,
+   "rack_musd": {
+    "8k": 0.5226364139882155,
+    "15k": 0.979943276227904,
+    "30k": 1.959886552455808
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.5,
+   "E_MJ": 18.86264926231487,
+   "P_MW": 16.124347398015548,
+   "load_pp5_MW": 18.53922779291567,
+   "thru_GWh_yr": 20.597122292300085,
+   "rack_fc_hz": 1.3158664493151366,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 430791.25963769935,
+   "sc_facility_musd": 15.963132721305188,
+   "rack_musd": {
+    "8k": 1.045272827976431,
+    "15k": 1.959886552455808,
+    "30k": 3.919773104911616
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 16.314857901415227,
+   "smes_mf1": 17.92364211733378
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.75,
+   "E_MJ": 18.216411975593893,
+   "P_MW": 15.288734135377188,
+   "load_pp5_MW": 18.191190740304776,
+   "thru_GWh_yr": 19.12969659742923,
+   "rack_fc_hz": 1.3158664493151366,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 430791.25963769935,
+   "sc_facility_musd": 15.09500381963901,
+   "rack_musd": {
+    "8k": 1.5679092419646463,
+    "15k": 2.939829828683712,
+    "30k": 5.879659657367424
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 1.0,
+   "E_MJ": 17.60237207774327,
+   "P_MW": 14.453529279640506,
+   "load_pp5_MW": 17.843153687860926,
+   "thru_GWh_yr": 17.745229768072697,
+   "rack_fc_hz": 1.3158664493151366,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 430791.25963769935,
+   "sc_facility_musd": 14.198509879498083,
+   "rack_musd": {
+    "8k": 2.090545655952862,
+    "15k": 3.919773104911616,
+    "30k": 7.839546209823232
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 14.818141059422832,
+   "smes_mf1": 16.136513083995254
+  },
+  {
+   "trace": "central",
+   "tier": "licN",
+   "adopt": 0.0,
+   "E_MJ": 20.17121725242459,
+   "P_MW": 17.795833393590918,
+   "load_pp5_MW": 19.46388304658509,
+   "thru_GWh_yr": 23.624506684544205,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 17.79717467774136,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "central",
+   "tier": "licN",
+   "adopt": 0.25,
+   "E_MJ": 12.33791462499565,
+   "P_MW": 13.322050181460401,
+   "load_pp5_MW": 15.053408810989849,
+   "thru_GWh_yr": 16.790334036097306,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 310258.0577028804,
+   "sc_facility_musd": 13.203537798688238,
+   "rack_musd": {
+    "8k": 3.1358184839292926,
+    "15k": 5.879659657367424,
+    "30k": 11.759319314734848
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "central",
+   "tier": "licN",
+   "adopt": 0.5,
+   "E_MJ": 7.916005006046219,
+   "P_MW": 8.859443881799708,
+   "load_pp5_MW": 10.691825352239244,
+   "thru_GWh_yr": 11.003412538654253,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 310258.0577028804,
+   "sc_facility_musd": 8.905825729322506,
+   "rack_musd": {
+    "8k": 6.271636967858585,
+    "15k": 11.759319314734848,
+    "30k": 23.518638629469695
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "central",
+   "tier": "licN",
+   "adopt": 0.75,
+   "E_MJ": 4.917867401940722,
+   "P_MW": 4.433436173017895,
+   "load_pp5_MW": 6.330241893624466,
+   "thru_GWh_yr": 5.6098533661885535,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 310258.0577028804,
+   "sc_facility_musd": 4.728698794623849,
+   "rack_musd": {
+    "8k": 9.40745545178788,
+    "15k": 17.638978972102272,
+    "30k": 35.277957944204545
+   },
+   "compliant_without_facility": true
+  },
+  {
+   "trace": "central",
+   "tier": "licN",
+   "adopt": 1.0,
+   "E_MJ": 3.8317667245703206,
+   "P_MW": 0.9571016307270964,
+   "load_pp5_MW": 2.8761076401771244,
+   "thru_GWh_yr": 0.6140973335266613,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 310258.0577028804,
+   "sc_facility_musd": 1.3602175018384592,
+   "rack_musd": {
+    "8k": 12.54327393571717,
+    "15k": 23.518638629469695,
+    "30k": 47.03727725893939
+   },
+   "compliant_without_facility": true
+  },
+  {
+   "trace": "iter1",
+   "tier": "none",
+   "adopt": 0.0,
+   "E_MJ": 6.091961185765165,
+   "P_MW": 16.83309304011277,
+   "load_pp5_MW": 18.027288019294097,
+   "thru_GWh_yr": 31.963137689465476,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 18.627669188528813,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 16.397020329187654,
+   "smes_mf1": 17.386511485014815
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.0,
+   "E_MJ": 6.091961185765165,
+   "P_MW": 16.83309304011277,
+   "load_pp5_MW": 18.027288019294097,
+   "thru_GWh_yr": 31.963137689465476,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 18.627669188528813,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 16.397020329187654,
+   "smes_mf1": 17.386511485014815
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.25,
+   "E_MJ": 6.061872378638495,
+   "P_MW": 16.03522046482455,
+   "load_pp5_MW": 17.897599377466975,
+   "thru_GWh_yr": 31.331158591173068,
+   "rack_fc_hz": 7.02238346843027,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 15549390.664750353,
+   "sc_facility_musd": 17.986481275194443,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.5,
+   "E_MJ": 6.034951085722948,
+   "P_MW": 15.89023908273352,
+   "load_pp5_MW": 17.822757748571583,
+   "thru_GWh_yr": 30.79112739536386,
+   "rack_fc_hz": 7.02238346843027,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 15549390.664750353,
+   "sc_facility_musd": 17.76504477283892,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 15.620440262147634,
+   "smes_mf1": 16.563665739310018
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.75,
+   "E_MJ": 6.016674076435937,
+   "P_MW": 15.822175313714547,
+   "load_pp5_MW": 17.74791611921183,
+   "thru_GWh_yr": 30.425325819068217,
+   "rack_fc_hz": 7.02238346843027,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 15549390.664750353,
+   "sc_facility_musd": 17.63380381612685,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 1.0,
+   "E_MJ": 6.007874071369855,
+   "P_MW": 15.79846632226949,
+   "load_pp5_MW": 17.689194516069925,
+   "thru_GWh_yr": 30.29818179228823,
+   "rack_fc_hz": 7.02238346843027,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 36.11111111111111,
+   "rack_fec_yr": 15549390.664750353,
+   "sc_facility_musd": 17.58825298304234,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 15.562132685729706,
+   "smes_mf1": 16.450036821684545
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.0,
+   "E_MJ": 6.091961185765165,
+   "P_MW": 16.83309304011277,
+   "load_pp5_MW": 18.027288019294097,
+   "thru_GWh_yr": 31.963137689465476,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 18.627669188528813,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 16.397020329187654,
+   "smes_mf1": 17.386511485014815
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.25,
+   "E_MJ": 6.022360263655284,
+   "P_MW": 15.997353021576476,
+   "load_pp5_MW": 17.794819693088,
+   "thru_GWh_yr": 30.582917841647028,
+   "rack_fc_hz": 2.0952315055793305,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 412118.89248188096,
+   "sc_facility_musd": 17.752287118645505,
+   "rack_musd": {
+    "8k": 0.5226364139882155,
+    "15k": 0.979943276227904,
+    "30k": 1.959886552455808
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.5,
+   "E_MJ": 5.958273110558437,
+   "P_MW": 15.16182107929152,
+   "load_pp5_MW": 17.617198380261208,
+   "thru_GWh_yr": 29.21345035426509,
+   "rack_fc_hz": 2.0952315055793305,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 412118.89248188096,
+   "sc_facility_musd": 16.89133096562589,
+   "rack_musd": {
+    "8k": 1.045272827976431,
+    "15k": 1.959886552455808,
+    "30k": 3.919773104911616
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 14.971489108590628,
+   "smes_mf1": 15.89414571051618
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.75,
+   "E_MJ": 5.893848847023922,
+   "P_MW": 14.326616223562022,
+   "load_pp5_MW": 17.461848155697673,
+   "thru_GWh_yr": 27.849291409791487,
+   "rack_fc_hz": 2.0952315055793305,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 412118.89248188096,
+   "sc_facility_musd": 16.081988996214506,
+   "rack_musd": {
+    "8k": 1.5679092419646463,
+    "15k": 2.939829828683712,
+    "30k": 5.879659657367424
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 1.0,
+   "E_MJ": 5.828951196086055,
+   "P_MW": 13.808552614709429,
+   "load_pp5_MW": 17.322433774688598,
+   "thru_GWh_yr": 26.490764020612044,
+   "rack_fc_hz": 2.0952315055793305,
+   "shelves_per_rack": 1,
+   "rack_J_per_kW": 2314.814814814815,
+   "rack_fec_yr": 412118.89248188096,
+   "sc_facility_musd": 15.43878238282909,
+   "rack_musd": {
+    "8k": 2.090545655952862,
+    "15k": 3.919773104911616,
+    "30k": 7.839546209823232
+   },
+   "compliant_without_facility": false,
+   "smes_mf0": 13.886649154155863,
+   "smes_mf1": 14.665151381547792
+  },
+  {
+   "trace": "iter1",
+   "tier": "licN",
+   "adopt": 0.0,
+   "E_MJ": 6.091961185765165,
+   "P_MW": 16.83309304011277,
+   "load_pp5_MW": 18.027288019294097,
+   "thru_GWh_yr": 31.963137689465476,
+   "rack_fc_hz": null,
+   "shelves_per_rack": 0,
+   "rack_J_per_kW": 0.0,
+   "rack_fec_yr": 0.0,
+   "sc_facility_musd": 18.627669188528813,
+   "rack_musd": {
+    "8k": 0.0,
+    "15k": 0.0,
+    "30k": 0.0
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "iter1",
+   "tier": "licN",
+   "adopt": 0.25,
+   "E_MJ": 4.756296852610583,
+   "P_MW": 12.600578351132668,
+   "load_pp5_MW": 13.580104322597725,
+   "thru_GWh_yr": 23.494619988392078,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 372742.8289139619,
+   "sc_facility_musd": 13.996922908184127,
+   "rack_musd": {
+    "8k": 3.1358184839292926,
+    "15k": 5.879659657367424,
+    "30k": 11.759319314734848
+   },
+   "compliant_without_facility": false
+  },
+  {
+   "trace": "iter1",
+   "tier": "licN",
+   "adopt": 0.5,
+   "E_MJ": 3.3386906298331445,
+   "P_MW": 8.380105869738145,
+   "load_pp5_MW": 9.187767638709062,
+   "thru_GWh_yr": 14.878493121295921,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 372742.8289139619,
+   "sc_facility_musd": 9.308477927128582,
+   "rack_musd": {
+    "8k": 6.271636967858585,
+    "15k": 11.759319314734848,
+    "30k": 23.518638629469695
+   },
+   "compliant_without_facility": true
+  },
+  {
+   "trace": "iter1",
+   "tier": "licN",
+   "adopt": 0.75,
+   "E_MJ": 1.838799859885517,
+   "P_MW": 4.195076867970512,
+   "load_pp5_MW": 4.79543095438104,
+   "thru_GWh_yr": 7.465122415139584,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 372742.8289139619,
+   "sc_facility_musd": 4.906597969124455,
+   "rack_musd": {
+    "8k": 9.40745545178788,
+    "15k": 17.638978972102272,
+    "30k": 35.277957944204545
+   },
+   "compliant_without_facility": true
+  },
+  {
+   "trace": "iter1",
+   "tier": "licN",
+   "adopt": 1.0,
+   "E_MJ": 0.8149470243934056,
+   "P_MW": 0.491651084236633,
+   "load_pp5_MW": 0.5451066952439709,
+   "thru_GWh_yr": 0.4847911275456361,
+   "rack_fc_hz": 0.02,
+   "shelves_per_rack": 6,
+   "rack_J_per_kW": 13888.888888888889,
+   "rack_fec_yr": 372742.8289139619,
+   "sc_facility_musd": 0.9350887404307816,
+   "rack_musd": {
+    "8k": 12.54327393571717,
+    "15k": 23.518638629469695,
+    "30k": 47.03727725893939
+   },
+   "compliant_without_facility": true
+  }
+ ],
+ "smes": [
+  {
+   "trace": "central",
+   "tier": "none",
+   "adopt": 0.0,
+   "mf": 0.0,
+   "smes": 17.863189336838133,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "none",
+   "adopt": 0.0,
+   "mf": 1.0,
+   "smes": 19.416068932990918,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.0,
+   "mf": 0.0,
+   "smes": 17.863189336838133,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.0,
+   "mf": 1.0,
+   "smes": 19.416068932990918,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.5,
+   "mf": 0.0,
+   "smes": 17.24528500738678,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 0.5,
+   "mf": 1.0,
+   "smes": 18.796904414603887,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 1.0,
+   "mf": 0.0,
+   "smes": 17.12802708459745,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "psu",
+   "adopt": 1.0,
+   "mf": 1.0,
+   "smes": 18.817423641986377,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.0,
+   "mf": 0.0,
+   "smes": 17.863189336838133,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.0,
+   "mf": 1.0,
+   "smes": 19.416068932990918,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.5,
+   "mf": 0.0,
+   "smes": 16.314857901415227,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 0.5,
+   "mf": 1.0,
+   "smes": 17.92364211733378,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 1.0,
+   "mf": 0.0,
+   "smes": 14.818141059422832,
+   "viol": -0.0
+  },
+  {
+   "trace": "central",
+   "tier": "lic1",
+   "adopt": 1.0,
+   "mf": 1.0,
+   "smes": 16.136513083995254,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "none",
+   "adopt": 0.0,
+   "mf": 0.0,
+   "smes": 16.397020329187654,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "none",
+   "adopt": 0.0,
+   "mf": 1.0,
+   "smes": 17.386511485014815,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.0,
+   "mf": 0.0,
+   "smes": 16.397020329187654,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.0,
+   "mf": 1.0,
+   "smes": 17.386511485014815,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.5,
+   "mf": 0.0,
+   "smes": 15.620440262147634,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 0.5,
+   "mf": 1.0,
+   "smes": 16.563665739310018,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 1.0,
+   "mf": 0.0,
+   "smes": 15.562132685729706,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "psu",
+   "adopt": 1.0,
+   "mf": 1.0,
+   "smes": 16.450036821684545,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.0,
+   "mf": 0.0,
+   "smes": 16.397020329187654,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.0,
+   "mf": 1.0,
+   "smes": 17.386511485014815,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.5,
+   "mf": 0.0,
+   "smes": 14.971489108590628,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 0.5,
+   "mf": 1.0,
+   "smes": 15.89414571051618,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 1.0,
+   "mf": 0.0,
+   "smes": 13.886649154155863,
+   "viol": -0.0
+  },
+  {
+   "trace": "iter1",
+   "tier": "lic1",
+   "adopt": 1.0,
+   "mf": 1.0,
+   "smes": 14.665151381547792,
+   "viol": -0.0
+  }
+ ],
+ "bbu": [
+  {
+   "trace": "central",
+   "cycles": 1000.0,
+   "fec_yr": 310258.0577028804,
+   "life_yr": 0.0032231233812391527
+  },
+  {
+   "trace": "central",
+   "cycles": 3000.0,
+   "fec_yr": 310258.0577028804,
+   "life_yr": 0.009669370143717458
+  },
+  {
+   "trace": "iter1",
+   "cycles": 1000.0,
+   "fec_yr": 372742.8289139619,
+   "life_yr": 0.002682814859010539
+  },
+  {
+   "trace": "iter1",
+   "cycles": 3000.0,
+   "fec_yr": 372742.8289139619,
+   "life_yr": 0.008048444577031615
+  }
+ ],
+ "firmware": [
+  {
+   "trace": "central",
+   "floor": 0.5,
+   "waste_MW": 1.6187234109189839,
+   "burn_musd": 21.205722660889403,
+   "load_pp5_MW": 13.533666037325593,
+   "E_MJ": 7.808381895682939,
+   "compliant": false
+  },
+  {
+   "trace": "central",
+   "floor": 0.7,
+   "waste_MW": 3.2950700775856503,
+   "burn_musd": 43.16632584797639,
+   "load_pp5_MW": 8.26296127410418,
+   "E_MJ": 4.438663257748107,
+   "compliant": true
+  },
+  {
+   "trace": "central",
+   "floor": 0.8,
+   "waste_MW": 4.133243410918984,
+   "burn_musd": 54.14662744151989,
+   "load_pp5_MW": 5.540284038969908,
+   "E_MJ": 2.9345188434846357,
+   "compliant": true
+  },
+  {
+   "trace": "central",
+   "floor": 0.9,
+   "waste_MW": 4.971416744252317,
+   "burn_musd": 65.12692903506338,
+   "load_pp5_MW": 3.215614010655205,
+   "E_MJ": 1.6082728763209795,
+   "compliant": true
+  },
+  {
+   "trace": "central",
+   "floor": 0.95,
+   "waste_MW": 5.391182478386889,
+   "burn_musd": 70.62597580275595,
+   "load_pp5_MW": 2.175825923061014,
+   "E_MJ": 1.0173649494030017,
+   "compliant": true
+  },
+  {
+   "trace": "iter1",
+   "floor": 0.5,
+   "waste_MW": 2.0997550000000005,
+   "burn_musd": 27.50736900786343,
+   "load_pp5_MW": 10.366065492102827,
+   "E_MJ": 3.519377656915015,
+   "compliant": false
+  },
+  {
+   "trace": "iter1",
+   "floor": 0.7,
+   "waste_MW": 3.2996149999999997,
+   "burn_musd": 43.22586558378538,
+   "load_pp5_MW": 6.0965083018863595,
+   "E_MJ": 1.9716604018672927,
+   "compliant": true
+  },
+  {
+   "trace": "iter1",
+   "floor": 0.8,
+   "waste_MW": 3.8995450000000003,
+   "burn_musd": 51.08511387174635,
+   "load_pp5_MW": 3.883862466789473,
+   "E_MJ": 1.2455269362430432,
+   "compliant": true
+  },
+  {
+   "trace": "iter1",
+   "floor": 0.9,
+   "waste_MW": 4.499475,
+   "burn_musd": 58.94436215970734,
+   "load_pp5_MW": 1.444001706454011,
+   "E_MJ": 0.5012997921952951,
+   "compliant": true
+  },
+  {
+   "trace": "iter1",
+   "floor": 0.95,
+   "waste_MW": 4.799439999999999,
+   "burn_musd": 62.87398630368781,
+   "load_pp5_MW": 0.29447312634067097,
+   "E_MJ": 0.16390889750343232,
+   "compliant": true
+  }
+ ],
+ "secs": 448.24948024749756
+}

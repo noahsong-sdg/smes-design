@@ -5,7 +5,7 @@ from pathlib import Path
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from aster_paths import validate_working_directory
+    from smes.campaigns.aster_paths import validate_working_directory
     run_dir = validate_working_directory(Path.cwd())
     import math, json, time
     import numpy as np, magpylib as magpy

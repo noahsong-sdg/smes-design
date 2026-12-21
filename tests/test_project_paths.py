@@ -12,29 +12,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ProjectPathsTest(unittest.TestCase):
-    def test_cable_reads_the_project_sweep_without_external_cache(self):
-        # Exercise the real cable calculation, but keep its generated output temporary.
-        bootstrap = '''
-import builtins, pathlib, runpy, sys
-script = pathlib.Path(sys.argv[1])
-sys.path.insert(0, str(script.parent))
-original_open = builtins.open
-def project_open(path, *args, **kwargs):
-    if '/Library/Caches/smes-run/' in str(path):
-        raise AssertionError('external sweep cache is unavailable')
-    return original_open(path, *args, **kwargs)
-builtins.open = project_open
-runpy.run_path(str(script), run_name='__main__')
-'''
+    def test_cable_reads_the_selected_sweep_without_external_cache(self):
+        # Cable uses exactly the selected edition, with output separate from inputs.
         with tempfile.TemporaryDirectory() as directory:
-            destination = Path(directory)
-            shutil.copy2(ROOT / 'explore/duty_map_same.json', destination)
-            subprocess.run([sys.executable, '-c', bootstrap, str(ROOT / 'explore/cable.py')],
-                           cwd=destination, check=True, capture_output=True, text=True)
-            result = json.loads((destination / 'cable.json').read_text())
-            sweep = ROOT / 'integrated/economics/wide_band.jsonl'
+            root = Path(directory)
+            inputs = root / 'inputs'; inputs.mkdir()
+            shutil.copy2(ROOT / 'studies/exploration/evidence/duty_map_same.json', inputs)
+            sweep = ROOT / 'studies/economics/evidence/wide_band.jsonl'
+            shutil.copy2(sweep, inputs)
+            output = root / 'new-run'
+            subprocess.run([sys.executable, '-m', 'smes', 'exploration', 'cable',
+                            '--inputs', str(inputs), '--run-dir', str(output)],
+                           cwd=ROOT, check=True, capture_output=True, text=True)
+            result = json.loads((output / 'cable.json').read_text())
             self.assertEqual(result['sweep']['n'], len(sweep.read_text().splitlines()))
             self.assertGreater(len(result['rows']), 0)
+            fixture = json.loads((ROOT / 'tests/fixtures/cable-parity.json').read_text())
+            self.assertEqual(result, fixture['result'])
+            self.assertFalse((inputs / 'cable.json').exists())
 
     def test_seam_cache_is_project_owned_and_honors_explicit_override(self):
         # Stop at the missing geometry input, before any matrix assembly or solve.
@@ -44,7 +39,6 @@ runpy.run_path(str(script), run_name='__main__')
             project.mkdir(parents=True)
             script = project / 'ss_dual.py'
             shutil.copy2(ROOT / 'sim/phaseB7_ring/ss_dual.py', script)
-            shutil.copy2(ROOT / 'sim/aster_paths.py', project.parent / 'aster_paths.py')
             environment = dict(os.environ)
             environment.pop('SCR', None)
             for override in (None, root / 'explicit/cache'):

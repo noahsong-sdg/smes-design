@@ -1,0 +1,8 @@
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+orbital_dc       1e+04 feas True mass   20.94 t  TCO  24.28 M$  wallplug   26.4 kW  weldSF 1.02
+orbital_dc       1e+05 feas True mass   28.81 t  TCO  23.47 M$  wallplug   25.8 kW  weldSF 1.08
+orbital_dc       1e+06 feas True mass   41.45 t  TCO  25.07 M$  wallplug   22.8 kW  weldSF 1.04
+orbital_dc       5e+06 feas True mass   43.17 t  TCO  25.01 M$  wallplug   25.0 kW  weldSF 1.00
+orbital_dc       2e+07 feas True mass   48.44 t  TCO  25.40 M$  wallplug   24.8 kW  weldSF 1.03
+orbital_dc       1e+08 feas True mass   57.26 t  TCO  25.46 M$  wallplug   47.8 kW  weldSF 1.00

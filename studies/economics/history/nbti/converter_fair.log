@@ -1,0 +1,9 @@
+base   central  SMES@1x  17.22  SC  17.52  diff -0.30  break-even 1.26
+base   bull_sc  SMES@1x  17.22  SC  21.22  diff -3.99  break-even 4.85
+cheap  central  SMES@1x  15.18  SC  15.61  diff -0.43  break-even 1.40
+cheap  bull_sc  SMES@1x  15.18  SC  19.30  diff -4.12  break-even 5.38
+low    central  SMES@1x  17.22  SC  17.25  diff -0.03  break-even 1.02
+low    bull_sc  SMES@1x  17.22  SC  20.94  diff -3.72  break-even 4.56
+both   central  SMES@1x  15.18  SC  15.34  diff -0.16  break-even 1.15
+both   bull_sc  SMES@1x  15.18  SC  19.03  diff -3.85  break-even 5.06
+176 s

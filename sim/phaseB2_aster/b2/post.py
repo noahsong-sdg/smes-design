@@ -4,7 +4,7 @@ import numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot 
 from pathlib import Path
 from geom import load_geometry
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from aster_paths import analysis_publication
+from smes.campaigns.aster_paths import analysis_publication
 def pack_local(x, s):
     u = x[:, 0] - R; ps = np.arctan2(x[:, 2], u)
     er = np.stack([np.cos(ps), 0 * ps, np.sin(ps)], 1); et = np.stack([-np.sin(ps), 0 * ps, np.cos(ps)], 1)

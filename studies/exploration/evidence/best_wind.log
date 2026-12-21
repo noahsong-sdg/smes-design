@@ -1,0 +1,18 @@
+B low 800 98.66 seeds [98.66, 98.75] winding $M 1.07 km 1322 I 192 m 60 Cu 3.6 mm2 r1 2.34 al 1.12 be 1.10 s 0.87 fs 0.12 B 3.23 E 410
+B central 800 104.14 seeds [104.14, 104.14] winding $M 2.73 km 762 I 301 m 39 Cu 6.2 mm2 r1 3.37 al 1.12 be 0.53 s 0.85 fs 0.09 B 2.55 E 363
+B high 800 119.59 seeds [119.59, 119.59] winding $M 6.61 km 361 I 667 m 18 Cu 16.4 mm2 r1 4.15 al 1.11 be 0.52 s 0.83 fs 0.00 B 1.79 E 328
+B low 3000 95.47 seeds [95.48, 95.47] winding $M 0.58 km 705 I 333 m 35 Cu 3.1 mm2 r1 2.15 al 1.12 be 1.11 s 0.86 fs 0.25 B 3.52 E 381
+B central 3000 98.64 seeds [98.82, 98.64] winding $M 1.59 km 444 I 475 m 25 Cu 4.7 mm2 r1 2.96 al 1.12 be 0.54 s 0.84 fs 0.22 B 3.01 E 346
+B high 3000 107.88 seeds [107.88, 107.9] winding $M 4.00 km 219 I 1002 m 12 Cu 12.1 mm2 r1 3.48 al 1.11 be 0.52 s 0.83 fs 0.11 B 2.32 E 325
+A low 800 131.14 seeds [131.14, 131.14] winding $M 1.54 km 2036 I 191 m 66 Cu 3.7 mm2 r1 2.76 al 1.12 be 1.12 s 0.79 fs 0.19 B 3.50 E 809
+A central 800 139.66 seeds [139.66, 139.66] winding $M 4.02 km 1179 I 302 m 43 Cu 6.4 mm2 r1 3.96 al 1.12 be 0.54 s 0.77 fs 0.15 B 2.84 E 737
+A high 800 162.35 seeds [162.35, 162.35] winding $M 9.79 km 547 I 698 m 19 Cu 18.0 mm2 r1 4.90 al 1.11 be 0.53 s 0.75 fs 0.04 B 2.03 E 696
+A low 3000 127.38 seeds [127.38, 127.38] winding $M 0.84 km 1108 I 329 m 39 Cu 3.1 mm2 r1 2.56 al 1.12 be 1.12 s 0.78 fs 0.32 B 3.81 E 765
+A central 3000 132.22 seeds [132.22, 132.47] winding $M 2.47 km 737 I 498 m 26 Cu 5.3 mm2 r1 2.71 al 1.13 be 1.09 s 0.77 fs 0.25 B 3.50 E 745
+A high 3000 145.91 seeds [145.91, 145.91] winding $M 5.99 km 337 I 1028 m 13 Cu 13.0 mm2 r1 4.10 al 1.12 be 0.53 s 0.75 fs 0.16 B 2.61 E 681
+low_800 below central 3 below low [(3, 100000000.0, 131.1, 132.9)]
+central_800 below central 3 below low []
+high_800 below central 1 below low []
+low_3000 below central 4 below low [(3, 100000000.0, 127.4, 132.9)]
+central_3000 below central 3 below low [(3, 100000000.0, 132.2, 132.9)]
+high_3000 below central 1 below low []

@@ -9,7 +9,7 @@ from scipy.integrate import quad, dblquad
 R = Path(__file__).resolve().parents[1]
 for p in (".", "integrated/economics", "integrated/architectures", "integrated"):   # integrated/model.py before the CAD model.py
     sys.path.insert(0, str(R / p))
-import model as M, axisym as X, ai_smoothing as A, common as C, archs as AR
+from smes.integrated import model as M; from smes.integrated.architectures import axisym as X; from smes.integrated.economics import ai_smoothing as A; from smes.integrated.architectures import common as C; from smes.integrated.architectures import archs as AR
 MU0 = 4e-7 * math.pi
 
 

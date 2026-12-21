@@ -1,0 +1,15 @@
+{
+  "outputs": {
+    "check.pkl": "ce59b5a16fa998b9cd60e87f982cdd6df9baab0b2056a94cf2c1a82559a3b00f",
+    "library.pkl": "2efaa2652d689d38315c3f005a2013de9f6bf59b98d9994268cab5fffa1ca27e",
+    "rows_w0.25.pkl": "9968e0ee156f402aa108f0e77b7d33f71fc6b0a9942a59ce6be7fb044dcc9a18",
+    "rows_w0.5.pkl": "9eea15d1fafcf4a42ab3d489eea4042f7681cfb426b37c5e67e74544df4a188e",
+    "rows_w0.75.pkl": "e4aa6ff56219db448fd91c04de683b4b559c463ac9011278762699a57ee92f01",
+    "rows_w1.0.pkl": "11cea7d0f6ce71434e674adefd41403a6533d1fa3d2e8c1da08fb91aa298e793",
+    "run-spec.json": "54603430b0056f196f3674c7ca193976764c8175fa5bb3daed777b32a8183004",
+    "ws_bands.json": "73f713c2cfdca94a5b4961e007634fbc2405128f6e79f9d45c5697a7d61c2d0f",
+    "ws_bands.log": "c8ca8658f3a6902fdb78a3e779154964d4eab6a6f35379049db7e83d29855fe4"
+  },
+  "schema": "smes-study-completion-v1",
+  "status": "complete"
+}

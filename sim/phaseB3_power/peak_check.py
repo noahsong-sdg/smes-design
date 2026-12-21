@@ -1,8 +1,13 @@
 """Peak |B| on the winding pack vs pack cross-section, power design (NI = 1.268 MA/coil, 18 coils)."""
-import math, json, numpy as np, magpylib as magpy
-from geom3 import load_geometry
-from paths import arguments
+import math, json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from smes.campaigns.power_cli import geometry_loader
+load_geometry = geometry_loader("B3")
+from smes.campaigns.power_paths import arguments
 args = arguments()
+import numpy as np
+import magpylib as magpy
 globals().update(load_geometry(args.run_dir / "design.json"))
 def peak(prr, paa, NFr=24, NFa=24):
     def coil(th, nr, na):

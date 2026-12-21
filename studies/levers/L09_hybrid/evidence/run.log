@@ -1,0 +1,19 @@
+trace {'E_range_MJ': 20.17121725242459, 'P_peak_MW': 17.795833393590918, 'ME': 1.9830236073230523, 'MP': 1.1238585773230996, 'ac_mult_pure': np.float64(0.009563670914272186)}
+ai_smoothing fc  0.003  fast  38.8 MJ  20.0 MW | slow   2.8 MJ   0.2 MW | SMES+supercap 26.93 SMES+LTO 27.08 SMES+LFP 27.17 supercap+LTO 8.37
+ai_smoothing fc  0.010  fast  37.3 MJ  20.0 MW | slow   7.2 MJ   0.7 MW | SMES+supercap 26.78 SMES+LTO 27.29 SMES+LFP 27.58 supercap+LTO 8.91
+ai_smoothing fc  0.030  fast  34.5 MJ  20.0 MW | slow  14.2 MJ   2.1 MW | SMES+supercap 26.65 SMES+LTO 28.08 SMES+LFP 28.89 supercap+LTO 10.22
+ai_smoothing fc  0.100  fast  26.6 MJ  19.9 MW | slow  25.6 MJ   5.3 MW | SMES+supercap 25.10 SMES+LTO 28.88 SMES+LFP 30.91 supercap+LTO 13.46
+ai_smoothing fc  0.300  fast  16.9 MJ  19.6 MW | slow  34.1 MJ  10.5 MW | SMES+supercap 23.64 SMES+LTO 32.39 SMES+LFP 35.29 supercap+LTO 19.75
+ai_smoothing fc  0.500  fast  12.3 MJ  19.4 MW | slow  36.9 MJ  12.7 MW | SMES+supercap 23.09 SMES+LTO 35.21 SMES+LFP 38.22 supercap+LTO 23.63
+ai_smoothing fc  1.000  fast   7.5 MJ  18.7 MW | slow  38.8 MJ  15.6 MW | SMES+supercap 22.52 SMES+LTO 39.67 SMES+LFP 43.58 supercap+LTO 29.12
+ai_smoothing fc  3.000  fast   2.9 MJ  17.4 MW | slow  39.8 MJ  18.0 MW | SMES+supercap 20.92 SMES+LTO 42.58 SMES+LFP 47.93 supercap+LTO 33.64
+ai_smoothing pure {'SMES': 27.07, 'supercap': np.float64(8.14), 'LTO': np.float64(32.26), 'LFP': 38.2} k-sens {'k=1.0': {'pure_supercap': 13.589921285954965, 'best_SMES+supercap': np.float64(25.343984970411494)}, 'k=1.5': {'pure_supercap': np.float64(8.144562492618723), 'best_SMES+supercap': np.float64(20.917576105349003)}, 'k=2.0': {'pure_supercap': np.float64(7.271570127089444), 'best_SMES+supercap': np.float64(20.113813672088977)}}
+orbital_dc fc  0.003  fast  38.8 MJ  20.0 MW | slow   2.8 MJ   0.2 MW | SMES+supercap 42.21 SMES+LTO 43.02 SMES+LFP 45.10 supercap+LTO 34.39
+orbital_dc fc  0.010  fast  37.3 MJ  20.0 MW | slow   7.2 MJ   0.7 MW | SMES+supercap 41.79 SMES+LTO 44.64 SMES+LFP 51.21 supercap+LTO 38.11
+orbital_dc fc  0.030  fast  34.5 MJ  20.0 MW | slow  14.2 MJ   2.1 MW | SMES+supercap 42.68 SMES+LTO 51.98 SMES+LFP 69.65 supercap+LTO 45.88
+orbital_dc fc  0.100  fast  26.6 MJ  19.9 MW | slow  25.6 MJ   5.3 MW | SMES+supercap 41.50 SMES+LTO 69.06 SMES+LFP 112.85 supercap+LTO 66.30
+orbital_dc fc  0.300  fast  16.9 MJ  19.6 MW | slow  34.1 MJ  10.5 MW | SMES+supercap 36.41 SMES+LTO 98.07 SMES+LFP 185.73 supercap+LTO 103.52
+orbital_dc fc  0.500  fast  12.3 MJ  19.4 MW | slow  36.9 MJ  12.7 MW | SMES+supercap 36.41 SMES+LTO 124.57 SMES+LFP 215.51 supercap+LTO 131.12
+orbital_dc fc  1.000  fast   7.5 MJ  18.7 MW | slow  38.8 MJ  15.6 MW | SMES+supercap 39.63 SMES+LTO 168.07 SMES+LFP 291.90 supercap+LTO 171.93
+orbital_dc fc  3.000  fast   2.9 MJ  17.4 MW | slow  39.8 MJ  18.0 MW | SMES+supercap 40.26 SMES+LTO 210.22 SMES+LFP 367.79 supercap+LTO 216.37
+orbital_dc pure {'SMES': 43.91, 'supercap': np.float64(32.93), 'LTO': np.float64(215.76), 'LFP': 398.15} k-sens {'k=1.0': {'pure_supercap': np.float64(122.98545906414715), 'best_SMES+supercap': np.float64(42.49840516023188)}, 'k=1.5': {'pure_supercap': np.float64(32.92918833340667), 'best_SMES+supercap': np.float64(36.40698644850212)}, 'k=2.0': {'pure_supercap': 19.994465242809955, 'best_SMES+supercap': 27.80981855326784}}

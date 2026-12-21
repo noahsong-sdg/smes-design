@@ -1,7 +1,7 @@
 // WORLD: a persistent shared object that later scenes read (coil current, quench, scar, bank health, cursor).
 // Saved to localStorage (swing.world). Also: the scene crossfade (XF) and the `p` print brief (BRIEF).
 (function(){
-const DEF={coilI:4070,quenched:false,scar:0,bankSOH:1,cursor:0};
+const DEF={coilI:5567,quenched:false,scar:0,bankSOH:1,cursor:0};
 const Wd=Object.assign({},DEF,STATE.ls.get('swing.world',{}));
 Object.defineProperty(Wd,'save',{value:()=>STATE.ls.set('swing.world',{...Wd})});
 Object.defineProperty(Wd,'reset',{value:()=>{Object.assign(Wd,DEF);Wd.save();fire()}});
@@ -14,7 +14,7 @@ const LK='swing.ledger';let ent=STATE.ls.get(LK,[]);if(!Array.isArray(ent))ent=[
 const lfmt=g=>(g<0?'−':'+')+'$'+Math.abs(g).toFixed(2)+'M';
 let fireT=0;function fire(){if(fireT)return;fireT=setTimeout(()=>{fireT=0;try{dispatchEvent(new CustomEvent('ledger',{detail:LEDGER.list()}))}catch(e){}},0)}
 const clean=o=>{const x={};if(o.x)for(const k in o.x){const v=+o.x[k];if(isFinite(v))x[k]=v}return x};
-function priced(xs,dS,dC){const LV=window.LIVE;if(!LV)return{smes:12.634+dS,sc:11+dC,gap:1.634+dS-dC};
+function priced(xs,dS,dC){const LV=window.LIVE;if(!LV)return{smes:13.560+dS,sc:11.005+dC,gap:2.555+dS-dC};
  const base={...LV.x,...xs},g=LV.eval(base);return{smes:g.smes+dS,sc:g.sc+dC,gap:g.gap+dS-dC,raw:g.raw}}
 function auto(){const LV=window.LIVE;if(!LV||!LV.worldRows)return[];const g=LV.eval({...LV.x}).raw;
  return LV.worldRows(g).rows.map(r=>({id:r.side==='smes'?'world.coil':'world.bank',x:{},dSmes:r.side==='smes'?r.v:0,dCap:r.side==='sc'?r.v:0,label:r.side==='smes'?(r.short==='scar'?'coil scar ':'coil quench ')+lfmt(r.v):r.short+' supercap '+lfmt(r.v),scene:null,auto:true,long:r.label}))}
@@ -29,7 +29,7 @@ const LEDGER={
   return ent.map(e=>({...e,dGap:priced(e.x,e.dSmes,e.dCap).gap-base})).concat(auto().map(e=>({...e,dGap:e.dSmes-e.dCap})))},
  n(){return ent.length+auto().length},
  rel(){const xs={};let dS=0,dC=0;const all=ent.concat(auto());all.forEach(e=>{Object.assign(xs,e.x);dS+=e.dSmes;dC+=e.dCap});
-  const r=priced(xs,dS,dC),h=window.LIVE?LIVE.head:{smes:12.634,sc:11,gap:1.634};return{smes:r.smes,sc:r.sc,gap:r.gap,dgap:r.gap-h.gap,head:h,entries:all.length}},
+  const r=priced(xs,dS,dC),h=window.LIVE?LIVE.head:{smes:13.560,sc:11.005,gap:2.555};return{smes:r.smes,sc:r.sc,gap:r.gap,dgap:r.gap-h.gap,head:h,entries:all.length}},
  fmt:lfmt};
 window.LEDGER=LEDGER;
 // WORLD changes (scenes write fields directly) fire the ledger event when they move the auto rows.

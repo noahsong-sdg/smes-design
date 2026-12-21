@@ -1,0 +1,9 @@
+supercap central: L07 engine as published 51.1 t; + heat-transport loop 52.3 t (X 6.96, v 0.80, 0 replacements, loss 230.8 kW, 0.77 kJ/kg installed)
+
+variant     SMES t  kJ/kg  SC/SMES central  P(SMES wins)    ratio p10/p50/p90
+welded        66.4   0.60             0.79          0.06       0.67/0.76/0.92   corr(k) -0.54
+ring_rt       35.9   1.12             1.46          1.00       1.24/1.39/1.69   corr(k) -0.54
+ring_cryo     22.0   1.82             2.37          1.00       1.98/2.26/2.78   corr(k) -0.53
+cfrp          24.0   1.67             2.18          1.00       1.83/2.07/2.55   corr(k) -0.54
+supercap lifetime mass p10/50/90: 44.6/50.1/60.9 t
+supercap lifetime mass vs k: k=1.0: 54.4 t, k=1.25: 51.2 t, k=1.5: 48.3 t, k=1.75: 47.0 t, k=2.0: 45.7 t

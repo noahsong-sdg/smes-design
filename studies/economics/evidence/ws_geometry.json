@@ -1,0 +1,473 @@
+{
+ "sc_tco_musd": 17.03,
+ "rows": [
+  {
+   "case": "solenoid, free optimum (baseline)",
+   "beta_h_over_r": 0.762,
+   "tape_km": 65.3,
+   "B_peak_T": 6.89,
+   "struct_t": 5.47,
+   "virial_floor_t": 1.0,
+   "A_cryo_m2": 30.8,
+   "fence_0p5mT_m": [
+    23.7,
+    18.8
+   ],
+   "stray": {
+    "10m_uT": 6657.0,
+    "50m_uT": 53.3
+   },
+   "land_musd": 0.056,
+   "magnet_musd": 3.404,
+   "tco_musd": 18.945,
+   "gap_musd": 1.915,
+   "max_violation": -0.0,
+   "x": {
+    "r1": 0.531,
+    "alpha": 2.854,
+    "beta": 0.7623,
+    "I_kA": 3.9311,
+    "A_cu_mm2": 20.7456,
+    "n_sect": 2.2376,
+    "V_kV": 6.7631,
+    "n_fil": 30.1156,
+    "s_min": 0.7299
+   }
+  },
+  {
+   "case": "solenoid, h/r1 = 0.1",
+   "beta_h_over_r": 0.1,
+   "tape_km": 58.0,
+   "B_peak_T": 5.87,
+   "struct_t": 8.45,
+   "virial_floor_t": 0.91,
+   "A_cryo_m2": 36.3,
+   "fence_0p5mT_m": [
+    25.6,
+    20.4
+   ],
+   "stray": {
+    "10m_uT": 8420.9,
+    "50m_uT": 67.4
+   },
+   "land_musd": 0.065,
+   "magnet_musd": 3.215,
+   "tco_musd": 18.961,
+   "gap_musd": 1.931,
+   "max_violation": -0.0,
+   "x": {
+    "beta": 0.1,
+    "r1": 0.7033,
+    "alpha": 2.9228,
+    "I_kA": 2.9638,
+    "A_cu_mm2": 15.3458,
+    "n_sect": 2.4002,
+    "V_kV": 9.9946,
+    "n_fil": 13.2953,
+    "s_min": 0.6959
+   }
+  },
+  {
+   "case": "solenoid, h/r1 = 0.5",
+   "beta_h_over_r": 0.5,
+   "tape_km": 62.5,
+   "B_peak_T": 5.32,
+   "struct_t": 6.19,
+   "virial_floor_t": 0.98,
+   "A_cryo_m2": 37.1,
+   "fence_0p5mT_m": [
+    25.2,
+    20.1
+   ],
+   "stray": {
+    "10m_uT": 8079.9,
+    "50m_uT": 64.6
+   },
+   "land_musd": 0.063,
+   "magnet_musd": 3.375,
+   "tco_musd": 18.887,
+   "gap_musd": 1.857,
+   "max_violation": -0.0,
+   "x": {
+    "beta": 0.5,
+    "r1": 0.7658,
+    "alpha": 2.2843,
+    "I_kA": 3.8487,
+    "A_cu_mm2": 22.1034,
+    "n_sect": 1.1563,
+    "V_kV": 7.1762,
+    "n_fil": 28.4471,
+    "s_min": 0.7239
+   }
+  },
+  {
+   "case": "solenoid, h/r1 = 1.0",
+   "beta_h_over_r": 1.0,
+   "tape_km": 66.6,
+   "B_peak_T": 4.29,
+   "struct_t": 6.8,
+   "virial_floor_t": 1.05,
+   "A_cryo_m2": 47.8,
+   "fence_0p5mT_m": [
+    26.1,
+    20.7
+   ],
+   "stray": {
+    "10m_uT": 8902.8,
+    "50m_uT": 71.2
+   },
+   "land_musd": 0.068,
+   "magnet_musd": 3.279,
+   "tco_musd": 19.055,
+   "gap_musd": 2.025,
+   "max_violation": -0.0,
+   "x": {
+    "beta": 1.0,
+    "r1": 0.9663,
+    "alpha": 1.5619,
+    "I_kA": 5.2362,
+    "A_cu_mm2": 18.9501,
+    "n_sect": 4.4391,
+    "V_kV": 8.5284,
+    "n_fil": 1.1642,
+    "s_min": 0.7452
+   }
+  },
+  {
+   "case": "solenoid, h/r1 = 2.0",
+   "beta_h_over_r": 2.0,
+   "tape_km": 64.5,
+   "B_peak_T": 6.06,
+   "struct_t": 5.76,
+   "virial_floor_t": 0.95,
+   "A_cryo_m2": 38.1,
+   "fence_0p5mT_m": [
+    23.5,
+    18.7
+   ],
+   "stray": {
+    "10m_uT": 6531.2,
+    "50m_uT": 52.2
+   },
+   "land_musd": 0.055,
+   "magnet_musd": 3.103,
+   "tco_musd": 18.923,
+   "gap_musd": 1.893,
+   "max_violation": -0.0,
+   "x": {
+    "beta": 2.0,
+    "r1": 0.5225,
+    "alpha": 2.3956,
+    "I_kA": 4.7612,
+    "A_cu_mm2": 32.1318,
+    "n_sect": 2.4699,
+    "V_kV": 6.0946,
+    "n_fil": 1.2767,
+    "s_min": 0.7126
+   }
+  },
+  {
+   "case": "solenoid, h/r1 = 4.0",
+   "beta_h_over_r": 4.0,
+   "tape_km": 78.1,
+   "B_peak_T": 6.26,
+   "struct_t": 5.65,
+   "virial_floor_t": 1.07,
+   "A_cryo_m2": 44.4,
+   "fence_0p5mT_m": [
+    24.0,
+    19.0
+   ],
+   "stray": {
+    "10m_uT": 6918.1,
+    "50m_uT": 55.3
+   },
+   "land_musd": 0.057,
+   "magnet_musd": 3.674,
+   "tco_musd": 19.174,
+   "gap_musd": 2.144,
+   "max_violation": -0.0,
+   "x": {
+    "beta": 4.0,
+    "r1": 0.4346,
+    "alpha": 2.4566,
+    "I_kA": 4.2764,
+    "A_cu_mm2": 22.6397,
+    "n_sect": 1.9574,
+    "V_kV": 9.6806,
+    "n_fil": 1.178,
+    "s_min": 0.7492
+   }
+  },
+  {
+   "case": "solenoid + active shield coil",
+   "beta_h_over_r": 1.334,
+   "tape_km": 88.7,
+   "B_peak_T": 13.65,
+   "struct_t": 6.63,
+   "virial_floor_t": 1.04,
+   "A_cryo_m2": 51.9,
+   "fence_0p5mT_m": [
+    7.9,
+    6.7
+   ],
+   "stray": {
+    "10m_uT": null,
+    "50m_uT": null,
+    "note": "dipole cancelled by design; residual is the quadrupole"
+   },
+   "land_musd": 0.007,
+   "magnet_musd": 4.615,
+   "tco_musd": 20.392,
+   "gap_musd": 3.362,
+   "max_violation": -0.0,
+   "x": {
+    "r1": 0.3177,
+    "alpha": 2.7066,
+    "beta": 1.3337,
+    "I_kA": 6.1422,
+    "A_cu_mm2": 48.0853,
+    "n_sect": 1.0596,
+    "V_kV": 6.0574,
+    "n_fil": 37.6349,
+    "s_min": 0.743,
+    "rho_s": 1.9884,
+    "beta_s": 1.134,
+    "t_s": 0.2471
+   }
+  },
+  {
+   "case": "2 small solenoids",
+   "beta_h_over_r": 0.658,
+   "tape_km": 77.0,
+   "B_peak_T": 5.3,
+   "struct_t": 6.49,
+   "virial_floor_t": 0.94,
+   "A_cryo_m2": 47.6,
+   "fence_0p5mT_m": [
+    19.3,
+    15.4
+   ],
+   "stray": {
+    "note": "2 units; depends on layout"
+   },
+   "land_musd": 0.149,
+   "magnet_musd": 3.939,
+   "tco_musd": 21.58,
+   "gap_musd": 4.55,
+   "max_violation": -0.0,
+   "x": {
+    "r1": 0.6255,
+    "alpha": 1.9773,
+    "beta": 0.6584,
+    "I_kA": 2.1124,
+    "A_cu_mm2": 15.1335,
+    "n_sect": 1.1202,
+    "V_kV": 6.3575,
+    "n_fil": 35.2286,
+    "s_min": 0.7087
+   }
+  },
+  {
+   "case": "4 small solenoids",
+   "beta_h_over_r": 0.549,
+   "tape_km": 102.2,
+   "B_peak_T": 6.45,
+   "struct_t": 5.86,
+   "virial_floor_t": 0.98,
+   "A_cryo_m2": 56.5,
+   "fence_0p5mT_m": [
+    15.0,
+    12.0
+   ],
+   "stray": {
+    "note": "4 units; depends on layout"
+   },
+   "land_musd": 0.359,
+   "magnet_musd": 4.865,
+   "tco_musd": 26.784,
+   "gap_musd": 9.754,
+   "max_violation": -0.0,
+   "x": {
+    "r1": 0.3945,
+    "alpha": 2.5037,
+    "beta": 0.5495,
+    "I_kA": 2.9725,
+    "A_cu_mm2": 20.9347,
+    "n_sect": 1.2605,
+    "V_kV": 7.1219,
+    "n_fil": 42.728,
+    "s_min": 0.7248
+   }
+  },
+  {
+   "case": "8 small solenoids",
+   "beta_h_over_r": 0.565,
+   "tape_km": 114.4,
+   "B_peak_T": 4.07,
+   "struct_t": 6.1,
+   "virial_floor_t": 0.91,
+   "A_cryo_m2": 121.3,
+   "fence_0p5mT_m": [
+    13.5,
+    10.7
+   ],
+   "stray": {
+    "note": "8 units; depends on layout"
+   },
+   "land_musd": 1.157,
+   "magnet_musd": 5.583,
+   "tco_musd": 35.818,
+   "gap_musd": 18.788,
+   "max_violation": -0.0,
+   "x": {
+    "r1": 0.4346,
+    "alpha": 2.3272,
+    "beta": 0.5653,
+    "I_kA": 2.1709,
+    "A_cu_mm2": 8.5845,
+    "n_sect": 1.1548,
+    "V_kV": 6.3578,
+    "n_fil": 23.6541,
+    "s_min": 0.6983
+   }
+  },
+  {
+   "case": "toroid, 12 coils (stress fit extrapolated)",
+   "tape_km": 147.6,
+   "B_peak_T": 9.32,
+   "B_perp_T": 5.47,
+   "struct_t": 26.6,
+   "virial_floor_t": 1.0,
+   "A_cryo_m2": 40.4,
+   "R_m": 1.25,
+   "a_m": 0.58,
+   "E_MJ": 63.4,
+   "stray": {
+    "10m_uT_one_turn": 3.833,
+    "50m_uT_one_turn": 0.031
+   },
+   "magnet_musd": 7.522,
+   "tco_musd": 23.808,
+   "gap_musd": 6.778,
+   "max_violation": -0.0,
+   "x": {
+    "I_kA": 3.9311,
+    "n": 12.0,
+    "n_sect": 12.0,
+    "V_kV": 6.7631,
+    "n_fil": 30.1156,
+    "A_cu_mm2": 20.7456,
+    "detect": "rebco",
+    "B_nom_T": 7.9602,
+    "k": 2.1378,
+    "aspect": 2.6244,
+    "t_case_mm": 49.9098
+   }
+  },
+  {
+   "case": "toroid, 18 coils",
+   "tape_km": 142.8,
+   "B_peak_T": 6.99,
+   "B_perp_T": 4.23,
+   "struct_t": 24.43,
+   "virial_floor_t": 1.0,
+   "A_cryo_m2": 48.2,
+   "R_m": 1.63,
+   "a_m": 0.54,
+   "E_MJ": 63.4,
+   "stray": {
+    "10m_uT_one_turn": 6.561,
+    "50m_uT_one_turn": 0.052
+   },
+   "magnet_musd": 7.347,
+   "tco_musd": 23.816,
+   "gap_musd": 6.786,
+   "max_violation": -0.0,
+   "x": {
+    "I_kA": 3.9311,
+    "n": 18.0,
+    "n_sect": 18.0,
+    "V_kV": 6.7631,
+    "n_fil": 30.1156,
+    "A_cu_mm2": 20.7456,
+    "detect": "rebco",
+    "B_nom_T": 6.0602,
+    "k": 3.0075,
+    "aspect": 5.6704,
+    "t_case_mm": 32.5962
+   }
+  },
+  {
+   "case": "force-balanced helical (18-coil toroid x FBC factors)",
+   "tape_km": 249.9,
+   "B_peak_T": 6.99,
+   "B_perp_T": 4.23,
+   "struct_t": 9.77,
+   "virial_floor_t": 1.0,
+   "A_cryo_m2": 48.2,
+   "R_m": 1.63,
+   "a_m": 0.54,
+   "E_MJ": 63.4,
+   "stray": {
+    "10m_uT_one_turn": 6.561,
+    "50m_uT_one_turn": 0.052
+   },
+   "magnet_musd": 11.673,
+   "tco_musd": 28.432,
+   "gap_musd": 11.402,
+   "max_violation": -0.0,
+   "x": {
+    "I_kA": 3.9311,
+    "n": 18.0,
+    "n_sect": 18.0,
+    "V_kV": 6.7631,
+    "n_fil": 30.1156,
+    "A_cu_mm2": 20.7456,
+    "detect": "rebco",
+    "B_nom_T": 6.0602,
+    "k": 3.0075,
+    "aspect": 5.6704,
+    "t_case_mm": 32.5962
+   }
+  },
+  {
+   "case": "toroid, 24 coils",
+   "tape_km": 138.5,
+   "B_peak_T": 7.95,
+   "B_perp_T": 4.27,
+   "struct_t": 23.12,
+   "virial_floor_t": 1.0,
+   "A_cryo_m2": 42.1,
+   "R_m": 1.53,
+   "a_m": 0.49,
+   "E_MJ": 63.6,
+   "stray": {
+    "10m_uT_one_turn": 5.745,
+    "50m_uT_one_turn": 0.046
+   },
+   "magnet_musd": 7.07,
+   "tco_musd": 23.759,
+   "gap_musd": 6.729,
+   "max_violation": -0.0,
+   "x": {
+    "I_kA": 3.9311,
+    "n": 24.0,
+    "n_sect": 24.0,
+    "V_kV": 6.7631,
+    "n_fil": 30.1156,
+    "A_cu_mm2": 20.7456,
+    "detect": "rebco",
+    "B_nom_T": 6.8518,
+    "k": 3.1377,
+    "aspect": 2.8904,
+    "t_case_mm": 32.9756
+   }
+  }
+ ],
+ "stray_bracket": {
+  "radius_0p1mT_eq_m": 32.2,
+  "land_musd_at_500": 2.536
+ },
+ "runtime_s": 176
+}

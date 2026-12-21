@@ -3,7 +3,7 @@
 // 52.6 MJ stored, 29.6 MJ usable. The toy: duty D = 0.7 compute share, the grid carries the mean, the buffer the rest.
 (()=>{
 const JM="'JetBrains Mono',monospace",GR='#8a908d';
-const ds={dP:10,Tp:6,t:0},D=.7,DUTY=19.7,USE=29.6,STORE=52.6,PB=18.95;
+const ds={dP:10,Tp:6,t:0},D=.7,DUTY=19.7,USE=29.6,STORE=57.6,PB=18.95;
 const eBuf=()=>ds.dP*D*(1-D)*ds.Tp; // MJ: peak-to-peak of the running sum of a zero-mean square wave
 function draw(T){const nw=narrow(),x0=L().x,w=Math.min(W*.5,W-x0-580),y0=H*.26,h=H*.28,y1=y0+h,Pmax=28,Y=p=>y1-p/Pmax*h,a=k(0,0,.8);
  ds.t+=1/60;const base=20-ds.dP*D,load=t=>{const ph=((t/ds.Tp)%1+1)%1;return ph<D?base+ds.dP:base},mean=base+ds.dP*D,span=Math.max(12,ds.Tp*2.2);
@@ -22,5 +22,5 @@ function draw(T){const nw=narrow(),x0=L().x,w=Math.min(W*.5,W-x0-580),y0=H*.26,h
  if(E>60)txt('off the scale',bx+bw,by+22,Rd,'right',12,a,JM)}
 scene(-1,{t:'Drag the swing',d:draw,beats:[
  {i:true,h:'shape the load',p:'A hall of GPUs computes, then waits, together. Drag the depth of that swing and how often it repeats. The grid can carry the steady average. Everything above and below it, the green area, lands on a buffer.',e:'E_buffer = ΔP · D (1 − D) · T, with D = 0.7',f:['your swing','drag depth and period'],n:'Toy square wave: compute share D = 0.7 of each step, the grid supplies the mean, the buffer the zero-mean remainder. The energy the buffer cycles per step is the peak-to-peak of the running sum, ΔP·D(1−D)·T. The real study splits the load by frequency (about 1 Hz) rather than by mean; that is the split scene. The buffer swings from −ΔP·D to +ΔP·(1−D), so −7 to +3 MW at the defaults. Caveats: this is a toy square wave; the site trace comes later.'},
- {i:true,h:'what we will price',p:'The study sizes one coil for a 20 MW site. It must deliver about 19 MW and cycle 19.7 MJ. It stores 52.6 MJ but can only use 29.6 MJ, because the current never drops below two thirds of its peak. Drag the swing past that line and the buffer must grow.',e:'usable = (1 − 0.661²) × 52.6 MJ = 29.6 MJ',f:['18.95 MW','buffer power'],n:'Headline coil (live/headline_design.py, facts.md): E 52.6 MJ, I 4.07 kA, s_min 0.661, usable 29.6 MJ, buffer power 18.95 MW, design duty 19.7 MJ from the synthetic site load. Caveats: the duty comes from the modelled site load; the toy only illustrates it.'}]});
+ {i:true,h:'what we will price',p:'The study sizes one coil for a 20 MW site. It must deliver about 19 MW and cycle 19.7 MJ. It stores 57.6 MJ but uses 29.6 MJ, because the current never drops below 70% of its peak. Drag the swing past that line and the buffer must grow.',e:'usable = (1 − 0.697²) × 57.6 MJ = 29.6 MJ',f:['18.95 MW','buffer power'],n:'Headline 3.3 kV-optimised coil (live/headline_design.py): E 57.6 MJ, I 5.57 kA, V 5.29 kV, s_min 0.697, usable 29.6 MJ, buffer power 18.95 MW, design duty 19.7 MJ from the synthetic site load.'}]});
 })();

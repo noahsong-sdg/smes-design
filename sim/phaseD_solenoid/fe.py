@@ -20,7 +20,7 @@ from skfem.helpers import grad
 
 HERE = Path(__file__).parent; ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "integrated" / "architectures"))
-import axisym as X
+from smes.integrated.architectures import axisym as X
 
 E_MOD = dict(steel=200e9, cfrp=150e9)             # along the fibre for CFRP. ASSUMED
 E_TRANS = dict(steel=200e9, cfrp=8e9)             # across the fibre. ASSUMED
@@ -74,7 +74,7 @@ def verify():
 
 
 def run(row, struct_frac=None, n=16, nf=576):
-    import archs as A, common as C
+    from smes.integrated.architectures import archs as A, common as C
     x = row["x"]; info = row["info"]; s = row.get("s_min", 0.5)
     coils = A._geometry(x, False, nf); NI = info["NI_MA"] * 1e6
     for c in coils: c["w"] = c["w"] * NI; c["NI"] *= NI
@@ -105,9 +105,20 @@ def run(row, struct_frac=None, n=16, nf=576):
 
 if __name__ == "__main__":
     v = verify(); print("verification, max relative error of the hoop stress, n = 4, 8, 16:", v)
-    if "--verify" in sys.argv: sys.exit()
+    if "--diagnostic" in sys.argv:
+        print("DIAGNOSTIC ONLY: no admitted analytic acceptance tolerance")
+        sys.exit()
+    if "--verify" in sys.argv:
+        import argparse
+        parser = argparse.ArgumentParser(description="Analytic hoop-stress acceptance (relative error fraction)")
+        parser.add_argument("--verify", action="store_true")
+        parser.add_argument("--verify-tolerance", type=float, required=True)
+        options = parser.parse_args()
+        if not math.isfinite(options.verify_tolerance) or options.verify_tolerance < 0:
+            parser.error("--verify-tolerance must be a finite nonnegative relative error fraction")
+        sys.exit(0 if all(math.isfinite(e) and e <= options.verify_tolerance for e in v) else 1)
     import compete
-    rows = json.loads((ROOT / "integrated/architectures/compete.json").read_text())["rows"]; out = []
+    rows = json.loads((ROOT / "studies/architectures/evidence/compete.json").read_text())["rows"]; out = []
     for tag in ("central", "compliant"):
         for cond in ("NbTi_4K", "REBCO20", "MgB2_10"):
             for st in ("steel", "cfrp"):

@@ -42,15 +42,15 @@ function qDraw(T){const n=narrow(),dt=cl(T-lastT,0,.05);lastT=T;const key=s+'.'+
  const rx=px,ry=py+th+(n?44:52),f2=v=>v.toFixed(2);
  qFig('70 %','of critical current')}
 // ---- beat 1: the real headline coil. The model's own protection check (common.hot_spot): the dump time constant is
-// τ = 2E/(V·I) for one section, and the hot spot is the adiabatic copper temperature for MIITs = I²(t_det + τ/2) on the
-// copper area per turn. ZG/TG: the model's Z(T) table (model._Zg/_Tg, every ~10 K, units 1e16 A²s/m⁴). A_cu = 19.16 mm²
-// is backed out of the model's own 137.9 K at t_det 0.10 s and 7.17 kV (headline_design.pkl), so the knobs reproduce it.
-const QE=52.6e6,QL=6.35,QI=4070,QV=7167,QA=19.16e-6,QLIM=150,
- ZG=[0,0.3895,1.2,2.243,3.284,4.231,5.063,5.789,6.429,7,7.516,7.988,8.422,8.827,9.204,9.56,9.896,10.21,10.52,10.81,11.08,11.35,11.6,11.85,12.08,12.31,12.53,12.74,12.94,13.14,13.33,13.51,13.69,13.86,14.02,14.18,14.33,14.47,14.61,14.74,14.87],
- TG=[20,30,39,49,58,68,77,87,96,106,115,125,134,144,153,163,172,182,191,201,210,220,229,239,248,258,267,277,286,296,305,315,324,334,343,353,362,372,381,391,400];
+// τ = 2E/(n_sect·V·I) for n_sect = 4 subdivisions, and the hot spot is the adiabatic copper temperature for
+// MIITs = I²(t_det + τ/2) on the copper area per turn (A_cu = 21.45 mm²). ZG/TG: the model's Z(T) table at 11.6 T
+// copper magnetoresistance (every ~10 K, units 1e16 A²s/m⁴), matching Python common.hot_spot = 139.4 K at 0.50 s, 5.29 kV.
+const QE=57.6e6,QL=3.72,QI=5567,QV=5293,QN=4,QA=21.45e-6,QLIM=150,
+ ZG=[0,0.1686,0.5626,1.172,1.894,2.633,3.332,3.972,4.554,5.084,5.569,6.016,6.431,6.82,7.184,7.528,7.854,8.164,8.459,8.742,9.012,9.271,9.521,9.761,9.993,10.22,10.43,10.64,10.84,11.03,11.22,11.4,11.57,11.74,11.9,12.06,12.21,12.35,12.49,12.62,12.75],
+ TG=[20,30,39,48,58,68,77,86,96,106,115,124,134,144,153,162,172,182,191,200,210,220,229,238,248,258,267,276,286,296,305,314,324,334,343,352,362,372,381,390,400];
 const qT=mi=>{const z=mi/QA/QA/1e16;if(z>=ZG[ZG.length-1])return 400+60*(z-ZG[ZG.length-1]);let i=1;while(ZG[i]<z)i++;return TG[i-1]+(TG[i]-TG[i-1])*(z-ZG[i-1])/(ZG[i]-ZG[i-1])};
-const qc={td:.1,V:7.17,run:false,t:0,done:false,sent:false,hist:[]};
-const qTau=()=>2*QE/(qc.V*1e3*QI),qI=t=>t<qc.td?QI:QI*Math.exp(-(t-qc.td)/qTau()),
+const qc={td:.5,V:5.29,run:false,t:0,done:false,sent:false,hist:[]};
+const qTau=()=>2*QE/(QN*qc.V*1e3*QI),qI=t=>t<qc.td?QI:QI*Math.exp(-(t-qc.td)/qTau()),
  qMi=t=>QI*QI*(Math.min(t,qc.td)+(t>qc.td?qTau()/2*(1-Math.exp(-2*(t-qc.td)/qTau())):0)),qFinal=()=>qT(QI*QI*(qc.td+qTau()/2));
 function qOutcome(Tf){return Tf<=QLIM?'ok':Tf<400?'scar':'burn'}
 function qCommit(){const Tf=qFinal(),o=qOutcome(Tf);qc.sent=true;WORLD.quenched=true;
@@ -74,7 +74,7 @@ function qCoil(T,dt,n,gx,w){const px=gx+(n?0:20),pw=n?w:Math.min(W*.5,600),py=H*
  GAP.knob('qTd',{x:px,y:ky,w:kw,label:'detection delay',min:.02,max:2,log:true,get:()=>qc.td,set:v=>{qc.td=+v.toPrecision(2);qc.sent=false},fmt:v=>v.toFixed(2)+' s'});
  GAP.knob('qVd',{x:px+kw+(n?16:50),y:ky,w:kw,label:'dump voltage',min:1,max:10,get:()=>qc.V,set:v=>{qc.V=Math.round(v*100)/100;qc.sent=false},fmt:v=>v.toFixed(2)+' kV'});
  const ry=ky+(n?40:46);
- const msg=o==='ok'?'the coil survives':o==='scar'?'past 150 K: one section must be rewound':'past 400 K: the tape burns through';
+ const msg=o==='ok'?'passes assumed 150 K adiabatic bound':o==='scar'?'past 150 K adiabatic limit (assumed rewind risk)':'past 400 K adiabatic threshold (severe damage risk)';
  txt('hot spot '+Tf.toFixed(0)+' K: '+msg,px,ry,o==='ok'?INK:Rd,'left',n?13:15,1,MONO);
  if(AUD.on&&qc.run&&!qc.done)AUD.noise('qHiss',{g:.12*qI(qc.t)/QI,f:2400,q:.6});
  qFig(Tf.toFixed(0)+' K','hot spot, your protection')}
@@ -84,5 +84,5 @@ const qFig=(big,small)=>{const el=document.getElementById('fig');if(!el||el.text
 
 scene(8.3,{t:'Break it: quench the coil',d:qDraw,beats:[
  {h:'how close is the edge?',p:'The quotes worth getting (act II) put the quench dump and DC breaker at $0.93M of gap swing. This is what they guard against. Our tape superconducts only below a critical current that falls as it warms. Warm one spot past the line where it can no longer carry the current, and that spot turns into an ordinary resistor.',e:'I < I꜀(T)',f:['70 %','of critical current'],n:'The model runs the coil at LOAD_FRAC = 0.70 of its critical current at 20 K (parameters.py). Here a short length of tape carries 200 A of a 240 A critical current at 20 K, with a hot spot growing in its middle (SIM.heat1d). Caveats: the strand is copper with a linear Ic(T) to 90 K, a stand-in for REBCO, because the model has no Ic(T) curve; the next beat uses the model\'s own protection numbers.'},
- {h:'now break it',p:'This is our real coil: 52.6 MJ at 4.07 kA. When a spot quenches, the detector waits a moment, then switches the current into a dump resistor. It quenches on its own; make the detector slower or the dump voltage lower, release, and it quenches again. Watch the hot spot pass 150 K. The damage goes into your ledger.',e:'τ = 2E / (V·I),   MIITs = I² (t_det + τ/2)',f:['138 K','hot spot, headline'],i:true,n:'Cut from the canvas: τ = 2E/(V·I) (3.61 s at the headline) and the dump resistor V/I (1.76 Ω); the ledger row (re-cool and inspect, or a one-section rewind) shows in the footer chip. Computed with the model\'s own protection check (common.hot_spot in src/smes/integrated/architectures): τ = 2E/(V·I) with one section, and the hot spot is the adiabatic copper temperature at MIITs = I²(t_det + τ/2), read from the model\'s Z(T) table. At the model\'s 0.10 s detection and 7.17 kV this gives 3.61 s and 138 K, matching headline_design. The copper area per turn, 19.2 mm², is backed out of that 138 K. Restart: recharging 6.35 H to 4.07 kA at 7.17 kV takes L·I/V = 3.6 s; how long the cold mass takes to re-cool is not modelled, so it is an open question. Ledger: below 150 K the coil is marked quenched, above it scarred; the costs are the WORLD assumptions in live/model.js (re-cool and inspect = 1 % of the magnet storage line; rewind one section = 10 %), since no repair cost is documented in studies/. Caveats: adiabatic and lumped, so the normal zone\'s spread and the dump voltage limit (10 kV) are not simulated; the hot spot above 400 K is extrapolated.'}]});
+ {h:'now break it',p:'This is our coil: 57.6 MJ at 5.57 kA and 5.29 kV (including 11.6 T copper magnetoresistance and 0.50 s REBCO detection delay, the rebased coil hits 139 K against the 150 K limit). Make the detector slower or the dump voltage lower, release, and watch the hot spot pass 150 K. The damage goes into your ledger.',e:'τ = 2E / (n·V·I),   MIITs = I² (t_det + τ/2)',f:['139 K','hot spot, rebased'],i:true,n:'Interactive protection curve (common.hot_spot). The 3.3 kV-optimised headline coil (archs.py with NIST/Kohler 11.6 T copper magnetoresistance and t_det_rebco = 0.50 s) reaches 139.4 K. Caveats: adiabatic and lumped.'}]});
 })();

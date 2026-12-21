@@ -2,8 +2,7 @@
 import math, sys
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "integrated/architectures"))
-import axisym as X
+from smes.integrated.architectures import axisym as X
 # --- A: 1 GWh NbTi reference design, LA-7885-MS Vol. II, Table A-I. Average radius 66 m, radial thickness 0.30 m, 12 axial block pairs, 50 kA.
 B = [(970, 8.8, 0), (476, 4.4, 6.6), (235, 2.2, 9.9), (210, 2, 12), (200, 2, 14), (94, 1, 15.5), (91, 1, 16.5), (89, 1, 17.5), (87, 1, 18.5), (71, 1, 19.5), (65, 1, 20.5), (37, 1, 21.5)]
 def gwh(t, nfm, r=66):

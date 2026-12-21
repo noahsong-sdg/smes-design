@@ -1,0 +1,348 @@
+{
+ "rows": [
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 0.1 MW/s",
+   "params": {
+    "R": 100000.0
+   },
+   "E_analytic_MJ": 676.1494883297461,
+   "E_range_MJ": 1053.7118892314363,
+   "P_peak_MW": 13.22358853035714,
+   "thru_GWh_yr": 27.590079576869435,
+   "grid_pp5_MW": 0.49990000000000184,
+   "grid_max_ramp_MW_s": 0.10000000000372529,
+   "k_soc": 0.01,
+   "smes_NbTi_4K_musd": 28.618781056462883,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 28.327804244524895,
+   "smes_minus_sc_musd": 0.29097681193798763
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 0.3 MW/s",
+   "params": {
+    "R": 300000.0
+   },
+   "E_analytic_MJ": 271.75233262404254,
+   "E_range_MJ": 651.2212343814091,
+   "P_peak_MW": 22.71048613836771,
+   "thru_GWh_yr": 26.883892836005746,
+   "grid_pp5_MW": 1.4997000000000018,
+   "grid_max_ramp_MW_s": 0.3000000000037253,
+   "k_soc": 0.03,
+   "smes_NbTi_4K_musd": 32.5039955222996,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 31.164522807526136,
+   "smes_minus_sc_musd": 1.3394727147734606
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 1 MW/s",
+   "params": {
+    "R": 1000000.0
+   },
+   "E_analytic_MJ": 81.52569978721274,
+   "E_range_MJ": 192.39955049492318,
+   "P_peak_MW": 17.95583397736456,
+   "thru_GWh_yr": 25.917067537902447,
+   "grid_pp5_MW": 4.999000000000001,
+   "grid_max_ramp_MW_s": 1.0000000000037252,
+   "k_soc": 0.3,
+   "smes_NbTi_4K_musd": 22.11940985607812,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 21.174063946620056,
+   "smes_minus_sc_musd": 0.9453459094580658
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 3 MW/s",
+   "params": {
+    "R": 3000000.0
+   },
+   "E_analytic_MJ": 27.17523326240425,
+   "E_range_MJ": 76.26776273724519,
+   "P_peak_MW": 20.257253011248867,
+   "thru_GWh_yr": 24.058417944428903,
+   "grid_pp5_MW": 14.997000000000002,
+   "grid_max_ramp_MW_s": 3.0000000000037255,
+   "k_soc": 0.3,
+   "smes_NbTi_4K_musd": 21.22476809695081,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 20.58577258156321,
+   "smes_minus_sc_musd": 0.6389955153876024
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 10 MW/s",
+   "params": {
+    "R": 10000000.0
+   },
+   "E_analytic_MJ": 8.152569978721274,
+   "E_range_MJ": 22.535534459485888,
+   "P_peak_MW": 19.9319466386424,
+   "thru_GWh_yr": 22.197890812328005,
+   "grid_pp5_MW": 26.011528479934352,
+   "grid_max_ramp_MW_s": 10.000000000003725,
+   "k_soc": 1.0,
+   "smes_NbTi_4K_musd": 19.131608337264243,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 18.965178796455913,
+   "smes_minus_sc_musd": 0.1664295408083305
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 30 MW/s",
+   "params": {
+    "R": 30000000.0
+   },
+   "E_analytic_MJ": 2.717523326240425,
+   "E_range_MJ": 8.366293547658504,
+   "P_peak_MW": 15.110965460395146,
+   "thru_GWh_yr": 17.201155311430483,
+   "grid_pp5_MW": 23.420732581721683,
+   "grid_max_ramp_MW_s": 30.00000000000186,
+   "k_soc": 1.0,
+   "smes_NbTi_4K_musd": 14.514803505864363,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 14.870568590156497,
+   "smes_minus_sc_musd": -0.35576508429213405
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 1 %/min (0.00342 MW/s)",
+   "params": {
+    "R": 3416.666666666667
+   },
+   "E_analytic_MJ": 763.0744883297461,
+   "E_range_MJ": 4888.19195787769,
+   "P_peak_MW": 16.276934877145774,
+   "thru_GWh_yr": 25.87717450511571,
+   "grid_pp5_MW": 0.017079916672874243,
+   "grid_max_ramp_MW_s": 0.00341666666790843,
+   "k_soc": 0.03,
+   "smes_NbTi_4K_musd": 58.4559841284739,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 83.09406731182948,
+   "smes_minus_sc_musd": -24.638083183355576
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 10 %/min (0.0342 MW/s)",
+   "params": {
+    "R": 34166.66666666667
+   },
+   "E_analytic_MJ": 735.3994883297461,
+   "E_range_MJ": 1001.7462566959331,
+   "P_peak_MW": 16.150957662681925,
+   "thru_GWh_yr": 28.192908970102213,
+   "grid_pp5_MW": 0.17079916667287423,
+   "grid_max_ramp_MW_s": 0.03416666666790843,
+   "k_soc": 0.1,
+   "smes_NbTi_4K_musd": 30.698024864089515,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 31.5019898832867,
+   "smes_minus_sc_musd": -0.8039650191971859
+  },
+  {
+   "mw": 20,
+   "family": "ramp",
+   "rule": "ramp 20 MW/min (NPRR1191 draft)",
+   "params": {
+    "R": 333333.3333333333
+   },
+   "E_analytic_MJ": 244.5770993616383,
+   "E_range_MJ": 670.3838265696173,
+   "P_peak_MW": 24.68327895460798,
+   "thru_GWh_yr": 26.94942002826275,
+   "grid_pp5_MW": 1.666333333336439,
+   "grid_max_ramp_MW_s": 0.3333333333358169,
+   "k_soc": 0.03,
+   "smes_NbTi_4K_musd": 34.385398165574074,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 33.13446776352629,
+   "smes_minus_sc_musd": 1.2509304020477856
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 0.1 MW/s",
+   "params": {
+    "R": 100000.0
+   },
+   "E_analytic_MJ": 3740.709663806346,
+   "E_range_MJ": 4992.559196013408,
+   "P_peak_MW": 68.34373900885434,
+   "thru_GWh_yr": 143.34379525941335,
+   "grid_pp5_MW": 0.4999000000000149,
+   "grid_max_ramp_MW_s": 0.10000000002980232,
+   "k_soc": 0.01,
+   "smes_NbTi_4K_musd": 115.42910993059307,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 141.16347170096896,
+   "smes_minus_sc_musd": -25.734361770375884
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 0.3 MW/s",
+   "params": {
+    "R": 300000.0
+   },
+   "E_analytic_MJ": 3560.709663806346,
+   "E_range_MJ": 5673.165766673307,
+   "P_peak_MW": 67.15180610318197,
+   "thru_GWh_yr": 142.74932207268938,
+   "grid_pp5_MW": 1.4997,
+   "grid_max_ramp_MW_s": 0.3000000000298023,
+   "k_soc": 0.01,
+   "smes_NbTi_4K_musd": 119.56926536560336,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 146.3934744994054,
+   "smes_minus_sc_musd": -26.82420913380203
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 1 MW/s",
+   "params": {
+    "R": 1000000.0
+   },
+   "E_analytic_MJ": 2930.709663806346,
+   "E_range_MJ": 4085.002872639654,
+   "P_peak_MW": 87.93890456831518,
+   "thru_GWh_yr": 139.83312322178543,
+   "grid_pp5_MW": 4.999000000000008,
+   "grid_max_ramp_MW_s": 1.0000000000149012,
+   "k_soc": 0.03,
+   "smes_NbTi_4K_musd": 125.42840544505142,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 142.98164742186384,
+   "smes_minus_sc_musd": -17.553241976812416
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 3 MW/s",
+   "params": {
+    "R": 3000000.0
+   },
+   "E_analytic_MJ": 679.3674318694134,
+   "E_range_MJ": 1538.8345871879926,
+   "P_peak_MW": 100.20923686856685,
+   "thru_GWh_yr": 137.59937458197004,
+   "grid_pp5_MW": 14.997000000000014,
+   "grid_max_ramp_MW_s": 3.0000000000298024,
+   "k_soc": 0.3,
+   "smes_NbTi_4K_musd": 112.54492613238892,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 121.92691490527358,
+   "smes_minus_sc_musd": -9.381988772884654
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 10 MW/s",
+   "params": {
+    "R": 10000000.0
+   },
+   "E_analytic_MJ": 203.810229560824,
+   "E_range_MJ": 614.6043848936786,
+   "P_peak_MW": 123.55157615162904,
+   "thru_GWh_yr": 127.38170075141699,
+   "grid_pp5_MW": 49.990000000000016,
+   "grid_max_ramp_MW_s": 10.000000000029802,
+   "k_soc": 0.3,
+   "smes_NbTi_4K_musd": 116.63494934151323,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 122.09266431832015,
+   "smes_minus_sc_musd": -5.457714976806912
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 30 MW/s",
+   "params": {
+    "R": 30000000.0
+   },
+   "E_analytic_MJ": 67.93674318694134,
+   "E_range_MJ": 186.00412368968898,
+   "P_peak_MW": 107.09185861973775,
+   "thru_GWh_yr": 122.04375268359057,
+   "grid_pp5_MW": 129.9367072508015,
+   "grid_max_ramp_MW_s": 30.000000000029804,
+   "k_soc": 1.0,
+   "smes_NbTi_4K_musd": 95.68251429288233,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 101.57313596071167,
+   "smes_minus_sc_musd": -5.890621667829336
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 1 %/min (0.0168 MW/s)",
+   "params": {
+    "R": 16750.0
+   },
+   "E_analytic_MJ": 3815.634663806346,
+   "E_range_MJ": 24681.236599669894,
+   "P_peak_MW": 81.48767023593707,
+   "thru_GWh_yr": 131.18737397110075,
+   "grid_pp5_MW": 0.0837332500000298,
+   "grid_max_ramp_MW_s": 0.01675000002980232,
+   "k_soc": 0.03,
+   "smes_NbTi_4K_musd": 249.8193318534678,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 416.8398440156063,
+   "smes_minus_sc_musd": -167.0205121621385
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 10 %/min (0.168 MW/s)",
+   "params": {
+    "R": 167500.0
+   },
+   "E_analytic_MJ": 3679.959663806346,
+   "E_range_MJ": 4957.854322647439,
+   "P_peak_MW": 79.81577915853867,
+   "thru_GWh_yr": 145.21023433036305,
+   "grid_pp5_MW": 0.8373325,
+   "grid_max_ramp_MW_s": 0.1675000000298023,
+   "k_soc": 0.1,
+   "smes_NbTi_4K_musd": 126.14021206294116,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 153.3974966549668,
+   "smes_minus_sc_musd": -27.25728459202564
+  },
+  {
+   "mw": 100,
+   "family": "ramp",
+   "rule": "ramp 20 MW/min (NPRR1191 draft)",
+   "params": {
+    "R": 333333.3333333333
+   },
+   "E_analytic_MJ": 3530.709663806346,
+   "E_range_MJ": 5613.803147275551,
+   "P_peak_MW": 66.95369012120757,
+   "thru_GWh_yr": 142.35968740764307,
+   "grid_pp5_MW": 1.666333333345756,
+   "grid_max_ramp_MW_s": 0.3333333333432674,
+   "k_soc": 0.01,
+   "smes_NbTi_4K_musd": 119.47859616543784,
+   "viol_NbTi_4K": -0.0,
+   "supercap_musd": 145.26203843058198,
+   "smes_minus_sc_musd": -25.783442265144146
+  }
+ ],
+ "maxiter": 40,
+ "secs": 284.4438669681549
+}

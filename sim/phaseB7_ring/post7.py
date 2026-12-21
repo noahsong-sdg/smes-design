@@ -24,8 +24,7 @@ def evaluate(d, geometry, springs, tag="mu0"):
     from scipy.spatial import cKDTree
     D, DB, NOSE_HALF_DEG, R, RF, RHO_BI, RHO_BO, Y_SEAM, a, bolt_psi, ct, pa, pr, r_bo = (geometry[k] for k in ('D', 'DB', 'NOSE_HALF_DEG', 'R', 'RF', 'RHO_BI', 'RHO_BO', 'Y_SEAM', 'a', 'bolt_psi', 'ct', 'pa', 'pr', 'r_bo'))
     TOP = Path(__file__).resolve().parents[2]
-    sys.path.insert(0, str(TOP / "integrated")); sys.path.insert(0, str(TOP / "integrated/levers/L01_weldfree"))
-    import weldfree as WF
+    from smes.integrated.levers.L01_weldfree import weldfree as WF
     TAG = tag
     x = d["xyz"]
     SP = springs; far = np.ones(len(x), bool)

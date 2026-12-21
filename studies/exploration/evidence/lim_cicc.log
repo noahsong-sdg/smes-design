@@ -1,0 +1,32 @@
+A 0.002 lower load: 130.3
+A ntau 2 ms central 800 126.5 seeds [126.5, 126.5] I 17.9 kA m 1 s 0.81 B 3.5 km 20.5 hy 129 cp 97 jk 17 mag 7.8 wp kW 187 E 870 fs 0.05 ec 8.0 hc 0.35 nh 31
+A ntau 2 ms central 3000 125.9 seeds [125.9, 125.9] I 20.0 kA m 1 s 0.80 B 3.7 km 17.7 hy 134 cp 95 jk 18 mag 7.2 wp kW 191 E 840 fs 0.05 ec 6.7 hc 0.36 nh 30
+A 0.01 lower load: 137.8
+A ntau 10 ms central 800 134.5 seeds [134.5, 134.5] I 20.0 kA m 1 s 0.85 B 2.9 km 22.4 hy 106 cp 255 jk 10 mag 9.7 wp kW 247 E 1063 fs 0.05 ec 8.4 hc 0.45 nh 33
+A ntau 10 ms central 3000 134.3 seeds [134.3, 134.3] I 20.0 kA m 1 s 0.83 B 2.9 km 20.9 hy 110 cp 284 jk 11 mag 9.0 wp kW 259 E 964 fs 0.05 ec 7.9 hc 0.49 nh 33
+A 0.04 lower load: 152.3
+A ntau 40 ms central 800 149.4 seeds [149.4, 149.8] I 20.0 kA m 1 s 0.83 B 2.0 km 23.8 hy 82 cp 550 jk 6 mag 12.6 wp kW 356 E 957 fs 0.05 ec 9.0 hc 0.60 nh 40
+A ntau 40 ms central 3000 150.9 seeds [150.9, 151.0] I 20.0 kA m 2 s 0.86 B 2.5 km 25.4 hy 92 cp 551 jk 6 mag 11.6 wp kW 382 E 1188 fs 0.05 ec 7.1 hc 0.75 nh 39
+A ntau 40 ms low 800 148.7 seeds [148.7, 148.7] I 13.9 kA m 2 s 0.88 B 2.5 km 40.3 hy 87 cp 529 jk 5 mag 12.3 wp kW 357 E 1377 fs 0.05 ec 8.5 hc 0.78 nh 51
+A ntau 40 ms low 3000 148.0 seeds [148.0, 148.0] I 18.0 kA m 2 s 0.87 B 2.5 km 29.2 hy 90 cp 541 jk 6 mag 10.9 wp kW 373 E 1251 fs 0.05 ec 7.5 hc 0.75 nh 42
+A ntau 40 ms high 800 156.9 seeds [156.9, 156.9] I 20.0 kA m 1 s 0.81 B 1.9 km 22.3 hy 85 cp 603 jk 7 mag 15.2 wp kW 373 E 858 fs 0.05 ec 8.7 hc 0.66 nh 40
+A ntau 40 ms high 3000 156.9 seeds [157.8, 156.9] I 20.0 kA m 1 s 0.80 B 1.9 km 22.2 hy 85 cp 609 jk 7 mag 15.1 wp kW 376 E 850 fs 0.05 ec 8.7 hc 0.66 nh 40
+A 0.1 lower load: 167.9
+A ntau 100 ms central 800 166.4 seeds [166.4, 166.4] I 17.8 kA m 2 s 0.88 B 1.9 km 34.0 hy 70 cp 757 jk 4 mag 16.7 wp kW 449 E 1352 fs 0.05 ec 8.7 hc 0.73 nh 52
+A ntau 100 ms central 3000 164.6 seeds [164.6, 164.6] I 20.0 kA m 2 s 0.86 B 1.9 km 27.7 hy 74 cp 817 jk 5 mag 14.8 wp kW 473 E 1184 fs 0.05 ec 7.6 hc 0.82 nh 46
+B 0.002 lower load: 98.8
+B ntau 2 ms central 800 96.8 seeds [96.8, 96.8] I 15.7 kA m 1 s 0.88 B 3.5 km 14.9 hy 51 cp 72 jk 9 mag 5.1 wp kW 129 E 445 fs 0.05 ec 8.1 hc 0.26 nh 27
+B ntau 2 ms central 3000 95.8 seeds [95.8, 95.8] I 15.4 kA m 1 s 0.86 B 3.6 km 14.0 hy 55 cp 67 jk 9 mag 4.6 wp kW 127 E 396 fs 0.05 ec 5.7 hc 0.46 nh 21
+B 0.01 lower load: 105.2
+B ntau 10 ms central 800 103.4 seeds [103.4, 103.4] I 17.7 kA m 1 s 0.91 B 2.8 km 16.8 hy 41 cp 174 jk 5 mag 6.6 wp kW 177 E 573 fs 0.05 ec 8.4 hc 0.37 nh 28
+B ntau 10 ms central 3000 102.0 seeds [102.0, 102.0] I 19.5 kA m 1 s 0.89 B 2.9 km 13.8 hy 44 cp 172 jk 6 mag 5.7 wp kW 179 E 493 fs 0.05 ec 6.3 hc 0.58 nh 20
+B 0.04 lower load: 115.4
+B ntau 40 ms central 800 113.8 seeds [113.8, 113.8] I 18.2 kA m 1 s 0.92 B 2.1 km 19.1 hy 31 cp 323 jk 3 mag 9.0 wp kW 242 E 616 fs 0.05 ec 8.7 hc 0.62 nh 27
+B ntau 40 ms central 3000 112.4 seeds [112.4, 112.4] I 20.0 kA m 1 s 0.89 B 2.0 km 15.4 hy 33 cp 325 jk 3 mag 8.0 wp kW 245 E 496 fs 0.05 ec 7.2 hc 0.70 nh 25
+B ntau 40 ms low 800 111.4 seeds [111.4, 111.4] I 16.4 kA m 1 s 0.94 B 2.5 km 24.0 hy 33 cp 334 jk 3 mag 8.3 wp kW 242 E 807 fs 0.05 ec 8.5 hc 0.59 nh 33
+B ntau 40 ms low 3000 110.6 seeds [110.6, 110.6] I 20.0 kA m 1 s 0.90 B 2.0 km 16.2 hy 32 cp 318 jk 3 mag 7.4 wp kW 242 E 547 fs 0.05 ec 7.3 hc 0.67 nh 25
+B ntau 40 ms high 800 119.2 seeds [119.2, 119.2] I 20.0 kA m 1 s 0.90 B 1.9 km 15.8 hy 32 cp 365 jk 3 mag 10.7 wp kW 261 E 509 fs 0.05 ec 8.7 hc 0.64 nh 25
+B ntau 40 ms high 3000 117.2 seeds [117.2, 117.2] I 20.0 kA m 1 s 0.88 B 1.9 km 14.3 hy 34 cp 369 jk 4 mag 9.6 wp kW 262 E 438 fs 0.05 ec 6.9 hc 0.80 nh 24
+B 0.1 lower load: 125.3
+B ntau 100 ms central 800 123.6 seeds [123.6, 123.6] I 20.0 kA m 1 s 0.93 B 1.9 km 21.1 hy 27 cp 487 jk 2 mag 11.2 wp kW 310 E 791 fs 0.05 ec 8.7 hc 0.67 nh 32
+B ntau 100 ms central 3000 122.9 seeds [122.9, 122.9] I 20.0 kA m 1 s 0.92 B 1.9 km 19.0 hy 29 cp 564 jk 3 mag 10.0 wp kW 335 E 671 fs 0.05 ec 7.9 hc 0.86 nh 29

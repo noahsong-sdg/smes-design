@@ -1,0 +1,25 @@
+/Users/noahs/omega/explorations/smes-design/render/sizzle.py:62: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
+/Users/noahs/omega/explorations/smes-design/render/sizzle.py:68: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+00:08.536  render           | Saved: '/Users/noahs/omega/explorations/smes-design/render/still_30.5_clean.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+Timer 'STL Import' took 11.45 ms
+Timer 'STL Import' took 8.03 ms
+Timer 'STL Import' took 87.78 ms
+Timer 'STL Import' took 39.19 ms
+Timer 'STL Import' took 28.38 ms
+Timer 'STL Import' took 2.45 ms
+Timer 'STL Import' took 2.66 ms
+Timer 'STL Import' took 6.35 ms
+Timer 'STL Import' took 7.44 ms
+Timer 'STL Import' took 8.60 ms
+Timer 'STL Import' took 5.19 ms
+Timer 'STL Import' took 4.67 ms
+Timer 'STL Import' took 1.15 ms
+Timer 'STL Import' took 5.34 ms
+Timer 'STL Import' took 5.14 ms
+Timer 'STL Import' took 2.89 ms
+
+Blender quit
+exit 0

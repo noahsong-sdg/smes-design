@@ -1,0 +1,32 @@
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+
+== 2026  tape $/m lo/mid/hi 10.0 / 18.0 / 30.0
+  SMES vs tape $/m (central other inputs): 0:20.8, 3:22.0, 6:23.2, 10:24.8, 15:26.7, 22:29.5, 30:32.7
+  SMES     16.1 / 27.9 / 41.6   (model-only mid 24.6, tape share 21%, feas True)
+  supercap 12.0 / 23.0 / 91.1   mid: D=0.105, E_inst_kWh=141, life_yr=4.01, capex=8.12, repl=6.55
+  LFP      14.1 / 25.5 / 79.9   mid: E_inst_MWh=23.5, D=0.000472, life_yr=6.88, capex=8.44, repl=5.07
+  LTO      12.0 / 25.6 / 78.5   mid: E_inst_MWh=3.75, D=0.00296, life_yr=2.88, capex=6.64, repl=9.01
+  crossover vs best (lo band: LTO 12.0): tape none (SMES 20.8 at $0)
+  crossover vs best (mid band: supercap 23.0): tape $5.43/m ($27/kA·m at 77 K sf)
+  crossover vs best (hi band: LTO 78.5): tape $30.00/m ($150/kA·m at 77 K sf)
+
+== 2030  tape $/m lo/mid/hi 5.1 / 13.0 / 27.1
+  SMES vs tape $/m (central other inputs): 0:19.5, 3:20.7, 6:21.8, 10:23.4, 15:25.4, 22:28.2, 30:31.4
+  SMES     13.5 / 24.6 / 39.6   (model-only mid 21.3, tape share 17%, feas True)
+  supercap 10.9 / 21.2 / 88.2   mid: D=0.105, E_inst_kWh=141, life_yr=4.01, capex=7.22, repl=5.9
+  LFP      12.5 / 22.7 / 74.6   mid: E_inst_MWh=23.5, D=0.000472, life_yr=6.88, capex=7.17, repl=4.13
+  LTO      10.7 / 22.6 / 73.3   mid: E_inst_MWh=3.75, D=0.00296, life_yr=2.88, capex=5.7, repl=7.34
+  crossover vs best (lo band: LTO 10.7): tape none (SMES 19.5 at $0)
+  crossover vs best (mid band: supercap 21.2): tape $4.42/m ($22/kA·m at 77 K sf)
+  crossover vs best (hi band: LTO 73.3): tape $30.00/m ($150/kA·m at 77 K sf)
+
+== 2035  tape $/m lo/mid/hi 2.2 / 8.7 / 23.8
+  SMES vs tape $/m (central other inputs): 0:18.0, 3:19.2, 6:20.4, 10:22.0, 15:24.0, 22:26.7, 30:29.9
+  SMES     11.5 / 21.5 / 37.4   (model-only mid 18.1, tape share 14%, feas True)
+  supercap 9.8 / 19.3 / 84.7   mid: D=0.105, E_inst_kWh=141, life_yr=4.01, capex=6.23, repl=5.17
+  LFP      11.1 / 19.8 / 68.6   mid: E_inst_MWh=23.5, D=0.000472, life_yr=6.88, capex=5.86, repl=3.19
+  LTO      9.5 / 19.4 / 67.3   mid: E_inst_MWh=3.75, D=0.00296, life_yr=2.88, capex=4.73, repl=5.68
+  crossover vs best (lo band: LTO 9.5): tape none (SMES 18.0 at $0)
+  crossover vs best (mid band: supercap 19.3): tape $3.28/m ($16/kA·m at 77 K sf)
+  crossover vs best (hi band: LTO 67.3): tape $30.00/m ($150/kA·m at 77 K sf)

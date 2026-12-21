@@ -1,0 +1,128 @@
+{
+ "summary": {
+  "n": 3000,
+  "gap_p5_25_50_75_95": [
+   -1.7291106317974005,
+   0.28566914114241204,
+   1.9285181661327426,
+   3.673012536837541,
+   6.235834174138175
+  ],
+  "p_smes_cheaper": 0.20966666666666667,
+  "rank_r2": 0.9313973474743009,
+  "smes_p5_50_95": [
+   11.252482486933818,
+   14.755265997930284,
+   19.23865114224934
+  ],
+  "sc_p5_50_95": [
+   9.980237931658847,
+   12.828198925819567,
+   16.31770622953578
+  ],
+  "p_smes_cheaper_cheapest_magnet_decile": 0.49
+ },
+ "ranking": [
+  {
+   "name": "magnet_x",
+   "srrc": 0.6755426021930738,
+   "share": 0.48506661949014085
+  },
+  {
+   "name": "chop",
+   "srrc": 0.37830267088856967,
+   "share": 0.15211593781362373
+  },
+  {
+   "name": "sc_kwh",
+   "srrc": -0.3370769564397783,
+   "share": 0.12076860006915395
+  },
+  {
+   "name": "dcdc",
+   "srrc": -0.31799574750127535,
+   "share": 0.1074826904222371
+  },
+  {
+   "name": "wear_w",
+   "srrc": -0.21600374154707536,
+   "share": 0.049592779780384996
+  },
+  {
+   "name": "mult_magnet",
+   "srrc": 0.17592410909778186,
+   "share": 0.03289626753801229
+  },
+  {
+   "name": "wear_N_full",
+   "srrc": 0.15172613670390475,
+   "share": 0.02446902721058028
+  },
+  {
+   "name": "mult_sc_bank",
+   "srrc": -0.10177747338485116,
+   "share": 0.011010302091900737
+  },
+  {
+   "name": "dump",
+   "srrc": 0.10126294031230464,
+   "share": 0.010899258963410931
+  },
+  {
+   "name": "wear_L_cal",
+   "srrc": 0.04464342347129822,
+   "share": 0.0021184142357024557
+  },
+  {
+   "name": "cryo_svc",
+   "srrc": 0.03259925852775593,
+   "share": 0.001129565315650074
+  },
+  {
+   "name": "drop",
+   "srrc": 0.026103484609437396,
+   "share": 0.0007242572919414765
+  },
+  {
+   "name": "elec",
+   "srrc": -0.025041626234075177,
+   "share": 0.0006665319352315637
+  },
+  {
+   "name": "life",
+   "srrc": -0.019420429634533033,
+   "share": 0.00040087924447845005
+  },
+  {
+   "name": "cryo",
+   "srrc": 0.018986777748865747,
+   "share": 0.00038317612200573423
+  },
+  {
+   "name": "mult_converter",
+   "srrc": 0.013287513673944557,
+   "share": 0.00018766503025432698
+  },
+  {
+   "name": "mult_cryo",
+   "srrc": 0.0067316913112272165,
+   "share": 4.816641128410888e-05
+  },
+  {
+   "name": "wear_a_rms",
+   "srrc": 0.005988705393540976,
+   "share": 3.8120782115610585e-05
+  },
+  {
+   "name": "wear_m",
+   "srrc": 0.0011087000494858698,
+   "share": 1.306543994557516e-06
+  },
+  {
+   "name": "grid",
+   "srrc": -0.0006387791213617309,
+   "share": 4.3370789672106626e-07
+  }
+ ],
+ "note": "Joint uncertainty: every revised input and every wear input sampled together, then ranked by how much of the gap's\nspread it explains.\n\nThe one-at-a-time studies vary one input with the others at central. Here each of N Latin-hypercube samples draws all\ninputs at once, each uniformly (log-uniform for prices) between the low and high revised case values (ws_costs), plus:\n  magnet_x   multiplier on the SMES magnet cost: tape price and build overrun together. 0.5-2.0, log-centred on 1 (judgement: tape at\n             $10/m gives ~0.7; a FOAK overrun of 2x is common).\n  wear       the five mechanism-model inputs over ws_wear.sample's ranges.\nSMES keeps the central re-optimised design (re-optimising per sample moves the gap by under $0.1M: ws_headline reopt);\nthe supercap bank is re-chosen per sample. Importance: standardised rank-regression coefficients (SRRC) on the gap and\ntheir squares' share of explained rank variance.\n\n  smes study run ws_joint --output-dir /abs/new-dir\n"
+}

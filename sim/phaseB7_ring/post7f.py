@@ -15,8 +15,7 @@ def main():
         geometry = load_geometry(run_dir / "design.json")
         D, DB, R, RHO_BI, RHO_BO, Y_SEAM, Y_TOP, a, bolt_psi, ct, pr, r_bo = (geometry[k] for k in ('D', 'DB', 'R', 'RHO_BI', 'RHO_BO', 'Y_SEAM', 'Y_TOP', 'a', 'bolt_psi', 'ct', 'pr', 'r_bo'))
         TOP = Path(__file__).resolve().parents[2]
-        sys.path.insert(0, str(TOP / "integrated/levers/L01_weldfree")); sys.path.insert(0, str(TOP / "integrated"))
-        import weldfree as WF
+        from smes.integrated.levers.L01_weldfree import weldfree as WF
         TAG = sys.argv[1] if len(sys.argv) > 1 else "f_mu03"
         d = np.load(f"out_{TAG}.npz"); x = d["xyz"]
         SP = json.load(open("springs.json")); far = np.ones(len(x), bool)

@@ -1,0 +1,25 @@
+central: n 200, mean SMES - SC +9.36 $M, P(SMES cheaper) 0.035, default supercap
+  EVPI (resolve everything) 0.031 $M; per input (EVPPI, $M; split halves):
+    pcs_usd_kw         0.000   (0.000, 0.000)
+    grid_frac          0.000   (0.000, 0.000)
+    chop_loss          0.000   (0.000, 0.000)
+    dcdc_loss          0.000   (0.000, 0.000)
+    inv_loss           0.000   (0.000, 0.000)
+    elec_usd_kwh       0.000   (0.000, 0.000)
+    contingency_bop    0.000   (0.000, 0.000)
+    cryo_usd_w         0.000   (0.000, 0.000)
+    cryostat_usd_m2    0.000   (0.000, 0.000)
+    static_heat        0.000   (0.000, 0.000)
+
+compliant: n 200, mean SMES - SC +16.83 $M, P(SMES cheaper) 0.005, default supercap
+  EVPI (resolve everything) 0.003 $M; per input (EVPPI, $M; split halves):
+    pcs_usd_kw         0.000   (0.000, 0.000)
+    grid_frac          0.000   (0.000, 0.000)
+    chop_loss          0.000   (0.000, 0.000)
+    dcdc_loss          0.000   (0.000, 0.000)
+    inv_loss           0.000   (0.000, 0.000)
+    elec_usd_kwh       0.000   (0.000, 0.000)
+    contingency_bop    0.000   (0.000, 0.000)
+    cryo_usd_w         0.000   (0.000, 0.000)
+    cryostat_usd_m2    0.000   (0.000, 0.000)
+    static_heat        0.000   (0.000, 0.000)

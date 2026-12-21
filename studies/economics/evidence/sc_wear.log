@@ -1,0 +1,12 @@
+fc 0.02  Vonly  life  46.9 yr  replace 0  calendar share 100%  T 29C  v 1.00  oversize 1.9  TCO 18.79
+fc 0.02  k2     life  31.1 yr  replace 0  calendar share 64%  T 29C  v 1.00  oversize 2.0  TCO 19.07
+fc 0.02  k1.5   life  20.0 yr  replace 1  calendar share 40%  T 29C  v 0.95  oversize 1.9  TCO 19.72
+fc 0.02  k1     life  20.0 yr  replace 0  calendar share 39%  T 28C  v 0.80  oversize 1.7  TCO 20.99
+fc 0.05  Vonly  life  39.4 yr  replace 0  calendar share 100%  T 32C  v 1.00  oversize 3.2  TCO 17.33
+fc 0.05  k2     life  27.3 yr  replace 0  calendar share 65%  T 31C  v 1.00  oversize 3.4  TCO 17.55
+fc 0.05  k1.5   life  19.9 yr  replace 1  calendar share 48%  T 32C  v 0.90  oversize 3.0  TCO 18.19
+fc 0.05  k1     life  18.6 yr  replace 1  calendar share 37%  T 29C  v 0.80  oversize 3.4  TCO 19.42
+fc 0.2   Vonly  life  34.6 yr  replace 0  calendar share 100%  T 34C  v 1.00  oversize 7.3  TCO 16.22
+fc 0.2   k2     life  26.2 yr  replace 0  calendar share 70%  T 33C  v 1.00  oversize 7.8  TCO 16.40
+fc 0.2   k1.5   life  19.5 yr  replace 1  calendar share 50%  T 32C  v 0.90  oversize 7.3  TCO 17.03
+fc 0.2   k1     life  17.6 yr  replace 1  calendar share 37%  T 30C  v 0.80  oversize 8.3  TCO 18.34

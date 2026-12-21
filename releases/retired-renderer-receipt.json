@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "state": "verified-after-active-pipeline-exit",
+  "source": "/Users/noahs/omega/smes-design",
+  "archive": "/Users/noahs/Backups/smes-historical-renderer-final-20261210/renderer.tar.gz",
+  "archiveSha256": "d3cc71a737795931e42fc9dd8f3398b7fbe785095f428541be4fdbb9ba2b95a6",
+  "files": {
+    "COMPETITIVE-ANALYSIS.md": {
+      "bytes": 5096,
+      "sha256": "913ef753a560640edc5478495dd984673bc0c53601142c47589b6bf87ce47f41"
+    },
+    "FIDELITY-AUDIT.md": {
+      "bytes": 16368,
+      "sha256": "f37dacf1a1556d3f4be476041197d42d2a16121db354eef17d4a127555635c4b"
+    },
+    "README.md": {
+      "bytes": 1998,
+      "sha256": "16189f33a780f24850ea5e0c118c6e6991d60d15e995b9e2e9164225f765b95e"
+    },
+    "REPORT.md": {
+      "bytes": 9206,
+      "sha256": "4582c5cd5c6388cd028839a04312fa1458e43f6a23d75c53a5935a9a6648461c"
+    },
+    "SCOPE.md": {
+      "bytes": 8144,
+      "sha256": "d5015597e0dc5333d1945ab5454fc851ff1096e7fd3a8d0dcc4dcaf3f1c11b08"
+    },
+    "SIMULATION-ROADMAP.md": {
+      "bytes": 4650,
+      "sha256": "9c0608471cae8bd08dcd1ec692ce3eae8b32a981ecfcb00f7c3e9ad0da1774ec"
+    },
+    "SMES-EXPLAINER.md": {
+      "bytes": 4467,
+      "sha256": "3ff422519f5eefc2fcecbeedb067c09f5e1d0b4913a08b0d18d1e8648a4c6671"
+    },
+    "TAPE-PERFORMANCE-DERIVATION.md": {
+      "bytes": 8850,
+      "sha256": "79e8ac61ef335669b7413e770315eb8cbaf29f453a9f3ca5c81476fcc1893392"
+    },
+    "TECHNICAL-NOTE.md": {
+      "bytes": 15485,
+      "sha256": "5a64aefcddb30ae0ff040518272eaa012567d4028cab2174fdbfea7d86ee8e1e"
+    },
+    "VALIDATION.md": {
+      "bytes": 8080,
+      "sha256": "12f1fc70b4fa0f9b927434b7737a11649637010384e38cb86f6a13a95c1259dc"
+    },
+    "asset_paths.py": {
+      "bytes": 989,
+      "sha256": "be57fbb584a854d2d53c1d169e8fa5a1633b32afe54c7a0a3880d48b2c570b70"
+    },
+    "data/ASSETS.md": {
+      "bytes": 2242,
+      "sha256": "5d53a79a375d95e54eee548c3ab40659eb7a6da2fc946b556e1724e5b4d309b7"
+    },
+    "export_public_study.py": {
+      "bytes": 6648,
+      "sha256": "4daebec3092eafd7afee6396ae9f7a54aa1690d828abf51b6ff6d6ec1d051f3c"
+    },
+    "integrated/SOURCES.md": {
+      "bytes": 4201,
+      "sha256": "152deb119e44ca37e855c92f72b794c696bb9a8822496fe41bcb657b3802b64b"
+    },
+    "integrated/economics/build_page.py": {
+      "bytes": 47595,
+      "sha256": "3b24920710d81650455225b79ea1c8ba1e5d3d711ada475c8924c0e9d5e28f55"
+    },
+    "integrated/economics/package-lock.json": {
+      "bytes": 1428,
+      "sha256": "6eb5aa969c2ece89bb781f9888e01cf5c6c3ee70dbb252dc61039f5cd7b6553b"
+    },
+    "integrated/economics/package.json": {
+      "bytes": 201,
+      "sha256": "83316ef08bd5b9613d369c4027d7be6c242892d4296932ddca6e5256457150fb"
+    },
+    "integrated/economics/page_publication.py": {
+      "bytes": 3071,
+      "sha256": "97b829cad23d4a290a8f39ea5eaf6cd6bed322d3c9a7c5b2549cad2f21938191"
+    },
+    "integrated/economics/page_template.html": {
+      "bytes": 41850,
+      "sha256": "88ca7c44aa0e67d8c8556e30ff9a2eecc9589c7eeaaca8becf486ec80266f89e"
+    },
+    "integrated/economics/page_values.json": {
+      "bytes": 5453,
+      "sha256": "e79aa97794f8f25a44ebb0f0ac8b58439317965958be25aebca299ee8de4612e"
+    },
+    "integrated/economics/publication.cjs": {
+      "bytes": 564,
+      "sha256": "ec3120c5974097671775ca81fee980649197a23d422d84b07b798e4b23560e69"
+    },
+    "integrated/economics/render_math.cjs": {
+      "bytes": 2865,
+      "sha256": "45dcbdea1351c10eb01cab4406d9d6786503f3a95bc6b04b5abf54f35ead14df"
+    },
+    "integrated/economics/smes_economics.html": {
+      "bytes": 323069,
+      "sha256": "7a0f17b5ca78d4030cba17fdb2c971efcfd7051a83cb5deb383efdcd8969731e"
+    },
+    "public-editions/README.md": {
+      "bytes": 2423,
+      "sha256": "ba90983f223990290a07367977faf7971b320f41de21322d346c484fc042a695"
+    },
+    "public-editions/legacy-atom-v1/compete.json": {
+      "bytes": 307491,
+      "sha256": "73de9eb9e36bde189e773bbb2e1d868f8fba45f9a76b514ad888c0c6c2eb7b61"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/economics/ac_scaling.json": {
+      "bytes": 10813,
+      "sha256": "465be49654f1738619746b3544884acbfd817433074186d4b0342d27cc606cdb"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/economics/ai_smoothing.json": {
+      "bytes": 246856,
+      "sha256": "332a63d2dfc30775920cebfc6efd433ae903e72067ef50a931031b5856ec6b66"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/economics/global_sensitivity.json": {
+      "bytes": 503637,
+      "sha256": "18370049bbcf0b178eb1c3882be1fb2fe62caadea1ee014c96d2b6d00b510951"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/economics/page_template.html": {
+      "bytes": 41850,
+      "sha256": "88ca7c44aa0e67d8c8556e30ff9a2eecc9589c7eeaaca8becf486ec80266f89e"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/economics/sensitivity.json": {
+      "bytes": 113785,
+      "sha256": "72c41c947609e8f53ecb650b8975ef8eeff8816389d195c1f7e4fd2a722813f5"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/economics/wide_band.json": {
+      "bytes": 9318,
+      "sha256": "7b182e8a24363692d5f13f10453c763db83e2c0354a59ee9fc13c44383b03cd9"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/economics/wide_band.jsonl": {
+      "bytes": 1381480,
+      "sha256": "758a4c0c2723f29c322670111b0e0e682c9aa5a24cac5de276bc7dae23df74d0"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/magnet_cost/apply.json": {
+      "bytes": 3846,
+      "sha256": "03690622cb44908a789ff4394ec042033495d40b11c59645a9a66c289618df9a"
+    },
+    "public-editions/legacy-atom-v1/inputs/integrated/magnet_cost/fit.json": {
+      "bytes": 1788,
+      "sha256": "e0f1a7de305e4d0e4c1ee9bedc723687ecc9c2e1502071e6473ab9a9a4ac4f6a"
+    },
+    "public-editions/legacy-atom-v1/manifest.json": {
+      "bytes": 3728,
+      "sha256": "60b9e3344e13e2d3fe0adbd3f36af261e5803da22c84c7c9a3f8835c8c3d43e7"
+    },
+    "public-editions/legacy-atom-v1/public-study.json": {
+      "bytes": 109249,
+      "sha256": "d21dda62a93f3daffb56524b8a97fccdc9e96526fd55e8ecb7897ecc41a7c584"
+    },
+    "rebuild.sh": {
+      "bytes": 2148,
+      "sha256": "07c9dfa050fd1cd7970df580a3c0e7d69879cd70ea40af1c0135385063082999"
+    },
+    "requirements.lock": {
+      "bytes": 1888,
+      "sha256": "a2e31580205f6abd04afe5b97c41745cd312dccce6c7521da99e8dc772fa94d6"
+    },
+    "requirements.txt": {
+      "bytes": 83,
+      "sha256": "cb3e37db1f1894e98dc330c8361089afad09264c6201a30a578ecf82681cfcaf"
+    },
+    "site/README.md": {
+      "bytes": 3645,
+      "sha256": "efc9fe6be9113793709a391b49b2e85e509ec7aaa3c853f95eb83e0f707bc00c"
+    },
+    "site/artifact.html": {
+      "bytes": 486207,
+      "sha256": "81e9289262230bdccd8294f494b5caeab504a7c36568bd2d9fa207a3ce263407"
+    },
+    "site/build.cjs": {
+      "bytes": 19481,
+      "sha256": "09c0cbc26e48631daee87d6935ea2b9a190d26e6896363de7085a64582e02d17"
+    },
+    "site/index.html": {
+      "bytes": 486385,
+      "sha256": "03f966dca33dbd366e8d51f2753ba397c849f9abd3e2bc2ddfd457647a9516bf"
+    },
+    "site/lessons.cjs": {
+      "bytes": 25615,
+      "sha256": "994c37ee234ef4fc6de098c995078b57c526e1f81b3eb3e3586a6b7049b70de1"
+    },
+    "site/media/cutaway.mp4": {
+      "bytes": 621103,
+      "sha256": "ce34c8d6679f6491299d16b48212eb4ce23de1a0a0e274d794216dac34f4040d"
+    },
+    "site/media/hero_arc.jpg": {
+      "bytes": 120812,
+      "sha256": "fbfb9cdff1b857ccb354e47684cb149975f69cc9578439a6844f9b0e04c461b1"
+    },
+    "site/media/hero_macro.jpg": {
+      "bytes": 158374,
+      "sha256": "1fa3be83c8b1bb3ef4fae290dbc51ccbfa539cb9529cd382d51b5304d4b87ef7"
+    },
+    "site/media/hero_top.jpg": {
+      "bytes": 121038,
+      "sha256": "206675a64d0ffc4b67ff70e928a6fdea2eaff11f808789559edce1cca27fbaca"
+    },
+    "site/media/quench.jpg": {
+      "bytes": 130193,
+      "sha256": "65a71a10c870cc881be10eece38184aafef6b591ddeb3298c24e19beaad0d462"
+    },
+    "site/media/reel.mp4": {
+      "bytes": 3352436,
+      "sha256": "31745804f54b30746635072d8af7f604c03887efc927e5b2c78ff63b40bd608c"
+    },
+    "site/media/reel_poster.jpg": {
+      "bytes": 27700,
+      "sha256": "50bb974ad0cc20e0682022eff0c25c337da24960f718d0666a32b58b693cb10d"
+    },
+    "site/media/solenoid.jpg": {
+      "bytes": 132285,
+      "sha256": "1cff65e28a915b771579da6e3724e076403ae101473edab17deca5110dc80782"
+    },
+    "site/media/still_10.jpg": {
+      "bytes": 46918,
+      "sha256": "55d093c4920018a386cdb0116274bef254f58ac8a57d3e30cfb360df2d828367"
+    },
+    "site/media/still_15.jpg": {
+      "bytes": 64687,
+      "sha256": "a525937ff4426e3e43f1ad7fbe11dcf193109bf87bda0e7eed72757c97910ebb"
+    },
+    "site/media/still_20.jpg": {
+      "bytes": 133718,
+      "sha256": "02e000a457298c5b8e63ccfab8e7091c666ec5ea3ec8afd008a34dcf6566988a"
+    },
+    "site/media/still_25.jpg": {
+      "bytes": 122349,
+      "sha256": "57bf093dc7c89d3adccc50309f93e670f0b8a5486366f456be1dccb6ba2fbf1e"
+    },
+    "site/media/still_5.jpg": {
+      "bytes": 197906,
+      "sha256": "95a8da56e5421af6222001afb38a3c34388e1e17f57cd05fe82efc8860b6c4a7"
+    },
+    "site/prepare_media.sh": {
+      "bytes": 1852,
+      "sha256": "6924e908b90e184ba0311cd1fd6a4c0e9168f145321780e970ec80364d3e9ec3"
+    },
+    "site/site.css": {
+      "bytes": 12993,
+      "sha256": "57db7d375f867da17139849baf2823adf68d69affe273b3f599ba4b0c2dfc24e"
+    },
+    "tests/test_asset_paths.py": {
+      "bytes": 4409,
+      "sha256": "2be4db2df955c90d3ceb80f2b51519224333b57c691ece944ee0ed73e0d96d64"
+    },
+    "tests/test_economics_edition.py": {
+      "bytes": 5034,
+      "sha256": "5acd58900bf842f72abed56b2fcb634342fd338c149588d9943abaf9f3a7d14a"
+    },
+    "tests/test_public_study_export.py": {
+      "bytes": 7915,
+      "sha256": "877db472ed1c5550b1c00071bb43188c10983c23a253c8b054ac37f9c04b0c20"
+    },
+    "tests/test_quick_build_outputs.py": {
+      "bytes": 2960,
+      "sha256": "1719a5ca0621aa2e01c380c3696985ef17a3d74e1d73cac382ddb384b86b1dd5"
+    },
+    "tests/test_site_publication.py": {
+      "bytes": 23594,
+      "sha256": "71e1f5d86667b16ac3556987eeba2cc6c04e4c48d9032f2b8ba49aacd8ace88f"
+    },
+    "recovery/git-head.txt": {
+      "bytes": 41,
+      "sha256": "79625d8506a3a574d15ffe1e64e0508e4de421a808ba2b2d6e9f158a7d53cf4e"
+    },
+    "recovery/git-status.txt": {
+      "bytes": 4305,
+      "sha256": "4484cf7bcaa40b236d23b91ac2e30bb14fbb00d274b84bb075d17205fb601601"
+    },
+    "recovery/working.diff": {
+      "bytes": 1397638,
+      "sha256": "50311c0735beb928c7869b673cf53f38c286625f1ae0434b5fecf5d375dd480e"
+    },
+    "recovery/index.diff": {
+      "bytes": 245,
+      "sha256": "d4c837c4cb7950e5e34e7d5b9022935d50af7a35e8244470ba5845c559d92598"
+    }
+  },
+  "fileCount": 68,
+  "logicalBytes": 10974741,
+  "recoveryCheck": "All archived files extracted independently and matched size and SHA-256",
+  "pending": null,
+  "dependencyScope": "Includes original renderer sources, ten saved data/template inputs, both generated pages and standalone economics/values, all 13 published media, media preparation/path helper, root scientific prose, npm/Python locks and publication tests. Original render masters remain retained externally; archived media is sufficient to view the saved site without regeneration.",
+  "finalCheck": "Final live originals plus Git HEAD/dirty/index recovery patches archived after natural job exit; extraction independently verified every byte."
+}

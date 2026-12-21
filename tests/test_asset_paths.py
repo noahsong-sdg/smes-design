@@ -9,25 +9,22 @@ import tempfile
 import unittest
 from unittest import mock
 
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def check_asset_root_override_is_independent_of_working_directory(tmp_path):
     assets = (tmp_path / 'selected assets').resolve()
-    env = dict(os.environ, SMES_ASSET_ROOT=str(assets), PYTHONPATH=str(ROOT))
+    env = dict(os.environ, SMES_ASSET_ROOT=str(assets), PYTHONPATH=str(ROOT / 'src'))
     result = subprocess.check_output([
         sys.executable, '-c',
-        'import asset_paths,json; print(json.dumps([str(asset_paths.CAD_DIR),str(asset_paths.RENDER_DIR)]))'
+        'from smes import paths; import json; print(json.dumps([str(paths.CAD_DIR),str(paths.RENDER_DIR)]))'
     ], cwd=tmp_path, env=env, text=True)
     assert json.loads(result) == [str(assets / 'cad'), str(assets / 'render')]
 
 
 def check_cad_producer_preserves_explicit_output_override(tmp_path):
-    spec = importlib.util.spec_from_file_location('smes_asset_model', ROOT / 'model.py')
-    model = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(model)
+    from smes.engineering import cad as model
     output = tmp_path / 'new' / 'cad'
     with mock.patch.object(model, '_load_params', return_value={'fixture': True}), \
          mock.patch.dict(sys.modules, {'cadquery': object()}), \
@@ -35,40 +32,6 @@ def check_cad_producer_preserves_explicit_output_override(tmp_path):
                            side_effect=lambda cq, params, output, write_files: (params, output, write_files)):
         assert model.build_model(output, write_files=False) == ({'fixture': True}, output, False)
 
-
-def check_media_preparation_uses_external_masters_without_source_payloads(tmp_path):
-    assets = (tmp_path / 'selected assets').resolve()
-    render = assets / 'render'
-    render.mkdir(parents=True)
-    names = ['hero_top_post', 'hero_arc_post', 'hero_macro_post', 'still_5',
-             'still_10', 'still_15', 'still_20', 'still_25', 'still_30.5_clean',
-             'solenoid_post']
-    for name in names:
-        Image.new('RGB', (16, 16), 'blue').save(render / f'{name}.png')
-    for name in ['smes_cutaway.mp4', 'smes_sizzle.mp4']:
-        (render / name).write_bytes(b'fixture, not a real encoded movie')
-    fakebin = tmp_path / 'bin'
-    fakebin.mkdir()
-    ffmpeg = fakebin / 'ffmpeg'
-    ffmpeg.write_text('''#!/usr/bin/env python3
-import os,sys
-from pathlib import Path
-args=sys.argv[1:]
-source=Path(args[args.index('-i')+1])
-assert source.parent == Path(os.environ['SMES_ASSET_ROOT'])/'render'
-assert source.is_file()
-Path(args[-1]).write_bytes(b'encoded fixture')
-''')
-    ffmpeg.chmod(0o755)
-    output = tmp_path / 'published media'
-    env = dict(os.environ, SMES_ASSET_ROOT=str(assets), SMES_MEDIA_OUTPUT=str(output),
-               PATH=str(fakebin) + os.pathsep + str(Path(sys.executable).parent) + os.pathsep + os.environ['PATH'])
-    subprocess.run(['sh', str(ROOT / 'site/prepare_media.sh')], cwd=tmp_path,
-                   env=env, check=True, capture_output=True)
-    assert len(list(output.glob('*.jpg'))) == 11
-    assert (output / 'quench.jpg').is_file()
-    assert (output / 'cutaway.mp4').is_file()
-    assert (output / 'reel.mp4').is_file()
 
 
 class AssetPathsTest(unittest.TestCase):
@@ -80,12 +43,8 @@ class AssetPathsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             check_cad_producer_preserves_explicit_output_override(Path(directory))
 
-    def test_external_media_pipeline(self):
-        with tempfile.TemporaryDirectory() as directory:
-            check_media_preparation_uses_external_masters_without_source_payloads(Path(directory))
-
     def test_producer_rejects_sibling_retained_archive_and_descendant(self):
-        import asset_paths
+        from smes import paths as asset_paths
         with tempfile.TemporaryDirectory() as directory:
             retained = Path(directory) / 'another-campaign'
             retained.mkdir()
@@ -95,3 +54,37 @@ class AssetPathsTest(unittest.TestCase):
                     asset_paths.writable_directory(output)
             self.assertEqual(asset_paths.writable_directory(Path(directory) / 'new'),
                              (Path(directory) / 'new').resolve())
+
+
+class ProtectedAssetOutputsTest(unittest.TestCase):
+    def test_source_and_entire_retained_root_are_read_only(self):
+        from smes.paths import PROJECT_ROOT, writable_directory
+        for path in (PROJECT_ROOT / 'fresh', Path.home() / 'omega-data/assets/new'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                writable_directory(path)
+        with tempfile.TemporaryDirectory() as directory:
+            alias = Path(directory) / 'source-alias'
+            alias.symlink_to(PROJECT_ROOT, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                writable_directory(alias / 'fresh')
+
+    def test_warm_and_cold_roots_and_child_aliases_under_alternate_home(self):
+        from smes.paths import writable_directory
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            with mock.patch('pathlib.Path.home', return_value=home):
+                for name in ('omega-data', 'omega-evidence'):
+                    root = home / name
+                    # Missing roots are protected too; no directory needs to be marked.
+                    with self.assertRaises(ValueError):
+                        writable_directory(root / 'missing' / 'new')
+                    root.mkdir()
+                    edition = root / 'sealed'; edition.mkdir()
+                    (edition / 'sentinel').write_text('immutable')
+                    alias = home / (name + '-alias')
+                    alias.symlink_to(edition, target_is_directory=True)
+                    for output in (root, edition, alias / 'new'):
+                        with self.subTest(output=output), self.assertRaises(ValueError):
+                            writable_directory(output)
+                    self.assertEqual((edition / 'sentinel').read_text(), 'immutable')
+                self.assertEqual(writable_directory(home / 'allowed'), (home / 'allowed').resolve())

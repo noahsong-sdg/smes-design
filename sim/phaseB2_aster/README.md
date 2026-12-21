@@ -7,8 +7,8 @@ The retained `b2/params.json` and `b2/analysis.json` are frozen copies of the pr
 Reanalyse without running a solver:
 
 ```sh
-.venv/bin/python sim/phaseB2_aster/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB2_aster/retained b2/post.py --output-dir /Users/noahs/omega-data/smes/phaseB2_aster/analysis/my-check/b2
-.venv/bin/python sim/phaseB2_aster/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB2_aster/retained bench/check_bench.py --output-dir /Users/noahs/omega-data/smes/phaseB2_aster/analysis/my-check/bench
+.venv/bin/python sim/phaseB2_aster/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB2_aster/retained b2/post.py --output-dir /Users/noahs/omega-runs/smes/phaseB2_aster/analysis/my-check/b2
+.venv/bin/python sim/phaseB2_aster/campaign.py --run-dir /Users/noahs/omega-data/smes/phaseB2_aster/retained bench/check_bench.py --output-dir /Users/noahs/omega-runs/smes/phaseB2_aster/analysis/my-check/bench
 ```
 
 Both JSON results exactly matched the current-source pre-migration baseline after the old data locations were removed. All failed and orientation-check evidence remains retained. No finite-element solver was run during migration.

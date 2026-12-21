@@ -1,0 +1,263 @@
+{
+  "qualification": "Paths and recorded evidence only; scientific or rendering reproduction was not run. Source hashes precede path/import edits. Recorded evidence hashes remain exact.",
+  "files": [
+    {
+      "old": "render/reel.log",
+      "new": "studies/rendering/evidence/reel.log",
+      "sha256": "d4b9a79e6f312b223ddbc0d4e2d6a3f173cc31b2da75dbd7e198fe43c359e996",
+      "bytes": 99156
+    },
+    {
+      "old": "render/still_clean.log",
+      "new": "studies/rendering/evidence/still_clean.log",
+      "sha256": "905c8ce0bfe604ed21c015e9ad358cacd76b2f89aab0bd5382fda017ca2d77b2",
+      "bytes": 1119
+    },
+    {
+      "old": "render/hero_macro.log",
+      "new": "studies/rendering/evidence/hero_macro.log",
+      "sha256": "0ac3a6ad40f3f33cb2aec6e0c058b78067b52fa5081d758ebbbff3567c4949e2",
+      "bytes": 1022
+    },
+    {
+      "old": "render/reel_data.json",
+      "new": "studies/rendering/evidence/reel_data.json",
+      "sha256": "bb05e97d0a4491aed7c8e0775c7121accc5e990f622108aad9e56c122d5bbbe8",
+      "bytes": 216620
+    },
+    {
+      "old": "render/prep_reel.py",
+      "new": "src/smes/rendering/prep_reel.py",
+      "sha256": "d4a1e141bd844f9a849b523a0bb658993ee66b939079bc0585712621ab49cc97",
+      "bytes": 2781
+    },
+    {
+      "old": "render/solenoid.log",
+      "new": "studies/rendering/evidence/solenoid.log",
+      "sha256": "c6e3d703d5817b3b492c621516e69b5002e3f7e9f52a503094a2e2e79a8f215c",
+      "bytes": 887
+    },
+    {
+      "old": "render/solenoid.py",
+      "new": "src/smes/rendering/solenoid.py",
+      "sha256": "56b092727bfae58c1f4dc08fa5114587983e33e43a3575e9c0c3a80d442db04b",
+      "bytes": 13228
+    },
+    {
+      "old": "render/sizzle.py",
+      "new": "src/smes/rendering/sizzle.py",
+      "sha256": "14c0b4393b49a674b57655f00a91495c6f8a6475de24cfbe2e43df63719ca3fc",
+      "bytes": 19352
+    },
+    {
+      "old": "render/make_reel.sh",
+      "new": "talks/rendering/tools/make_reel.sh",
+      "sha256": "de54e828bcdf68dd0a4c904a255bdda08e46ebd08040166a02f81a5db41c9b75",
+      "bytes": 512
+    },
+    {
+      "old": "render/reel_patch.log",
+      "new": "studies/rendering/evidence/reel_patch.log",
+      "sha256": "b3b33b80a9bfa6ef811ee9ef3c5c1b896a623e4279701816eed58416f7c98a3b",
+      "bytes": 13774
+    },
+    {
+      "old": "render/cutaway.py",
+      "new": "src/smes/rendering/cutaway.py",
+      "sha256": "1214f036fce2ae6586ec59d588a8214a942e45fe5eb0b1fa79acf1cc180c9659",
+      "bytes": 9836
+    },
+    {
+      "old": "render/make_video.sh",
+      "new": "talks/rendering/tools/make_video.sh",
+      "sha256": "e06e4949c3ae6bba707d51e76e1752686cc83ba58a580fb8b4c799eeace03739",
+      "bytes": 698
+    },
+    {
+      "old": "render/hero.py",
+      "new": "src/smes/rendering/hero.py",
+      "sha256": "0372344db41dfdd83c57e9222234ff19640214c1bc9b34165fa417cf99119c8e",
+      "bytes": 9055
+    },
+    {
+      "old": "render/hero_post.py",
+      "new": "src/smes/rendering/hero_post.py",
+      "sha256": "f6e585e57b9b06d75bc415ee3978c7ee57cc21bcbaf4f97b6d3e82842513e380",
+      "bytes": 886
+    },
+    {
+      "old": "out/mujoco.json",
+      "new": "studies/engineering/evidence/mujoco.json",
+      "sha256": "97e97375a4a178bb63e710d297dc6f1e7e5f3db695e76c821d03fd615207744b",
+      "bytes": 777
+    },
+    {
+      "old": "out/power_design.png",
+      "new": "studies/engineering/evidence/power_design.png",
+      "sha256": "e3e0bd88d57b8cfdff6cde285cad6db057f4d55405fa2899d3921a7029402755",
+      "bytes": 83404
+    },
+    {
+      "old": "out/load_profile.png",
+      "new": "studies/engineering/evidence/load_profile.png",
+      "sha256": "5317cbb78e55958e04c545d982b604be9296fde1356ecceb5222b23f2985d67e",
+      "bytes": 195395
+    },
+    {
+      "old": "out/reliability.json",
+      "new": "studies/engineering/evidence/reliability.json",
+      "sha256": "0293be5c316f337d8a9c873bbfbaff4ef24f73295f48a58edc26b341a8b702e0",
+      "bytes": 366
+    },
+    {
+      "old": "out/quench_circuit.png",
+      "new": "studies/engineering/evidence/quench_circuit.png",
+      "sha256": "12ecea3c0714a8d745fdc35958c459647c29753424dae583c862b5d7d0d1c83d",
+      "bytes": 83856
+    },
+    {
+      "old": "out/power_design.json",
+      "new": "studies/engineering/evidence/power_design.json",
+      "sha256": "1d070342b80d435d8a4c49e2baee3317b9fa33a7d35396445e386b09149b914c",
+      "bytes": 83140
+    },
+    {
+      "old": "out/shield.png",
+      "new": "studies/engineering/evidence/shield.png",
+      "sha256": "541953ed3be18eab886c15d00a0e66ea94f659ddeaca35ba726c5e2ccd78db01",
+      "bytes": 72829
+    },
+    {
+      "old": "out/load_profile.json",
+      "new": "studies/engineering/evidence/load_profile.json",
+      "sha256": "3223656791596509d6a430443a893b556609264f4477c82847f515acb6f492e9",
+      "bytes": 898
+    },
+    {
+      "old": "out/tape_band_20K.png",
+      "new": "studies/engineering/evidence/tape_band_20K.png",
+      "sha256": "c962fd19541a8118ca95eb4f8bed3d313644582774515c8774ed95a2aa4a4907",
+      "bytes": 87393
+    },
+    {
+      "old": "out/mujoco_track.json",
+      "new": "studies/engineering/evidence/mujoco_track.json",
+      "sha256": "880edf71ab159f65b58115035602f8d20c31443530957fa82ad31b1c88ca99e3",
+      "bytes": 475494
+    },
+    {
+      "old": "out/protection.json",
+      "new": "studies/engineering/evidence/protection.json",
+      "sha256": "15f0636bbf0277eea05ed0082ed4aabcca375fadd9b9751061e8a02ed21e7d00",
+      "bytes": 4249
+    },
+    {
+      "old": "out/thermal_network.json",
+      "new": "studies/engineering/evidence/thermal_network.json",
+      "sha256": "f87bd6a3d69a8b87dba73649cd4f8fffeb8f5c2aadcbd68614b988f70ab53623",
+      "bytes": 1122
+    },
+    {
+      "old": "out/protection_transient.png",
+      "new": "studies/engineering/evidence/protection_transient.png",
+      "sha256": "7809a173ddca0eeb475c399a4c9dc022abcde491de9f55d3eb8eed7fb68d2794",
+      "bytes": 50485
+    },
+    {
+      "old": "out/econ.json",
+      "new": "studies/engineering/evidence/econ.json",
+      "sha256": "2a3b4f5a49e9c94dd6d5293064057f0e08ebc99b52579f6c6245e14bb7dabe67",
+      "bytes": 12545
+    },
+    {
+      "old": "out/shield.json",
+      "new": "studies/engineering/evidence/shield.json",
+      "sha256": "ed9b2c1ae7315cc691ffa5a0faddbe702a7b0bf46466d20c28bdd6238322fbc5",
+      "bytes": 2428
+    },
+    {
+      "old": "out/thermal_network.png",
+      "new": "studies/engineering/evidence/thermal_network.png",
+      "sha256": "b64df5a87e6405c2a734b93b48ae25191766cd9320b2ed17421741356078a942",
+      "bytes": 59393
+    },
+    {
+      "old": "out/econ_scaling.png",
+      "new": "studies/engineering/evidence/econ_scaling.png",
+      "sha256": "cf9b037bb8225eb646c6b1a55c15e8376314e6c3960b668b23d8b99533714d3f",
+      "bytes": 51733
+    },
+    {
+      "old": "out/quench_circuit_currents.json",
+      "new": "studies/engineering/evidence/quench_circuit_currents.json",
+      "sha256": "7581dd03cd23ab1523ecc2f668857d18d3641df995f6ae9ea84bd34984b0a998",
+      "bytes": 258503
+    },
+    {
+      "old": "out/quench_circuit.json",
+      "new": "studies/engineering/evidence/quench_circuit.json",
+      "sha256": "8185c1fa2336b518eb1f4a23211153f252f03385386a5624fef242ae8e3a3552",
+      "bytes": 1474
+    },
+    {
+      "old": "out/mujoco_response.png",
+      "new": "studies/engineering/evidence/mujoco_response.png",
+      "sha256": "4a504c4cceba4bacdfd9deba7ce458210d8680deb3ba517a98b81890b735b0e3",
+      "bytes": 145382
+    },
+    {
+      "old": "out/field_midplane.png",
+      "new": "studies/engineering/evidence/field_midplane.png",
+      "sha256": "15c90231d23d665e954c377a4c1bd7835853e57713747965afbb1926bcf2cb0f",
+      "bytes": 56729
+    },
+    {
+      "old": "out/quench_force_matrix.json",
+      "new": "studies/engineering/evidence/quench_force_matrix.json",
+      "sha256": "e836282eb773f83dd34c0b9223392d683c7c726345778ebaf8004b6cc0e7b12a",
+      "bytes": 9090
+    },
+    {
+      "old": "out/tape_band.json",
+      "new": "studies/engineering/evidence/tape_band.json",
+      "sha256": "c926f00123886edd3e7e64e9f1e9800a555a8f687ab04796bb93724be8daf742",
+      "bytes": 15541
+    },
+    {
+      "old": "out/stray_field.png",
+      "new": "studies/engineering/evidence/stray_field.png",
+      "sha256": "42214422b7c2f2e7ba071a676320c518ed3345e0e2b50568c4793049f5e30065",
+      "bytes": 49673
+    },
+    {
+      "old": "out/coil_stress.png",
+      "new": "studies/engineering/evidence/coil_stress.png",
+      "sha256": "134df4a6a7541c4a5f282e04471fea2fdaf865415dfb4abd744aefefbdf906ab",
+      "bytes": 82826
+    },
+    {
+      "old": "out/validation.json",
+      "new": "studies/engineering/evidence/validation.json",
+      "sha256": "04c9d4ff3f9164ca36cb329c3818405e5c9462dd1a2888af029910f2bbcbf5c2",
+      "bytes": 1596
+    },
+    {
+      "old": "out/analysis.json",
+      "new": "studies/engineering/evidence/analysis.json",
+      "sha256": "32032ad8736060e23d17b09154c37f0e208977d647f844aaf0d179b906781b7e",
+      "bytes": 888
+    },
+    {
+      "old": "out/econ_breakdown.png",
+      "new": "studies/engineering/evidence/econ_breakdown.png",
+      "sha256": "eed09e49f768cb0d84d5ec7435000ebe8ffc08edce8283fd0ff7f51cea184365",
+      "bytes": 30437
+    },
+    {
+      "old": "out/tape_band_km.png",
+      "new": "studies/engineering/evidence/tape_band_km.png",
+      "sha256": "566149b8082ee4447d0feddfb4ba90e34bcebdcdb7b429b53feefeadfc01fba7",
+      "bytes": 54274
+    }
+  ]
+}

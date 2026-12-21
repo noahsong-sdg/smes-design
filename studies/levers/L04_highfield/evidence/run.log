@@ -1,0 +1,76 @@
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:183: ComplexWarning: Casting complex values to real discards the imaginary part
+  t_new = max(1, math.ceil(I / (x["load_frac"] * ic_tape(Bperp))))
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:107: ComplexWarning: Casting complex values to real discards the imaginary part
+  g = 2 * math.log(math.cosh(x)) - x * math.tanh(x) if x < 300 else x - 2 * math.log(2)
+/Users/noahs/omega/explorations/smes-design/integrated/levers/L04_highfield/highfield.py:105: ComplexWarning: Casting complex values to real discards the imaginary part
+  if not math.isfinite(o):
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:183: ComplexWarning: Casting complex values to real discards the imaginary part
+  t_new = max(1, math.ceil(I / (x["load_frac"] * ic_tape(Bperp))))
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:107: ComplexWarning: Casting complex values to real discards the imaginary part
+  g = 2 * math.log(math.cosh(x)) - x * math.tanh(x) if x < 300 else x - 2 * math.log(2)
+/Users/noahs/omega/explorations/smes-design/integrated/levers/L04_highfield/highfield.py:105: ComplexWarning: Casting complex values to real discards the imaginary part
+  if not math.isfinite(o):
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:183: ComplexWarning: Casting complex values to real discards the imaginary part
+  t_new = max(1, math.ceil(I / (x["load_frac"] * ic_tape(Bperp))))
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:107: ComplexWarning: Casting complex values to real discards the imaginary part
+  g = 2 * math.log(math.cosh(x)) - x * math.tanh(x) if x < 300 else x - 2 * math.log(2)
+/Users/noahs/omega/explorations/smes-design/integrated/levers/L04_highfield/highfield.py:105: ComplexWarning: Casting complex values to real discards the imaginary part
+  if not math.isfinite(o):
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1414: ComplexWarning: Casting complex values to real discards the imaginary part
+  energies[0:S] = calc_energies
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1667: ComplexWarning: Casting complex values to real discards the imaginary part
+  self.population_energies[candidate] = np.squeeze(energy)
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1414: ComplexWarning: Casting complex values to real discards the imaginary part
+  energies[0:S] = calc_energies
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1667: ComplexWarning: Casting complex values to real discards the imaginary part
+  self.population_energies[candidate] = np.squeeze(energy)
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1414: ComplexWarning: Casting complex values to real discards the imaginary part
+  energies[0:S] = calc_energies
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1667: ComplexWarning: Casting complex values to real discards the imaginary part
+  self.population_energies[candidate] = np.squeeze(energy)
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:183: ComplexWarning: Casting complex values to real discards the imaginary part
+  t_new = max(1, math.ceil(I / (x["load_frac"] * ic_tape(Bperp))))
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:107: ComplexWarning: Casting complex values to real discards the imaginary part
+  g = 2 * math.log(math.cosh(x)) - x * math.tanh(x) if x < 300 else x - 2 * math.log(2)
+/Users/noahs/omega/explorations/smes-design/integrated/levers/L04_highfield/highfield.py:105: ComplexWarning: Casting complex values to real discards the imaginary part
+  if not math.isfinite(o):
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1414: ComplexWarning: Casting complex values to real discards the imaginary part
+  energies[0:S] = calc_energies
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1667: ComplexWarning: Casting complex values to real discards the imaginary part
+  self.population_energies[candidate] = np.squeeze(energy)
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:183: ComplexWarning: Casting complex values to real discards the imaginary part
+  t_new = max(1, math.ceil(I / (x["load_frac"] * ic_tape(Bperp))))
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:107: ComplexWarning: Casting complex values to real discards the imaginary part
+  g = 2 * math.log(math.cosh(x)) - x * math.tanh(x) if x < 300 else x - 2 * math.log(2)
+/Users/noahs/omega/explorations/smes-design/integrated/levers/L04_highfield/highfield.py:105: ComplexWarning: Casting complex values to real discards the imaginary part
+  if not math.isfinite(o):
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1414: ComplexWarning: Casting complex values to real discards the imaginary part
+  energies[0:S] = calc_energies
+/Users/noahs/omega/explorations/smes-design/.venv/lib/python3.11/site-packages/scipy/optimize/_differentialevolution.py:1667: ComplexWarning: Casting complex values to real discards the imaginary part
+  self.population_energies[candidate] = np.squeeze(energy)
+kim|fit|8|2                  feas True  Bnom  7.95 Bpk 10.31 m   8.91 t V  4.67 m3 1.12 kJ/kg 2.14 kJ/L a/t 7.2 SFw 1.00 Qeff 4.9
+robinson|membrane|8|2        feas True  Bnom  6.27 Bpk  7.93 m  12.93 t V  6.79 m3 0.77 kJ/kg 1.47 kJ/L a/t 8.1 SFw 1.01 Qeff 7.2
+robinson|membrane|8|8        feas True  Bnom  7.69 Bpk 10.59 m  15.15 t V  5.39 m3 0.66 kJ/kg 1.85 kJ/L a/t 4.6 SFw 1.01 Qeff 8.7
+hermes|membrane|8|2          feas True  Bnom  7.31 Bpk  9.91 m  14.99 t V  5.75 m3 0.67 kJ/kg 1.74 kJ/L a/t 5.2 SFw 1.01 Qeff 8.3
+kim|fit|20|0                 feas True  Bnom  7.95 Bpk 10.31 m   8.91 t V  4.67 m3 1.12 kJ/kg 2.14 kJ/L a/t 7.2 SFw 1.00 Qeff 4.9
+kim|fit|20|2                 feas True  Bnom  7.95 Bpk 10.31 m   8.91 t V  4.67 m3 1.12 kJ/kg 2.14 kJ/L a/t 7.2 SFw 1.00 Qeff 4.9
+kim|fit|20|8                 feas True  Bnom 10.17 Bpk 13.85 m   9.15 t V  3.46 m3 1.09 kJ/kg 2.89 kJ/L a/t 4.9 SFw 1.01 Qeff 4.5
+kim|fit|20|32                feas False Bnom 10.68 Bpk 14.78 m  10.82 t V  3.30 m3 0.92 kJ/kg 3.03 kJ/L a/t 4.4 SFw 1.07 Qeff 4.9
+robinson|membrane|20|0       feas False Bnom  5.51 Bpk  6.47 m  12.75 t V  8.08 m3 0.78 kJ/kg 1.24 kJ/L a/t 12.0 SFw 1.03 Qeff 6.3
+robinson|membrane|20|2       feas True  Bnom  7.03 Bpk  9.73 m  15.32 t V  6.09 m3 0.65 kJ/kg 1.64 kJ/L a/t 5.3 SFw 1.02 Qeff 8.8
+robinson|membrane|20|8       feas True  Bnom  7.52 Bpk 10.61 m  16.42 t V  5.71 m3 0.61 kJ/kg 1.75 kJ/L a/t 4.5 SFw 1.01 Qeff 9.6
+robinson|membrane|20|32      feas True  Bnom  8.13 Bpk 10.93 m  15.21 t V  5.12 m3 0.66 kJ/kg 1.95 kJ/L a/t 4.2 SFw 1.02 Qeff 8.7
+mirai|membrane|20|0          feas True  Bnom  5.66 Bpk  7.26 m  14.00 t V  7.88 m3 0.71 kJ/kg 1.27 kJ/L a/t 9.8 SFw 1.00 Qeff 7.3
+mirai|membrane|20|2          feas True  Bnom  7.01 Bpk  9.19 m  15.44 t V  6.01 m3 0.65 kJ/kg 1.66 kJ/L a/t 6.0 SFw 1.01 Qeff 8.2
+mirai|membrane|20|8          feas True  Bnom  7.70 Bpk 10.43 m  15.73 t V  5.49 m3 0.64 kJ/kg 1.82 kJ/L a/t 4.7 SFw 1.00 Qeff 8.4
+mirai|membrane|20|32         feas True  Bnom  8.13 Bpk 12.59 m  18.84 t V  5.42 m3 0.53 kJ/kg 1.84 kJ/L a/t 3.1 SFw 1.03 Qeff 10.7
+hermes|membrane|20|0         feas True  Bnom  5.25 Bpk  6.32 m  12.76 t V  8.72 m3 0.78 kJ/kg 1.15 kJ/L a/t 12.8 SFw 1.01 Qeff 5.9
+hermes|membrane|20|2         feas False Bnom  7.79 Bpk 10.59 m  15.42 t V  5.41 m3 0.65 kJ/kg 1.85 kJ/L a/t 4.6 SFw 1.00 Qeff 8.9
+hermes|membrane|20|8         feas True  Bnom  7.82 Bpk 10.15 m  16.33 t V  5.31 m3 0.61 kJ/kg 1.88 kJ/L a/t 5.0 SFw 1.01 Qeff 8.2
+hermes|membrane|20|32        feas True  Bnom  8.01 Bpk 10.83 m  17.59 t V  5.26 m3 0.57 kJ/kg 1.90 kJ/L a/t 4.4 SFw 1.01 Qeff 8.8

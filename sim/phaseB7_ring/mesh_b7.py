@@ -7,7 +7,7 @@ from pathlib import Path
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from aster_paths import mesh_destinations, validate_working_directory
+    from smes.campaigns.aster_paths import mesh_destinations, validate_working_directory
     run_dir = validate_working_directory(Path.cwd())
     import math, sys, json
     h = float(sys.argv[1]) if len(sys.argv) > 1 else 0.020

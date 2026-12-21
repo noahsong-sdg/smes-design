@@ -1,0 +1,47 @@
+{
+ "sites": {
+  "20MW": {
+   "E_MJ": 54.52987419616003,
+   "B_peak_T": 6.884136377145985,
+   "r_mean_m": 1.0135,
+   "build_m": 1.007,
+   "height_m": 0.568,
+   "steel_t": 5.342428920189223,
+   "virial_min_t_at_500MPa": 0.8615720122993284,
+   "virial_min_t_at_100MPa": 4.307860061496642,
+   "steel_over_virial_500": 6.20079209157638,
+   "hand_hoop_MPa": 18.978127207612683,
+   "specific_energy_kJ_kg": 10.206944259022288,
+   "T_hot_K": 84.43928959383817,
+   "tau_dump_s": 3.8592956009986525,
+   "fence_m": [
+    22.675077430005746,
+    18.047851549439805
+   ],
+   "conductor_km": 59.06056349031829,
+   "constraints_min": 0.0006069446066298001
+  },
+  "100MW": {
+   "E_MJ": 610.8737091861551,
+   "B_peak_T": 5.9178857360081,
+   "r_mean_m": 2.3245,
+   "build_m": 0.33499999999999996,
+   "height_m": 2.38,
+   "steel_t": 56.62567757702052,
+   "virial_min_t_at_500MPa": 9.65180460514125,
+   "virial_min_t_at_100MPa": 48.25902302570625,
+   "steel_over_virial_500": 5.866848728667548,
+   "hand_hoop_MPa": 96.68921508462783,
+   "specific_energy_kJ_kg": 10.787927585595128,
+   "T_hot_K": 149.998666022395,
+   "tau_dump_s": 3.4141074337624815,
+   "fence_m": [
+    48.40683357177843,
+    38.48446969406345
+   ],
+   "conductor_km": 420.6070770269587,
+   "constraints_min": 6.286768068464177e-06
+  }
+ },
+ "note": "Physics checks on the two coils the conclusions lean on: the 20 MW REBCO headline design and the ~420 MJ NbTi coil\nfor the 100 MW site (0.1 Hz rule).\n\n1. Virial bound (Moon 1982; Eyssa & Boom): any magnet storing E needs structure in tension of at least M = Q E rho / sigma,\n   Q >= 1 (a solenoid needs Q ~ 1 in hoop tension plus axial compression members). The model sizes steel from the hoop\n   load it computes; its steel mass should sit at or above the Q = 1 bound at the same allowable stress.\n2. Hand hoop stress: an infinite thin solenoid with bore field B has magnetic pressure B^2/2mu0; at mean radius r with a\n   winding-plus-structure build t the average hoop stress is ~ B^2 r / (2 mu0 t). Compared with the model's allowable.\n3. Real-system benchmark: specific energy E / (steel mass), against ~12.5 kJ/kg for steel-structured SMES at 100 MPa\n   (LBL SMES review) and the BPA 30 MJ coil (4.13 T).\n4. Quench: the model's hot-spot temperature and dump time constant, against its 200-ish K limit.\n\n  smes study run ws_physics --output-dir /abs/new-dir\n"
+}

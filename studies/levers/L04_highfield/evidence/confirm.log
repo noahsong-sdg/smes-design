@@ -1,0 +1,4 @@
+kim|fit|14.05|8|fixB14         feas False Bpk 17.17 m 8.26 t V 2.26 4.43 kJ/L 1.21 kJ/kg viol {'fits_inner_leg': -0.174, 'hot_spot': -0.001}
+kim|fit|16.05|8|fixB16         feas False Bpk 17.13 m 7.12 t V 1.81 5.52 kJ/L 1.40 kJ/kg viol {'fits_inner_leg': -0.512, 'weld_fatigue': -0.006, 'surrogate_pr': np.float64(-0.007)}
+mirai|membrane|10.05|8|fixB10  feas False Bpk 14.99 m 17.54 t V 4.27 2.34 kJ/L 0.57 kJ/kg viol {'fits_inner_leg': -0.136, 'weld_fatigue': -0.0, 'surrogate_pr': np.float64(-0.001), 'surrogate_pa': np.float64(-0.001)}
+mirai|membrane|12.05|8|fixB12  feas False Bpk 14.51 m 5.61 t V 2.55 3.92 kJ/L 1.78 kJ/kg viol {'weld_fatigue': -0.643}

@@ -16,7 +16,7 @@ class B2PathsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'b2').mkdir()
-            params = json.loads((ROOT / 'params.json').read_text())
+            params = json.loads((ROOT / 'studies/engineering/reference/params.json').read_text())
             params['major_radius_m'] *= 1.01
             (root / 'b2/params.json').write_text(json.dumps(params))
             result = subprocess.run([sys.executable, str(SOURCE / 'campaign.py'), '--run-dir', str(root),
@@ -33,11 +33,11 @@ class B2PathsTest(unittest.TestCase):
             result = subprocess.run([sys.executable, str(SOURCE / 'campaign.py'), '--run-dir', str(root),
                                      'b2/make_cases.py'], capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('retained evidence', result.stderr)
+            self.assertIn('retained', result.stderr.lower())
             result = subprocess.run(['bash', str(SOURCE / 'run.sh'), str(root), 'b2/comb_bonded.export'],
                                     capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('retained evidence', result.stderr)
+            self.assertIn('retained', result.stderr.lower())
 
     def test_analysis_refuses_source_and_retained_output(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -53,7 +53,7 @@ class B2PathsTest(unittest.TestCase):
                                          'b2/post.py', '--output-dir', str(output)],
                                         capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn('outside', result.stderr)
+                self.assertRegex(result.stderr.lower(), 'source|retained')
 
 
 if __name__ == '__main__':

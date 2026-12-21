@@ -1,0 +1,164 @@
+{
+ "orbital_dc/cowound": {
+  "mass_t": 44.82955645217781,
+  "kJ_kg": 0.8922684756578002,
+  "a_m": 0.3674081163319481,
+  "R_m": 1.4683395089392643,
+  "r_cryostat_m": 0.6044925610174984,
+  "I0_kA": 15.336711941878109,
+  "B_id_T": 7.773313869541405,
+  "BL_radial_Tm": {
+   "analytic_ideal": 4.375606356220286,
+   "through_coil": 18.85328373777843,
+   "between_coils": 3.970037946199549,
+   "bottom_of_swing": 2.187803178110143
+  },
+  "cutoff_GV_full": 1.3118067855948417,
+  "cutoff_GV_bottom": 0.6559033927974208,
+  "thresholds_GV": {
+   "SPE p 200 MeV": 0.6444445670497966,
+   "trapped p 400 MeV": 0.9542628568691122,
+   "GCR p 1 GeV": 1.6960377354292562
+  },
+  "sky_coverage": {
+   "full_charge": {
+    "SPE p 200 MeV": 0.22060186733820467,
+    "trapped p 400 MeV": 0.1742946485012329,
+    "GCR p 1 GeV": 0.0,
+    "BL_equator_Tm": 4.3761514862073625
+   },
+   "bottom_of_swing": {
+    "SPE p 200 MeV": 0.04919064709220808,
+    "trapped p 400 MeV": 0.0,
+    "GCR p 1 GeV": 0.0,
+    "BL_equator_Tm": 2.1880757431036812
+   }
+  },
+  "geometric_tube_fraction": 0.2502201392083807,
+  "passive_on_rays_gcm2": 131.37745027850224,
+  "hole_radius_m": 0.863846947921766,
+  "hole_Bmax_T": 0.09420170641045428,
+  "hole_Bmean_T": 0.004369284073987131,
+  "axis_Bmax_T": 1.4757232068818145e-16,
+  "hole_volume_m3": 1.7226705159048674,
+  "racks_in_hole": 1.0133355975910985,
+  "kW_in_hole": 121.60027171093182,
+  "dipole_loops_Am2": 2.6864630169004885e-09,
+  "dipole_oneturn_Am2": 103880.75622667317,
+  "torque_oneturn_Nm": 3.116422686800195,
+  "B_far_20m_T": 5.929230630780102e-20,
+  "B_far_if_oneturn_T": 2.376640190703468e-06,
+  "credit_t": {
+   "in_hole_100mil_t": 0.02735223971444887,
+   "in_hole_10gcm2_t": 0.3988369745472275,
+   "ceiling_all_compute_10gcm2_t": 25.883104418304292,
+   "magnetorquer_t": 0.10500000000000001
+  },
+  "net_kJ_kg": {
+   "in_hole_100mil_t": 0.8928132154014097,
+   "in_hole_10gcm2_t": 0.9002780164327228,
+   "ceiling_all_compute_10gcm2_t": 2.1112132196828077,
+   "magnetorquer_t": 0.8943632575265538,
+   "realistic_sum": 0.9024106200957753
+  },
+  "credit_needed_for_supercap_t": 39.1152707378921
+ },
+ "orbital_dc/plain": {
+  "mass_t": 43.169742019255736,
+  "kJ_kg": 0.9265749140256182,
+  "a_m": 0.36308147067655705,
+  "R_m": 1.4484378468538737,
+  "r_cryostat_m": 0.6029166872114858,
+  "I0_kA": 11.734891071482297,
+  "B_id_T": 7.901421674274301,
+  "BL_radial_Tm": {
+   "analytic_ideal": 4.39304782260968,
+   "through_coil": 16.959369274157055,
+   "between_coils": 3.9874363354307376,
+   "bottom_of_swing": 2.19652391130484
+  },
+  "cutoff_GV_full": 1.317035737218382,
+  "cutoff_GV_bottom": 0.658517868609191,
+  "thresholds_GV": {
+   "SPE p 200 MeV": 0.6444445670497966,
+   "trapped p 400 MeV": 0.9542628568691122,
+   "GCR p 1 GeV": 1.6960377354292562
+  },
+  "sky_coverage": {
+   "full_charge": {
+    "SPE p 200 MeV": 0.22060186733820467,
+    "trapped p 400 MeV": 0.1781698695082106,
+    "GCR p 1 GeV": 0.0,
+    "BL_equator_Tm": 4.391063261363691
+   },
+   "bottom_of_swing": {
+    "SPE p 200 MeV": 0.05312233037581845,
+    "trapped p 400 MeV": 0.0,
+    "GCR p 1 GeV": 0.0,
+    "BL_equator_Tm": 2.1955316306818453
+   }
+  },
+  "geometric_tube_fraction": 0.25067107398857325,
+  "passive_on_rays_gcm2": 135.06018320855964,
+  "hole_radius_m": 0.8455211596423878,
+  "hole_Bmax_T": 0.08431473972811875,
+  "hole_Bmean_T": 0.003924705656266733,
+  "axis_Bmax_T": 1.0285846260382311e-16,
+  "hole_volume_m3": 1.6309209644055545,
+  "racks_in_hole": 0.959365273179738,
+  "kW_in_hole": 115.12383278156855,
+  "dipole_loops_Am2": 2.616376109888594e-09,
+  "dipole_oneturn_Am2": 77344.36240279036,
+  "torque_oneturn_Nm": 2.320330872083711,
+  "B_far_20m_T": 3.634353755600654e-20,
+  "B_far_if_oneturn_T": 1.7695262037725417e-06,
+  "credit_t": {
+   "in_hole_100mil_t": 0.026456714527697725,
+   "in_hole_10gcm2_t": 0.38577886450419546,
+   "ceiling_all_compute_10gcm2_t": 25.883104418304292,
+   "magnetorquer_t": 0.10500000000000001
+  },
+  "net_kJ_kg": {
+   "in_hole_100mil_t": 0.9271431166512587,
+   "in_hole_10gcm2_t": 0.9349297505543884,
+   "ceiling_all_compute_10gcm2_t": 2.3139259885796664,
+   "magnetorquer_t": 0.9288340792129817,
+   "realistic_sum": 0.9372298913392585
+  },
+  "credit_needed_for_supercap_t": 37.45545630497001
+ },
+ "ai_smoothing": {
+  "base_tco_musd": 26.978905682383377,
+  "base_usd_per_kW_yr": 67.44726420595845,
+  "ride_through_0.5s": {
+   "E_usable_MJ": 50.0,
+   "tco_musd": 30.0821747678939,
+   "feasible": true,
+   "delta_tco_musd": 3.1032690855105223,
+   "breakeven_usd_per_kW_yr": 7.758172713776306
+  },
+  "ride_through_1.0s": {
+   "E_usable_MJ": 60.0,
+   "tco_musd": 32.40325849335497,
+   "feasible": true,
+   "delta_tco_musd": 5.424352810971591,
+   "breakeven_usd_per_kW_yr": 13.560882027428976
+  },
+  "value_bands_usd_per_kW_yr": {
+   "frequency_regulation_FFR": [
+    0,
+    0
+   ],
+   "sag_ride_through": [
+    5,
+    20
+   ],
+   "fcl_avoided_switchgear": [
+    0,
+    5
+   ]
+  },
+  "net_tco_low_musd": 28.0821747678939,
+  "net_tco_low_pct": 4.089376709711885,
+  "net_tco_high_musd": 20.0821747678939,
+  "net_tco_high_pct": -25.563419790569522,

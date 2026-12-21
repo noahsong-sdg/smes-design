@@ -1,0 +1,8 @@
+{
+  "outputs": {
+    "run-spec.json": "bb7e6df3803e73eca3c659e5e6089d53b98fa93d2938e7ea9c55e53bac25bd91",
+    "ws_voltage.json": "1d21ed76d4581e82b202019c617ca06ec06cac9eb03234a66759e345852f8212"
+  },
+  "schema": "smes-study-completion-v1",
+  "status": "complete"
+}

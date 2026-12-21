@@ -1,0 +1,176 @@
+{
+ "design": {
+  "E_MJ": 102.89778315627657,
+  "B_peak_T": 4.924080796051365,
+  "r_in_m": 1.483,
+  "r_out_m": 1.663,
+  "height_m": 1.266,
+  "turns": 3390.271782939085,
+  "I_kA": 2.2995121302908577,
+  "wire_km": 33.507583308197916,
+  "struct_kg": 10228.311899362612,
+  "A_cryo_m2": 40.464901643420134,
+  "conductor_usd": 163687.42842138893,
+  "bottom_up_musd": 1.05234958826507,
+  "budget_musd": 1.2140404507745564,
+  "MULT": 1.56,
+  "smes_bottom_up": 16.79611453057301,
+  "sc": 17.034643360350387
+ },
+ "rates": {
+  "engineer": [
+   150,
+   200,
+   280
+  ],
+  "technician": [
+   90,
+   120,
+   160
+  ]
+ },
+ "learning": 0.85,
+ "n_mc": 20000,
+ "seed": 7,
+ "items_first_unit_p5_p50_p95": {
+  "design and analysis (NRE)": [
+   0.6514003044702029,
+   1.2633000640795953,
+   2.2019730217247293
+  ],
+  "tooling: winding, impregnation mould, oven": [
+   0.16903388495660565,
+   0.3328175002650884,
+   0.5806529051631114
+  ],
+  "conductor (bought)": [
+   0.1167954849290939,
+   0.1878351269265845,
+   0.28228031833962447
+  ],
+  "winding": [
+   0.24210887351743612,
+   0.4375101818055047,
+   0.7262518277669133
+  ],
+  "insulation, impregnation, cure: labour": [
+   0.06106966383757478,
+   0.1210974776662584,
+   0.21198883374896568
+  ],
+  "insulation, impregnation, cure: materials": [
+   0.03399928796548524,
+   0.06969337778894462,
+   0.12437707220307616
+  ],
+  "joints": [
+   0.02029179348979537,
+   0.036806455696227945,
+   0.06744510108909746
+  ],
+  "structure: fabricated and machined steel": [
+   0.21330162278175607,
+   0.34729803639396617,
+   0.5273243257017839
+  ],
+  "cryostat: vessel, shield, MLI, supports": [
+   0.176946495116406,
+   0.3118320137193741,
+   0.5118253451843308
+  ],
+  "current leads, 1 pair": [
+   0.05102117287781576,
+   0.09916810311973459,
+   0.16824962611935104
+  ],
+  "dump resistor (absorbs the full stored energy)": [
+   0.09106194556338891,
+   0.19055378093898007,
+   0.33355768058032603
+  ],
+  "DC switch / breaker at the magnet current": [
+   0.09117574176114174,
+   0.19019167867324968,
+   0.335556451221564
+  ],
+  "cold test campaign (cooldown, ramp, quench tests)": [
+   0.183506674535686,
+   0.38030388234187623,
+   0.6653629197239342
+  ],
+  "QA and documentation": [
+   0.10227617901740386,
+   0.20581065270475685,
+   0.3642281847624557
+  ],
+  "shipping, rigging, install, commissioning": [
+   0.09182162005961923,
+   0.1902475009417163,
+   0.3340799601612391
+  ]
+ },
+ "series": {
+  "1": {
+   "p5_p50_p95": [
+    3.6745412540965106,
+    4.527446692117032,
+    5.595539683228143
+   ],
+   "P_below_strict": 0.0,
+   "P_below_generous": 0.0
+  },
+  "3": {
+   "p5_p50_p95": [
+    2.8033118847265985,
+    3.3309628704844583,
+    3.9202183079388213
+   ],
+   "P_below_strict": 0.0,
+   "P_below_generous": 0.0
+  },
+  "10": {
+   "p5_p50_p95": [
+    2.363752513928651,
+    2.8060027338413467,
+    3.302117278163691
+   ],
+   "P_below_strict": 0.0,
+   "P_below_generous": 0.0
+  },
+  "30": {
+   "p5_p50_p95": [
+    2.1560491417110415,
+    2.5763410126888555,
+    3.046516450193507
+   ],
+   "P_below_strict": 0.0,
+   "P_below_generous": 0.0
+  },
+  "100": {
+   "p5_p50_p95": [
+    2.0175546996712157,
+    2.4255313258456597,
+    2.8826301197583066
+   ],
+   "P_below_strict": 0.0,
+   "P_below_generous": 0.0
+  }
+ },
+ "rank_corr": {
+  "design and analysis (NRE)": 0.8039714974874286,
+  "tooling: winding, impregnation mould, oven": 0.22904089931510221,
+  "conductor (bought)": 0.0927699696684249,
+  "winding": 0.2581482385503705,
+  "insulation, impregnation, cure: labour": 0.0950093968535235,
+  "insulation, impregnation, cure: materials": 0.03633641133984102,
+  "joints": 0.05226868503767171,
+  "structure: fabricated and machined steel": 0.15981814127754532,
+  "cryostat: vessel, shield, MLI, supports": 0.1580811704572029,
+  "current leads, 1 pair": 0.06028123866670309,
+  "dump resistor (absorbs the full stored energy)": 0.10650388954725971,
+  "DC switch / breaker at the magnet current": 0.12423295957208237,
+  "cold test campaign (cooldown, ramp, quench tests)": 0.24211055067377635,
+  "QA and documentation": 0.22209033217822582,
+  "shipping, rigging, install, commissioning": 0.11453617776134042
+ }
+}

@@ -1,0 +1,294 @@
+[
+  {
+    "path": "studies/levers/docs/SUMMARY.md",
+    "sha256": "f5fb7a634b1a5e4974e99fa1925e5497764e2e00cc464f9f7180c62c29644a6b"
+  },
+  {
+    "path": "studies/levers/docs/BRIEF.md",
+    "sha256": "947d5c75edbb60d25c40fe207baf4d39b69af34fd7cf71e343431ead64339b09"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/smes_all.json",
+    "sha256": "a86d15c724a02d30687e7b9babfe4e6577190dd7f9ad6179c2ac0674f5986070"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/opt.log",
+    "sha256": "6942b0b2bdb53816e5e8650fe2036592d8723f18cb538b67d939c9bdda3e8f61"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/fe_update_mc.json",
+    "sha256": "89708df5c0268848bace5f00cdcba74a23326bf4d2dd88f4aa4290e66e34d08d"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/results.json",
+    "sha256": "283b0754ecc021c30ac62eef5c2d14d8381241d1a50a581c5bf4edde6e52fb43"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/smes.json",
+    "sha256": "134b1a9311d4122e2c507d055e1a4f37195e5f53053c3688ca29ee720b2b6a6c"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/fe_update.log",
+    "sha256": "3ab8cb8fe480bfd814b82a1220ebb57f6c1dc6a5495440357be19aecb86e939d"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/docs/RESULTS.md",
+    "sha256": "a457ca82588097b613e45fd2d4c37b60e7411bcb4a675363e60c2b49ed0c3ebd"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/sensitivity.json",
+    "sha256": "d1ebdb90c48a4624351da7af141ba7bc09805084c8ec2b8aab95cb357a42df5c"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/sensitivity.log",
+    "sha256": "dc77e7f92d4d239b59b5f7d2370a3148bbfd2aa419b4a1ab0749a1b81c75a953"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/fe_update.json",
+    "sha256": "1ac075f8b3a29c1835bcead02f73df486c80cd35a439d7d6354a9e373d59ca6f"
+  },
+  {
+    "path": "studies/levers/L11_combined_orbital/evidence/mc.log",
+    "sha256": "3376203a789c9439973572844986884e2fddc98834dcfaab26a2d900d8a5f36c"
+  },
+  {
+    "path": "studies/levers/L02_forcebalanced/evidence/fbc_results.json",
+    "sha256": "e9fd97d2460ac72455b1136709b091507671f8189b6d10e1a3874e5d0c2b6c08"
+  },
+  {
+    "path": "studies/levers/L02_forcebalanced/evidence/navy_results.json",
+    "sha256": "5910dd50019a9d495cebb30457145034008ea08f3645e05325f1adeef64d408f"
+  },
+  {
+    "path": "studies/levers/L02_forcebalanced/evidence/fbc_run.log",
+    "sha256": "c1297ae1947764bec28139cccf99e117006cd1b70bc987c6662071f1f9fb9364"
+  },
+  {
+    "path": "studies/levers/L02_forcebalanced/docs/RESULTS.md",
+    "sha256": "f50350ad4160016de4aa6718e5ef9b28c370d03636e037c36c202aa977f9d54b"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/evidence/smes_sweep_orbital_dc.log",
+    "sha256": "6e929a2c23a474ab1c88fecee474c170605cf457da0ab049a978a7c638577cd5"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/evidence/smes_sweep_ai_smoothing.log",
+    "sha256": "3ea311f75b6a76d00d962f30beab9c18e4564ce8ed33914060b1c21e24540730"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/evidence/smes_sweep.json",
+    "sha256": "90eb1dfc4b72fbe900fc375c3bd50a9d5bedcb5cd0b38efe39e52ee6a6d435f7"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/evidence/competitors.json",
+    "sha256": "619c89e11446c510af87a8e1701c3d7b84cb17fab40c0ee7d1d3fe7e83452f43"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/docs/RESULTS.md",
+    "sha256": "018122f4f3b5226280ac5f9f564a4891e57c2c412c2163336152b89e0e913ba4"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/evidence/sweep.png",
+    "sha256": "d46ec6a02d3707e6ff22c5bc32f30713235aef3639b940c06ec25aec6b5ff43d"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/evidence/smes_sweep_navy_pulse.log",
+    "sha256": "28221ae275ebe46b5a3ec5ddc26252abeca639ca91e172b0d888ee178a8460ca"
+  },
+  {
+    "path": "studies/levers/L07_cyclelife/evidence/sweep.json",
+    "sha256": "15fef0b66efa87a2ec0e9b3d401352839327108f44a30f6f9d1298c6be9c33de"
+  },
+  {
+    "path": "studies/levers/L09_hybrid/evidence/run.log",
+    "sha256": "c8e385d8ae658cc1a4e804ef7775fd6586442c33e86a0dcbb199a4f484bdc385"
+  },
+  {
+    "path": "studies/levers/L09_hybrid/docs/RESULTS.md",
+    "sha256": "ecf1d2755b8baf99be424c2cb001233e6778e3d74612af35c2aed27bd2f670df"
+  },
+  {
+    "path": "studies/levers/L09_hybrid/evidence/hybrid.png",
+    "sha256": "6dcd29bc1d6ff377cfabcfe077afee947f9c66cbe183bb2256ecc8a283304b87"
+  },
+  {
+    "path": "studies/levers/L09_hybrid/evidence/hybrid.json",
+    "sha256": "d3208c6dc9bcb576ad9edbfccd722387873393c593cc75ac4d162230c6afd18b"
+  },
+  {
+    "path": "studies/levers/L05_costcurves/evidence/costcurves.log",
+    "sha256": "ab5996a7a0b1156eec865a0bf33cdee8225b7ee9f6fb1bf3b06349b012855564"
+  },
+  {
+    "path": "studies/levers/L05_costcurves/evidence/costcurves.json",
+    "sha256": "4ccb2c79eb22737a7704798422ad59db79f8dedb07698f98d0ecaeb207cccde7"
+  },
+  {
+    "path": "studies/levers/L05_costcurves/docs/RESULTS.md",
+    "sha256": "35655785d68154f4b65ee947d61329a13d26d71d3b548b86fc629289170ee2a6"
+  },
+  {
+    "path": "studies/levers/L04_highfield/evidence/results_confirm.json",
+    "sha256": "a97914d7a51abc20f44f17b1c670a16a38e5f1b80f94ebe19f315a0d81fdd72c"
+  },
+  {
+    "path": "studies/levers/L04_highfield/evidence/run.log",
+    "sha256": "d39e8944173ede81ad2342aaf06b7f40e8d07c097f396681e993a29f231a7394"
+  },
+  {
+    "path": "studies/levers/L04_highfield/evidence/confirm.log",
+    "sha256": "3249770d0c1eaf10331fe8b22c2ded580e32e5d402391572fe05f26e5e0c7e63"
+  },
+  {
+    "path": "studies/levers/L04_highfield/evidence/sweep.log",
+    "sha256": "d2356276fb8bdc85de5fb30fa4b5700f705d6c3188b9b5abab573eb25e14cfcd"
+  },
+  {
+    "path": "studies/levers/L04_highfield/evidence/results_sweep.json",
+    "sha256": "b8bd205e708aaa9c2944be118ba0be57861d56bb0a358b24454b1779b89823e6"
+  },
+  {
+    "path": "studies/levers/L04_highfield/evidence/results.json",
+    "sha256": "e4243f6da44ae66a02ddebe17659862569214069d78e04abd323a511dd551c6d"
+  },
+  {
+    "path": "studies/levers/L04_highfield/docs/RESULTS.md",
+    "sha256": "50c69c86d5c75edb8f9e434311fa505c6ead3f42f94f188395c0ae72473b2bcd"
+  },
+  {
+    "path": "studies/levers/L08_multiuse/evidence/run.log",
+    "sha256": "ebc7821db840971ae214f0f95cdcd07c2eba3828b17d61169ef73d5f0370960b"
+  },
+  {
+    "path": "studies/levers/L08_multiuse/docs/RESULTS.md",
+    "sha256": "d66059290dbcb04636c1161e8f042784ea6aa8ba3fc06061d6093a3941ce6e81"
+  },
+  {
+    "path": "studies/levers/L08_multiuse/evidence/multiuse.json",
+    "sha256": "68495b38452fae823f90bb79c4f510ea8450e2a067af5e449ad1c12899f14fc6"
+  },
+  {
+    "path": "studies/levers/L10_topologies/evidence/screen.json",
+    "sha256": "e0670608d6a7c21d4854f02403e55cef804e8eb4650b4dc4fc51694479f517fd"
+  },
+  {
+    "path": "studies/levers/L10_topologies/docs/RESULTS.md",
+    "sha256": "ee0ce3e87373d25d0aca2d640427f97849718472082b8724678957cc2d7217c0"
+  },
+  {
+    "path": "studies/levers/L10_topologies/evidence/modular.log",
+    "sha256": "22d978544d8b1b75c610f1655f0fa4c26d413d3b217c841eba5e354468a36962"
+  },
+  {
+    "path": "studies/levers/L06_cooling/evidence/lng.json",
+    "sha256": "3cd76ad303e21d03d896491a24894723146b86394a409ef5e9b10a5550b864d0"
+  },
+  {
+    "path": "studies/levers/L06_cooling/evidence/run.log",
+    "sha256": "59f0e74543ca63fa25b6530e23747cd3f9392da4ead700905890b4cc69e805a5"
+  },
+  {
+    "path": "studies/levers/L06_cooling/evidence/results.json",
+    "sha256": "c890ff7bfe1b952015038a6ec7993c248dbbc4218471732d31c720fd2ae8b574"
+  },
+  {
+    "path": "studies/levers/L06_cooling/docs/RESULTS.md",
+    "sha256": "a34c307343e4b0f56b495001ce4394d23dbda04ce8013cda7037237c5892c372"
+  },
+  {
+    "path": "studies/levers/L06_cooling/evidence/kim_fits.json",
+    "sha256": "42b433edc44b3381427cfe74dacf5ce5d957a4b65849caea76f0003bc278d115"
+  },
+  {
+    "path": "studies/levers/L06_cooling/evidence/seeds.json",
+    "sha256": "e40b9f3744d7a2c383178eba6381e8490078f1fa3d1d15dc2be4a9fad9b5464b"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/opt_lever_0.0015.json",
+    "sha256": "85b2aaca7330f9c8d267a5801560e910589944de3f5c0b0f20ad2fd0cc8d9d64"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/opt_lever_0.0025.json",
+    "sha256": "d4a88c22aba158da2cd78d42ff72da51d7d4fb43c86e4b1dfab46abf1ba6e1a5"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/run_0.0015.log",
+    "sha256": "fa9c3ec0a86847fe272b25b2c52d4d803171999f01e7fc884fe7b6e0d2d9ce57"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/run_base.log",
+    "sha256": "66533d2e791bf59f7e18b73833705eff5dd4256b499213adce5485b093586d66"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/docs/RESULTS.md",
+    "sha256": "93ff122f13b619b00c525e695602e2bc6e8808aee1a3a3a351ee42797d5c7eae"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/run_0.0025.log",
+    "sha256": "dc10a0795d5eb68348dae309e2544f47921dd6ca8b5cd8fdcfad388661271dde"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/opt_lever_0.0040.json",
+    "sha256": "97bd4ff2c2ab64f14d43a83dc3d1650055f529a5fb8c07d3656b9f264953f0af"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/opt_lever_base.json",
+    "sha256": "e4ec7b48aabf09df978d49362648acca2ab36ca580096d173195090b133bf5cf"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/ceiling.log",
+    "sha256": "f263a8b84913f0bc7d5f2804c7481d946072ffac69f78f15816b09be86da82f0"
+  },
+  {
+    "path": "studies/levers/L03_tapestructure/evidence/run_0.004.log",
+    "sha256": "4dfacef51d5df0383ce52814c4877ca41ab153eeff2ba404fd9fd1990625081e"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_navy_pulse_ring_rt_kf1.json",
+    "sha256": "137295106a363d83b1f413e234ff2beefeae4f224e4073a4c1884d80595ec69c"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_orbital_dc_ring_rt_kf2.json",
+    "sha256": "f663ddd33dff73388795ecba5ea836f3d53cb48ded62e0e773e77577bde0df66"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/composite_bound.log",
+    "sha256": "16baf1a0eb829423970a04299ddf8bf3e709f4916ff54f40067275ad6c7e0631"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/run.log",
+    "sha256": "51aac2e2095c9b60a8a9d218ef30f6fa646474b280ee02235b15c0986d8a4483"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_navy_pulse_ring_cryo_kf1.json",
+    "sha256": "3fae33e30e643daeafa9d0e9ae0174dbb411b33ddef2752ce5ee4cb92b32c5d8"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/results.json",
+    "sha256": "873aa7f6575c0e1f5f6c3e458276db76ad32c26e0c3dd513279089dd81cecc02"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_orbital_dc_ring_cryo_kf2.json",
+    "sha256": "5d50d1d3e31823581dba67eb50be80231884ab38d345c4041b5e9f586d52201a"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/docs/RESULTS.md",
+    "sha256": "e67e0be4ce5f0fc3c34ebc71db12228786afbac6de761e9a978a64413a65c6cc"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_orbital_dc_ring_cryo_kf1.json",
+    "sha256": "a916aa8170383595b8934f7da63b28a001952e2f8ad2427e2b59ec4e51cf54cd"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_navy_pulse_ring_cryo_kf2.json",
+    "sha256": "54f44ea9ba649ca53a93b5f38be6db3c01b9e96f988bd85f34895971373dd7ae"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_orbital_dc_ring_rt_kf1.json",
+    "sha256": "63372c998fe772c1b03387b01dc34000235ca0a4f8e7f744233ce0db4ee2005f"
+  },
+  {
+    "path": "studies/levers/L01_weldfree/evidence/sens_navy_pulse_ring_rt_kf2.json",
+    "sha256": "de1c38a0dfdfa9f1d640395d4cd91c32c2ca9b0016d0b395277ad51ebb3157d4"
+  }
+]

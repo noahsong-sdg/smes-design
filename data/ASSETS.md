@@ -1,37 +1,39 @@
 # CAD exports and render masters
 
-The retained asset root is `/Users/noahs/omega-data/smes/assets`:
+Retained masters at `/Users/noahs/omega-data/smes/assets` are read-only:
 
-- `cad/`: primary CAD exports and detailed `b123d/` exports.
+- `cad/`: primary exports and detailed `b123d/` exports.
 - `render/`: original PNG stills and MP4 masters.
 
-[The relocation manifest](catalog/render-assets/relocation.json) records every original path, destination, size and SHA-256. All 55 files (414,537,444 bytes) matched the pre-migration backup before and after moving. Small simulation inputs (`render/reel_data.json`, `out/mujoco_track.json`) remain source-owned. Published `site/media` remains a compact release input.
+[The original relocation manifest](catalog/render-assets/relocation.json) records 55 files (414,537,444 bytes), verified against their pre-migration backup. The later source/evidence split is recorded in [rendering relocation](../studies/rendering/relocation.json): reel data/logs live in `studies/rendering/evidence/`; the 29 recorded engineering results live in `studies/engineering/evidence/`; geometry/calibration inputs live in `studies/engineering/reference/`. Recorded bytes are preserved. The retired teaching site is in the external archive identified by `releases/retired-renderer-receipt.json`; Atom owns the maintained public presentation.
 
-`SMES_ASSET_ROOT` explicitly selects one asset workspace; there is no old source-tree fallback. Readers default to the retained root. Its `.retained-campaign` marker protects the original masters: producers reject any output with a marked ancestor, including another campaign's archive or a nested child.
+`SMES_ASSET_ROOT` selects the CAD/render asset workspace. Readers default to the retained masters. Producers require a fresh workspace outside source and retained `omega-data`; symlink aliases and marked retained ancestors are rejected before creating outputs.
 
-## Rebuild website media from retained masters
+## Generate new CAD and renders
 
-From the SMES project root:
-
-```sh
-PATH="$PWD/.venv/bin:$PATH" sh site/prepare_media.sh
-```
-
-`SMES_MEDIA_OUTPUT=/absolute/new/directory` selects a different destination. The source masters are only read. Pillow and FFmpeg are required; published media are unchanged by relocation.
-
-## Generate new CAD or renders
-
-Choose a fresh workspace and seed its retained inputs explicitly. Do not copy the protection marker:
+Choose fresh external asset and engineering case directories. Copy only necessary CAD inputs from retained masters; do not copy protection markers.
 
 ```sh
-export SMES_ASSET_ROOT="$HOME/omega-data/smes/assets-work/new-design"
-mkdir -p "$SMES_ASSET_ROOT"
-cp -R "$HOME/omega-data/smes/assets/cad" "$SMES_ASSET_ROOT/cad"
-cp -R "$HOME/omega-data/smes/assets/render" "$SMES_ASSET_ROOT/render"
-.venv/bin/python model.py
-.venv-build123d/bin/python model_b123d.py
-/Applications/Blender.app/Contents/MacOS/Blender -b -P render/sizzle.py -- --still 20
-PATH="$PWD/.venv/bin:$PATH" sh render/make_reel.sh
+export PYTHONPATH="$PWD/src"
+export SMES_ASSET_ROOT="$HOME/omega-runs/smes/new-design-assets"
+.venv/bin/python -m smes.engineering.cli create --run-dir "$HOME/omega-runs/smes/new-design-case"
+.venv/bin/python -m smes.engineering.cli cad --backend cadquery --run-dir "$HOME/omega-runs/smes/new-design-case" --output-dir "$SMES_ASSET_ROOT/cad"
+.venv-build123d/bin/python -m smes.engineering.cli cad --backend build123d-detail --run-dir "$HOME/omega-runs/smes/new-design-case" --output-dir "$SMES_ASSET_ROOT/cad/b123d"
 ```
 
-Both CAD commands accept `--output-dir /absolute/new/directory` for an individual export. This changes paths only; geometry, render algorithms, and the two isolated CAD environments are unchanged. `hero_post.py` already accepts explicit input/output image paths; pass the selected workspace's render paths. Copying all retained masters is optional when generating from scratch; copy only the CAD inputs required by the chosen Blender script.
+CadQuery and build123d retain their incompatible, separate environment locks. Rendering against the recorded reference geometry/reel/motion is explicit optional work:
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --python-use-system-env -b -P src/smes/rendering/sizzle.py -- --still 20
+sh talks/rendering/tools/make_reel.sh
+.venv/bin/python -m smes.rendering.hero_post "$SMES_ASSET_ROOT/render/hero_arc.png" "$SMES_ASSET_ROOT/render/hero_arc_post.png"
+```
+
+For a new case, prepare its required engineering analysis and motion results first. Reel preparation recalculates the selected case's analysis, then writes only the explicit fresh reel destination:
+
+```sh
+.venv/bin/python -m smes.rendering.prep_reel --run-dir "$HOME/omega-runs/smes/new-design-case" --output-dir "$HOME/omega-runs/smes/new-design-case/render"
+/Applications/Blender.app/Contents/MacOS/Blender --python-use-system-env -b -P src/smes/rendering/sizzle.py -- --run-dir "$HOME/omega-runs/smes/new-design-case"
+```
+
+Rendering and field-integration formulas are unchanged by path migration. No Blender, render, or native campaign reproduction is part of the quick gate. Historical site media preparation remains available only in the verified renderer archive.

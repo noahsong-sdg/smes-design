@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'sim'))
 
 def destinations(run, output, name):
     # Imported lazily: command tests still diagnose native import ordering clearly.
-    from aster_paths import mesh_destinations
+    from smes.campaigns.aster_paths import mesh_destinations
     return mesh_destinations(run, output, name)
 
 
@@ -139,7 +139,7 @@ class MeshOutputsTest(unittest.TestCase):
             for campaign in families:
                 run = selected_run(root, campaign)
                 source = ROOT / 'sim' / campaign
-                script = source / ('mesh_b7.py' if campaign == 'phaseB7_ring' else 'mesh_b3.py')
+                script = source / 'mesh_b7.py' if campaign == 'phaseB7_ring' else ROOT / 'src/smes/campaigns/power_cli.py'
                 alias = run / 'design-alias.msh'
                 alias.symlink_to(run / 'design.json')
                 before = (run / 'design.json').read_bytes()
@@ -149,7 +149,7 @@ class MeshOutputsTest(unittest.TestCase):
                     with self.subTest(campaign=campaign, name=name):
                         arguments = ['0.02', name]
                         if campaign != 'phaseB7_ring':
-                            arguments = ['--run-dir', str(run), *arguments]
+                            arguments = [campaign[5:7], 'mesh', '--run-dir', str(run), *arguments]
                         result = subprocess.run(
                             [sys.executable, '-c', NATIVE_IMPORT_PROBE, str(script), *arguments],
                             cwd=run, capture_output=True, text=True)

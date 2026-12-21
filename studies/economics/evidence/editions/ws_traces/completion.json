@@ -1,0 +1,16 @@
+{
+  "outputs": {
+    "S1_one_big_sync.npy": "5a3113e3d81a6fb9a8b7b910cc856118e2b08dd599f8b09ce2a4ae8125fb5119",
+    "S2_one_big_fail_restart.npy": "d9de009eca1697dc5b662b7262c7cdde0c23e4813269d2d9b8fdcbb2ec34eab1",
+    "S3_one_big_fast_1.2s.npy": "08826189cc79f7868d21d7f917b2b7b826b12a2d1824c766e6cc78993580abc0",
+    "S4_four_jobs.npy": "537542c825d97f477ef11479823adbe1029c5dc006343af66a386d5d8194eb8c",
+    "S5_four_jobs_ckpt_storm.npy": "9f1c3e2f00e37842aa18eeb408c94d8ac824b5856aba354b1e564c3aed585d98",
+    "S6_32_small_jobs.npy": "958b3039265aeab0a5ee4b24274c29902a617506e72ffc26abf12fe447c934d3",
+    "S7_mixed_train_infer.npy": "f61bb3c9dffe8a3388b176bacbb571205d48b2e2746f2ac0cde9b67ae522108e",
+    "S8_inference_only.npy": "bd8b72a4ac02052fa92df65192f5f88682770889ee79f420f0d182fc747fe98a",
+    "run-spec.json": "b8d1c998eb329a1eace5610ab234f90d1e67fe6ab4c2df4bbcd1a59b9dfde019",
+    "ws_traces.json": "a5bc714bc67686e56fe22a88b27c2f8267d097613cb78207addb794f873539a0"
+  },
+  "schema": "smes-study-completion-v1",
+  "status": "complete"
+}

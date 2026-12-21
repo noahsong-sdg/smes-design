@@ -38,11 +38,11 @@ function sceneField(T){if(b===4){fdLive(T);return}const n=narrow(),sc=n?Math.min
  const GR='#8a908d',wp=P3(Math.cos(-1.1),-.7,Math.sin(-1.1)),bp=P3(0,.15,0),rx=n?W/2:cx+sc*2.75,al=n?'center':'left';
  if(cur>0&&b===0){const p=P3(Math.cos(-1.1),.6,Math.sin(-1.1)),lx=n?cx:p[0]+sc*1.1,ly=n?cy-sc*2:p[1]-sc*.9;
   line([[p[0]+3,p[1]-3],[lx,ly+4]],GR,cur,1);txt('REBCO winding, R = 0',lx+(n?0:4),ly,INK,al,13,cur)}
- if(f>0&&b===1){tag('u ≈ 21 MJ/m³',bp[0],bp[1],G,n?13:16,f)}
- if(num>0){const I=4.07*cl(num*1.15),E=Math.min(.5*6.35*I*I,52.6);
-  tag('B = '+fmt(7.3*I/4.07,1)+' T',bp[0],bp[1],G,n?13:16,num);
+ if(f>0&&b===1){tag('u ≈ 53.5 MJ/m³',bp[0],bp[1],G,n?13:16,f)}
+ if(num>0){const I=5.567*cl(num*1.15),E=Math.min(.5*3.72*I*I,57.6);
+  tag('B = '+fmt(11.62*I/5.567,1)+' T',bp[0],bp[1],G,n?13:16,num);
   fdTerm(wp,n?[cx,cy+sc*1.9]:[cx+sc*1.7,cy+sc*1.55],'I = '+fmt(I,2)+' kA',INK,num,n);
-  const tp=P3(0,1.1,-1);fdTerm(tp,n?[cx,cy-sc*1.9]:[cx+sc*1.55,cy-sc*1.6],'L ≈ 6.35 H',INK,num,n);
+  const tp=P3(0,1.1,-1);fdTerm(tp,n?[cx,cy-sc*1.9]:[cx+sc*1.55,cy-sc*1.6],'L ≈ 3.72 H',INK,num,n);
   const ey=n?cy+sc*2.9:cy+10;if(!n){line([[bp[0]+sc*.5,bp[1]],[rx-10,ey-12]],'#5b615e',num,1)}
   eqn('E = ½ L I²',rx,ey-(n?30:46),INK,n?16:20,num,al);txt(E.toFixed(1)+' MJ',rx,ey,G,al,n?24:40,num,"'Michroma',sans-serif")}
  fdDeriv(n,cx,cy,sc,P3,bp,rx,dv*(1-db))}
@@ -59,17 +59,17 @@ function fdDeriv(n,cx,cy,sc,P3,bp,rx,a){if(a<=0)return;const GR='#8a908d',al=n?'
  // energy density lives in the bore
  tag('u = B²/2μ₀',bp[0],bp[1]-(n?16:16),G,n?13:16,e(0));
  // the volume term sits on the outlined cylinder
- const vp=P3(.95,-1.1,0);fdTerm(vp,n?[cx,cy+sc*1.9]:[cx+sc*1.6,cy+sc*1.7],'V ≈ 2.5 m³',G,e(2),n);
+ const vp=P3(.95,-1.1,0);fdTerm(vp,n?[cx,cy+sc*1.9]:[cx+sc*1.6,cy+sc*1.7],'V_eq ≈ 1.1 m³',G,e(2),n);
  // the sum, at the right of the glow
- const ey=n?cy+sc*2.9:cy+10;eqn('E = ∫ u dV',rx,ey-(n?30:46),INK,n?16:20,e(3),al);txt('52.6 MJ',rx,ey,G,al,n?24:40,e(3),"'Michroma',sans-serif");
+ const ey=n?cy+sc*2.9:cy+10;eqn('E = ∫ u dV',rx,ey-(n?30:46),INK,n?16:20,e(3),al);txt('57.6 MJ',rx,ey,G,al,n?24:40,e(3),"'Michroma',sans-serif");
 }
 
 
 // ---- beat 4: live field solve. A thick solenoid (build fixed at 0.90 m) as 6 × 12 filament loops, exact Biot–Savart.
 // Two grids are filled a chunk per frame: an 80 × 80 display grid for the |B| map, and an 80 × 80 grid over 4(a+t)
 // for ∫B²/2μ₀ dV. L comes from the filament mutual inductances (Lyle's method), so ½LI² is an independent check.
-const TURNS_N=2030,BUILD=.90,NR=6,NZ=12,GD=80,GI=80,MU=SIM.MU0;
-const fl={a:.525,h:.548,key:'',job:null,img:null,cv:null,lines:[],E1:0,L1:0,Bc1:0,Bpk1:0,done:false};
+const TURNS_N=1918,BUILD=.676,NR=6,NZ=12,GD=80,GI=80,MU=SIM.MU0;
+const fl={a:.366,h:.520,key:'',job:null,img:null,cv:null,lines:[],E1:0,L1:0,Bc1:0,Bpk1:0,done:false};
 function flRings(a,h){const R=[];for(let i=0;i<NR;i++)for(let j=0;j<NZ;j++)R.push([a+BUILD*(i+.5)/NR,-h/2+h*(j+.5)/NZ,1/(NR*NZ)]);return R}
 function flM(r1,z1,r2,z2){const k2=4*r1*r2/((r1+r2)**2+(z1-z2)**2),[K,E]=SIM.ellipKE(Math.min(k2,1-1e-12)),q=Math.sqrt(k2);return MU*Math.sqrt(r1*r2)*((2/q-q)*K-2/q*E)}
 function flL(R){const g=.2235*(BUILD/NR+fl.h/NZ);let L=0;for(const p of R)for(const q of R)L+=p===q?MU*p[0]*(Math.log(8*p[0]/g)-2):flM(p[0],p[1],q[0],q[1]);return L/(R.length**2)}
@@ -83,7 +83,7 @@ function flWork(budget){const j=fl.job;if(!j||fl.done)return;let ev=0;const nR=j
   if(j.line<seeds.length){const box=[-.01,-j.ext,j.ext,j.ext],p1=SIM.stream(j.R,seeds[j.line],0,{h:j.ext/90,n:420,dir:1,box}),p2=SIM.stream(j.R,seeds[j.line],0,{h:j.ext/90,n:420,dir:-1,box});
    fl.lines.push(p2.reverse().concat(p1));j.line++}else{fl.E1=j.E*TURNS_N*TURNS_N;fl.done=true}}}
 // |B| map on a FIXED tesla scale (0 to BMAX), so more current visibly floods the map. Repainted when the current moves.
-const BMAX=12,bCol=v=>{const u=Math.pow(cl(v/BMAX),.6);return[61*u,255*u,154*u]},ID=4070;   // ID: design current, A
+const BMAX=16,bCol=v=>{const u=Math.pow(cl(v/BMAX),.6);return[61*u,255*u,154*u]},ID=5567;   // ID: design current, A
 function flPaint(I){const j=fl.job;let mx=0;for(const v of j.Bd)mx=Math.max(mx,v);fl.Bpk1=mx;const NI=TURNS_N*I;
  if(!fl.cv){fl.cv=document.createElement('canvas');fl.cv.width=fl.cv.height=2*GD}
  const g=fl.cv.getContext('2d'),im=g.createImageData(2*GD,2*GD);
@@ -93,8 +93,8 @@ function flPaint(I){const j=fl.job;let mx=0;for(const v of j.Bd)mx=Math.max(mx,v
 const fdSetFig=(big,small)=>{const el=document.getElementById('fig');if(!el||el.textContent===big+small)return;el.innerHTML='';const q=document.createElement('b');q.textContent=big;el.append(q,small)};
 function fdLive(T){const n=narrow(),{x:gx,w}=L(),S=n?Math.min(W-48,H*.3):Math.min(H*.6,W*.36),x0=n?(W-S)/2:gx,y0=H*(n?.17:.2),a=k(4,0,1);
  if(fl.key!==fl.a+'|'+fl.h){fl.img=null;flStart()}flWork(36000);
- if(!fl.Ld)fl.Ld=flL(flRings(.525,.548))*TURNS_N*TURNS_N;   // filament L at the design geometry, to scale the model's 6.35 H
- if(WORLD.coilI===3500||WORLD.coilI===2830)WORLD.coilI=ID;   // untouched defaults of older designs; start at 4.07 kA
+ if(!fl.Ld)fl.Ld=flL(flRings(.366,.520))*TURNS_N*TURNS_N;   // filament L at the design geometry, to scale the model's 3.72 H
+ if(WORLD.coilI===3500||WORLD.coilI===2830||WORLD.coilI===4070)WORLD.coilI=ID;   // untouched defaults of older designs; start at 5.57 kA
  const j=fl.job,ext=j.ext,X=r=>x0+S/2+r/ext*S/2,Y=z=>y0+S/2-z/ext*S/2,I=WORLD.coilI,NI=TURNS_N*I;
  if(j.i>=GD*GD&&(!fl.img||fl.paintI!==I))flPaint(I);
  // the |B| map, mirrored about the axis and midplane; a scan line shows the solve filling in
@@ -108,26 +108,26 @@ function fdLive(T){const n=narrow(),{x:gx,w}=L(),S=n?Math.min(W-48,H*.3):Math.mi
  const sb=1,sx=x0+10,sy=y0+S+(n?16:20);line([[sx,sy],[sx+sb/ext*S/2,sy]],INK,a,1.4);txt('1 m',sx+sb/ext*S/2+6,sy+4,GRc,'left',13,a);
  // colour legend in tesla, fixed
  {const lw=n?S*.5:S*.5,lx=x0+S-lw,ly=sy-5,NB=40;for(let i=0;i<NB;i++){const[r,gg,bb]=bCol(BMAX*(i+.5)/NB);c.globalAlpha=a;c.fillStyle=`rgb(${r|0},${gg|0},${bb|0})`;c.fillRect(lx+i*lw/NB,ly,lw/NB+.5,10);c.globalAlpha=1}
-  [0,4,8,12].forEach(t=>txt(String(t),lx+lw*t/BMAX,ly+26,GRc,'center',12,a,MONOc));txt('|B|, T',lx-8,ly+9,GRc,'right',12,a,MONOc)}
+  [0,4,8,12,16].forEach(t=>txt(String(t),lx+lw*t/BMAX,ly+26,GRc,'center',12,a,MONOc));txt('|B|, T',lx-8,ly+9,GRc,'right',12,a,MONOc)}
  // knobs and readouts in the column to the right (below on narrow)
  const cx=n?gx:x0+S+(n?0:34),kw=n?(w-20)/3-8:Math.min(180,W*.6-cx-16),ky=n?sy+60:y0+S*.62;
  const kn=(id,i,o)=>GAP.knob(id,{x:n?cx+i*(kw+12):cx,y:n?ky:ky+i*54,w:kw,a,...o});
  kn('flA',0,{label:'inner radius',min:.2,max:1.5,get:()=>fl.a,set:v=>fl.a=Math.round(v*50)/50,fmt:v=>v.toFixed(2)+' m'});
  // warning band on the current track past the design current
- {const kx=n?cx+1*(kw+12):cx,kyy=n?ky:ky+1*54,xd=kx+kw*ID/6000,over=I>ID;c.globalAlpha=a*(over?.35:.18);c.fillStyle=Rd;c.fillRect(xd,kyy-7,kx+kw-xd,14);c.globalAlpha=1;
+ {const kx=n?cx+1*(kw+12):cx,kyy=n?ky:ky+1*54,xd=kx+kw*ID/8000,over=I>ID;c.globalAlpha=a*(over?.35:.18);c.fillStyle=Rd;c.fillRect(xd,kyy-7,kx+kw-xd,14);c.globalAlpha=1;
   line([[xd,kyy-10],[xd,kyy+10]],Rd,a*.8,1);if(!n)txt('past design',kx+kw,kyy+26,over?Rd:GRc,'right',12,a,MONOc)}
- kn('flI',1,{label:'current',min:0,max:6000,get:()=>WORLD.coilI,set:v=>WORLD.coilI=Math.round(v/10)*10,fmt:v=>(v/1000).toFixed(2)+' kA',col:I>ID?Rd:G});
- // ONE energy number: ½LI² with the model's 6.35 H scaled by the loop solve's L for your geometry; the grid sum is a check
- const Lm=6.35*fl.L1/fl.Ld,El=.5*Lm*I*I/1e6,Ef=fl.E1*I*I/1e6,Ec=.5*fl.L1*I*I/1e6,Bc=fl.Bc1*NI,ty=n?ky+46:y0+8,tx=n?gx:cx,MJ=v=>v<10?v.toFixed(1):v<100?v.toFixed(1):v.toFixed(0);
+ kn('flI',1,{label:'current',min:0,max:8000,get:()=>WORLD.coilI,set:v=>WORLD.coilI=Math.round(v/10)*10,fmt:v=>(v/1000).toFixed(2)+' kA',col:I>ID?Rd:G});
+ // ONE energy number: ½LI² with the model's 3.72 H scaled by the loop solve's L for your geometry; the grid sum is a check
+ const Lm=3.72*fl.L1/fl.Ld,El=.5*Lm*I*I/1e6,Ef=fl.E1*I*I/1e6,Ec=.5*fl.L1*I*I/1e6,Bc=fl.Bc1*NI,ty=n?ky+46:y0+8,tx=n?gx:cx,MJ=v=>v<10?v.toFixed(1):v<100?v.toFixed(1):v.toFixed(0);
  txt('E = ½ L I²',tx,ty+12,GRc,'left',13,a,MONOc);txt(MJ(El)+' MJ',tx,ty+(n?34:46),I>ID?Rd:G,'left',n?18:28,a,"'Michroma',sans-serif");
  fdSetFig(MJ(El)+' MJ','at '+(I/1000).toFixed(2)+' kA, ×'+((I/ID)**2).toFixed(2)+' of design');
- if(AUD.on)AUD.tone('flHum',{f:60+30*I/4070,g:.03+.04*cl(El/220),type:'sine'})}
+ if(AUD.on)AUD.tone('flHum',{f:60+30*I/ID,g:.03+.04*cl(El/220),type:'sine'})}
 const AXc='#5b615e',GRc='#8a908d',MONOc="'JetBrains Mono',monospace";
 function prVig(){const g=c.createRadialGradient(W*.4,H*.45,Math.min(W,H)*.3,W*.4,H*.45,Math.hypot(W,H)*.62);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 scene(6,{t:'Energy stored in a field',d:T=>{sceneField(T);prVig()},beats:[
- {h:'current that never stops',p:'In Twenty years of money (act II) the magnet stack came to $12.6M. Here is what that magnet is, and why it holds energy at all. Below its critical temperature the winding has zero resistance. So once we set a current going around the turns, it just keeps circulating, with nothing to slow it down.',e:'R = 0  →  I stays',f:['R = 0','superconducting'],n:'White dots are charge moving around the turns. Caveats: the dot speed is a display choice.'},
- {h:'where the energy lives',p:'The current makes a magnetic field, and the energy sits in that field. Most is in the bore, where the field is strongest; the wire holds almost none.',e:'u = B² / 2μ₀',f:['21 MJ/m³','at 7.3 T'],n:'Green lines run up the bore and return outside, closing around the winding. Dot density sketches energy density. Caveats: the field lines are a sketch drawn without a field solve; 21 MJ/m³ is B²/2μ₀ at the 7.26 T peak.'},
- {h:'our 20 MW coil',p:'The optimiser picked a solenoid wound from REBCO tape, a ceramic superconductor. Push 4.07 kiloamps through about 6.35 henries and the field holds 52.6 megajoules, about the energy in a litre and a half of petrol!',e:'E = ½ · 6.35 H · (4.07 kA)² ≈ 52.6 MJ',f:['52.6 MJ','stored'],n:'52.6 MJ, 7.26 T and 4.07 kA are the 20 MW headline design: the ws_headline central re-optimisation with the voltage costs (insulation, converter premium, feedthroughs) inside the optimiser (live/headline_design.py; 8.26 MA-turns over 2,030 turns at 7.17 kV). Petrol at about 34 MJ per litre is back-of-envelope. Caveats: L = 2E/I² ≈ 6.35 H is back-computed from E and I; B is shown scaling linearly with I as the counter runs.'},
- {h:'adding up the field',p:'Where does ½LI² come from? B²/2μ₀ gives about 21 MJ in each cubic metre, and about 2.5 cubic metres of full field gives our 52.6 MJ.',e:'E = ∫ B²/2μ₀ dV',f:['2.5 m³','of 7.3 T field'],n:'Square the field, divide by 2μ₀, and add it up over the volume the field fills. The steps are textbook; 2.5 m³ is back-of-envelope (52.6 MJ divided by the peak energy density), so it is an equivalent volume, about the volume of a small car. The real field is weaker away from the winding and spreads over more space. Caveats: the winding runs from 0.525 m to 1.42 m radius and is 0.55 m tall (headline design), so the bore holds only about 0.47 m³ and the winding itself about 3.0 m³.'},
- {h:'solve the field yourself',i:true,p:'Now the field is solved live from the current loops. Drag the inner radius and the current. The colours are fixed in tesla, so more current floods the map. Double the current and the energy goes up fourfold, and so does the push.',e:'E = ½ L I² = ∫ B²/2μ₀ dV',f:['52.6 MJ','at 4.07 kA'],n:'Live: the winding (inner radius on a knob, height fixed at the design 0.55 m, build fixed at the design 0.90 m, 2,030 turns) is lumped into 6 × 12 coaxial filament loops; B is exact Biot–Savart with elliptic integrals (SIM.biot), field lines are RK4 traces (SIM.stream). The map colour is |B| on a fixed 0 to 12 T scale. The energy shown is ½LI² with the model\'s 6.35 H scaled by the filament inductance of your geometry over that of the design (Lyle\'s method), so it reads 52.6 MJ at the design and 4.07 kA. The grid line is a check: B²/2μ₀ · 2πr dr dz summed over a quadrant out to 4 × (a + build), against the filament ½LI²; it runs a few % high because the filament lumps are singular at their own cells. The red band on the current knob is past the 4.07 kA design current. The current knob is shared with later scenes (WORLD.coilI). At the design the solve gives L about 6.3 H, B at the centre about 5.4 T and a magnetic pressure B²/2μ₀ of about 12 MPa there; the grid-sum check runs about +5 % on the coarse grid. Caveats: the real coil cannot run at any current, since its tape and steel are sized for 7.3 T.'}]});
+ {h:'current that never stops',p:'In Twenty years of money (act II) the magnet stack came to $13.6M. Here is what that magnet is, and why it holds energy at all. Below its critical temperature the winding has zero resistance. So once we set a current going around the turns, it just keeps circulating, with nothing to slow it down.',e:'R = 0  →  I stays',f:['R = 0','superconducting'],n:'White dots are charge moving around the turns. Caveats: the dot speed is a display choice.'},
+ {h:'where the energy lives',p:'The current makes a magnetic field, and the energy sits in that field. Most is in the bore, where the field is strongest; the wire holds almost none.',e:'u = B² / 2μ₀',f:['53.5 MJ/m³','at 11.6 T peak'],n:'Green lines run up the bore and return outside, closing around the winding. Dot density sketches energy density. Caveats: the field lines are a sketch drawn without a field solve; 53.5 MJ/m³ is B²/2μ₀ at the 11.62 T peak.'},
+ {h:'our 20 MW coil',p:'The optimiser picked a solenoid wound from REBCO tape, a ceramic superconductor. Push 5.57 kiloamps through about 3.72 henries and the field holds 57.6 megajoules, about the energy in 1.7 litres of petrol.',e:'E = ½ · 3.72 H · (5.57 kA)² ≈ 57.6 MJ',f:['57.6 MJ','stored'],n:'57.6 MJ, 11.62 T and 5.57 kA are the rebased 20 MW headline design: the 3.3 kV-optimised coil with voltage adders, pack_void, radial delamination, FAT-90 fatigue, and 11.6 T Cu magnetoresistance (live/headline_design.py; 5.29 kV). Petrol at about 34 MJ per litre is back-of-envelope. Caveats: L = 2E/I² ≈ 3.72 H is back-computed from E and I; B is shown scaling linearly with I as the counter runs.'},
+ {h:'adding up the field',p:'Where does ½LI² come from? B²/2μ₀ gives about 53.5 MJ in each cubic metre at the 11.6 T peak, so about 1.1 cubic metres of equivalent peak field gives our 57.6 MJ.',e:'E = ∫ B²/2μ₀ dV',f:['1.1 m³','equiv. 11.6 T volume'],n:'Square the field, divide by 2μ₀, and add it up over the volume the field fills. 1.1 m³ is the equivalent peak-field volume (57.6 MJ / 53.5 MJ/m³); the real field is weaker away from the peak and spreads over a larger bore and return volume.'},
+ {h:'solve the field yourself',i:true,p:'Now the field is solved live from the current loops. Drag the inner radius and the current. The colours are fixed in tesla, so more current floods the map. Double the current and the energy goes up fourfold, and so does the push.',e:'E = ½ L I² = ∫ B²/2μ₀ dV',f:['57.6 MJ','at 5.57 kA'],n:'Live: axisymmetric filament-loop Biot–Savart solve (SIM.biot, SIM.stream) on a fixed 0–16 T colour scale. The displayed energy uses the model\'s 3.72 H scaled by the filament inductance ratio (Lyle\'s method), so it reads 57.6 MJ at the 5.57 kA design current. The red band on the current knob is past the 5.57 kA design current. Caveats: the real coil cannot run past its design current, since its tape and steel are sized for 11.6 T.'}]});
 })();

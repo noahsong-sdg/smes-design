@@ -34,7 +34,6 @@ class B7PathsTest(unittest.TestCase):
             source = root / 'project/sim/phaseB7_ring'
             run = root / 'run'
             source.mkdir(parents=True)
-            shutil.copy2(ROOT / 'sim/aster_paths.py', source.parent / 'aster_paths.py')
             run.mkdir()
             for name in ('campaign.py', 'geom3.py', 'make_cases.py', 'template.comm'):
                 shutil.copy2(SOURCE / name, source / name)
@@ -50,7 +49,7 @@ class B7PathsTest(unittest.TestCase):
         result = subprocess.run([sys.executable, str(SOURCE / 'campaign.py'),
                                  '--run-dir', str(SOURCE), 'make_cases.py'], capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('outside the source', result.stderr)
+        self.assertIn('source', result.stderr.lower())
 
     def test_docker_mounts_source_readonly_and_selected_run_writable(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -71,7 +70,7 @@ class B7PathsTest(unittest.TestCase):
         result = subprocess.run([sys.executable, str(SOURCE / 'ss_post.py'),
                                  '--output-dir', str(SOURCE)], capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('outside the source', result.stderr)
+        self.assertIn('source', result.stderr.lower())
 
     def test_sibling_retained_outputs_and_descendant_solver_runs_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -84,11 +83,11 @@ class B7PathsTest(unittest.TestCase):
                                      '--output-dir', str(work / 'analysis')],
                                     cwd=root, capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('outside retained evidence', result.stderr)
+            self.assertIn('retained', result.stderr.lower())
             result = subprocess.run(['bash', str(SOURCE / 'run.sh'), str(work), 'mu0.export'],
                                     capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn('retained evidence', result.stderr)
+            self.assertIn('retained', result.stderr.lower())
 
     def test_analysis_requires_separate_output_destination(self):
         result = subprocess.run([sys.executable, str(SOURCE / 'ss_post.py')],

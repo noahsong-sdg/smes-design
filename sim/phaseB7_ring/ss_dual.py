@@ -18,13 +18,13 @@ from pathlib import Path
 def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from aster_paths import validate_working_directory
+    from smes.campaigns.aster_paths import validate_working_directory
     run_dir = validate_working_directory(Path.cwd())
     import json, sys, time, os
     import meshio, numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spla, scipy.linalg as sla
 
     SCR = Path(os.environ.get("SCR", run_dir / ".cache"))
-    from aster_paths import validate_output
+    from smes.campaigns.aster_paths import validate_output
     validate_output(run_dir, SCR.resolve(), analysis=False)
     SCR.mkdir(parents=True, exist_ok=True)
     G = json.load(open("ss_geom.json"))

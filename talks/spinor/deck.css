@@ -1,0 +1,129 @@
+/* SMES for Spinor: Atom Planetarium look (atom/src/ui/shell/tokens.css), built for this deck. 1280 x 720 slide. */
+section.slide {
+  --bg: #0a0b0d; --s1: #121316; --s2: #181a1f; --line: #23262c; --line2: #343842;
+  --ink: #ecece7; --mut: #9da2ab; --faint: #6c727d; --acc: #a690ff; --acc2: #c9bcff; --accs: rgba(166,144,255,.14);
+  --warm: #e0b36b;
+  font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--ink); background: var(--bg);
+  font-variant-numeric: tabular-nums lining-nums; padding: 64px 80px 72px; box-sizing: border-box; flex-direction: column;
+}
+section.slide h1, section.slide h2 { font-family: 'Michroma', 'Space Grotesk', sans-serif; font-weight: 400; color: var(--ink); letter-spacing: -0.01em; margin: 0; }
+section.slide h1 { font-size: 50px; line-height: 1.15; }
+section.slide h2 { font-size: 28px; line-height: 1.25; margin: 0 0 30px; }
+section.slide h3 { font-size: 15px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); margin: 0 0 12px; }
+section.slide p, section.slide li { font-size: 21px; line-height: 1.45; color: var(--mut); margin: 0; }
+section.slide b, section.slide strong { color: var(--ink); font-weight: 600; }
+section.slide em { color: var(--acc2); font-style: normal; }
+section.slide ul { margin: 0; padding-left: 22px; }
+section.slide li { margin: 0 0 12px; }
+section.slide li::marker { color: var(--acc); }
+section.slide code { background: var(--s2); color: var(--acc); padding: 1px 6px; border-radius: 2px; }
+
+/* top label */
+section.slide .eyebrow { position: absolute; top: 30px; left: 80px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+section.slide .eyebrow::before { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--acc); vertical-align: middle; margin-right: 10px; }
+
+/* cover */
+section.slide.cover { justify-content: center; align-items: flex-start; text-align: left; padding-left: 96px; overflow: hidden; }
+section.slide.cover .coil { position: absolute; right: -60px; top: 50%; transform: translateY(-50%); width: 560px; opacity: .9; }
+section.slide.cover h1 { max-width: 720px; position: relative; }
+section.slide.cover .lead { font-size: 24px; color: var(--mut); margin-top: 28px; max-width: 640px; position: relative; }
+section.slide.cover .rule { width: 80px; height: 2px; background: var(--acc); margin: 34px 0 18px; }
+section.slide.cover .by { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+/* divider */
+section.slide.divider { justify-content: center; align-items: flex-start; text-align: left; padding-left: 96px; }
+section.slide.divider { padding-top: 250px; justify-content: flex-start; }
+section.slide.divider .num { position: absolute; top: 110px; left: 96px; font-family: 'Michroma', sans-serif; font-size: 120px; color: var(--accs); -webkit-text-stroke: 1px var(--acc); line-height: 1; margin-bottom: 18px; }
+section.slide.divider p { font-size: 22px; margin-top: 18px; max-width: 760px; }
+
+/* statement */
+section.slide .big { font-family: 'Michroma', sans-serif; font-size: 34px; line-height: 1.35; color: var(--ink); max-width: 1060px; }
+section.slide .big em { color: var(--acc); }
+
+/* stat tiles */
+section.slide .stats { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+section.slide .stat { background: var(--bg); padding: 26px 26px 24px; }
+section.slide .stat .v { font-family: 'Michroma', sans-serif; font-size: 40px; color: var(--ink); line-height: 1.1; white-space: nowrap; }
+section.slide .stat .v small { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--mut); margin-left: 6px; }
+section.slide .stat .v.acc { color: var(--acc); }
+section.slide .stat .k { font-size: 16px; line-height: 1.4; color: var(--mut); margin-top: 10px; }
+
+/* layouts */
+section.slide .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+section.slide .figside { display: grid; grid-template-columns: 760px 1fr; gap: 40px; align-items: center; }
+section.slide .plot { display: block; width: 100%; height: auto; }
+section.slide .side p { font-size: 19px; margin: 0 0 18px; }
+section.slide .side .call { white-space: nowrap; font-family: 'Michroma', sans-serif; font-size: 30px; color: var(--acc); line-height: 1.2; margin-bottom: 6px; }
+section.slide .foot { position: absolute; left: 80px; right: 80px; bottom: 30px; font-size: 13px; color: var(--faint); line-height: 1.4; }
+
+/* log ruler: how far is SMES from a built magnet */
+section.slide .ruler { position: relative; height: 230px; margin: 40px 10px 0; }
+section.slide .ruler .axis { position: absolute; left: 0; right: 0; top: 120px; height: 2px; background: var(--line2); }
+section.slide .ruler .win { position: absolute; top: 112px; height: 18px; background: var(--accs); border: 1px solid var(--acc); }
+section.slide .ruler .tick { position: absolute; top: 132px; transform: translateX(-50%); font-size: 15px; color: var(--faint); }
+section.slide .ruler .tick::before { content: ""; position: absolute; left: 50%; top: -14px; width: 1px; height: 10px; background: var(--line2); }
+section.slide .ruler .mk { position: absolute; transform: translateX(-50%); text-align: center; width: 220px; }
+section.slide .ruler .mk .dot { width: 14px; height: 14px; border-radius: 50%; margin: 0 auto; }
+section.slide .ruler .mk.up { bottom: 118px; }
+section.slide .ruler .mk.up .dot { margin-top: 10px; }
+section.slide .ruler .mk.dn { top: 170px; }
+section.slide .ruler .mk .lab { font-size: 17px; line-height: 1.3; color: var(--mut); }
+section.slide .ruler .mk .lab b { display: block; font-family: 'Michroma', sans-serif; font-size: 24px; font-weight: 400; }
+section.slide .ruler .stem { position: absolute; width: 1px; background: var(--line2); }
+
+/* horizontal bars (CSS chart) */
+section.slide .bars { display: grid; grid-template-columns: 230px 1fr 90px; gap: 12px 18px; align-items: center; }
+section.slide .bars .n { font-size: 18px; color: var(--ink); text-align: right; line-height: 1.2; }
+section.slide .bars .n small { display: block; font-size: 13px; color: var(--faint); }
+section.slide .bars .t { position: relative; height: 26px; background: var(--s1); }
+section.slide .bars .t i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acc); }
+section.slide .bars .t i.lo { background: var(--line2); }
+section.slide .bars .t .one { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 1px dashed var(--ink); }
+section.slide .bars .x { font-family: 'Michroma', sans-serif; font-size: 18px; color: var(--ink); }
+section.slide .legend { font-size: 14px; color: var(--faint); margin-top: 18px; }
+
+/* lever list */
+section.slide .levers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+section.slide .lever { border-top: 2px solid var(--line2); padding-top: 16px; }
+section.slide .lever.good { border-color: var(--acc); }
+section.slide .lever .what { font-size: 19px; color: var(--ink); margin-bottom: 4px; }
+section.slide .lever .eff { font-family: 'Michroma', sans-serif; font-size: 22px; color: var(--acc); margin: 6px 0; }
+section.slide .lever.flat .eff { color: var(--mut); }
+section.slide .lever p { font-size: 16px; }
+
+/* pipeline */
+section.slide .chain { display: flex; align-items: stretch; gap: 0; margin: 10px 0 40px; }
+section.slide .chain .link { flex: 1; background: var(--s1); border: 1px solid var(--line); padding: 18px 20px; }
+section.slide .chain .link b { display: block; font-size: 20px; margin-bottom: 6px; }
+section.slide .chain .link span { font-size: 16px; color: var(--mut); }
+section.slide .chain .arr { align-self: center; color: var(--acc); font-size: 22px; padding: 0 10px; }
+
+/* confidence chips for the assumption table */
+section.slide table.reg { width: 100%; border-collapse: collapse; }
+section.slide table.reg td { font-size: 18px; color: var(--mut); padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+section.slide table.reg td:first-child { color: var(--ink); width: 300px; padding-left: 0; }
+section.slide table.reg td.v { font-family: 'Michroma', sans-serif; font-size: 16px; color: var(--ink); white-space: nowrap; }
+section.slide .chip { display: inline-block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--line2); color: var(--mut); white-space: nowrap; }
+section.slide .chip.guess { border-color: var(--warm); color: var(--warm); }
+section.slide .chip.src { border-color: var(--acc); color: var(--acc); }
+
+/* closing */
+section.slide .ask { font-family: 'Michroma', sans-serif; font-size: 22px; color: var(--ink); line-height: 1.4; margin: 0 0 22px; padding-left: 22px; border-left: 2px solid var(--acc); }
+
+/* framework chrome */
+section.slide .slide-number, section.slide footer { color: var(--faint); font-size: 12px; }
+
+section.slide.cover .slide-content, section.slide.divider .slide-content { text-align: left; align-items: flex-start; }
+section.slide.cover h1, section.slide.divider h1 { text-align: left; }
+
+/* teaching: a reusable rule with its equation, and a one-line takeaway */
+section.slide .tool { background: var(--s1); border-left: 3px solid var(--acc); padding: 18px 24px; margin: 0 0 26px; }
+section.slide .tool .eq { font-family: 'Michroma', sans-serif; font-size: 22px; color: var(--ink); margin: 0 0 8px; }
+section.slide .tool p { font-size: 18px; }
+section.slide .take { position: absolute; left: 80px; right: 80px; bottom: 34px; font-size: 17px; color: var(--ink); }
+section.slide .take::before { content: "Takeaway  "; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); margin-right: 8px; }
+section.slide table.lens { width: 100%; border-collapse: collapse; }
+section.slide table.lens th { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line2); font-weight: 500; }
+section.slide table.lens td { font-size: 18px; color: var(--mut); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+section.slide table.lens td:first-child { color: var(--ink); padding-left: 0; }
+section.slide table.lens td.hi { color: var(--warm); }

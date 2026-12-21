@@ -1,0 +1,222 @@
+{
+  "phaseB3_power": {
+    "make_cases": {
+      "geom.json": "4ac2efa3a9d62537be334650d446aa61f7d38f06943fd3e9df92aa2adef46038",
+      "mu0.comm": "8e4869f859369388bc57d9426ab41366b14d0ef1d6cda9835f510d83da181e66",
+      "mu0.export": "f2185a820ee03ea478658d48810c7d6434f9e8b25c0131bb55097b99d76d1263",
+      "mu025.comm": "27784e0c59d01e3eb7478a05e478a781c40637978d034da0354babde85a68411",
+      "mu025.export": "7f3eddd2648a27db27f9ed0e31cf55b642782cab72145ee26614df32f235371d"
+    },
+    "mesh_b3": {
+      "b3.msh": "2c6abf5f628a216f1ef0ad0150814905417afdf87c82e4da0d9dca8a7860b060",
+      "b3_stats.json": "5eef181d34d338e5534d033aeabfadf58c1708eb96cba2f9009ce590c1f7a8e9",
+      "gmsh_trace": "b740f8a796c64e41bee0eb0772078b3aa6b06831680552c17795fd178c846c3f"
+    },
+    "lorentz3": {
+      "lorentz_grid.npz": {
+        "psi": {
+          "shape": [
+            121
+          ],
+          "sha256": "39483c957415629ad882f7f78ac6469ff19ab640f0baabbcd2e899b63b939907"
+        },
+        "rho": {
+          "shape": [
+            9
+          ],
+          "sha256": "2f1646c72b842983eb740e2a69a826dc7f2022578dcc35d912cc75df855d075c"
+        },
+        "y": {
+          "shape": [
+            81
+          ],
+          "sha256": "d61490facca5549995ad10c48584a95862bbf834236e07d909af66cb5a389f48"
+        },
+        "f": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "c723e9f61fc6173466dd059e63aebcd43f48670b4a8db6347caefa1ce7341c86"
+        },
+        "B": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "4d6053286164409a591dd3c116b38c23a228237d2329e5e2b54e8fd7d69ff04c"
+        }
+      },
+      "lorentz_info.json": "b9843145d527fcf192095f4baefecba253e23b927ff1bb6f56183cdbb6d78bba"
+    }
+  },
+  "phaseB4_navy": {
+    "make_cases": {
+      "geom.json": "e746b72c9cbfc26ed05b09fc1e2e17790909bb8de95c067d2d239dfebd9d3522",
+      "mu0.comm": "8e4869f859369388bc57d9426ab41366b14d0ef1d6cda9835f510d83da181e66",
+      "mu0.export": "f2185a820ee03ea478658d48810c7d6434f9e8b25c0131bb55097b99d76d1263",
+      "mu025.comm": "27784e0c59d01e3eb7478a05e478a781c40637978d034da0354babde85a68411",
+      "mu025.export": "7f3eddd2648a27db27f9ed0e31cf55b642782cab72145ee26614df32f235371d"
+    },
+    "mesh_b3": {
+      "b3.msh": "2c6abf5f628a216f1ef0ad0150814905417afdf87c82e4da0d9dca8a7860b060",
+      "b3_stats.json": "5eef181d34d338e5534d033aeabfadf58c1708eb96cba2f9009ce590c1f7a8e9",
+      "gmsh_trace": "a7cab4abf1a12eb5a59414d1555e8dadf8a6f728c60d89e5ef31c28b8e04be54"
+    },
+    "lorentz3": {
+      "lorentz_grid.npz": {
+        "psi": {
+          "shape": [
+            121
+          ],
+          "sha256": "39483c957415629ad882f7f78ac6469ff19ab640f0baabbcd2e899b63b939907"
+        },
+        "rho": {
+          "shape": [
+            9
+          ],
+          "sha256": "9701be8047abb3f03790925700c87110597449ca74c9d165f7acb7b507095f9c"
+        },
+        "y": {
+          "shape": [
+            81
+          ],
+          "sha256": "cc08b32d53cf36952f6df576bf460f0bbfd746cf258089493beb0452836a27a6"
+        },
+        "f": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "36b0ea27b76a67836b8f93f404d9392b9e2b58d94f7f86cec9b19bce2ad66ac9"
+        },
+        "B": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "4d6053286164409a591dd3c116b38c23a228237d2329e5e2b54e8fd7d69ff04c"
+        }
+      },
+      "lorentz_info.json": "f4c79b00e302d0a471d125136e0816ce14d4d4a56f2d977b1a229a85d15bc023"
+    }
+  },
+  "phaseB5_orbital": {
+    "make_cases": {
+      "geom.json": "b7e4032d9fe7b7fe1c6a0a68a934e756fb5ec75d68e50fc5d2fbb7b32d0365a9",
+      "mu0.comm": "8e4869f859369388bc57d9426ab41366b14d0ef1d6cda9835f510d83da181e66",
+      "mu0.export": "f2185a820ee03ea478658d48810c7d6434f9e8b25c0131bb55097b99d76d1263",
+      "mu025.comm": "27784e0c59d01e3eb7478a05e478a781c40637978d034da0354babde85a68411",
+      "mu025.export": "7f3eddd2648a27db27f9ed0e31cf55b642782cab72145ee26614df32f235371d"
+    },
+    "mesh_b3": {
+      "b3.msh": "2c6abf5f628a216f1ef0ad0150814905417afdf87c82e4da0d9dca8a7860b060",
+      "b3_stats.json": "5eef181d34d338e5534d033aeabfadf58c1708eb96cba2f9009ce590c1f7a8e9",
+      "gmsh_trace": "d5ad2e46289c9d3a15f0972adc08cae567d0d267858c0a1c46d1df607c9e39bd"
+    },
+    "lorentz3": {
+      "lorentz_grid.npz": {
+        "psi": {
+          "shape": [
+            121
+          ],
+          "sha256": "39483c957415629ad882f7f78ac6469ff19ab640f0baabbcd2e899b63b939907"
+        },
+        "rho": {
+          "shape": [
+            9
+          ],
+          "sha256": "a674d53d6b42e9e5517a21de31a4d905d844c8835df2f3b520441158cb4fea59"
+        },
+        "y": {
+          "shape": [
+            81
+          ],
+          "sha256": "7c54efdb379a18de7ff6e4d458088f8c7e09dd9bdc0b6898e62beb777a130660"
+        },
+        "f": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "7cf0b54d1e65d2c803f74e61d37bd05022388e570b1f6e2f0cf47d62d223a1a8"
+        },
+        "B": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "4d6053286164409a591dd3c116b38c23a228237d2329e5e2b54e8fd7d69ff04c"
+        }
+      },
+      "lorentz_info.json": "ad79d87b7deea3bb06a7224ab94a287a8a6b758411a64ca28ed4c8ffae74dbbb"
+    }
+  },
+  "phaseB6_deeppack": {
+    "make_cases": {
+      "geom.json": "d7a534748537d6e050126e9b84534dec0c7a3ed639dabd2ab79a59c7659dee4b",
+      "mu0.comm": "8e4869f859369388bc57d9426ab41366b14d0ef1d6cda9835f510d83da181e66",
+      "mu0.export": "f2185a820ee03ea478658d48810c7d6434f9e8b25c0131bb55097b99d76d1263",
+      "mu025.comm": "27784e0c59d01e3eb7478a05e478a781c40637978d034da0354babde85a68411",
+      "mu025.export": "7f3eddd2648a27db27f9ed0e31cf55b642782cab72145ee26614df32f235371d"
+    },
+    "mesh_b3": {
+      "b3.msh": "2c6abf5f628a216f1ef0ad0150814905417afdf87c82e4da0d9dca8a7860b060",
+      "b3_stats.json": "5eef181d34d338e5534d033aeabfadf58c1708eb96cba2f9009ce590c1f7a8e9",
+      "gmsh_trace": "2aebf9874e386420ebc13ef9d709c66099fd99ec6f42a8d0d256663b7a625c0a"
+    },
+    "lorentz3": {
+      "lorentz_grid.npz": {
+        "psi": {
+          "shape": [
+            121
+          ],
+          "sha256": "39483c957415629ad882f7f78ac6469ff19ab640f0baabbcd2e899b63b939907"
+        },
+        "rho": {
+          "shape": [
+            9
+          ],
+          "sha256": "e6e5acee81b424ae5f0846dd72c50817038380ecab5452e6c780fd2f45124058"
+        },
+        "y": {
+          "shape": [
+            81
+          ],
+          "sha256": "c0c2ed53633688fbcac14434e560989dc5e017f186663786c420dbb34e09a3ab"
+        },
+        "f": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "3f713cd4181c438a413f738391a58db61c6314fde593523fe11719a3665852dd"
+        },
+        "B": {
+          "shape": [
+            121,
+            9,
+            81,
+            3
+          ],
+          "sha256": "4d6053286164409a591dd3c116b38c23a228237d2329e5e2b54e8fd7d69ff04c"
+        }
+      },
+      "lorentz_info.json": "f93608e297ed6b67ad7b13d8f52931f2aca8ab8e1f983f042d8f4d70dff88639"
+    }
+  }
+}

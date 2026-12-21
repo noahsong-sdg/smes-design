@@ -1,0 +1,17 @@
+/Users/noahs/omega/explorations/smes-design/render/hero.py:40: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
+/Users/noahs/omega/explorations/smes-design/render/hero.py:46: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/Users/noahs/omega/explorations/smes-design/render/hero.py:100: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  glow = bpy.data.materials.new("dust"); glow.use_nodes = True
+01:11.108  render           | Saved: '/Users/noahs/omega/explorations/smes-design/render/hero_macro.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+Timer 'STL Import' took 9.32 ms
+Timer 'STL Import' took 7.83 ms
+Timer 'STL Import' took 81.96 ms
+Timer 'STL Import' took 41.88 ms
+Timer 'STL Import' took 37.07 ms
+Timer 'STL Import' took 0.42 ms
+Timer 'STL Import' took 0.86 ms
+
+Blender quit

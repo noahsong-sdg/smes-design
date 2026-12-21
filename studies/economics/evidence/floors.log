@@ -1,0 +1,10 @@
+REBCO20  SMES with free magnet 14.17  bottom-up 18.84  SC 17.03  magnet bottom-up $3.29M  budget $2.02M
+NbTi_4K  SMES with free magnet 15.24  bottom-up 16.80  SC 17.03  magnet bottom-up $1.05M  budget $1.21M
+floor 0.00  burn  0.00 MW = $  0.00M  load pp5  19.2 MW needs storage    E  19.7 MJ  SC $17.03M  LFP $34.28M  burn+SC $ 17.03M  burn+LFP $ 34.28M
+floor 0.50  burn  1.62 MW = $ 21.21M  load pp5  13.5 MW needs storage    E   7.8 MJ  SC $10.56M  LFP $22.20M  burn+SC $ 31.76M  burn+LFP $ 43.41M
+floor 0.60  burn  2.46 MW = $ 32.19M  load pp5  11.0 MW needs storage    E   6.0 MJ  SC $ 8.39M  LFP $17.49M  burn+SC $ 40.58M  burn+LFP $ 49.68M
+floor 0.70  burn  3.30 MW = $ 43.17M  load pp5   8.3 MW compliant alone  E   4.4 MJ  SC $ 6.23M  LFP $12.87M  burn+SC $ 49.40M  burn+LFP $ 56.04M
+floor 0.80  burn  4.13 MW = $ 54.15M  load pp5   5.5 MW compliant alone  E   2.9 MJ  SC $ 4.24M  LFP $ 8.59M  burn+SC $ 58.38M  burn+LFP $ 62.74M
+floor 0.90  burn  4.97 MW = $ 65.13M  load pp5   3.2 MW compliant alone  E   1.6 MJ  SC $ 2.36M  LFP $ 4.29M  burn+SC $ 67.49M  burn+LFP $ 69.42M
+floor 0.95  burn  5.39 MW = $ 70.63M  load pp5   2.2 MW compliant alone  E   1.0 MJ  SC $ 1.56M  LFP $ 2.51M  burn+SC $ 72.18M  burn+LFP $ 73.14M
+floor 1.00  burn  5.91 MW = $ 77.40M  load pp5   1.1 MW compliant alone  E   0.5 MJ  SC $ 0.94M  LFP $ 1.20M  burn+SC $ 78.34M  burn+LFP $ 78.60M

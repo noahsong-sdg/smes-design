@@ -1,0 +1,42 @@
+NbTi 4 K solenoid: E 103 MJ, B 4.9 T, bore r 1.48-1.66 m, h 1.27 m, 3390 turns at 2.30 kA, 33.5 km wound, 10.2 t structure, 40 m2 cryostat
+model bottom-up magnet $1.05M incl MULT 1.56; budget to tie $1.21M (strict, before MULT: $0.78M); SMES 16.80 vs SC 17.03
+
+item (first unit, $M)                                  p5    p50    p95
+design and analysis (NRE)                             0.65   1.26   2.20
+tooling: winding, impregnation mould, oven            0.17   0.33   0.58
+conductor (bought)                                    0.12   0.19   0.28
+winding                                               0.24   0.44   0.73
+insulation, impregnation, cure: labour                0.06   0.12   0.21
+insulation, impregnation, cure: materials             0.03   0.07   0.12
+joints                                                0.02   0.04   0.07
+structure: fabricated and machined steel              0.21   0.35   0.53
+cryostat: vessel, shield, MLI, supports               0.18   0.31   0.51
+current leads, 1 pair                                 0.05   0.10   0.17
+dump resistor (absorbs the full stored energy)        0.09   0.19   0.33
+DC switch / breaker at the magnet current             0.09   0.19   0.34
+cold test campaign (cooldown, ramp, quench tests)     0.18   0.38   0.67
+QA and documentation                                  0.10   0.21   0.36
+shipping, rigging, install, commissioning             0.09   0.19   0.33
+
+N =   1 units: cost per unit p5/p50/p95 $3.67 / 4.53 / 5.60M   P(<= strict $0.78M) 0.000   P(<= generous $1.21M) 0.000
+N =   3 units: cost per unit p5/p50/p95 $2.80 / 3.33 / 3.92M   P(<= strict $0.78M) 0.000   P(<= generous $1.21M) 0.000
+N =  10 units: cost per unit p5/p50/p95 $2.36 / 2.81 / 3.30M   P(<= strict $0.78M) 0.000   P(<= generous $1.21M) 0.000
+N =  30 units: cost per unit p5/p50/p95 $2.16 / 2.58 / 3.05M   P(<= strict $0.78M) 0.000   P(<= generous $1.21M) 0.000
+N = 100 units: cost per unit p5/p50/p95 $2.02 / 2.43 / 2.88M   P(<= strict $0.78M) 0.000   P(<= generous $1.21M) 0.000
+
+first-unit cost share of the median, and rank correlation with the total:
+  design and analysis (NRE)                            27.9%   rho 0.80
+  winding                                               9.7%   rho 0.26
+  cold test campaign (cooldown, ramp, quench tests)     8.4%   rho 0.24
+  structure: fabricated and machined steel              7.7%   rho 0.16
+  tooling: winding, impregnation mould, oven            7.4%   rho 0.23
+  cryostat: vessel, shield, MLI, supports               6.9%   rho 0.16
+  QA and documentation                                  4.5%   rho 0.22
+  dump resistor (absorbs the full stored energy)        4.2%   rho 0.11
+  shipping, rigging, install, commissioning             4.2%   rho 0.11
+  DC switch / breaker at the magnet current             4.2%   rho 0.12
+  conductor (bought)                                    4.1%   rho 0.09
+  insulation, impregnation, cure: labour                2.7%   rho 0.10
+  current leads, 1 pair                                 2.2%   rho 0.06
+  insulation, impregnation, cure: materials             1.5%   rho 0.04
+  joints                                                0.8%   rho 0.05

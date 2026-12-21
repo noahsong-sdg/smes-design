@@ -1,0 +1,12 @@
+/Users/noahs/omega/explorations/smes-design/render/solenoid.py:43: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
+/Users/noahs/omega/explorations/smes-design/render/solenoid.py:49: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+/Users/noahs/omega/explorations/smes-design/render/solenoid.py:173: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  glow = bpy.data.materials.new("dust"); glow.use_nodes = True
+00:20.859  render           | Saved: '/Users/noahs/omega/explorations/smes-design/render/solenoid.png'
+winding r 0.797-1.041 m, z -0.411..0.411 m, 6.4 T, 39.4 MJ
+7223 field-dust points
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

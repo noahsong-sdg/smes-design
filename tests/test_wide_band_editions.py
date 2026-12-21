@@ -14,11 +14,11 @@ from pathlib import Path
 from unittest.mock import patch
 import sys
 sys.path.insert(0, str(Path(sys.argv[1]) / 'integrated/economics'))
-import wide_band as W
-import wide_band_check as C
+from smes.integrated.economics import wide_band as W
+from smes.integrated.economics import wide_band_check as C
 from unittest import TestCase
 T = TestCase()
-SOURCE = Path(sys.argv[1]) / 'integrated/economics'
+SOURCE = Path(sys.argv[1]) / 'studies/economics/evidence'
 class Pool:
     stop = False
     executed = []
@@ -139,7 +139,7 @@ class WideBandEditionsTest(unittest.TestCase):
             for index, original in enumerate(W.SRC):
                 target = root/str(index); target.write_bytes(original.read_bytes()); paths.append(target)
             T.assertEqual(W.producer_identity(paths), W.PRODUCER)
-            for filename in ('optimize.json', 'field_surrogate.npz'):
+            for filename in ('optimize.json', 'field_surrogate.npz', 'copper.py'):
                 index = next(index for index, original in enumerate(W.SRC) if original.name == filename)
                 old = paths[index].read_bytes(); paths[index].write_bytes(old+b'changed')
                 T.assertNotEqual(W.producer_identity(paths), W.PRODUCER)

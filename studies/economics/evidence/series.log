@@ -1,0 +1,13 @@
+E 63 MJ; bottom-up magnet $3.29M (tape 2.08, rest 1.21)
+first unit median: $18.3M = 5.6x total bottom-up = mf 13.4
+first unit p05: $4.8M = 1.5x total bottom-up = mf 2.2
+median  -> central $18k k1 (20 yr)          (mf 2.35, magnet $ 4.9M) {'pr0.8': 222, 'pr0.85': 1659, 'pr0.9': 92546}
+median  -> no rack caps $18k k1 (40 yr)     (mf 2.67, magnet $ 5.3M) {'pr0.8': 149, 'pr0.85': 963, 'pr0.9': 39958}
+median  -> 3 s lockstep k1.5 $12k (20 yr)   (mf 1.63, magnet $ 4.1M) {'pr0.8': 690, 'pr0.85': 7895, 'pr0.9': 1027067}
+median  -> 1 s lockstep k1.5 $12k (20 yr)   (mf 2.74, magnet $ 5.4M) {'pr0.8': 138, 'pr0.85': 862, 'pr0.9': 33703}
+median  -> 1 s lockstep k1.5 $12k (40 yr)   (mf 3.19, magnet $ 6.0M) {'pr0.8': 86, 'pr0.85': 451, 'pr0.9': 12394}
+p05     -> central $18k k1 (20 yr)          (mf 2.35, magnet $ 4.9M) {'pr0.8': 1, 'pr0.85': 1, 'pr0.9': 1}
+p05     -> no rack caps $18k k1 (40 yr)     (mf 2.67, magnet $ 5.3M) {'pr0.8': 1, 'pr0.85': 1, 'pr0.9': 1}
+p05     -> 3 s lockstep k1.5 $12k (20 yr)   (mf 1.63, magnet $ 4.1M) {'pr0.8': 3, 'pr0.85': 4, 'pr0.9': 8}
+p05     -> 1 s lockstep k1.5 $12k (20 yr)   (mf 2.74, magnet $ 5.4M) {'pr0.8': 1, 'pr0.85': 1, 'pr0.9': 1}
+p05     -> 1 s lockstep k1.5 $12k (40 yr)   (mf 3.19, magnet $ 6.0M) {'pr0.8': 1, 'pr0.85': 1, 'pr0.9': 1}

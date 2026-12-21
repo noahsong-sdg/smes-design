@@ -9,10 +9,10 @@ sys.path.insert(0, str(ROOT / "integrated"))
 sys.path.insert(0, str(ROOT / "integrated" / "economics"))
 sys.path.insert(0, str(ROOT / "integrated" / "architectures"))
 
-import ai_smoothing as AS
-import common as C
-import archs as A
-import model as M
+from smes.integrated.economics import ai_smoothing as AS
+from smes.integrated.architectures import common as C
+from smes.integrated.architectures import archs as A
+from smes.integrated import model as M
 
 
 class TestWave1AuditFixes(unittest.TestCase):
@@ -53,14 +53,11 @@ class TestWave1AuditFixes(unittest.TestCase):
     def test_inverter_loss_is_the_same_rule_for_both_technologies(self):
         # CONVERTER.md: the inverter loss is 1.5 % for each pass, SMES and supercapacitor, on each basis with a grid connection
         d = AS.make_duty(rack=True); thru = AS.MP * d["thru_GWh_yr"] * 1e6
-        old = M.PCS_BASIS; inv_sc, inv_sm = {}, {}
-        try:
-            for b in ("split", "whole", "dcbus"):
-                M.PCS_BASIS = b
-                inv_sc[b] = AS.supercap(d, 12000.0, "k1.5")["loss_kWh"] - 2 * thru * M.DCDC_LOSS
-                inv_sm[b] = (M.smes_conv_loss_W(20e6, 0.8, thru) - M.smes_conv_loss_W(20e6, 0.8, 0.0)) * 8.76
-        finally:
-            M.PCS_BASIS = old
+        inv_sc, inv_sm = {}, {}
+        for b in ("split", "whole", "dcbus"):
+            settings = AS.replace(AS.DEFAULTS, PCS_BASIS=b)
+            inv_sc[b] = AS.supercap(d, 12000.0, "k1.5", settings=settings)["loss_kWh"] - 2 * thru * M.DCDC_LOSS
+            inv_sm[b] = (M.smes_conv_loss_W(20e6, 0.8, thru, settings=settings) - M.smes_conv_loss_W(20e6, 0.8, 0.0, settings=settings)) * 8.76
         for b in inv_sc:
             self.assertAlmostEqual(inv_sc[b], inv_sm[b], delta=1e-6 * thru)
         self.assertAlmostEqual(inv_sc["whole"], 2 * thru * M.INV_LOSS, delta=1e-6 * thru)
@@ -71,7 +68,7 @@ class TestWave1AuditFixes(unittest.TestCase):
             C.ac_watts(1.0, 1.0, dict(cycles_per_yr=1e6, duty_mult=1.0), round_wire=True, s_min=0.8)
 
     def test_wide_band_ac_loss_reaches_the_nbti_loss(self):
-        import wide_band as W
+        from smes.integrated.economics import wide_band as W
         seen = []
         opt, sc = W.optimise, AS.supercap
         S = AS.S_TAB
@@ -80,8 +77,8 @@ class TestWave1AuditFixes(unittest.TestCase):
         W.DUTY = ({(0, "none", 20): "j"}, {"j": d})
         keep = W.setup
         try:
-            W.setup = lambda p: None
-            W.optimise = lambda p, dd, price, m: seen.append(C.ac_watts(1.0, 1.0, dd["app"], True, 0.8)) or dict(tco=1.0, E_MJ=100.0, magnet=1.0)
+            W.setup = lambda p, **kw: AS.DEFAULTS
+            W.optimise = lambda p, dd, price, m, *a, **kw: seen.append(C.ac_watts(1.0, 1.0, dd["app"], True, 0.8)) or dict(tco=1.0, E_MJ=100.0, magnet=1.0)
             AS.supercap = lambda *a, **k: dict(tco_musd=1.0)
             for f in (1.0, 10.0):
                 W.one((0, dict(trace=0, rule="none", mw=20, basis="split", ac_loss=f, fatigue_cycles=1.0, sc_usd_kwh=1.0, sc_k=1.5)))
@@ -100,13 +97,13 @@ class TestWave1AuditFixes(unittest.TestCase):
     def test_coil_forces_sum_to_zero(self):
         import json
         import numpy as np
-        K = np.array(json.loads((ROOT / "out" / "quench_force_matrix.json").read_text())); s = np.full(18, 0.4); s[0] = 1.0
+        K = np.array(json.loads((ROOT / "studies/engineering/evidence" / "quench_force_matrix.json").read_text())); s = np.full(18, 0.4); s[0] = 1.0
         F = np.einsum("i,j,ijk->ik", s, s, K)
         self.assertLess(np.linalg.norm(F.sum(0)), 1e-6 * np.abs(F).max())
         self.assertLess(abs(np.linalg.norm(K.sum(1)[0]) / 0.4776e6 - 1), 0.01)          # magpylib centering force, analysis.py
 
     def test_ac_scaling_exact_carnot_20K(self):
-        import ac_scaling
+        from smes.integrated.economics import ac_scaling
         self.assertAlmostEqual(ac_scaling.CRYO_WPW_20K, 70.0, places=9)
 
 

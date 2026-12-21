@@ -2,4 +2,4 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from aster_paths import analysis_publication
+from smes.campaigns.aster_paths import analysis_publication

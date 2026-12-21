@@ -1,0 +1,40 @@
+A supercapacitor voltage ratio central 1.052 low 1.050
+A Si smes s 0.78 thermal 1.0 dT<30K 2.0 wear 4.0 loss % at these 0.421 0.339 0.298 dT 58.2 Tj 124 step 0.0000
+A Si sc s 0.78 thermal 1.25 dT<30K 3.0 wear 6.0 loss % at these 0.281 0.243 0.23 dT 66.3 Tj 122 step 0.0000
+A Si vsi s 0.78 thermal 0.8 dT<30K 1.25 wear 3.0 loss % at these 0.275 0.247 0.219 dT 48.9 Tj 112 step 0.0000
+A SiC smes s 0.78 thermal 1.25 dT<30K 1.25 wear 1.5 loss % at these 0.25 0.25 0.19 dT 12.5 Tj 97 step 0.0002
+A SiC sc s 0.78 thermal 1.25 dT<30K 1.25 wear 1.25 loss % at these 0.143 0.143 0.143 dT 1.6 Tj 102 step 0.0002
+A SiC vsi s 0.78 thermal 0.8 dT<30K 0.8 wear 0.8 loss % at these 0.156 0.156 0.156 dT 0.0 Tj 95 step 0.0000
+A IGCT smes s 0.78 thermal 1.0 dT<30K 3.0 wear 6.0 loss % at these 0.299 0.235 0.219 dT 73.2 Tj 122 step 0.0000
+A IGCT sc s 0.78 thermal 1.5 dT<30K 4.0 wear 8.0 loss % at these 0.259 0.24 0.234 dT 66.8 Tj 115 step 0.0000
+A IGCT vsi s 0.78 thermal 1.0 dT<30K 2.0 wear 6.0 loss % at these 0.221 0.203 0.191 dT 57.5 Tj 108 step 0.0000
+B supercapacitor voltage ratio central 1.030 low 1.032
+B Si smes s 0.86 thermal 1.25 dT<30K 2.0 wear 4.0 loss % at these 0.371 0.323 0.283 dT 41.4 Tj 104 step 0.0000
+B Si sc s 0.86 thermal 1.25 dT<30K 3.0 wear 6.0 loss % at these 0.279 0.241 0.228 dT 54.8 Tj 118 step 0.0000
+B Si vsi s 0.86 thermal 0.8 dT<30K 1.25 wear 3.0 loss % at these 0.275 0.247 0.219 dT 39.8 Tj 108 step 0.0000
+B SiC smes s 0.86 thermal 1.25 dT<30K 1.25 wear 1.25 loss % at these 0.252 0.252 0.252 dT 6.6 Tj 99 step 0.0002
+B SiC sc s 0.86 thermal 1.25 dT<30K 1.25 wear 1.25 loss % at these 0.145 0.145 0.145 dT 0.8 Tj 104 step 0.0000
+B SiC vsi s 0.86 thermal 0.8 dT<30K 0.8 wear 0.8 loss % at these 0.156 0.156 0.156 dT 0.0 Tj 95 step 0.0000
+B IGCT smes s 0.86 thermal 1.0 dT<30K 2.0 wear 4.0 loss % at these 0.286 0.239 0.215 dT 65.2 Tj 119 step 0.0000
+B IGCT sc s 0.86 thermal 1.5 dT<30K 3.0 wear 8.0 loss % at these 0.257 0.241 0.231 dT 59.3 Tj 112 step 0.0000
+B IGCT vsi s 0.86 thermal 0.8 dT<30K 2.0 wear 4.0 loss % at these 0.229 0.203 0.194 dT 64.0 Tj 123 step 0.0000
+A Si over_thermal {'smes': 12.2, 'sc': 15.0, 'diff': -2.8}
+A Si over_elastic {'smes': 23.0, 'sc': 27.5, 'diff': -4.5}
+A Si over_wear {'smes': 59.6, 'sc': 64.3, 'diff': -4.7}
+A SiC over_thermal {'smes': 47.5, 'sc': 43.8, 'diff': 3.7}
+A SiC over_elastic {'smes': 47.5, 'sc': 43.8, 'diff': 3.7}
+A SiC over_wear {'smes': 51.1, 'sc': 43.8, 'diff': 7.4}
+A IGCT over_thermal {'smes': 12.0, 'sc': 17.6, 'diff': -5.6}
+A IGCT over_elastic {'smes': 37.5, 'sc': 41.6, 'diff': -4.0}
+A IGCT over_wear {'smes': 113.4, 'sc': 115.1, 'diff': -1.8}
+B Si over_thermal {'smes': 11.3, 'sc': 15.0, 'diff': -3.6}
+B Si over_elastic {'smes': 19.9, 'sc': 27.3, 'diff': -7.5}
+B Si over_wear {'smes': 52.9, 'sc': 63.9, 'diff': -10.9}
+B SiC over_thermal {'smes': 41.5, 'sc': 43.6, 'diff': -2.0}
+B SiC over_elastic {'smes': 41.5, 'sc': 43.6, 'diff': -2.0}
+B SiC over_wear {'smes': 41.5, 'sc': 43.6, 'diff': -2.0}
+B IGCT over_thermal {'smes': 7.9, 'sc': 14.8, 'diff': -6.9}
+B IGCT over_elastic {'smes': 28.4, 'sc': 37.3, 'diff': -8.9}
+B IGCT over_wear {'smes': 65.7, 'sc': 85.9, 'diff': -20.3}
+A base model loss difference SMES - supercapacitor $M -2.03
+B base model loss difference SMES - supercapacitor $M -2.42

@@ -1,0 +1,36 @@
+norack  E 20.2 MJ  P 17.8 MW  full cycles/yr 4.22e+06  SMES by mf [('REBCO20@18', 0.0, np.float64(17.86)), ('REBCO20@10', 0.0, np.float64(16.95)), ('REBCO20@18', 1.0, np.float64(19.42)), ('REBCO20@10', 1.0, np.float64(18.16)), ('REBCO20@18', 2.0, np.float64(20.87)), ('REBCO20@10', 2.0, np.float64(19.04)), ('REBCO20@18', 3.0, np.float64(22.0)), ('REBCO20@10', 3.0, np.float64(19.96)), ('REBCO20@18', 5.0, np.float64(24.17)), ('REBCO20@10', 5.0, np.float64(21.56))]
+    SC $12000 k1.0: 19.14  X 8.3  break-even mf {'REBCO20@18': 0.8202628362497311, 'REBCO20@10': 2.1031538735136035}
+    SC $12000 k1.5: 17.80  X 8.3  break-even mf {'REBCO20@18': None, 'REBCO20@10': 0.6992397538448921}
+    SC $12000 k2.0: 17.13  X 7.8  break-even mf {'REBCO20@18': None, 'REBCO20@10': 0.15246481794086245}
+    SC $18000 k1.0: 21.30  X 7.8  break-even mf {'REBCO20@18': 2.3804055887795883, 'REBCO20@10': 4.6765768608929354}
+    SC $18000 k1.5: 19.17  X 6.0  break-even mf {'REBCO20@18': 0.8413054082435896, 'REBCO20@10': 2.138835065316052}
+    SC $18000 k2.0: 18.23  X 7.3  break-even mf {'REBCO20@18': 0.23789950032896937, 'REBCO20@10': 1.0799949498658068}
+iter1   E 6.1 MJ  P 16.8 MW  full cycles/yr 1.89e+07  SMES by mf [('REBCO20@18', 0.0, np.float64(16.4)), ('REBCO20@10', 0.0, np.float64(15.85)), ('REBCO20@18', 1.0, np.float64(17.39)), ('REBCO20@10', 1.0, np.float64(16.61)), ('REBCO20@18', 2.0, np.float64(18.1)), ('REBCO20@10', 2.0, np.float64(17.15)), ('REBCO20@18', 3.0, np.float64(18.82)), ('REBCO20@10', 3.0, np.float64(17.67)), ('REBCO20@18', 5.0, np.float64(20.06)), ('REBCO20@10', 5.0, np.float64(18.65))]
+    SC $12000 k1.0: 20.61  X 36.2  break-even mf {'REBCO20@18': '>5', 'REBCO20@10': '>5'}
+    SC $12000 k1.5: 18.63  X 28.0  break-even mf {'REBCO20@18': 2.7351078979122905, 'REBCO20@10': 4.951945610537889}
+    SC $12000 k2.0: 17.80  X 31.8  break-even mf {'REBCO20@18': 1.576747660610646, 'REBCO20@10': 3.2615844665898184}
+    SC $18000 k1.0: 23.46  X 33.9  break-even mf {'REBCO20@18': '>5', 'REBCO20@10': '>5'}
+    SC $18000 k1.5: 20.35  X 28.0  break-even mf {'REBCO20@18': '>5', 'REBCO20@10': '>5'}
+    SC $18000 k2.0: 19.15  X 29.9  break-even mf {'REBCO20@18': 3.5384759600690336, 'REBCO20@10': '>5'}
+iter3   E 12.1 MJ  P 16.8 MW  full cycles/yr 9.22e+06  SMES by mf [('REBCO20@18', 0.0, np.float64(17.02)), ('REBCO20@10', 0.0, np.float64(16.26)), ('REBCO20@18', 1.0, np.float64(18.45)), ('REBCO20@10', 1.0, np.float64(17.31)), ('REBCO20@18', 2.0, np.float64(19.49)), ('REBCO20@10', 2.0, np.float64(18.16)), ('REBCO20@18', 3.0, np.float64(20.49)), ('REBCO20@10', 3.0, np.float64(18.9)), ('REBCO20@18', 5.0, np.float64(22.42)), ('REBCO20@10', 5.0, np.float64(20.31))]
+    SC $12000 k1.0: 20.75  X 19.1  break-even mf {'REBCO20@18': 3.269844896255887, 'REBCO20@10': '>5'}
+    SC $12000 k1.5: 19.11  X 14.8  break-even mf {'REBCO20@18': 1.6337376367301844, 'REBCO20@10': 3.2982347870060837}
+    SC $12000 k2.0: 18.26  X 17.9  break-even mf {'REBCO20@18': 0.863070036188206, 'REBCO20@10': 2.1269950562631954}
+    SC $18000 k1.0: 23.66  X 17.9  break-even mf {'REBCO20@18': '>5', 'REBCO20@10': '>5'}
+    SC $18000 k1.5: 21.04  X 14.8  break-even mf {'REBCO20@18': 3.566710718976825, 'REBCO20@10': '>5'}
+    SC $18000 k2.0: 19.88  X 17.9  break-even mf {'REBCO20@18': 2.3937061847379635, 'REBCO20@10': 4.398222863067679}
+iter10  E 25.9 MJ  P 20.6 MW  full cycles/yr 3.02e+06  SMES by mf [('REBCO20@18', 0.0, np.float64(20.37)), ('REBCO20@10', 0.0, np.float64(19.17)), ('REBCO20@18', 1.0, np.float64(22.51)), ('REBCO20@10', 1.0, np.float64(20.81)), ('REBCO20@18', 2.0, np.float64(24.26)), ('REBCO20@10', 2.0, np.float64(22.11)), ('REBCO20@18', 3.0, np.float64(25.76)), ('REBCO20@10', 3.0, np.float64(23.29)), ('REBCO20@18', 5.0, np.float64(28.79)), ('REBCO20@10', 5.0, np.float64(25.57))]
+    SC $12000 k1.0: 21.34  X 7.3  break-even mf {'REBCO20@18': 0.4525551580343194, 'REBCO20@10': 1.4056451071724254}
+    SC $12000 k1.5: 20.50  X 5.6  break-even mf {'REBCO20@18': 0.06307145322248099, 'REBCO20@10': 0.8115677878418683}
+    SC $12000 k2.0: 19.91  X 7.8  break-even mf {'REBCO20@18': None, 'REBCO20@10': 0.44872308977236824}
+    SC $18000 k1.0: 23.63  X 6.8  break-even mf {'REBCO20@18': 1.643422323039071, 'REBCO20@10': 3.3025555130004665}
+    SC $18000 k1.5: 22.18  X 5.6  break-even mf {'REBCO20@18': 0.8463276888668493, 'REBCO20@10': 2.0616858336949537}
+    SC $18000 k2.0: 21.45  X 6.4  break-even mf {'REBCO20@18': 0.5051539190163549, 'REBCO20@10': 1.4925393494665715}
+iter30  E 28.5 MJ  P 17.4 MW  full cycles/yr 1.03e+06  SMES by mf [('REBCO20@18', 0.0, np.float64(17.19)), ('REBCO20@10', 0.0, np.float64(16.0)), ('REBCO20@18', 1.0, np.float64(19.2)), ('REBCO20@10', 1.0, np.float64(17.58)), ('REBCO20@18', 2.0, np.float64(20.98)), ('REBCO20@10', 2.0, np.float64(18.86)), ('REBCO20@18', 3.0, np.float64(22.46)), ('REBCO20@10', 3.0, np.float64(20.0)), ('REBCO20@18', 5.0, np.float64(25.33)), ('REBCO20@10', 5.0, np.float64(22.28))]
+    SC $12000 k1.0: 15.77  X 3.6  break-even mf {'REBCO20@18': None, 'REBCO20@10': None}
+    SC $12000 k1.5: 15.50  X 3.6  break-even mf {'REBCO20@18': None, 'REBCO20@10': None}
+    SC $12000 k2.0: 15.20  X 4.1  break-even mf {'REBCO20@18': None, 'REBCO20@10': None}
+    SC $18000 k1.0: 16.82  X 3.0  break-even mf {'REBCO20@18': None, 'REBCO20@10': 0.5216263373743838}
+    SC $18000 k1.5: 16.48  X 3.2  break-even mf {'REBCO20@18': None, 'REBCO20@10': 0.30481013696790915}
+    SC $18000 k2.0: 16.14  X 3.6  break-even mf {'REBCO20@18': None, 'REBCO20@10': 0.09006911636774118}
+161 s

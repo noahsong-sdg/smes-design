@@ -1,0 +1,26 @@
+   at 3,240 Hz THD None
+0.6 2730.0 cmd 3.8 dc 4.89 ac 3.55 MW THD 0.035 commutations/s 2880.0
+   at 3,240 Hz THD None
+0.6 2730.0 cmd 18.9 dc 21.93 ac 19.86 MW THD 0.330 commutations/s 2880.0
+   at 3,240 Hz THD None
+0.6 2730.0 cmd -18.9 dc -18.57 ac -20.64 MW THD 0.330 commutations/s 2880.0
+   at 3,240 Hz THD 0.009
+0.6 4550.0 cmd 3.8 dc 5.59 ac 3.53 MW THD 0.035 commutations/s 2880.0
+   at 3,240 Hz THD 0.059
+0.6 4550.0 cmd 18.9 dc 25.38 ac 19.63 MW THD 0.218 commutations/s 2880.0
+   at 3,240 Hz THD 0.059
+0.6 4550.0 cmd -18.9 dc -14.65 ac -20.41 MW THD 0.218 commutations/s 2880.0
+s 0.6 switch rating ratio 1.18, switch + diode 1.18 loss % of P (reference, CSC): IGBT+diode [0.56 1.12] SGCT [0.56 0.56]
+   at 3,240 Hz THD None
+0.84 3822.0 cmd 3.8 dc 4.89 ac 3.55 MW THD 0.035 commutations/s 2880.0
+   at 3,240 Hz THD None
+0.84 3822.0 cmd 18.9 dc 21.93 ac 19.86 MW THD 0.330 commutations/s 2880.0
+   at 3,240 Hz THD None
+0.84 3822.0 cmd -18.9 dc -18.57 ac -20.64 MW THD 0.330 commutations/s 2880.0
+   at 3,240 Hz THD 0.01
+0.84 4550.0 cmd 3.8 dc 5.08 ac 3.54 MW THD 0.035 commutations/s 2880.0
+   at 3,240 Hz THD 0.076
+0.84 4550.0 cmd 18.9 dc 22.85 ac 19.78 MW THD 0.281 commutations/s 2880.0
+   at 3,240 Hz THD 0.076
+0.84 4550.0 cmd -18.9 dc -17.49 ac -20.56 MW THD 0.281 commutations/s 2880.0
+s 0.84 switch rating ratio 0.93, switch + diode 0.93 loss % of P (reference, CSC): IGBT+diode [0.46 0.89] SGCT [0.46 0.45]

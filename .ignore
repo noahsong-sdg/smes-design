@@ -1,0 +1,4 @@
+# Cold editions remain available to explicit paths and Git; rg --no-ignore
+# includes them when reviewing historical evidence. Active source/studies stay visible.
+/docs/historical/
+/studies/**/history/

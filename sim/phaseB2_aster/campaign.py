@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from aster_paths import validate_working_directory
+from smes.campaigns.aster_paths import validate_working_directory
 
 SOURCE = Path(__file__).resolve().parent
 ANALYSIS = {"b2/post.py", "bench/check_bench.py"}

@@ -1,0 +1,13 @@
+central: SMES (REBCO, materials cost) 18.84   supercap (12k, k1.5) 17.03
+  flywheel central ($1200/kW, k 6, standby 1 %) 56.19: 57 modules, 19.0 MW, 86 kWh, oversize x1.00, life 20.0 yr, standby 190 kW
+  flywheel by price / fatigue exponent k (standby 1 %): $600: 34.1/34.0/34.0  $1200: 56.5/56.2/56.2  $2400: 101.2/100.6/100.6
+  flywheel central with standby 0.5 / 1 / 3 %: 55.16 / 56.19 / 60.34
+  LFP dedicated, k 1 / 1.13 / 1.25: 35.03 / 23.08 / 19.88
+  LFP already on site (extra wear + losses only), k 1 / 1.13 / 1.25: 28.97 / 9.36 / 4.51
+
+compliant: SMES (REBCO, materials cost) 22.08   supercap (12k, k1.5) 18.19
+  flywheel central ($1200/kW, k 6, standby 1 %) 59.08: 60 modules, 20.0 MW, 90 kWh, oversize x1.00, life 20.0 yr, standby 200 kW
+  flywheel by price / fatigue exponent k (standby 1 %): $600: 36.4/35.7/35.7  $1200: 60.4/59.1/59.1  $2400: 108.4/105.8/105.8
+  flywheel central with standby 0.5 / 1 / 3 %: 57.99 / 59.08 / 63.44
+  LFP dedicated, k 1 / 1.13 / 1.25: 36.45 / 24.19 / 20.86
+  LFP already on site (extra wear + losses only), k 1 / 1.13 / 1.25: 29.93 / 9.84 / 4.77

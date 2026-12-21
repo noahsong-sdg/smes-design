@@ -1,0 +1,1435 @@
+{
+ "years": 20,
+ "scale": "indep",
+ "rows": [
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Batch_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 2.4677441310416954,
+   "P_MW": 1.3462672973064818,
+   "thru": 1.3510144974925176,
+   "smes": {
+    "0.0": 2.411757193773434,
+    "1.0": 2.741599221117663,
+    "3.0": 3.2586332129855697
+   },
+   "sc": {
+    "1.0": 1.8105515501003173,
+    "1.5": 1.758159459067563,
+    "2.0": 1.720259870342727
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Batch_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 2.4595818254753614,
+   "P_MW": 1.325500406311134,
+   "thru": 1.3388292509953352,
+   "smes": {
+    "0.0": 2.3953658272083924,
+    "1.0": 2.721832317512757,
+    "3.0": 3.2438618281138916
+   },
+   "sc": {
+    "1.0": 1.7928906291435638,
+    "1.5": 1.7408136078424705,
+    "2.0": 1.7032451380084213
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Batch_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize256.csv",
+   "rack": false,
+   "E_MJ": 2.4391771819674126,
+   "P_MW": 1.5921871563451198,
+   "thru": 1.5468687980792426,
+   "smes": {
+    "0.0": 2.6140070713309767,
+    "1.0": 2.95371523114932,
+    "3.0": 3.471959146289589
+   },
+   "sc": {
+    "1.0": 2.027116368659417,
+    "1.5": 1.964659496563041,
+    "2.0": 1.9215245644685957
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Batch_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize256.csv",
+   "rack": true,
+   "E_MJ": 2.4290440802622735,
+   "P_MW": 1.4084715491221138,
+   "thru": 1.5337444934211488,
+   "smes": {
+    "0.0": 2.4783887670880524,
+    "1.0": 2.7994257874621384,
+    "3.0": 3.3188762004534906
+   },
+   "sc": {
+    "1.0": 1.899833599661035,
+    "1.5": 1.837467660501667,
+    "2.0": 1.7956646909857372
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Batch_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize512.csv",
+   "rack": false,
+   "E_MJ": 3.577369795396247,
+   "P_MW": 1.8654350415144936,
+   "thru": 1.7509021990734042,
+   "smes": {
+    "0.0": 2.974106816690137,
+    "1.0": 3.39325237539385,
+    "3.0": 4.033136809480742
+   },
+   "sc": {
+    "1.0": 2.289443334278883,
+    "1.5": 2.2197771388133827,
+    "2.0": 2.167276123931518
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Batch_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize512.csv",
+   "rack": true,
+   "E_MJ": 3.5720026434790717,
+   "P_MW": 1.8487481192092132,
+   "thru": 1.7409373551117864,
+   "smes": {
+    "0.0": 2.9569587725596063,
+    "1.0": 3.3811604209781616,
+    "3.0": 4.02075689451059
+   },
+   "sc": {
+    "1.0": 2.2751812080995943,
+    "1.5": 2.205684574330612,
+    "2.0": 2.153981623761741
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Image_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize128_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 1.5812615010828412,
+   "P_MW": 0.6491983106963244,
+   "thru": 0.5627383539298568,
+   "smes": {
+    "0.0": 1.7148040769348873,
+    "1.0": 1.9156765480530356,
+    "3.0": 2.2926514419084687
+   },
+   "sc": {
+    "1.0": 1.1105416624584303,
+    "1.5": 1.0905522259193534,
+    "2.0": 1.0739231637917872
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Image_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize128_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 1.5739755805999298,
+   "P_MW": 0.6016736577003374,
+   "thru": 0.5427957487093346,
+   "smes": {
+    "0.0": 1.6466824046329838,
+    "1.0": 1.8742955445856568,
+    "3.0": 2.2360315600472194
+   },
+   "sc": {
+    "1.0": 1.0735385879414328,
+    "1.5": 1.0531344793843536,
+    "2.0": 1.0376852834870125
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Image_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 2.4677441310416954,
+   "P_MW": 1.3462672973064818,
+   "thru": 1.3510144974925176,
+   "smes": {
+    "0.0": 2.411757193773434,
+    "1.0": 2.741599221117663,
+    "3.0": 3.2586332129855697
+   },
+   "sc": {
+    "1.0": 1.8105515501003173,
+    "1.5": 1.758159459067563,
+    "2.0": 1.720259870342727
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Image_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 2.4595818254753614,
+   "P_MW": 1.325500406311134,
+   "thru": 1.3388292509953352,
+   "smes": {
+    "0.0": 2.3953658272083924,
+    "1.0": 2.721832317512757,
+    "3.0": 3.2438618281138916
+   },
+   "sc": {
+    "1.0": 1.7928906291435638,
+    "1.5": 1.7408136078424705,
+    "2.0": 1.7032451380084213
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Image_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize64_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 3.9338306527853986,
+   "P_MW": 1.4743926693864633,
+   "thru": 1.5459075008845762,
+   "smes": {
+    "0.0": 2.716985637947145,
+    "1.0": 3.1395266412977683,
+    "3.0": 3.8469566468158725
+   },
+   "sc": {
+    "1.0": 1.9719647379286622,
+    "1.5": 1.9299196086252621,
+    "2.0": 1.895447244123527
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Image_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize64_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 3.9309613792561167,
+   "P_MW": 1.4640352280320394,
+   "thru": 1.5437242787940615,
+   "smes": {
+    "0.0": 2.735894292540634,
+    "1.0": 3.1340227167942225,
+    "3.0": 3.8305093350512003
+   },
+   "sc": {
+    "1.0": 1.9641106410553035,
+    "1.5": 1.9221427325116263,
+    "2.0": 1.8878353103588876
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Model_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 2.4677441310416954,
+   "P_MW": 1.3462672973064818,
+   "thru": 1.3510144974925176,
+   "smes": {
+    "0.0": 2.411757193773434,
+    "1.0": 2.741599221117663,
+    "3.0": 3.2586332129855697
+   },
+   "sc": {
+    "1.0": 1.8105515501003173,
+    "1.5": 1.758159459067563,
+    "2.0": 1.720259870342727
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Model_size_impact/Image_generation_B200_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 2.4595818254753614,
+   "P_MW": 1.325500406311134,
+   "thru": 1.3388292509953352,
+   "smes": {
+    "0.0": 2.3953658272083924,
+    "1.0": 2.721832317512757,
+    "3.0": 3.2438618281138916
+   },
+   "sc": {
+    "1.0": 1.7928906291435638,
+    "1.5": 1.7408136078424705,
+    "2.0": 1.7032451380084213
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Model_size_impact/Image_generation_B200_8GPU_Node_ModelSize256_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 2.929412764762643,
+   "P_MW": 1.1970764146325328,
+   "thru": 1.0486717792048412,
+   "smes": {
+    "0.0": 2.3299387817892505,
+    "1.0": 2.6821037227242948,
+    "3.0": 3.240289270476988
+   },
+   "sc": {
+    "1.0": 1.6367852842162551,
+    "1.5": 1.6028962993530773,
+    "2.0": 1.575521800180167
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Model_size_impact/Image_generation_B200_8GPU_Node_ModelSize256_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 2.924797341306608,
+   "P_MW": 1.1876888506173418,
+   "thru": 1.0430173718138673,
+   "smes": {
+    "0.0": 2.3247910252664585,
+    "1.0": 2.6732936195273584,
+    "3.0": 3.228739540179455
+   },
+   "sc": {
+    "1.0": 1.628637566050974,
+    "1.5": 1.594990703855952,
+    "2.0": 1.5680249259753645
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Model_size_impact/Image_generation_B200_8GPU_Node_ModelSize512_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 2.8343837614166945,
+   "P_MW": 0.8887492121288646,
+   "thru": 0.7542171956756522,
+   "smes": {
+    "0.0": 2.0546662007356824,
+    "1.0": 2.3827283298849307,
+    "3.0": 2.8928320406557066
+   },
+   "sc": {
+    "1.0": 1.3523064589528724,
+    "1.5": 1.326868697738985,
+    "2.0": 1.3052361910892571
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/B200/Model_size_impact/Image_generation_B200_8GPU_Node_ModelSize512_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 2.832303268330087,
+   "P_MW": 0.8619934492560531,
+   "thru": 0.7498306576920173,
+   "smes": {
+    "0.0": 2.0648016123049664,
+    "1.0": 2.3554075985625462,
+    "3.0": 2.876640097516327
+   },
+   "sc": {
+    "1.0": 1.3323692380822187,
+    "1.5": 1.3071211199798791,
+    "2.0": 1.2859596748848965
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Batch_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 3.143744673481824,
+   "P_MW": 1.268505016127007,
+   "thru": 1.2171929488245328,
+   "smes": {
+    "0.0": 2.424530337895447,
+    "1.0": 2.7948079197996556,
+    "3.0": 3.3725427184088463
+   },
+   "sc": {
+    "1.0": 1.7341871974423886,
+    "1.5": 1.6918941727717394,
+    "2.0": 1.6609342826645002
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Batch_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 3.140565488492033,
+   "P_MW": 1.2509089673777631,
+   "thru": 1.2115669514815568,
+   "smes": {
+    "0.0": 2.4167803157006977,
+    "1.0": 2.784693774266241,
+    "3.0": 3.3553698098017217
+   },
+   "sc": {
+    "1.0": 1.72038316954662,
+    "1.5": 1.6807305056773112,
+    "2.0": 1.6477806933716517
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Batch_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize256.csv",
+   "rack": false,
+   "E_MJ": 3.039958582355041,
+   "P_MW": 1.4081438970659637,
+   "thru": 1.1224729888920306,
+   "smes": {
+    "0.0": 2.516696170761806,
+    "1.0": 2.891346646081748,
+    "3.0": 3.473220109089582
+   },
+   "sc": {
+    "1.0": 1.8043227566384965,
+    "1.5": 1.768487816086937,
+    "2.0": 1.7379529723719118
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Batch_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize256.csv",
+   "rack": true,
+   "E_MJ": 3.0364902099852786,
+   "P_MW": 1.3172781301464718,
+   "thru": 1.117284752665373,
+   "smes": {
+    "0.0": 2.4442604289338346,
+    "1.0": 2.8146241717657645,
+    "3.0": 3.3910131391413634
+   },
+   "sc": {
+    "1.0": 1.7401381661443744,
+    "1.5": 1.704989454711722,
+    "2.0": 1.6750532595989072
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Batch_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize512.csv",
+   "rack": false,
+   "E_MJ": 2.82159057332478,
+   "P_MW": 1.250841890760962,
+   "thru": 1.246849598856129,
+   "smes": {
+    "0.0": 2.375205125643942,
+    "1.0": 2.719523179757883,
+    "3.0": 3.267910565748908
+   },
+   "sc": {
+    "1.0": 1.7206427971539022,
+    "1.5": 1.6769058979285174,
+    "2.0": 1.6415456781884428
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Batch_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize512.csv",
+   "rack": true,
+   "E_MJ": 2.8147667037471633,
+   "P_MW": 1.2327416688780728,
+   "thru": 1.2376498802564933,
+   "smes": {
+    "0.0": 2.363899498989949,
+    "1.0": 2.703489317343444,
+    "3.0": 3.244118858746806
+   },
+   "sc": {
+    "1.0": 1.7055831694825547,
+    "1.5": 1.6623673799340963,
+    "2.0": 1.6271599227850193
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Image_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize16_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 2.386301227333268,
+   "P_MW": 1.0975039551510923,
+   "thru": 1.098916693638859,
+   "smes": {
+    "0.0": 2.189599776337819,
+    "1.0": 2.503315324964703,
+    "3.0": 2.995574802735295
+   },
+   "sc": {
+    "1.0": 1.5721553291701136,
+    "1.5": 1.5293644664256976,
+    "2.0": 1.5002606735797743
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Image_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize16_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 2.3787623102003965,
+   "P_MW": 1.067110118709501,
+   "thru": 1.0873380919615823,
+   "smes": {
+    "0.0": 2.167377855577637,
+    "1.0": 2.476770190709376,
+    "3.0": 2.968426438924385
+   },
+   "sc": {
+    "1.0": 1.5480478022480475,
+    "1.5": 1.5068737230842602,
+    "2.0": 1.4769200242696139
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Image_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 3.143744673481824,
+   "P_MW": 1.268505016127007,
+   "thru": 1.2171929488245328,
+   "smes": {
+    "0.0": 2.424530337895447,
+    "1.0": 2.7948079197996556,
+    "3.0": 3.3725427184088463
+   },
+   "sc": {
+    "1.0": 1.7341871974423886,
+    "1.5": 1.6918941727717394,
+    "2.0": 1.6609342826645002
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Image_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 3.140565488492033,
+   "P_MW": 1.2509089673777631,
+   "thru": 1.2115669514815568,
+   "smes": {
+    "0.0": 2.4167803157006977,
+    "1.0": 2.784693774266241,
+    "3.0": 3.3553698098017217
+   },
+   "sc": {
+    "1.0": 1.72038316954662,
+    "1.5": 1.6807305056773112,
+    "2.0": 1.6477806933716517
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Image_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize64_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 3.9060291932934708,
+   "P_MW": 1.3161924833914638,
+   "thru": 1.434086653355335,
+   "smes": {
+    "0.0": 2.5584240306109542,
+    "1.0": 2.9824562957567076,
+    "3.0": 3.653838387610002
+   },
+   "sc": {
+    "1.0": 1.8386071028097497,
+    "1.5": 1.7915944017318621,
+    "2.0": 1.7525009520707873
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Image_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize64_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 3.903641095495457,
+   "P_MW": 1.2987172737168744,
+   "thru": 1.4292762328178223,
+   "smes": {
+    "0.0": 2.5479769662458533,
+    "1.0": 2.966798515038994,
+    "3.0": 3.629947169063503
+   },
+   "sc": {
+    "1.0": 1.8251353742759782,
+    "1.5": 1.7784258099430026,
+    "2.0": 1.7394542346347721
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Model_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 3.143744673481824,
+   "P_MW": 1.268505016127007,
+   "thru": 1.2171929488245328,
+   "smes": {
+    "0.0": 2.424530337895447,
+    "1.0": 2.7948079197996556,
+    "3.0": 3.3725427184088463
+   },
+   "sc": {
+    "1.0": 1.7341871974423886,
+    "1.5": 1.6918941727717394,
+    "2.0": 1.6609342826645002
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Model_size_impact/Image_generation_H100_8GPU_Node_ModelSize128_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 3.140565488492033,
+   "P_MW": 1.2509089673777631,
+   "thru": 1.2115669514815568,
+   "smes": {
+    "0.0": 2.4167803157006977,
+    "1.0": 2.784693774266241,
+    "3.0": 3.3553698098017217
+   },
+   "sc": {
+    "1.0": 1.72038316954662,
+    "1.5": 1.6807305056773112,
+    "2.0": 1.6477806933716517
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Model_size_impact/Image_generation_H100_8GPU_Node_ModelSize256_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 3.221981423765363,
+   "P_MW": 1.1399423177073282,
+   "thru": 1.0287835126111182,
+   "smes": {
+    "0.0": 2.3150718526164247,
+    "1.0": 2.6830276654000023,
+    "3.0": 3.2584447096735687
+   },
+   "sc": {
+    "1.0": 1.5990113033718139,
+    "1.5": 1.5658819361019967,
+    "2.0": 1.536092070113707
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Model_size_impact/Image_generation_H100_8GPU_Node_ModelSize256_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 3.2185597788447793,
+   "P_MW": 1.119212031756578,
+   "thru": 1.0230660011304795,
+   "smes": {
+    "0.0": 2.299249422976326,
+    "1.0": 2.6614441210045023,
+    "3.0": 3.2298527018377476
+   },
+   "sc": {
+    "1.0": 1.5827099905886843,
+    "1.5": 1.5501815035051343,
+    "2.0": 1.5212825885945027
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Model_size_impact/Image_generation_H100_8GPU_Node_ModelSize512_ImageSize32_BatchSize128.csv",
+   "rack": false,
+   "E_MJ": 2.400321207952034,
+   "P_MW": 0.7320066420656033,
+   "thru": 0.6031452836680102,
+   "smes": {
+    "0.0": 1.8918748174788655,
+    "1.0": 2.152650400045322,
+    "3.0": 2.613430696334673
+   },
+   "sc": {
+    "1.0": 1.1991593210168567,
+    "1.5": 1.1765437458677086,
+    "2.0": 1.1579341927555389
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Image Generation Diffusion Models/H100/Model_size_impact/Image_generation_H100_8GPU_Node_ModelSize512_ImageSize32_BatchSize128.csv",
+   "rack": true,
+   "E_MJ": 2.3989387384564522,
+   "P_MW": 0.720577819032141,
+   "thru": 0.5997269942755356,
+   "smes": {
+    "0.0": 1.8548702066683758,
+    "1.0": 2.134841653189735,
+    "3.0": 2.6047040327017683
+   },
+   "sc": {
+    "1.0": 1.1902270292496633,
+    "1.5": 1.1678973351782633,
+    "2.0": 1.1494420160159862
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Batch_size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 1.74461826955964,
+   "P_MW": 1.2146390031226018,
+   "thru": 1.3286590117240102,
+   "smes": {
+    "0.0": 2.242773753143196,
+    "1.0": 2.486587415027711,
+    "3.0": 2.908660254611843
+   },
+   "sc": {
+    "1.0": 1.7024602303443082,
+    "1.5": 1.6447532811733536,
+    "2.0": 1.6060893464860975
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Batch_size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 1.7344217658038454,
+   "P_MW": 1.1650163606962525,
+   "thru": 1.3107214898506485,
+   "smes": {
+    "0.0": 2.17739229950621,
+    "1.0": 2.440188554060125,
+    "3.0": 2.8599402249654333
+   },
+   "sc": {
+    "1.0": 1.6640019289178816,
+    "1.5": 1.6073016501064792,
+    "2.0": 1.5686730121757224
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Batch_size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize2.csv",
+   "rack": false,
+   "E_MJ": 1.0399331065341118,
+   "P_MW": 0.6711362587368787,
+   "thru": 0.5617217212527582,
+   "smes": {
+    "0.0": 1.6457979794148991,
+    "1.0": 1.8147354820171557,
+    "3.0": 2.1090462534865333
+   },
+   "sc": {
+    "1.0": 1.1124200304973935,
+    "1.5": 1.0900232597755943,
+    "2.0": 1.0743535021252233
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Batch_size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize2.csv",
+   "rack": true,
+   "E_MJ": 1.0263059951414584,
+   "P_MW": 0.636709393400997,
+   "thru": 0.5442345519725355,
+   "smes": {
+    "0.0": 1.5955676338019735,
+    "1.0": 1.7789492698893616,
+    "3.0": 2.077847918200162
+   },
+   "sc": {
+    "1.0": 1.083811582418272,
+    "1.5": 1.0634084891515534,
+    "2.0": 1.0470192744948692
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Batch_size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize32.csv",
+   "rack": false,
+   "E_MJ": 1.7083692141743227,
+   "P_MW": 1.323364869634498,
+   "thru": 1.3747617153586056,
+   "smes": {
+    "0.0": 2.325610359048852,
+    "1.0": 2.566165926620782,
+    "3.0": 2.9864828583099614
+   },
+   "sc": {
+    "1.0": 1.7861125673548173,
+    "1.5": 1.7230215340813422,
+    "2.0": 1.6828564271706237
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Batch_size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize32.csv",
+   "rack": true,
+   "E_MJ": 1.6915648866894837,
+   "P_MW": 1.24040943167614,
+   "thru": 1.3354850778649945,
+   "smes": {
+    "0.0": 2.224462796782762,
+    "1.0": 2.4885036864504917,
+    "3.0": 2.9017886388238696
+   },
+   "sc": {
+    "1.0": 1.7193592607561583,
+    "1.5": 1.65880646958079,
+    "2.0": 1.6177977501190928
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/DeepSpeed_parallel_sitting/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z1_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.1468296274213317,
+   "P_MW": 1.8434154664511289,
+   "thru": 1.8213987596320023,
+   "smes": {
+    "0.0": 2.796066353274363,
+    "1.0": 3.1134337392945333,
+    "3.0": 3.629131479865088
+   },
+   "sc": {
+    "1.0": 2.2690432811751617,
+    "1.5": 2.1868660729920317,
+    "2.0": 2.136063591595083
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/DeepSpeed_parallel_sitting/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z1_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.13685427085126,
+   "P_MW": 1.8036783661703095,
+   "thru": 1.7962736533324408,
+   "smes": {
+    "0.0": 2.791876672105793,
+    "1.0": 3.0780154163403792,
+    "3.0": 3.587188728846187
+   },
+   "sc": {
+    "1.0": 2.235092347417466,
+    "1.5": 2.1534591902169886,
+    "2.0": 2.104479761073988
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/DeepSpeed_parallel_sitting/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z2_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.007366038725942,
+   "P_MW": 1.4330947959223277,
+   "thru": 1.386479315648408,
+   "smes": {
+    "0.0": 2.428482331757656,
+    "1.0": 2.720008855702375,
+    "3.0": 3.1827284413442842
+   },
+   "sc": {
+    "1.0": 1.871915811786742,
+    "1.5": 1.811856630331317,
+    "2.0": 1.771775333345222
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/DeepSpeed_parallel_sitting/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z2_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.0009915796454045,
+   "P_MW": 1.4021641240202598,
+   "thru": 1.371659625985262,
+   "smes": {
+    "0.0": 2.4315131044745675,
+    "1.0": 2.692843526000304,
+    "3.0": 3.152247037773596
+   },
+   "sc": {
+    "1.0": 1.8468164914151965,
+    "1.5": 1.786942333083946,
+    "2.0": 1.748069137786008
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/DeepSpeed_parallel_sitting/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 1.74461826955964,
+   "P_MW": 1.2146390031226018,
+   "thru": 1.3286590117240102,
+   "smes": {
+    "0.0": 2.242773753143196,
+    "1.0": 2.486587415027711,
+    "3.0": 2.908660254611843
+   },
+   "sc": {
+    "1.0": 1.7024602303443082,
+    "1.5": 1.6447532811733536,
+    "2.0": 1.6060893464860975
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/DeepSpeed_parallel_sitting/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 1.7344217658038454,
+   "P_MW": 1.1650163606962525,
+   "thru": 1.3107214898506485,
+   "smes": {
+    "0.0": 2.17739229950621,
+    "1.0": 2.440188554060125,
+    "3.0": 2.8599402249654333
+   },
+   "sc": {
+    "1.0": 1.6640019289178816,
+    "1.5": 1.6073016501064792,
+    "2.0": 1.5686730121757224
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Model_Size/LLM_B200_8GPU_Node_Lamma1B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 3.28647422553069,
+   "P_MW": 2.525528886383366,
+   "thru": 2.224331308340292,
+   "smes": {
+    "0.0": 3.5169112412487844,
+    "1.0": 3.9103594891157663,
+    "3.0": 4.5542055003565025
+   },
+   "sc": {
+    "1.0": 2.8670807786711308,
+    "1.5": 2.770267160703501,
+    "2.0": 2.7047807281764085
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Model_Size/LLM_B200_8GPU_Node_Lamma1B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 3.2769841404302364,
+   "P_MW": 2.498864362141332,
+   "thru": 2.2115861376159,
+   "smes": {
+    "0.0": 3.459800304186277,
+    "1.0": 3.88279524461136,
+    "3.0": 4.536795753081041
+   },
+   "sc": {
+    "1.0": 2.845497864982938,
+    "1.5": 2.748966034453971,
+    "2.0": 2.6842967510693216
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Model_Size/LLM_B200_8GPU_Node_Lamma3B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 3.4157772384725935,
+   "P_MW": 2.184257999881182,
+   "thru": 1.9741098642677577,
+   "smes": {
+    "0.0": 3.2190216883046157,
+    "1.0": 3.6666156369231544,
+    "3.0": 4.300246971830578
+   },
+   "sc": {
+    "1.0": 2.5701136579738963,
+    "1.5": 2.4942891417559587,
+    "2.0": 2.4370994267504384
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Model_Size/LLM_B200_8GPU_Node_Lamma3B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 3.411729598985866,
+   "P_MW": 2.1608777116004507,
+   "thru": 1.9647446268129083,
+   "smes": {
+    "0.0": 3.204281596737048,
+    "1.0": 3.633949577746056,
+    "3.0": 4.281271418836094
+   },
+   "sc": {
+    "1.0": 2.551538242129234,
+    "1.5": 2.4763745501823613,
+    "2.0": 2.4194752359768756
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Model_Size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 1.74461826955964,
+   "P_MW": 1.2146390031226018,
+   "thru": 1.3286590117240102,
+   "smes": {
+    "0.0": 2.242773753143196,
+    "1.0": 2.486587415027711,
+    "3.0": 2.908660254611843
+   },
+   "sc": {
+    "1.0": 1.7024602303443082,
+    "1.5": 1.6447532811733536,
+    "2.0": 1.6060893464860975
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Model_Size/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 1.7344217658038454,
+   "P_MW": 1.1650163606962525,
+   "thru": 1.3107214898506485,
+   "smes": {
+    "0.0": 2.17739229950621,
+    "1.0": 2.440188554060125,
+    "3.0": 2.8599402249654333
+   },
+   "sc": {
+    "1.0": 1.6640019289178816,
+    "1.5": 1.6073016501064792,
+    "2.0": 1.5686730121757224
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Sequance_length_cut/LLM_B200_8GPU_Node_Lamma8B_SeqLength1024_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.2680744477092474,
+   "P_MW": 1.3502568482559547,
+   "thru": 1.6100498800704441,
+   "smes": {
+    "0.0": 2.4125934704656555,
+    "1.0": 2.727582067773211,
+    "3.0": 3.2434222741026515
+   },
+   "sc": {
+    "1.0": 1.880417588553988,
+    "1.5": 1.8124903119959068,
+    "2.0": 1.767321115373753
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Sequance_length_cut/LLM_B200_8GPU_Node_Lamma8B_SeqLength1024_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.2594488643423376,
+   "P_MW": 1.3040796675559543,
+   "thru": 1.5923580716979617,
+   "smes": {
+    "0.0": 2.4079105262239495,
+    "1.0": 2.688858912121442,
+    "3.0": 3.1946141452553167
+   },
+   "sc": {
+    "1.0": 1.8442302852078778,
+    "1.5": 1.7773064541532355,
+    "2.0": 1.731880685798969
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Sequance_length_cut/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 1.74461826955964,
+   "P_MW": 1.2146390031226018,
+   "thru": 1.3286590117240102,
+   "smes": {
+    "0.0": 2.242773753143196,
+    "1.0": 2.486587415027711,
+    "3.0": 2.908660254611843
+   },
+   "sc": {
+    "1.0": 1.7024602303443082,
+    "1.5": 1.6447532811733536,
+    "2.0": 1.6060893464860975
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Sequance_length_cut/LLM_B200_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 1.7344217658038454,
+   "P_MW": 1.1650163606962525,
+   "thru": 1.3107214898506485,
+   "smes": {
+    "0.0": 2.17739229950621,
+    "1.0": 2.440188554060125,
+    "3.0": 2.8599402249654333
+   },
+   "sc": {
+    "1.0": 1.6640019289178816,
+    "1.5": 1.6073016501064792,
+    "2.0": 1.5686730121757224
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Sequance_length_cut/LLM_B200_8GPU_Node_Lamma8B_SeqLength4096_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.410179910068581,
+   "P_MW": 1.323939587815471,
+   "thru": 1.4994990854712262,
+   "smes": {
+    "0.0": 2.4027954203288107,
+    "1.0": 2.722970753463126,
+    "3.0": 3.2279658514429133
+   },
+   "sc": {
+    "1.0": 1.8324574111664609,
+    "1.5": 1.7702848210773052,
+    "2.0": 1.7273887024971195
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/B200/Sequance_length_cut/LLM_B200_8GPU_Node_Lamma8B_SeqLength4096_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.396871232934583,
+   "P_MW": 1.2867627251974736,
+   "thru": 1.482760471007729,
+   "smes": {
+    "0.0": 2.3759525697932684,
+    "1.0": 2.685150222058206,
+    "3.0": 3.1889251584260343
+   },
+   "sc": {
+    "1.0": 1.8023668154174717,
+    "1.5": 1.7411237307281466,
+    "2.0": 1.6982065708629677
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Batch_size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.3947826837118598,
+   "P_MW": 1.7579246372187882,
+   "thru": 1.859306983183251,
+   "smes": {
+    "0.0": 2.7567359558140834,
+    "1.0": 3.1018411797103713,
+    "3.0": 3.6257977912910935
+   },
+   "sc": {
+    "1.0": 2.2245029927198434,
+    "1.5": 2.1427363808488815,
+    "2.0": 2.087948497256656
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Batch_size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.3810002282939706,
+   "P_MW": 1.7234009691878258,
+   "thru": 1.839695472021723,
+   "smes": {
+    "0.0": 2.7688557055216445,
+    "1.0": 3.064475515867495,
+    "3.0": 3.5909135488888446
+   },
+   "sc": {
+    "1.0": 2.1954787047802857,
+    "1.5": 2.114819728787543,
+    "2.0": 2.0601205356332803
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Batch_size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize2.csv",
+   "rack": false,
+   "E_MJ": 1.069491197573798,
+   "P_MW": 0.5988589865402542,
+   "thru": 0.561992092842193,
+   "smes": {
+    "0.0": 1.5779921991154902,
+    "1.0": 1.7597959924637232,
+    "3.0": 2.062138160273826
+   },
+   "sc": {
+    "1.0": 1.0646375915716493,
+    "1.5": 1.042281807835697,
+    "2.0": 1.0263399942168392
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Batch_size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize2.csv",
+   "rack": true,
+   "E_MJ": 1.0552755794091722,
+   "P_MW": 0.5452995670368597,
+   "thru": 0.5406777806807579,
+   "smes": {
+    "0.0": 1.5452853992529114,
+    "1.0": 1.71009047269865,
+    "3.0": 2.0118638582636508
+   },
+   "sc": {
+    "1.0": 1.0219427809048158,
+    "1.5": 1.0006092057109761,
+    "2.0": 0.9857576622590857
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Batch_size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize32.csv",
+   "rack": false,
+   "E_MJ": 2.165781160622543,
+   "P_MW": 1.3748048047138657,
+   "thru": 1.587777520884409,
+   "smes": {
+    "0.0": 2.4505042520042526,
+    "1.0": 2.7307193478430034,
+    "3.0": 3.2204882732223536
+   },
+   "sc": {
+    "1.0": 1.8868148669718487,
+    "1.5": 1.8207198207195165,
+    "2.0": 1.778325312922986
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Batch_size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize32.csv",
+   "rack": true,
+   "E_MJ": 2.156288954518693,
+   "P_MW": 1.3215719289296755,
+   "thru": 1.5639097988758268,
+   "smes": {
+    "0.0": 2.374857952105054,
+    "1.0": 2.6818620848309473,
+    "3.0": 3.167838955251711
+   },
+   "sc": {
+    "1.0": 1.8445404743161666,
+    "1.5": 1.7788163931711651,
+    "2.0": 1.736988637493344
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/DeepSpeed_parallel_sitting/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z1_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.682671814309885,
+   "P_MW": 2.007511651059879,
+   "thru": 1.9526509921596598,
+   "smes": {
+    "0.0": 2.9930924124041316,
+    "1.0": 3.36122910587464,
+    "3.0": 3.9422927911087395
+   },
+   "sc": {
+    "1.0": 2.425337261245044,
+    "1.5": 2.3382580530717916,
+    "2.0": 2.282541307405602
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/DeepSpeed_parallel_sitting/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z1_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.669695349011421,
+   "P_MW": 1.9539110098467525,
+   "thru": 1.927630750938848,
+   "smes": {
+    "0.0": 2.950003248513281,
+    "1.0": 3.315920444629524,
+    "3.0": 3.889085845555558
+   },
+   "sc": {
+    "1.0": 2.3833136544915527,
+    "1.5": 2.2982109071732526,
+    "2.0": 2.2415565133540043
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/DeepSpeed_parallel_sitting/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z2_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.089793010673634,
+   "P_MW": 1.861562742489377,
+   "thru": 1.732895219539348,
+   "smes": {
+    "0.0": 2.7890770714141353,
+    "1.0": 3.1107084275300756,
+    "3.0": 3.602385641024164
+   },
+   "sc": {
+    "1.0": 2.2516741138514393,
+    "1.5": 2.174992992642566,
+    "2.0": 2.122678691591081
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/DeepSpeed_parallel_sitting/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z2_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.0693363489046703,
+   "P_MW": 1.8162315271044132,
+   "thru": 1.7041994119337318,
+   "smes": {
+    "0.0": 2.7507764113248196,
+    "1.0": 3.06363141138804,
+    "3.0": 3.5598248938730914
+   },
+   "sc": {
+    "1.0": 2.213495156649041,
+    "1.5": 2.1379281531717043,
+    "2.0": 2.085926565538575
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/DeepSpeed_parallel_sitting/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.3947826837118598,
+   "P_MW": 1.7579246372187882,
+   "thru": 1.859306983183251,
+   "smes": {
+    "0.0": 2.7567359558140834,
+    "1.0": 3.1018411797103713,
+    "3.0": 3.6257977912910935
+   },
+   "sc": {
+    "1.0": 2.2245029927198434,
+    "1.5": 2.1427363808488815,
+    "2.0": 2.087948497256656
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/DeepSpeed_parallel_sitting/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.3810002282939706,
+   "P_MW": 1.7234009691878258,
+   "thru": 1.839695472021723,
+   "smes": {
+    "0.0": 2.7688557055216445,
+    "1.0": 3.064475515867495,
+    "3.0": 3.5909135488888446
+   },
+   "sc": {
+    "1.0": 2.1954787047802857,
+    "1.5": 2.114819728787543,
+    "2.0": 2.0601205356332803
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Model_Size/LLM_H100_8GPU_Node_Lamma1B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.996552308695554,
+   "P_MW": 1.9146024335016123,
+   "thru": 2.6362667394317927,
+   "smes": {
+    "0.0": 3.0573853769578507,
+    "1.0": 3.411499652819365,
+    "3.0": 4.02787423520944
+   },
+   "sc": {
+    "1.0": 2.5525304058885694,
+    "1.5": 2.4367812066876136,
+    "2.0": 2.3661360954387556
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Model_Size/LLM_H100_8GPU_Node_Lamma1B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.9864831877795943,
+   "P_MW": 1.8967241654518712,
+   "thru": 2.6232126365495643,
+   "smes": {
+    "0.0": 3.000975714781902,
+    "1.0": 3.3914589966560573,
+    "3.0": 4.0080285220463905
+   },
+   "sc": {
+    "1.0": 2.536641835629019,
+    "1.5": 2.421296775854875,
+    "2.0": 2.351049681722215
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Model_Size/LLM_H100_8GPU_Node_Lamma3B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.210909519554311,
+   "P_MW": 1.4069821002142058,
+   "thru": 1.5017888119386946,
+   "smes": {
+    "0.0": 2.4451141290767886,
+    "1.0": 2.751876657890779,
+    "3.0": 3.241761878274063
+   },
+   "sc": {
+    "1.0": 1.8882460181909484,
+    "1.5": 1.8235974720782422,
+    "2.0": 1.7809088914773914
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Model_Size/LLM_H100_8GPU_Node_Lamma3B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.196927333200253,
+   "P_MW": 1.3262058889958392,
+   "thru": 1.4786114920942275,
+   "smes": {
+    "0.0": 2.373667085614222,
+    "1.0": 2.68659496902138,
+    "3.0": 3.170272813887012
+   },
+   "sc": {
+    "1.0": 1.827395835888878,
+    "1.5": 1.7634815369300523,
+    "2.0": 1.724639436285927
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Model_Size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.3947826837118598,
+   "P_MW": 1.7579246372187882,
+   "thru": 1.859306983183251,
+   "smes": {
+    "0.0": 2.7567359558140834,
+    "1.0": 3.1018411797103713,
+    "3.0": 3.6257977912910935
+   },
+   "sc": {
+    "1.0": 2.2245029927198434,
+    "1.5": 2.1427363808488815,
+    "2.0": 2.087948497256656
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Model_Size/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.3810002282939706,
+   "P_MW": 1.7234009691878258,
+   "thru": 1.839695472021723,
+   "smes": {
+    "0.0": 2.7688557055216445,
+    "1.0": 3.064475515867495,
+    "3.0": 3.5909135488888446
+   },
+   "sc": {
+    "1.0": 2.1954787047802857,
+    "1.5": 2.114819728787543,
+    "2.0": 2.0601205356332803
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Sequance_length_cut/LLM_H100_8GPU_Node_Lamma8B_SeqLength1024_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.4001369387825,
+   "P_MW": 1.836544668332938,
+   "thru": 1.6553154720981877,
+   "smes": {
+    "0.0": 2.802900704058468,
+    "1.0": 3.1503138458131144,
+    "3.0": 3.67287786256489
+   },
+   "sc": {
+    "1.0": 2.2273452378794425,
+    "1.5": 2.1557534411323234,
+    "2.0": 2.1053340230651143
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Sequance_length_cut/LLM_H100_8GPU_Node_Lamma8B_SeqLength1024_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.387597211606375,
+   "P_MW": 1.777709058751449,
+   "thru": 1.6292057061600733,
+   "smes": {
+    "0.0": 2.7567535275180814,
+    "1.0": 3.0949740555587852,
+    "3.0": 3.624067994581439
+   },
+   "sc": {
+    "1.0": 2.180472688034222,
+    "1.5": 2.109329955669571,
+    "2.0": 2.0624816745162433
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Sequance_length_cut/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 2.3947826837118598,
+   "P_MW": 1.7579246372187882,
+   "thru": 1.859306983183251,
+   "smes": {
+    "0.0": 2.7567359558140834,
+    "1.0": 3.1018411797103713,
+    "3.0": 3.6257977912910935
+   },
+   "sc": {
+    "1.0": 2.2245029927198434,
+    "1.5": 2.1427363808488815,
+    "2.0": 2.087948497256656
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Sequance_length_cut/LLM_H100_8GPU_Node_Lamma8B_SeqLength2048_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 2.3810002282939706,
+   "P_MW": 1.7234009691878258,
+   "thru": 1.839695472021723,
+   "smes": {
+    "0.0": 2.7688557055216445,
+    "1.0": 3.064475515867495,
+    "3.0": 3.5909135488888446
+   },
+   "sc": {
+    "1.0": 2.1954787047802857,
+    "1.5": 2.114819728787543,
+    "2.0": 2.0601205356332803
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Sequance_length_cut/LLM_H100_8GPU_Node_Lamma8B_SeqLength4096_Deepspeedds_z3_BatchSize16.csv",
+   "rack": false,
+   "E_MJ": 1.921096180799524,
+   "P_MW": 1.5510227468252666,
+   "thru": 1.705668079089138,
+   "smes": {
+    "0.0": 2.559339873910024,
+    "1.0": 2.8253753166357,
+    "3.0": 3.2994138984598527
+   },
+   "sc": {
+    "1.0": 2.031268036254986,
+    "1.5": 1.9550885433871101,
+    "2.0": 1.904140312040828
+   }
+  },
+  {
+   "name": "High-resolution-AI-Data-Center-Training-Workloads-Dataset_FigShare/Node_Dataset/Text Generation LLMs/H100/Sequance_length_cut/LLM_H100_8GPU_Node_Lamma8B_SeqLength4096_Deepspeedds_z3_BatchSize16.csv",
+   "rack": true,
+   "E_MJ": 1.9033622398267556,
+   "P_MW": 1.46462395434656,
+   "thru": 1.6681723846885272,
+   "smes": {
+    "0.0": 2.4536104723055012,
+    "1.0": 2.749058084397935,
+    "3.0": 3.2104937709126884
+   },
+   "sc": {
+    "1.0": 1.962789879473936,
+    "1.5": 1.8880792753365794,
+    "2.0": 1.841624883899054
+   }
+  }
+ ],
+ "secs": 681.2996079921722
+}

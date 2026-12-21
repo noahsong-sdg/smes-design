@@ -1,0 +1,37 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+no stray limit 1 circle stack MA.m 75.31 E fine/coarse 0.9997 B fine 6.000 3 ok
+no stray limit 1 free random1 MA.m 887.75 E fine/coarse 0.9992 B fine 0.925 5 ok
+no stray limit 2 circle stack MA.m 75.31 E fine/coarse 0.9997 B fine 6.000 5 ok
+no stray limit 2 free nested MA.m 76.08 E fine/coarse 1.1011 B fine 8.606 3 ok
+no stray limit 4 circle random0 MA.m 75.31 E fine/coarse 0.9997 B fine 6.000 2 ok
+no stray limit 4 free cluster MA.m 292.78 E fine/coarse 0.9993 B fine 1.924 4 ok
+False 6 circle no feasible result 6
+no stray limit 6 free nested MA.m 440.44 E fine/coarse 0.9996 B fine 1.386 1 ok
+True 1 circle no feasible result 0
+True 1 free no feasible result 0
+zero moment 2 circle random0 MA.m 75.85 E fine/coarse 0.9997 B fine 6.000 4 ok
+zero moment 2 free best circle MA.m 76.11 E fine/coarse 0.9996 B fine 6.000 6 ok
+zero moment 4 circle cluster MA.m 91.25 E fine/coarse 0.9997 B fine 6.000 1 ok
+zero moment 4 free best circle MA.m 76.66 E fine/coarse 0.9996 B fine 6.000 7 ok
+True 6 circle no feasible result 5
+True 6 free no feasible result 5

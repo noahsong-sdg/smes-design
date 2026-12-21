@@ -1,0 +1,16 @@
+gradient check 5.834286387340626e-10
+no stray limit 1 circle MA.m 71.77 (64 points 72.09) stack J 26 I 6.16 pen 0.0000 3 of 3
+no stray limit 1 free MA.m 71.77 (64 points 72.09) random0 J 27 I 6.16 pen 0.0000 6 of 6
+no stray limit 2 circle MA.m 71.77 (64 points 72.09) random1 J 27 I 6.16 pen 0.0000 5 of 5
+no stray limit 2 free MA.m 70.61 (64 points 73.11) stack J 41 I 5.54 pen 0.0013 8 of 8
+no stray limit 4 circle MA.m 70.10 (64 points 70.40) random1 J 37 I 6.60 pen 0.0002 6 of 6
+no stray limit 4 free MA.m 68.38 (64 points 71.64) best circle J 44 I 5.92 pen 0.0004 9 of 9
+no stray limit 6 circle MA.m 67.95 (64 points 71.10) stack J 52 I 6.00 pen 0.0013 6 of 6
+no stray limit 6 free MA.m 67.95 (64 points 71.01) best circle J 53 I 5.90 pen 0.0008 9 of 9
+zero moment 2 circle MA.m 89.91 (64 points 90.31) cluster J 30 I 9.75 pen 0.0001 4 of 5
+zero moment 2 free MA.m 82.37 (64 points 74.88) stack J 54 I 4.79 pen 0.0016 8 of 8
+zero moment 4 circle MA.m 89.93 (64 points 90.32) random1 J 30 I 9.80 pen 0.0001 5 of 6
+zero moment 4 free MA.m 85.87 (64 points 93.09) stack J 57 I 4.45 pen 0.0009 9 of 9
+zero moment 6 circle MA.m 89.56 (64 points 90.00) nested J 44 I 9.77 pen 0.0001 5 of 6
+zero moment 6 free MA.m 87.13 (64 points 91.52) stack J 46 I 4.68 pen 0.0010 9 of 9
+best rectangular-section solenoid, same E, B, J: 69.70 MA.m, alpha 1.10 beta 0.20

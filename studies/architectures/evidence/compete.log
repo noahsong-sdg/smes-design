@@ -1,0 +1,139 @@
+families B C E done 1498 s
+toroids done 1509 s
+modules done 1895 s
+brackets done 2304 s
+== central
+A REBCO20  welded case n1 s1 TCO    17.29 fine    17.29 feas True/True B 6.06
+A REBCO20  welded case n1 s1 TCO    27.54 fine    27.54 feas True/True B 5.60
+A REBCO20  welded case n1 s1 TCO    31.46 fine    31.46 feas True/True B 6.65
+B NbTi_4K  cfrp        n1 s1 TCO     8.00 fine     8.00 feas True/True B 5.57
+B NbTi_4K  cfrp        n1 s2 TCO     8.00 fine     8.00 feas True/False B 5.71
+B NbTi_4K  steel       n1 s1 TCO     8.16 fine     8.16 feas True/True B 5.36
+B NbTi_4K  steel       n1 s2 TCO     8.21 fine     8.21 feas True/True B 5.53
+B NbTi_4K  cfrp        n1 s1 TCO    16.61 fine    16.61 feas True/True B 5.71
+B NbTi_4K  cfrp        n1 s2 TCO    16.61 fine    16.61 feas True/True B 5.55
+B NbTi_4K  steel       n1 s1 TCO    16.76 fine    16.76 feas True/True B 5.68
+B NbTi_4K  steel       n1 s2 TCO    16.76 fine    16.76 feas True/True B 5.50
+B NbTi_4K  cfrp        n1 s1 TCO    17.46 fine    17.47 feas True/False B 5.85
+B NbTi_4K  cfrp        n1 s2 TCO    17.52 fine    17.53 feas True/True B 5.79
+B NbTi_4K  steel       n1 s2 TCO    17.70 fine    17.72 feas True/True B 5.99
+B NbTi_4K  steel       n1 s1 TCO    17.71 fine    17.72 feas True/True B 5.87
+B MgB2_10  cfrp        n1 s2 TCO    18.79 fine    18.84 feas True/True B 1.74
+B MgB2_10  cfrp        n1 s1 TCO    18.79 fine    18.84 feas True/True B 1.74
+B MgB2_10  steel       n1 s1 TCO    18.94 fine    19.00 feas True/True B 1.73
+B MgB2_10  steel       n1 s2 TCO    18.94 fine    19.00 feas True/True B 1.79
+B REBCO20  cfrp        n1 s2 TCO    19.33 fine    19.35 feas True/True B 4.11
+B REBCO20  cfrp        n1 s1 TCO    19.34 fine    19.35 feas True/True B 4.01
+B REBCO20  steel       n1 s1 TCO    19.44 fine    19.46 feas True/True B 4.17
+B REBCO20  steel       n1 s2 TCO    19.46 fine    19.48 feas True/True B 5.08
+B MgB2_20  cfrp        n1 s2 TCO    20.74 fine    20.83 feas True/True B 1.24
+B MgB2_20  cfrp        n1 s1 TCO    20.74 fine    20.83 feas True/True B 1.25
+B MgB2_20  steel       n1 s2 TCO    20.90 fine    20.99 feas True/True B 1.24
+B MgB2_20  steel       n1 s1 TCO    20.90 fine    20.99 feas True/True B 1.23
+B REBCO65  steel       n1 s1 TCO    68.75 fine    69.98 feas True/True B 0.73
+C NbTi_4K  cfrp        n1 s1 TCO    17.39 fine    17.39 feas True/True B 6.19
+C NbTi_4K  cfrp        n1 s2 TCO    17.41 fine    17.41 feas True/True B 6.05
+C NbTi_4K  steel       n1 s1 TCO    17.57 fine    17.58 feas True/True B 6.16
+C NbTi_4K  steel       n1 s2 TCO    17.58 fine    17.58 feas True/True B 5.87
+C MgB2_10  cfrp        n1 s2 TCO    20.42 fine    20.53 feas True/True B 1.84
+C MgB2_10  cfrp        n1 s1 TCO    20.45 fine    20.55 feas True/True B 1.90
+C MgB2_10  steel       n1 s2 TCO    20.63 fine    20.74 feas True/True B 1.90
+C MgB2_10  steel       n1 s1 TCO    20.66 fine    20.76 feas True/True B 1.84
+C REBCO20  cfrp        n1 s2 TCO    20.91 fine    20.94 feas True/True B 12.70
+C REBCO20  cfrp        n1 s1 TCO    20.91 fine    20.95 feas True/True B 12.40
+C REBCO20  steel       n1 s2 TCO    21.04 fine    21.07 feas True/True B 12.11
+C REBCO20  steel       n1 s1 TCO    21.08 fine    21.10 feas True/True B 13.16
+C MgB2_20  cfrp        n1 s2 TCO    23.26 fine    23.43 feas True/True B 1.40
+C MgB2_20  cfrp        n1 s1 TCO    23.26 fine    23.44 feas True/True B 1.35
+C MgB2_20  steel       n1 s2 TCO    23.44 fine    23.64 feas True/True B 1.40
+C MgB2_20  steel       n1 s1 TCO    23.47 fine    23.66 feas True/True B 1.39
+C REBCO65  steel       n1 s1 TCO    89.10 fine    89.54 feas True/True B 1.03
+D NbTi_4K  cfrp        n2 s1 TCO    18.64 fine    18.62 feas True/True B 5.73
+D NbTi_4K  cfrp        n2 s2 TCO    18.65 fine    18.63 feas True/True B 5.92
+D NbTi_4K  cfrp        n4 s1 TCO    20.73 fine    20.71 feas True/True B 5.93
+D NbTi_4K  cfrp        n4 s2 TCO    20.73 fine    20.71 feas True/False B 5.86
+D NbTi_4K  cfrp        n8 s1 TCO    24.31 fine    24.27 feas True/True B 5.60
+D NbTi_4K  cfrp        n8 s2 TCO    24.32 fine    24.28 feas True/True B 5.58
+E NbTi_4K  -           n1 s1 TCO    32.22 fine    32.22 feas True/True B 0.00
+E REBCO20  -           n1 s1 TCO    33.13 fine    33.13 feas True/True B 0.00
+E MgB2_20  -           n1 s1 TCO    36.00 fine    36.00 feas True/True B 0.00
+E copper   -           n1 s1 TCO    66.44 fine    66.44 feas True/True B 0.00
+F REBCO20  welded case n1 s1 TCO    31.11 fine    31.11 feas True/True B 4.58
+== compliant
+A REBCO20  welded case n1 s1 TCO    24.69 fine    24.69 feas True/True B 7.09
+A REBCO20  welded case n1 s1 TCO    35.29 fine    35.29 feas True/True B 6.84
+A REBCO20  welded case n1 s1 TCO    40.12 fine    40.12 feas True/True B 7.22
+B NbTi_4K  cfrp        n1 s1 TCO     9.21 fine     9.22 feas True/True B 5.85
+B NbTi_4K  cfrp        n1 s2 TCO     9.27 fine     9.29 feas True/True B 5.93
+B NbTi_4K  steel       n1 s2 TCO     9.50 fine     9.52 feas True/True B 5.94
+B NbTi_4K  steel       n1 s1 TCO     9.50 fine     9.52 feas True/True B 5.86
+B NbTi_4K  cfrp        n1 s2 TCO    18.23 fine    18.25 feas True/True B 5.84
+B NbTi_4K  cfrp        n1 s1 TCO    18.29 fine    18.31 feas True/True B 5.92
+B NbTi_4K  steel       n1 s1 TCO    18.52 fine    18.54 feas True/True B 5.87
+B NbTi_4K  steel       n1 s2 TCO    18.52 fine    18.54 feas True/True B 5.91
+B NbTi_4K  cfrp        n1 s2 TCO    19.57 fine    19.61 feas True/True B 6.02
+B NbTi_4K  cfrp        n1 s1 TCO    19.58 fine    19.62 feas True/True B 6.10
+B NbTi_4K  steel       n1 s2 TCO    20.03 fine    20.08 feas True/True B 6.19
+B NbTi_4K  steel       n1 s1 TCO    20.04 fine    20.08 feas True/True B 6.12
+B MgB2_10  cfrp        n1 s2 TCO    22.05 fine    22.15 feas True/True B 1.76
+B MgB2_10  cfrp        n1 s1 TCO    22.09 fine    22.19 feas True/True B 1.76
+B MgB2_10  steel       n1 s1 TCO    22.26 fine    22.37 feas True/True B 1.77
+B MgB2_10  steel       n1 s2 TCO    22.29 fine    22.41 feas True/True B 1.78
+B REBCO20  cfrp        n1 s1 TCO    23.28 fine    23.32 feas True/True B 4.74
+B REBCO20  cfrp        n1 s2 TCO    23.28 fine    23.32 feas True/True B 4.70
+B REBCO20  steel       n1 s2 TCO    23.41 fine    23.45 feas True/True B 5.03
+B REBCO20  steel       n1 s1 TCO    23.45 fine    23.50 feas True/True B 5.01
+B MgB2_20  cfrp        n1 s1 TCO    25.60 fine    25.75 feas True/True B 1.24
+B MgB2_20  cfrp        n1 s2 TCO    25.60 fine    25.75 feas True/True B 1.23
+B MgB2_20  steel       n1 s1 TCO    25.84 fine    26.00 feas True/True B 1.23
+B MgB2_20  steel       n1 s2 TCO    25.84 fine    26.00 feas True/True B 1.23
+B REBCO65  steel       n1 s1 TCO   112.13 fine   114.38 feas True/True B 0.70
+C NbTi_4K  cfrp        n1 s1 TCO    19.29 fine    19.32 feas True/False B 6.09
+C NbTi_4K  cfrp        n1 s2 TCO    19.33 fine    19.34 feas True/True B 5.92
+C NbTi_4K  steel       n1 s1 TCO    19.64 fine    19.68 feas True/True B 6.40
+C NbTi_4K  steel       n1 s2 TCO    19.66 fine    19.69 feas True/True B 6.21
+C MgB2_10  cfrp        n1 s2 TCO    24.60 fine    24.82 feas True/True B 1.86
+C MgB2_10  cfrp        n1 s1 TCO    24.64 fine    24.85 feas True/True B 1.85
+C MgB2_10  steel       n1 s2 TCO    24.91 fine    25.12 feas True/True B 1.90
+C MgB2_10  steel       n1 s1 TCO    24.93 fine    25.14 feas True/True B 1.89
+C REBCO20  cfrp        n1 s1 TCO    25.55 fine    25.60 feas True/True B 8.95
+C REBCO20  cfrp        n1 s2 TCO    25.57 fine    25.65 feas True/True B 9.54
+C REBCO20  steel       n1 s1 TCO    25.70 fine    25.75 feas True/True B 9.96
+C REBCO20  steel       n1 s2 TCO    25.83 fine    25.81 feas True/True B 11.78
+C MgB2_20  cfrp        n1 s1 TCO    29.80 fine    30.13 feas True/True B 1.39
+C MgB2_20  steel       n1 s1 TCO    30.10 fine    30.43 feas True/True B 1.37
+C MgB2_20  steel       n1 s2 TCO    30.14 fine    30.47 feas True/True B 1.41
+C MgB2_20  cfrp        n1 s2 TCO    30.16 fine    30.36 feas True/True B 1.40
+C REBCO65  steel       n1 s1 TCO   149.70 fine   150.52 feas True/True B 1.02
+D NbTi_4K  cfrp        n2 s1 TCO    20.67 fine    20.69 feas True/True B 6.25
+D NbTi_4K  cfrp        n2 s2 TCO    20.70 fine    20.71 feas True/True B 6.02
+D NbTi_4K  cfrp        n4 s1 TCO    22.87 fine    22.87 feas True/True B 5.88
+D NbTi_4K  cfrp        n4 s2 TCO    22.89 fine    22.90 feas True/True B 5.78
+D NbTi_4K  cfrp        n8 s1 TCO    26.59 fine    26.59 feas True/False B 6.06
+D NbTi_4K  cfrp        n8 s2 TCO    26.59 fine    26.58 feas True/True B 5.94
+E NbTi_4K  -           n1 s1 TCO    52.19 fine    52.19 feas True/True B 0.00
+E REBCO20  -           n1 s1 TCO    54.86 fine    54.86 feas True/True B 0.00
+E MgB2_20  -           n1 s1 TCO    59.60 fine    59.60 feas True/True B 0.00
+E copper   -           n1 s1 TCO   117.97 fine   117.97 feas True/True B 0.00
+F REBCO20  welded case n1 s1 TCO    41.20 fine    41.20 feas True/True B 6.37
+bracket central B NbTi_4K {'nbti_usd_m_mm2': 0.8} 16.44 True
+bracket central B NbTi_4K {'nbti_usd_m_mm2': 3.0} 17.00 True
+bracket central B NbTi_4K {'land_usd_m2': 500.0} 17.63 True
+bracket central B NbTi_4K {'steel_strip_usd_kg': 40.0} 16.61 True
+bracket central B NbTi_4K {'cfrp_usd_kg': 80.0} 16.73 True
+bracket central C NbTi_4K {'nbti_usd_m_mm2': 0.8} 17.09 True
+bracket central C NbTi_4K {'nbti_usd_m_mm2': 3.0} 17.94 True
+bracket central C NbTi_4K {'land_usd_m2': 500.0} 17.56 True
+bracket central C NbTi_4K {'steel_strip_usd_kg': 40.0} 17.39 True
+bracket central C NbTi_4K {'cfrp_usd_kg': 80.0} 17.53 True
+bracket compliant B NbTi_4K {'nbti_usd_m_mm2': 0.8} 17.87 True
+bracket compliant B NbTi_4K {'nbti_usd_m_mm2': 3.0} 18.87 True
+bracket compliant B NbTi_4K {'land_usd_m2': 500.0} 19.79 True
+bracket compliant B NbTi_4K {'steel_strip_usd_kg': 40.0} 18.29 True
+bracket compliant B NbTi_4K {'cfrp_usd_kg': 80.0} 18.47 True
+bracket compliant C NbTi_4K {'nbti_usd_m_mm2': 0.8} 18.85 True
+bracket compliant C NbTi_4K {'nbti_usd_m_mm2': 3.0} 20.21 True
+bracket compliant C NbTi_4K {'land_usd_m2': 500.0} 19.49 True
+bracket compliant C NbTi_4K {'steel_strip_usd_kg': 40.0} 19.29 True
+bracket compliant C NbTi_4K {'cfrp_usd_kg': 80.0} 19.58 True
+done 2451 s

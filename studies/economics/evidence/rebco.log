@@ -1,0 +1,55 @@
+REBCO20  tape   30 fc 0.2  mf 1.0  SMES  20.28  viol -0.000
+REBCO20  tape   30 fc 0.2  mf 1.5  SMES  21.16  viol -0.000
+REBCO20  tape   30 fc 0.2  mf 2.0  SMES  21.94  viol -0.000
+REBCO20  tape   30 fc 0.2  mf 3.0  SMES  23.47  viol -0.000
+REBCO20  tape   30 fc 0.2  mf 5.0  SMES  26.33  viol -0.000
+REBCO20  tape   30 fc 0.05 mf 1.0  SMES  24.90  viol -0.000
+REBCO20  tape   30 fc 0.05 mf 1.5  SMES  26.19  viol -0.000
+REBCO20  tape   30 fc 0.05 mf 2.0  SMES  27.45  viol -0.000
+REBCO20  tape   30 fc 0.05 mf 3.0  SMES  29.95  viol -0.000
+REBCO20  tape   30 fc 0.05 mf 5.0  SMES  34.65  viol -0.000
+REBCO20  tape   18 fc 0.2  mf 1.0  SMES  18.84  viol -0.000
+REBCO20  tape   18 fc 0.2  mf 1.5  SMES  19.44  viol -0.000
+REBCO20  tape   18 fc 0.2  mf 2.0  SMES  20.06  viol -0.000
+REBCO20  tape   18 fc 0.2  mf 3.0  SMES  21.15  viol -0.000
+REBCO20  tape   18 fc 0.2  mf 5.0  SMES  23.29  viol -0.000
+REBCO20  tape   18 fc 0.05 mf 1.0  SMES  22.08  viol -0.000
+REBCO20  tape   18 fc 0.05 mf 1.5  SMES  23.10  viol -0.000
+REBCO20  tape   18 fc 0.05 mf 2.0  SMES  24.06  viol -0.000
+REBCO20  tape   18 fc 0.05 mf 3.0  SMES  25.90  viol -0.000
+REBCO20  tape   18 fc 0.05 mf 5.0  SMES  29.48  viol -0.000
+REBCO20  tape   10 fc 0.2  mf 1.0  SMES  17.40  viol -0.000
+REBCO20  tape   10 fc 0.2  mf 1.5  SMES  17.86  viol -0.000
+REBCO20  tape   10 fc 0.2  mf 2.0  SMES  18.30  viol -0.000
+REBCO20  tape   10 fc 0.2  mf 3.0  SMES  19.12  viol -0.000
+REBCO20  tape   10 fc 0.2  mf 5.0  SMES  20.68  viol -0.000
+REBCO20  tape   10 fc 0.05 mf 1.0  SMES  20.05  viol -0.000
+REBCO20  tape   10 fc 0.05 mf 1.5  SMES  20.87  viol -0.000
+REBCO20  tape   10 fc 0.05 mf 2.0  SMES  21.59  viol -0.000
+REBCO20  tape   10 fc 0.05 mf 3.0  SMES  22.92  viol -0.000
+REBCO20  tape   10 fc 0.05 mf 5.0  SMES  25.57  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 1.0  SMES  16.57  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 1.5  SMES  16.93  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 2.0  SMES  17.31  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 3.0  SMES  17.94  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 5.0  SMES  19.21  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 1.0  SMES  18.78  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 1.5  SMES  19.43  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 2.0  SMES  19.94  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 3.0  SMES  20.99  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 5.0  SMES  22.97  viol -0.000
+NbTi_4K  tape    0 fc 0.2  mf 1.0  SMES  16.80  viol -0.000
+NbTi_4K  tape    0 fc 0.05 mf 1.0  SMES  18.63  viol -0.000
+SC fc 0.2  $12000 k 1.0  18.34
+SC fc 0.2  $12000 k 1.5  17.03
+SC fc 0.2  $12000 k 2.0  16.40
+SC fc 0.2  $18000 k 1.0  20.44
+SC fc 0.2  $18000 k 1.5  18.36
+SC fc 0.2  $18000 k 2.0  17.47
+SC fc 0.05 $12000 k 1.0  19.42
+SC fc 0.05 $12000 k 1.5  18.19
+SC fc 0.05 $12000 k 2.0  17.55
+SC fc 0.05 $18000 k 1.0  21.57
+SC fc 0.05 $18000 k 1.5  19.64
+SC fc 0.05 $18000 k 2.0  18.75
+119 s

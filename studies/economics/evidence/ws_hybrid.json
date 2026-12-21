@@ -1,0 +1,154 @@
+{
+ "pure": {
+  "smes": 12.555973123796214,
+  "sc": 10.924227904505111
+ },
+ "rows": [
+  {
+   "f_split_Hz": 0.03,
+   "slow": {
+    "E_MJ": 6.982035174199121,
+    "P_MW": 1.81446971208082
+   },
+   "fast": {
+    "E_MJ": 17.099653764064456,
+    "P_MW": 16.699461089098417
+   },
+   "smes_fast": {
+    "smes_part": 12.125780951380749,
+    "sc_part": 1.4312744335788155,
+    "credit": 0.6542511307472124,
+    "total": 12.902804254212352,
+    "vs_pure_sc": 1.9785763497072413,
+    "ideal_total": 12.605294806479082,
+    "ideal_vs_pure_sc": 1.6810669019739706
+   },
+   "smes_slow": {
+    "smes_part": 3.5309577790701603,
+    "sc_part": 10.817221537552614,
+    "credit": 0.6542511307472124,
+    "total": 13.693928185875562,
+    "vs_pure_sc": 2.7697002813704508,
+    "ideal_total": 13.418234529981834,
+    "ideal_vs_pure_sc": 2.4940066254767235
+   }
+  },
+  {
+   "f_split_Hz": 0.1,
+   "slow": {
+    "E_MJ": 12.609492609435934,
+    "P_MW": 4.667269920409014
+   },
+   "fast": {
+    "E_MJ": 13.192616148640424,
+    "P_MW": 16.253118696497562
+   },
+   "smes_fast": {
+    "smes_part": 11.460521917081609,
+    "sc_part": 2.88857320288405,
+    "credit": 1.0523170716119337,
+    "total": 13.296778048353726,
+    "vs_pure_sc": 2.372550143848615,
+    "ideal_total": 12.459388240439942,
+    "ideal_vs_pure_sc": 1.5351603359348314
+   },
+   "smes_slow": {
+    "smes_part": 5.7304065083414315,
+    "sc_part": 10.538421624096049,
+    "credit": 1.0523170716119337,
+    "total": 15.216511060825546,
+    "vs_pure_sc": 4.292283156320435,
+    "ideal_total": 14.485178777581996,
+    "ideal_vs_pure_sc": 3.5609508730768855
+   }
+  },
+  {
+   "f_split_Hz": 0.3,
+   "slow": {
+    "E_MJ": 16.83830918308452,
+    "P_MW": 9.235724764444988
+   },
+   "fast": {
+    "E_MJ": 8.390065779005276,
+    "P_MW": 15.24243711652914
+   },
+   "smes_fast": {
+    "smes_part": 10.220040981988763,
+    "sc_part": 5.339686575677697,
+    "credit": 1.6408286808696055,
+    "total": 13.918898876796854,
+    "vs_pure_sc": 2.9946709722917433,
+    "ideal_total": 12.465286302700122,
+    "ideal_vs_pure_sc": 1.5410583981950108
+   },
+   "smes_slow": {
+    "smes_part": 8.07925987257361,
+    "sc_part": 9.79091565887465,
+    "credit": 1.6408286808696055,
+    "total": 16.229346850578654,
+    "vs_pure_sc": 5.305118946073543,
+    "ideal_total": 14.803821294901752,
+    "ideal_vs_pure_sc": 3.879593390396641
+   }
+  },
+  {
+   "f_split_Hz": 1.0,
+   "slow": {
+    "E_MJ": 19.1577462167442,
+    "P_MW": 13.799831948674735
+   },
+   "fast": {
+    "E_MJ": 3.736295789623073,
+    "P_MW": 12.959488941959975
+   },
+   "smes_fast": {
+    "smes_part": 8.013128648496705,
+    "sc_part": 8.581055352742384,
+    "credit": 2.0181682301058435,
+    "total": 14.576015771133246,
+    "vs_pure_sc": 3.651787866628135,
+    "ideal_total": 12.808587438129589,
+    "ideal_vs_pure_sc": 1.8843595336244778
+   },
+   "smes_slow": {
+    "smes_part": 10.881783679415365,
+    "sc_part": 7.67448639774167,
+    "credit": 2.0181682301058435,
+    "total": 16.53810184705119,
+    "vs_pure_sc": 5.61387394254608,
+    "ideal_total": 14.642905583710675,
+    "ideal_vs_pure_sc": 3.7186776792055642
+   }
+  },
+  {
+   "f_split_Hz": 3.0,
+   "slow": {
+    "E_MJ": 19.61278145907426,
+    "P_MW": 15.864066541541234
+   },
+   "fast": {
+    "E_MJ": 1.4453875519425394,
+    "P_MW": 10.105453322814435
+   },
+   "smes_fast": {
+    "smes_part": 5.974977001729882,
+    "sc_part": 10.218521341490835,
+    "credit": 1.8875227284199287,
+    "total": 14.305975614800788,
+    "vs_pure_sc": 3.3817477102956772,
+    "ideal_total": 12.751669613512021,
+    "ideal_vs_pure_sc": 1.8274417090069104
+   },
+   "smes_slow": {
+    "smes_part": 12.045457849751736,
+    "sc_part": 5.248855775667591,
+    "credit": 1.8875227284199287,
+    "total": 15.406790896999398,
+    "vs_pure_sc": 4.482562992494287,
+    "ideal_total": 13.605788851986883,
+    "ideal_vs_pure_sc": 2.6815609474817723
+   }
+  }
+ ],
+ "note": "Hybrid storage split by frequency: does SMES win one band inside a hybrid, even though it loses alone?\n\nThe central storage power Ps is split by a first-order filter at f_split into a slow part and a fast part. Each part\nbecomes its own duty (energy swing, peak power, throughput, rainflow cycles; ws_gridrules.from_ps). Two pairings:\n\n  smes_fast   SMES takes the fast part (many shallow cycles, its no-wear strength); supercap takes the slow part.\n  smes_slow   SMES takes the slow part (the energy); supercap takes the fast part.\n\nEach part is priced on its own (SMES re-optimised, supercap from the wear model at its central inputs, revised central\nprices). The two stores share one grid inverter and one controls package on a common DC link, so the hybrid is\ncredited the duplicated inverter rating (P_fast + P_slow - P_total) and one controls package.\n\n  smes study run ws_hybrid --output-dir /abs/new-dir\n"
+}

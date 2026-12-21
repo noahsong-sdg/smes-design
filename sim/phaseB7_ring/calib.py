@@ -14,8 +14,7 @@ def compute(run_dir):
     geometry = load_geometry(run_dir / "design.json")
     D, DB, PITCH, R, RHO_BI, RHO_BO, Y_SEAM, bolt_psi, ct = (geometry[k] for k in ('D', 'DB', 'PITCH', 'R', 'RHO_BI', 'RHO_BO', 'Y_SEAM', 'bolt_psi', 'ct'))
     TOP = Path(__file__).resolve().parents[2]
-    sys.path.insert(0, str(TOP / "integrated")); sys.path.insert(0, str(TOP / "integrated/levers/L01_weldfree"))
-    import weldfree as WF
+    from smes.integrated.levers.L01_weldfree import weldfree as WF
     d = np.load(run_dir / "out_mu0.npz"); x = d["xyz"]
     SP = json.load(open(run_dir / "springs.json")); far = np.ones(len(x), bool)
     for p in SP.values(): far &= np.linalg.norm(x - np.array(p), axis=1) > 0.015

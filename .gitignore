@@ -1,10 +1,10 @@
 .venv/
+.venv-scientific/
 .venv-build123d/
 __pycache__/
 # third-party binaries (re-download per sim/Dockerfile.fiqus)
 sim/cerngetdp/
 # regenerable / large outputs
-out/*.stl
 sim/phaseA_fiqus/runs/
 sim/phaseB2_aster/**/*.rmed
 sim/phaseB2_aster/**/*.med
@@ -13,19 +13,9 @@ sim/**/*.msh
 sim/build.err
 .DS_Store
 sim/phaseC_quench/runs/
-render/frames/
-render/*.mp4
-render/render.log
-render/reel_frames/
-render/still_*.png
-render/r?.png
 # Code_Aster raw nodal results (100-200 MB each)
 sim/**/out_*.npz
 node_modules/
-# the same page as site/index.html, without the document skeleton (for the artifact host)
-site/artifact.html
-# cache of wide_band.py
-integrated/economics/wide_band_duties.pkl
 
 # Regenerable Schur matrix for the host-side seam solve.
 sim/phaseB7_ring/.cache/
@@ -33,3 +23,14 @@ sim/phaseB7_ring/.cache/
 # 81 MB local Rosetta NumPy Docker build overlay kept on disk, not tracked in Git
 sim/phaseB2_aster/wheels/
 
+
+# Recorded rendering/engineering logs are retained evidence.
+!studies/rendering/evidence/*.log
+
+# Selected small recorded editions are scientific inputs, not disposable run logs.
+!talks/spinor/edition/*.log
+!studies/**/evidence/*.log
+!studies/**/history/**/*.log
+*.egg-info/
+build/
+dist/

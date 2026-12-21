@@ -1,0 +1,24 @@
+central diff +0.38
+  sc_usd_kwh       hi 25000      gain +3.26
+  sc_k             lo 1          gain +1.47
+  cryo_usd_w       lo 1500       gain +1.08
+  dcdc_loss        hi 0.02       gain +1.02
+  sc_esr           hi 1.4        gain +0.73
+  chop_loss        lo 0.0015     gain +0.63
+  sc_life_cycles   lo 500000     gain +0.35
+  margin_power     hi 1.25       gain +0.26
+  cryostat_usd_m2  lo 3000       gain +0.26
+  sc_calendar_yr   lo 7          gain +0.26
+  nbti_usd_m_mm2   lo 0.8        gain +0.26
+  elec_usd_kwh     hi 0.15       gain +0.21
+all            mf1: smes 11.49 sc 28.50  breakeven mf inf
+top5           mf1: smes 17.56 sc 27.06  breakeven mf 9.91
+central        mf1: smes 18.64 sc 18.26  breakeven mf 0.00
+ride20         mf1: smes 19.28 sc 18.43  breakeven mf 0.00
+ride100        mf1: smes 21.13 sc 19.13  breakeven mf 0.00
+ride300        mf1: smes 24.35 sc 20.99  breakeven mf 0.00
+fc0.5          mf1: smes 21.03 sc 20.89  breakeven mf 0.00
+fc1.0          mf1: smes 23.69 sc 23.08  breakeven mf 0.00
+all_ride100    mf1: smes 12.33 sc 28.68  breakeven mf inf
+all_ride300    mf1: smes 13.49 sc 29.39  breakeven mf 13.40
+323 s

@@ -10,10 +10,12 @@
 html,body{height:100%;margin:0;background:#000;color:#f1f3f2;overflow:hidden;font:16px/1.5 'Chakra Petch',system-ui,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 h1{position:fixed;left:clamp(20px,6vw,96px);top:clamp(20px,6vh,64px);margin:0;max-width:min(60vw,900px);font:400 clamp(18px,2.1vw,30px)/1.2 Michroma,sans-serif;letter-spacing:.02em;text-transform:uppercase;pointer-events:none}
-.cap{position:fixed;z-index:2;padding:18px 20px 16px;border-left:1px solid #2a2e2c;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.82));backdrop-filter:blur(6px);right:clamp(20px,5vw,72px);bottom:clamp(52px,9vh,100px);width:min(440px,calc(100vw - 40px));pointer-events:auto;cursor:pointer;transition:opacity .4s;text-shadow:0 0 12px #000,0 0 4px #000}
-.cap h2{margin:0 0 .35em;font:600 clamp(26px,2.6vw,34px)/1.1 'Grenze Gotisch',serif;letter-spacing:.01em}
-.cap p{margin:0;font:400 16.5px/1.55 Newsreader,Georgia,serif;color:#d6dbd8}
-.cap .eq{margin-top:.8em;font:italic 300 16px/1.5 'JetBrains Mono',monospace;color:#3dff9a}
+.cap{position:fixed;z-index:2;padding:20px 22px 18px;border-left:2px solid #2a3430;background:linear-gradient(90deg,rgba(4,6,5,.94),rgba(0,0,0,.86));backdrop-filter:blur(8px);right:clamp(20px,5vw,72px);bottom:clamp(52px,8vh,96px);width:min(460px,calc(100vw - 40px));max-height:calc(100vh - 210px);overflow-y:auto;pointer-events:auto;cursor:pointer;transition:opacity .4s;text-shadow:0 0 12px #000,0 0 4px #000;scrollbar-width:thin;scrollbar-color:#2a3430 transparent}
+.cap h2{margin:0 0 .4em;font:600 clamp(25px,2.5vw,33px)/1.12 'Grenze Gotisch',serif;letter-spacing:.01em}
+.cap p{margin:0;font:400 16px/1.62 Newsreader,Georgia,serif;color:#d2d8d5}
+.cap p .para{display:block}.cap p .para+.para{margin-top:.7em}
+.cap p strong{color:#f5f7f6;font-weight:600}
+.cap .eq{margin-top:.85em;padding-top:.55em;border-top:1px solid #1e2422;font:italic 300 15px/1.5 'JetBrains Mono',monospace;color:#3dff9a}
 .fig{position:fixed;right:clamp(20px,5vw,72px);top:clamp(20px,6vh,64px);text-align:right;color:#8a908d;font-size:13px;pointer-events:none}
 .fig b{display:block;color:#f1f3f2;font:400 clamp(24px,3.2vw,44px)/1.1 Michroma,sans-serif;font-variant-numeric:tabular-nums}
 .w{display:inline-block}
@@ -163,8 +165,8 @@ const SPINE=k=>Number.isInteger(k);
 const kindOf=sc=>SPINE(sc.key)?'spine':/^break it/i.test(sc.t)?'break it':'objection';
 // Short path (the default): spine scene key -> the beat indices it walks. Beats left out stay on the full path,
 // and their text is folded into the speaker notes of the kept beat before them.
-const SHORT={'-2':[0],'-1':[0],0:[1,2,3],1:[1,2,3],2:[0,2,3],3:[0,1,3],4:[0,2,3],5:[1,3,4],
- 6:[1,2,4],7:[1,6,7],8:[1,2,4],9:[3,4],10:[0,2],11:[0,1],12:[0,1,2,3,4]};
+const SHORT={'-2':[0,1,2],'-1':[0],0:[1,2,3],1:[1,2,3],2:[0,2,3,4],3:[0,1,3],4:[0,2,3],5:[1,3,4],
+ 6:[1,2,4],7:[1,6,7],8:[1,2,4],9:[3,4],10:[0,2],11:[0,1],12:[0,1,2,3,4,5,6,7,8]};
 // Side studies: study key -> [spine key, spine beat it opens from (and after), the question it answers].
 // On the short path a door appears from that beat to the end of the scene; it never blocks →.
 const STUDY={2.5:[2,3,'Are we pricing the converters fairly?'],2.6:[2,3,'Would a higher voltage help the coil?'],
@@ -182,28 +184,28 @@ const FIN_BEAT=1; // the finale beat (guess recap) that also lists the side stud
 const parentOf=k=>STUDY[k]?STUDY[k][0]:Math.floor(k);
 const inShort=(k,j)=>{const a=SHORT[k];return!a||a.includes(j)};
 // Pitch path: [scene key, beat heading regex, label]. Matched by key and heading so beat edits do not break it.
-const PITCH=[[-2,/./,'hook'],[0,/lock|step/i,'sync'],[1,/buffer takes|the rest/i,'split'],[2,/today/i,'cost'],
+const PITCH=[[-2,/^$/,'hook'],[-2,/plain English/i,'primer'],[-2,/what is a bus/i,'buses'],[0,/lock|step/i,'sync'],[1,/buffer takes|the rest/i,'split'],[2,/today/i,'cost'],[2,/20-year BOM/i,'BOM'],
  [3,/pin an input|rank/i,'tornado'],[4,/match the bus/i,'match the bus'],[4,/decisive|scale/i,'where it wins'],[5,/lead shrinks|closes|window/i,'the window'],
- [6,/20 MW coil/i,'energy'],[7,/clock/i,'wear'],[9,/duty/i,'chopper'],[12,/flip/i,'what must be true'],[12,/opening/i,'the opening'],[12,/now you try/i,'now you try']];
+ [6,/20 MW coil/i,'energy'],[7,/clock/i,'wear'],[9,/duty/i,'chopper'],[12,/flip/i,'what must be true'],[12,/opening/i,'the opening'],[12,/what wins/i,'summary'],[12,/bull, base/i,'scenarios'],[12,/cold-start/i,'the trap'],[12,/strategic path/i,'roadmap'],[12,/now you try/i,'now you try']];
 // Spaced recall: [scene key, question, answer, beat that taught it]. Only beats the reader saw are asked.
 const RECALL=[
  [0,'Why does a hall of synchronised GPUs swing so much harder than random loads?','Every chip waits for the same all-reduce, so the swings add like N instead of √N. Nothing cancels.',2],
- [0,'About how much of our 20 MW site moves fast?','About 12.5 MW top to bottom, 62 % of the site.',2],
- [1,'Which part of the swing goes to the grid, and which to the buffer?','Below about 1 Hz the grid follows it. The rest, about ±3 MW with zero mean, goes to the buffer.',2],
- [1,'How do you size the buffer’s energy from the residual?','Take the running sum of the residual; the gap between its highest and lowest point (about 19.7 MJ design duty; the coil stores 52.6 MJ, of which 29.6 MJ is usable).',3],
+ [0,'About how much of our 20 MW modelled S1 site moves fast?','About 12.5 MW peak-to-peak, 62 % of the 20 MW S1 trace.',2],
+ [1,'On the S1 trace, which part of the swing goes to the grid, and which to the buffer?','Below the split cutoff (1 Hz in Act I; 0.2 Hz in the central sizing case) the grid follows it; the fast zero-mean residual goes to the buffer.',2],
+ [1,'How do you size the buffer’s energy from the residual?','Take the running sum of the residual; the gap between its highest and lowest point (about 19.7 MJ design duty; the coil stores 57.6 MJ, of which 29.6 MJ is usable).',3],
  [6,'Where does a magnet’s stored energy live?','In the field, mostly in the bore. The wire holds almost none.',1],
  [6,'Double the coil current. What happens to the stored energy?','It quadruples: E = ½ L I².',2],
- [7,'Why does a supercap age while a superconductor does not?','Solvent breaks down on the carbon and the deposit closes pores, so area and capacitance fall. A superconductor has R = 0, so nothing scatters.',5],
+ [7,'Why does SMES avoid the electrochemical cycling wear of supercapacitors?','Solvent breaks down on the carbon and the deposit closes pores, so area and capacitance fall. A superconductor carries current with R = 0 below Tc/Ic, avoiding electrochemical cycling wear (though the coil still faces mechanical fatigue, thermal cycling, and delamination).',5],
  [7,'What does each +10 °C do to supercap life?','Roughly halves it.',6],
- [8,'What holds the winding against the magnetic pressure?','A band of structural steel in hoop tension, against about 21 MPa at 7.3 T.',2],
+ [8,'What holds the winding against the magnetic pressure?','A band of structural steel in hoop tension (9.8 t FAT-90 steel on the rebased 11.6 T coil).',2],
  [9,'What does the chopper’s duty cycle D set?','The average coil voltage: above ½ the coil charges, below ½ it discharges, at ½ it holds.',3],
- [2,'At today’s prices, which store is cheaper over 20 years, and by about how much?','Supercaps, by about $1.6M.',3],
+ [2,'At today’s prices, which store is cheaper over 20 years, and by about how much?','Supercaps, by about $2.55M on a 20 MW AC bus.',3],
  [3,'Which single input drives most of the spread in the gap?',()=>{try{const r=SIM.mc(1500),q=r.rank.find(z=>z.k==='magx');return'The magnet cost, about '+Math.round(q.share*100)+' % of the spread (computed now from the four-input Monte Carlo).'}catch(e){return'The magnet cost, about 40 % of the spread.'}},1]];
 const ACT_PLACE={'I · the problem':'hall','II · the answer':'yard','III · why: the physics':'lattice','IV · how we know':'grid'};
 // Transit chapters: act boundaries plus the Act III sub-chapters. A forward step across one plays a zoom-world transit.
 const CHAPS=[[-9,'I · the load','hall'],[2,'II · the answer','yard'],[6,'III · energy in a field','coil'],[7,'III · wear','cell'],[8,'III · the hardware','winding'],[10,'IV · how we know','grid']];
 const chapOf=k=>CHAPS.filter(a=>k>=a[0]).pop();
-const COIL_L=6.35; // H, the 20 MW headline design (live/headline_design.py); used for the scale strip
+const COIL_L=3.72; // H, the 20 MW 3.3 kV-optimised headline design (live/headline_design.py); used for the scale strip
 // ---------- path building ----------
 SC.sort((a,z)=>a.key-z.key);const flat=[];
 // depth: 'short' (default) or 'full'. ?path=full|short in the URL wins over the stored choice.
@@ -234,12 +236,13 @@ function atPos(k,j){let best=-1,bd=1e9;flat.forEach((f,p)=>{if(SC[f[0]].key===k)
  const p=flat.findIndex(f=>SC[f[0]].key>k);return p<0?flat.length-1:p}
 const AT='swing.at',AT0=STATE.ls.get(AT,null); // AT0: the resume point from before this load
 function words(el,str){el.textContent='';(str||'').split(' ').forEach((wd,i)=>{const sp=document.createElement('span');sp.className='w';sp.style.animationDelay=(i*.04)+'s';sp.textContent=wd;el.append(sp,' ')})}
+function richText(el,str){el.textContent='';(str||'').split(/\n\n+/).forEach(pg=>{const sp=document.createElement('span');sp.className='para';pg.split(/(\*\*[^*]+\*\*)/g).forEach(part=>{if(part.startsWith('**')&&part.endsWith('**')){const st=document.createElement('strong');st.textContent=part.slice(2,-2);sp.append(st)}else if(part){sp.append(document.createTextNode(part))}});el.append(sp)})}
 const BC=window.BroadcastChannel?new BroadcastChannel('swing-presenter'):null;
 function show(){[s,b]=flat[pos];const sc=SC[s],bt=sc.beats[b];if($('act'))$('act').textContent=actOf(sc.key)+(STATE.mode==='pitch'?' · pitch':retTo?' · side study':depth==='short'?' · short path':' · full path');
  if(shownT!==s){words($('ttl'),sc.t);shownT=s}
  const ql=!!(bt.q&&!PRED.locked(bt.q)),sk=s+'.'+b+(ql?'q':'');
   if(shownB!==sk){const pp=ql&&bt.pq!=null?bt.pq:bt.p,ff=ql?(bt.fq||['?','guess first']):bt.f,ee=ql&&bt.pq!=null?'':bt.e;
-   words($('hd'),bt.h);$('hd').style.display=bt.h?'':'none';words($('tx'),pp);$('eq').textContent=ee||'';$('fig').innerHTML='';const n=document.createElement('b');n.textContent=ff[0];$('fig').append(n,ff[1]);$('notes').textContent=(bt.n||'')+foldNotes(s,b);shownB=sk;$('capt').textContent=bt.h||''}
+   words($('hd'),bt.h);$('hd').style.display=bt.h?'':'none';richText($('tx'),pp);$('eq').textContent=ee||'';$('fig').innerHTML='';const n=document.createElement('b');n.textContent=ff[0];$('fig').append(n,ff[1]);$('notes').textContent=(bt.n||'')+foldNotes(s,b);shownB=sk;$('capt').textContent=bt.h||''}
  {const[pp,pn]=pathPos();$('hud').textContent=(retTo?'side study  ·  ':'')+pp+' / '+pn}
  {const bs=STATE.ls.get('swing.bseen.o4',{}),kk=sc.key+'.'+b;if(!bs[kk]){bs[kk]=1;STATE.ls.set('swing.bseen.o4',bs)}}if(shownK!==sc.key){STATE.seen(sc.key);shownK=sc.key;if(sc.key!==-2)teach()}STATE.write(pos+1);STATE.ls.set(AT,{k:sc.key,b,h:pos+1,depth,t:Date.now()});doors();present();
  if(!STATE.ls.get('swing.gapskip',0)){const qi=sc.key===2?sc.beats.findIndex(q=>q.q===GAP.revealId):-1;if(sc.key>2||(sc.key===2&&b>qi&&qi>=0))STATE.ls.set('swing.gapskip',1)}}

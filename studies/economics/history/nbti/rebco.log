@@ -1,0 +1,45 @@
+REBCO20  tape   24 fc 0.2  mf 1.0  SMES  20.25  viol -0.000
+REBCO20  tape   24 fc 0.2  mf 1.5  SMES  22.39  viol -0.000
+REBCO20  tape   24 fc 0.2  mf 2.0  SMES  24.39  viol -0.000
+REBCO20  tape   24 fc 0.2  mf 3.0  SMES  28.06  viol -0.000
+REBCO20  tape   24 fc 0.2  mf 5.0  SMES  35.11  viol -0.000
+REBCO20  tape   24 fc 0.05 mf 1.0  SMES  24.68  viol -0.000
+REBCO20  tape   24 fc 0.05 mf 1.5  SMES  28.16  viol -0.000
+REBCO20  tape   24 fc 0.05 mf 2.0  SMES  31.51  viol -0.000
+REBCO20  tape   24 fc 0.05 mf 3.0  SMES  37.98  viol -0.000
+REBCO20  tape   24 fc 0.05 mf 5.0  SMES  50.22  viol -0.000
+REBCO20  tape   12 fc 0.2  mf 1.0  SMES  18.32  viol -0.000
+REBCO20  tape   12 fc 0.2  mf 1.5  SMES  19.75  viol -0.000
+REBCO20  tape   12 fc 0.2  mf 2.0  SMES  21.10  viol -0.000
+REBCO20  tape   12 fc 0.2  mf 3.0  SMES  23.43  viol -0.000
+REBCO20  tape   12 fc 0.2  mf 5.0  SMES  27.71  viol -0.000
+REBCO20  tape   12 fc 0.05 mf 1.0  SMES  21.61  viol -0.000
+REBCO20  tape   12 fc 0.05 mf 1.5  SMES  23.55  viol -0.000
+REBCO20  tape   12 fc 0.05 mf 2.0  SMES  25.67  viol -0.000
+REBCO20  tape   12 fc 0.05 mf 3.0  SMES  29.57  viol -0.000
+REBCO20  tape   12 fc 0.05 mf 5.0  SMES  36.96  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 1.0  SMES  16.92  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 1.5  SMES  17.89  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 2.0  SMES  18.75  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 3.0  SMES  20.39  viol -0.000
+REBCO20  tape    6 fc 0.2  mf 5.0  SMES  23.37  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 1.0  SMES  19.36  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 1.5  SMES  20.89  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 2.0  SMES  22.32  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 3.0  SMES  24.82  viol -0.000
+REBCO20  tape    6 fc 0.05 mf 5.0  SMES  29.70  viol -0.000
+NbTi_4K  tape    0 fc 0.2  mf 1.0  SMES  17.22  viol -0.000
+NbTi_4K  tape    0 fc 0.05 mf 1.0  SMES  19.21  viol -0.000
+SC fc 0.2  $12000 k 1.0  19.08
+SC fc 0.2  $12000 k 1.5  17.52
+SC fc 0.2  $12000 k 2.0  16.88
+SC fc 0.2  $18000 k 1.0  21.22
+SC fc 0.2  $18000 k 1.5  18.88
+SC fc 0.2  $18000 k 2.0  17.99
+SC fc 0.05 $12000 k 1.0  20.36
+SC fc 0.05 $12000 k 1.5  18.75
+SC fc 0.05 $12000 k 2.0  18.15
+SC fc 0.05 $18000 k 1.0  22.53
+SC fc 0.05 $18000 k 1.5  20.30
+SC fc 0.05 $18000 k 2.0  19.36
+151 s

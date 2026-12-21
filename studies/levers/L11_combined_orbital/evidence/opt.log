@@ -1,0 +1,8 @@
+welded/cowound       mass   67.6 t  feas True  sigma    65  Bpk 7.0  binding weld_fatigue
+welded/plain         mass   66.4 t  feas True  sigma    65  Bpk 7.0  binding fits_inner_leg
+ring_rt/cowound      mass   35.9 t  feas True  sigma   159  Bpk 9.1  binding base_fatigue
+ring_rt/plain        mass   35.9 t  feas True  sigma   157  Bpk 9.5  binding base_fatigue
+ring_cryo/cowound    mass   22.8 t  feas True  sigma   375  Bpk 10.7  binding base_fatigue
+ring_cryo/plain      mass   22.0 t  feas True  sigma   372  Bpk 10.7  binding stress_fit_n
+cfrp/cowound         mass   24.0 t  feas True  sigma   158  Bpk 10.0  binding stress_fit_n
+cfrp/plain           mass   24.3 t  feas True  sigma   156  Bpk 9.0  binding power

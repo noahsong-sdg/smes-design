@@ -1,6 +1,6 @@
 """Tape-price sweep on the headline basis: ws_headline central, re-optimised SMES with the ws_voltage adders inside the
 objective (live/headline_design.py; the adders are added to every SMES total), revised(1) inputs, supercap banks re-chosen at revised(1) per wear sample (ws_headline 'reopt'), median over 120 wear banks.
-The SMES design is then held fixed; purchased tape (parts conductor) and winding (WIND_FAB x conductor) scale linearly with $/m.
+The SMES design is then held fixed; purchased tape (parts conductor) scales linearly with $/m while winding labor stays fixed per km.
 
   cd smes-design && PYTHONPATH=src:talks/spinor/explainer/live .venv/bin/python talks/spinor/explainer/live/tape_sweep.py
 """
@@ -20,7 +20,7 @@ p0 = G.parameters(cap["p"], base=G.DEFAULT_STUDY).tape_usd_m
 km = o["cond_km_equiv"]
 print(f"reopt design: {km:.2f} km tape, I {o['NI_MA'] * 1e6 / o['turns']:.0f} A, E {o['E_MJ']:.1f} MJ, B {o['B_peak_T']:.2f} T, "
       f"V {o['V_V'] / 1e3:.2f} kV, tape ${p0}/m")
-tape_part = o["parts"]["conductor"] + o["parts"].get("winding", 0) / mf   # ledger units (sm_entry divides winding by mf)
+tape_part = o["parts"]["conductor"]                                         # conductor only (winding labor is fixed per km, matches export_grid.py)
 print(f"bare tape {km * 1e3 * p0 / 1e6:.3f} $M, model conductor {o['parts']['conductor'] / 1e6:.3f} $M")
 rows = {}
 for price in [4, 6, 8, 10, 12, 14, 18, 24, 30]:

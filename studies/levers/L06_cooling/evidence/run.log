@@ -1,0 +1,41 @@
+check ai_smoothing/cowound 26.9789 26.9789 65.0179 65.0179
+check orbital_dc/cowound 24.9846 24.9846 44.8296 44.8296
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+/Users/noahs/omega/explorations/smes-design/integrated/model.py:98: RuntimeWarning: invalid value encountered in scalar power
+  return KIM["Ic0"] / (1 + B / KIM["B0"]) ** KIM["alpha"]
+ai_smoothing cryo       -   T=20 obj=26.979 feas=True tco=26.98 mass=65.02 tape=117km Q20=24.7
+ai_smoothing cryo       -   T=30 obj=31.131 feas=True tco=31.13 mass=65.80 tape=171km Q20=205.4
+ai_smoothing cryo       -   T=40 obj=36.705 feas=True tco=36.71 mass=80.36 tape=256km Q20=163.6
+ai_smoothing cryo       -   T=25 obj=29.122 feas=False tco=29.12 mass=79.69 tape=133km Q20=29.1
+ai_smoothing cryo       -   T=45 obj=40.856 feas=True tco=40.86 mass=78.81 tape=313km Q20=184.7
+ai_smoothing cryo       -   T=35 obj=33.919 feas=True tco=33.92 mass=69.13 tape=219km Q20=178.0
+orbital_dc   cryo       -   T=20 obj=77.468 feas=True tco=24.98 mass=44.83 tape=148km Q20=52.4
+ai_smoothing cryo       -   T=50 obj=47.985 feas=True tco=47.99 mass=84.24 tape=409km Q20=181.2
+orbital_dc   cryo       -   T=25 obj=76.483 feas=True tco=26.39 mass=44.45 tape=175km Q20=53.1
+orbital_dc   passive    L2  T=20 obj=77.468 feas=True tco=24.98 mass=44.83 tape=148km Q20=52.4
+orbital_dc   cryo       -   T=30 obj=74.382 feas=False tco=30.06 mass=41.86 tape=232km Q20=37.0
+orbital_dc   cryo       -   T=35 obj=74.791 feas=True tco=32.54 mass=42.85 tape=266km Q20=40.1
+orbital_dc   passive    L2  T=25 obj=76.483 feas=True tco=26.39 mass=44.45 tape=175km Q20=53.1
+orbital_dc   cryo       -   T=40 obj=73.687 feas=True tco=36.52 mass=41.47 tape=328km Q20=27.5
+orbital_dc   cryo       -   T=45 obj=76.658 feas=True tco=45.20 mass=42.48 tape=441km Q20=39.8
+orbital_dc   cryo       -   T=50 obj=74.467 feas=True tco=51.37 mass=42.85 tape=532km Q20=36.8
+orbital_dc   passive    L2  T=30 obj=74.382 feas=False tco=30.06 mass=41.86 tape=232km Q20=37.0
+ai_smoothing lh2        -   T=20 obj=25.773 feas=True tco=25.77 mass=55.63 tape=121km Q20=41.4
+ai_smoothing lh2_backup -   T=20 obj=26.219 feas=True tco=26.22 mass=69.49 tape=117km Q20=88.6
+orbital_dc   passive    L2  T=35 obj=74.791 feas=True tco=32.54 mass=42.85 tape=266km Q20=40.1
+orbital_dc   passive    L2  T=40 obj=73.687 feas=True tco=36.52 mass=41.47 tape=328km Q20=27.5
+orbital_dc   passive    L2  T=45 obj=76.658 feas=True tco=45.20 mass=42.48 tape=441km Q20=39.8
+orbital_dc   passive    L2  T=50 obj=74.467 feas=True tco=51.37 mass=42.85 tape=532km Q20=36.8

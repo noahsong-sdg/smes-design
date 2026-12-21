@@ -1,0 +1,372 @@
+{
+ "baseline_designs": {
+  "smes": {
+   "P_W": 18946405.70941563,
+   "s_min": 0.7296934679831707,
+   "V_V": 7159.459590513141,
+   "I_rms": 3174.568139951652,
+   "n_drop": 4,
+   "thru_kWh": 25619276.972573534,
+   "mag": 2170122.6479202975,
+   "cryo": 200535.32721328636,
+   "ctrl": 270000.0,
+   "wallplug_W": 10624.942580634768,
+   "model_tco": 18.836775379051172,
+   "model_conv_kW": 190.67270380277938
+  },
+  "sc": {
+   "P_W": 18946405.70941563,
+   "store_kVA": 20575.2357231033,
+   "bank": 1396741.7430530887,
+   "th": 79156.67069573875,
+   "heat_kW": 79.15667069573875,
+   "loss_kWh": 1280963.8486286767,
+   "life": 19.450143423812037,
+   "ctrl": 250000.0,
+   "model_tco": 17.034643360350387,
+   "kWh": 98.63995360544412
+  }
+ },
+ "base": {
+  "smes": 18.836775379051172,
+  "sc": 17.034643360350383,
+  "gap": 1.8021320187007897,
+  "conv_kW": 190.67270380277938,
+  "pcs_smes": 5.262987243405996,
+  "pcs_sc": 4.858763678380482
+ },
+ "converters": {
+  "chopper": {
+   "low": {
+    "usd_kva": 31.376198347107437,
+    "direct_parts": {
+     "semis": 2.314049586776859,
+     "gate_drive_sensing": 0.9256198347107436,
+     "dc_link_caps": 2.0999999999999996,
+     "inductor": 0.0,
+     "cooling": 2.8,
+     "switchgear_busbar_cabinet": 7.0,
+     "local_controls": 2.0999999999999996
+    }
+   },
+   "central": {
+    "usd_kva": 51.70776859504132,
+    "direct_parts": {
+     "semis": 3.4710743801652884,
+     "gate_drive_sensing": 1.3884297520661155,
+     "dc_link_caps": 3.0,
+     "inductor": 0.0,
+     "cooling": 4.0,
+     "switchgear_busbar_cabinet": 10.0,
+     "local_controls": 3.0
+    }
+   },
+   "high": {
+    "usd_kva": 92.77129476584022,
+    "direct_parts": {
+     "semis": 5.399449035812671,
+     "gate_drive_sensing": 2.1597796143250685,
+     "dc_link_caps": 4.5,
+     "inductor": 0.0,
+     "cooling": 6.0,
+     "switchgear_busbar_cabinet": 15.0,
+     "local_controls": 4.5
+    }
+   }
+  },
+  "dcdc": {
+   "low": {
+    "usd_kva": 36.633641873278236,
+    "direct_parts": {
+     "semis": 1.377410468319559,
+     "gate_drive_sensing": 0.5509641873278236,
+     "dc_link_caps": 2.0999999999999996,
+     "inductor": 5.6,
+     "cooling": 1.4,
+     "switchgear_busbar_cabinet": 7.0,
+     "local_controls": 2.0999999999999996
+    }
+   },
+   "central": {
+    "usd_kva": 60.09652892561984,
+    "direct_parts": {
+     "semis": 2.0661157024793386,
+     "gate_drive_sensing": 0.8264462809917354,
+     "dc_link_caps": 3.0,
+     "inductor": 8.0,
+     "cooling": 2.0,
+     "switchgear_busbar_cabinet": 10.0,
+     "local_controls": 3.0
+    }
+   },
+   "high": {
+    "usd_kva": 107.44386593204776,
+    "direct_parts": {
+     "semis": 3.2139577594123043,
+     "gate_drive_sensing": 1.285583103764922,
+     "dc_link_caps": 4.5,
+     "inductor": 12.0,
+     "cooling": 3.0,
+     "switchgear_busbar_cabinet": 15.0,
+     "local_controls": 4.5
+    }
+   }
+  }
+ },
+ "one_at_a_time": {
+  "grid inverter $/kW": {
+   "dgap_central": 0.0,
+   "dgap_low_case": -3.774758283725532e-15,
+   "dgap_high_case": 0.0,
+   "central": {
+    "smes": 15.995368377633147,
+    "sc": 14.193236358932356,
+    "gap": 1.8021320187007897,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 4.03147087229398,
+    "pcs_sc": 3.6272473072684663
+   }
+  },
+  "SMES chopper $/kVA (bottom-up)": {
+   "dgap_central": -1.395374323320549,
+   "dgap_low_case": -2.613383477682415,
+   "dgap_high_case": 1.064630003767483,
+   "central": {
+    "smes": 17.441401055730623,
+    "sc": 17.034643360350383,
+    "gap": 0.4067576953802407,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 4.658207174186412,
+    "pcs_sc": 4.858763678380482
+   }
+  },
+  "supercap DC-DC $/kVA (bottom-up)": {
+   "dgap_central": 0.7074984703772422,
+   "dgap_low_case": 1.8213300480894947,
+   "dgap_high_case": -1.5401771443370171,
+   "central": {
+    "smes": 18.836775379051172,
+    "sc": 16.32714488997314,
+    "gap": 2.509630489078032,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.55212124793266
+   }
+  },
+  "SMES quench dump + DC breaker (missing item)": {
+   "dgap_central": 0.41371179151158044,
+   "dgap_low_case": 0.16548471660463138,
+   "dgap_high_case": 0.9929082996277847,
+   "central": {
+    "smes": 19.250487170562753,
+    "sc": 17.034643360350383,
+    "gap": 2.21584381021237,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.858763678380482
+   }
+  },
+  "technology-specific contingency x BOP": {
+   "dgap_central": 0.5541506333119721,
+   "dgap_low_case": 0.37483850723488077,
+   "dgap_high_case": 1.21520088118482,
+   "central": {
+    "smes": 16.92988758574418,
+    "sc": 14.573604933731419,
+    "gap": 2.3562826520127618,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.858763678380482
+   }
+  },
+  "electricity price": {
+   "dgap_central": 0.0525927463189102,
+   "dgap_low_case": 0.10518549263781685,
+   "dgap_high_case": -0.05259274631890287,
+   "central": {
+    "smes": 18.397266274458577,
+    "sc": 16.542541509438877,
+    "gap": 1.8547247650196999,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.858763678380482
+   }
+  },
+  "converter life 20 yr + refurb": {
+   "dgap_central": -0.10616978149532907,
+   "dgap_low_case": 0.16574487895507373,
+   "dgap_high_case": -0.153702235936243,
+   "central": {
+    "smes": 17.45444576249393,
+    "sc": 15.75848352528847,
+    "gap": 1.6959622372054606,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.858763678380482
+   }
+  },
+  "chopper conduction drop": {
+   "dgap_central": -0.12476315179569641,
+   "dgap_low_case": -0.23566373116964479,
+   "dgap_high_case": 0.0,
+   "central": {
+    "smes": 18.712012227255475,
+    "sc": 17.034643360350383,
+    "gap": 1.6773688669050932,
+    "conv_kW": 179.24425849895346,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.858763678380482
+   }
+  },
+  "cryocooler capex + service": {
+   "dgap_central": -0.00219961644239719,
+   "dgap_low_case": -0.127613926632002,
+   "dgap_high_case": 0.31153421072265886,
+   "central": {
+    "smes": 18.834575762608775,
+    "sc": 17.034643360350383,
+    "gap": 1.7999324022583925,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.858763678380482
+   }
+  },
+  "supercap $/kWh": {
+   "dgap_central": 0.0,
+   "dgap_low_case": 0.922514853004031,
+   "dgap_high_case": -1.8450297060080656,
+   "central": {
+    "smes": 18.836775379051172,
+    "sc": 17.034643360350383,
+    "gap": 1.8021320187007897,
+    "conv_kW": 190.67270380277938,
+    "pcs_smes": 5.262987243405996,
+    "pcs_sc": 4.858763678380482
+   }
+  }
+ },
+ "all_revised": {
+  "low": {
+   "smes": 10.58997755279481,
+   "sc": 8.259213017793696,
+   "gap": 2.330764535001115,
+   "conv_kW": 169.08564045110816,
+   "pcs_smes": 2.330391783877368,
+   "pcs_sc": 2.2694582736916975
+  },
+  "central": {
+   "smes": 12.701538324497726,
+   "sc": 10.496471886707951,
+   "gap": 2.2050664377897755,
+   "conv_kW": 179.24425849895346,
+   "pcs_smes": 3.4266908030743966,
+   "pcs_sc": 3.3206048768206435
+  },
+  "high": {
+   "smes": 20.783213290529602,
+   "sc": 18.582642545521747,
+   "gap": 2.200570745007854,
+   "conv_kW": 190.67270380277938,
+   "pcs_smes": 5.7244168373228055,
+   "pcs_sc": 5.526303867701126
+  }
+ },
+ "corners": {
+  "smes_best": {
+   "smes": 10.493350912673288,
+   "sc": 13.987283305518947,
+   "gap": -3.4939323928456605,
+   "conv_kW": 169.08564045110816,
+   "pcs_smes": 2.898783955159837,
+   "pcs_sc": 4.29478749658911
+  },
+  "smes_worst": {
+   "smes": 17.59003540321696,
+   "sc": 9.657365173721615,
+   "gap": 7.932670229495343,
+   "conv_kW": 190.67270380277938,
+   "pcs_smes": 4.49290046621079,
+   "pcs_sc": 2.8378504449741664
+  }
+ },
+ "swing": {
+  "grid inverter $/kW": 3.9968028886505635e-15,
+  "SMES chopper $/kVA (bottom-up)": 2.6429717634501753,
+  "supercap DC-DC $/kVA (bottom-up)": 2.415534537060924,
+  "SMES quench dump + DC breaker (missing item)": 0.9281995322375114,
+  "technology-specific contingency x BOP": 0.852426754090648,
+  "electricity price": 0.23263613003413752,
+  "converter life 20 yr + refurb": 0.06798311214526187,
+  "chopper conduction drop": 0.18853098493571618,
+  "cryocooler capex + service": 0.40323681716322346,
+  "supercap $/kWh": 2.4393421593856566
+ },
+ "inputs": {
+  "central": {
+   "grid": 110.0,
+   "chop": 51.70776859504132,
+   "dcdc": 60.09652892561984,
+   "dump": 250000.0,
+   "mult": {
+    "converter": 1.265,
+    "magnet": 1.75,
+    "cryo": 1.265,
+    "sc_bank": 1.375,
+    "controls": 1.56
+   },
+   "elec": 0.08,
+   "life": 20.0,
+   "refurb": 0.1,
+   "drop": 2.6,
+   "cryo": 140000.0,
+   "cryo_svc": 16000.0,
+   "sc_kwh": 12000.0,
+   "inv": 0.015,
+   "dcdc_loss": 0.01
+  },
+  "low": {
+   "grid": 80.0,
+   "chop": 31.376198347107437,
+   "dcdc": 36.633641873278236,
+   "dump": 100000.0,
+   "mult": {
+    "converter": 1.2100000000000002,
+    "magnet": 1.56,
+    "cryo": 1.1550000000000002,
+    "sc_bank": 1.2075,
+    "controls": 1.56
+   },
+   "elec": 0.06,
+   "life": 12.0,
+   "refurb": 0.1,
+   "drop": 1.8,
+   "cryo": 100000.0,
+   "cryo_svc": 10000.0,
+   "sc_kwh": 8000.0,
+   "inv": 0.015,
+   "dcdc_loss": 0.01
+  },
+  "high": {
+   "grid": 175.0,
+   "chop": 92.77129476584022,
+   "dcdc": 107.44386593204776,
+   "dump": 600000.0,
+   "mult": {
+    "converter": 1.5,
+    "magnet": 2.16,
+    "cryo": 1.44,
+    "sc_bank": 1.62,
+    "controls": 1.56
+   },
+   "elec": 0.12,
+   "life": 25.0,
+   "refurb": 0.1,
+   "drop": 3.5,
+   "cryo": 250000.0,
+   "cryo_svc": 30000.0,
+   "sc_kwh": 20000.0,
+   "inv": 0.015,
+   "dcdc_loss": 0.01
+  }
+ }
+}

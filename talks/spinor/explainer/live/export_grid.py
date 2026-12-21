@@ -17,7 +17,7 @@ Site power 100 MW has no cheap path (different optimiser runs); documented RESUL
   cd smes-design && PYTHONPATH=src:talks/spinor/explainer/live .venv/bin/python talks/spinor/explainer/live/export_grid.py
   (HEADLINE_CACHE=/abs/file.pkl reuses a headline_design run)
 """
-import dataclasses, json, subprocess
+import dataclasses, json, math, subprocess
 from pathlib import Path
 
 from smes.integrated import model as M
@@ -47,7 +47,7 @@ Q0 = C.revised(1)
 X0 = dict(mf=1.0, tape=TAPE0, sc_kwh=Q0["sc_kwh"], chop=Q0["chop"], dcdc=Q0["dcdc"])
 RANGES = dict(  # [lo, hi] slider range; doc = documented low/central/high
     mf=dict(lo=0.0, hi=15.0, doc=[0.0, 1.0, 15.0], unit="x", src="0 = tape only, no build cost (RESULTS.md headline); 1 = bottom-up; 15 = global_sensitivity.PAR high"),
-    tape=dict(lo=6.0, hi=30.0, doc=[12.0, 18.0, 30.0], unit="$/m", src="REBCO-PRICE.md today 12/18/30; 2030 volume 6/10/16"),
+    tape=dict(lo=2.0, hi=30.0, doc=[12.0, 18.0, 30.0], unit="$/m", src="REBCO-PRICE.md today 12/18/30; 2030 volume 6/10/16"),
     sc_kwh=dict(lo=6000.0, hi=25000.0, doc=list(C.SC_USD_KWH), unit="$/kWh", src="ws_costs.SC_USD_KWH; PAR sc_usd_kwh 6k-25k"),
     chop=dict(lo=25.0, hi=110.0, doc=[C.converter_usd_per_kva("chopper", c)[0] for c in range(3)], unit="$/kVA", src="ws_costs.converter_usd_per_kva('chopper')"),
     dcdc=dict(lo=25.0, hi=120.0, doc=[C.converter_usd_per_kva("dcdc", c)[0] for c in range(3)], unit="$/kVA", src="ws_costs.converter_usd_per_kva('dcdc')"),
@@ -70,11 +70,13 @@ def items(x, st):
     sm = sm_for(x, st); q = dict(Q0, chop=x["chop"], dcdc=x["dcdc"], sc_kwh=x["sc_kwh"]); m = q["mult"]
     ann = M.annuity(settings=st); rep = lambda L: M.pv_replacements(L, settings=st); salv = lambda L: M.salvage(L, settings=st)
     refurb = q["refurb"] * (1 + st.DISC) ** -10
-    cryo = q["cryo"]; mag = sm["mag"] + q["dump"]
+    n_cool = max(2, math.ceil(sm.get("Q_cold_W", 25.0) / 25.0) + 1)
+    cryo = q["cryo"] * (n_cool / 2.0); mag = sm["mag"] + q["dump"]
     pcs_s = q["grid"] * sm["P_W"] / 1e3 + q["chop"] * sm["P_W"] / sm["s_min"] / 1e3
     capex_s = m["magnet"] * mag + m["converter"] * pcs_s + m["controls"] * sm["ctrl"] + m["cryo"] * cryo
-    conv_W = sm["n_drop"] * q["drop"] * sm["I_rms"] + (q["inv"] + q["dcdc_loss"]) * 2 * sm["thru_kWh"] / 8.76
-    opex_s = (sm["wallplug_W"] + conv_W) * 8.76 * q["elec"] + 0.02 * (capex_s - m["cryo"] * cryo) + q["cryo_svc"]
+    n_drop = 2 * math.ceil(sm["V_V"] / q.get("dev_v_dc", M.DEV_V_DC))
+    conv_W = n_drop * q["drop"] * sm["I_rms"] + (q["inv"] + q["dcdc_loss"]) * 2 * sm["thru_kWh"] / 8.76
+    opex_s = (sm["wallplug_W"] + conv_W) * 8.76 * q["elec"] + 0.02 * (capex_s - m["cryo"] * cryo) + q["cryo_svc"] * (n_cool / 2.0)
     S = dict(storage=m["magnet"] * mag, converters=m["converter"] * pcs_s, controls=m["controls"] * sm["ctrl"] + m["cryo"] * cryo,
              opex=ann * opex_s, replace=m["converter"] * pcs_s * (rep(q["life"]) + refurb),
              salvage=-(m["magnet"] * mag + m["cryo"] * cryo) * salv(M.MAGNET_LIFE) - m["converter"] * pcs_s * salv(q["life"]))
@@ -84,11 +86,13 @@ def items(x, st):
     opex_c = sc["heat_kW"] * 8760 * q["elec"] + sc["loss_kWh"] * q["elec"] + 0.02 * capex_c
     Cc = dict(storage=m["sc_bank"] * (bank + sc["th"]), converters=m["converter"] * pcs_c, controls=m["controls"] * sc["ctrl"],
               opex=ann * opex_c, replace=m["sc_bank"] * bank * rep(sc["life"]) + m["converter"] * pcs_c * (rep(q["life"]) + refurb),
-              salvage=-m["sc_bank"] * (bank + sc["th"]) * salv(sc["life"]) - m["converter"] * pcs_c * salv(q["life"]))
+              salvage=-m["sc_bank"] * bank * salv(sc["life"]) - m["converter"] * pcs_c * salv(q["life"]))
     S = {k: float(v) / 1e6 for k, v in S.items()}; Cc = {k: float(v) / 1e6 for k, v in Cc.items()}
     ref = dict(C.ledger(sm, sc, q, settings=st))
     assert abs(sum(S.values()) - ref["smes"]) < 1e-9 and abs(sum(Cc.values()) - ref["sc"]) < 1e-9, "item split != ledger"
-    ad = WV.adders(o, dataclasses.replace(ST_OPT, DISC=st.DISC, YEARS=st.YEARS))      # voltage adders, $M PV
+    ad = WV.adders(o, dataclasses.replace(ST_OPT, DISC=st.DISC, YEARS=st.YEARS),
+                   mag_mult=Q0["mult"]["magnet"], conv_mult=Q0["mult"]["converter"],
+                   pcs_life=Q0["life"], refurb=Q0["refurb"], include_om=True)      # voltage adders, $M PV
     S["storage"] += float(ad["insulation"] + ad["feedthrough"]); S["converters"] += float(ad["converter"])
     ref["smes"] += float(ad["total"]); ref["gap"] += float(ad["total"])
     return S, Cc, ref
@@ -131,11 +135,11 @@ out = dict(
     x0=X0, ranges=RANGES, dep=DEP, items=list(S0), discs=DISCS, years=YEARS, nodes=nodes,
     central=dict(smes=r(ref0["smes"]), sc=r(ref0["sc"]), gap=r(ref0["gap"]), smes_items={k: r(v) for k, v in S0.items()}, sc_items={k: r(v) for k, v in C0.items()}),
     documented=dict(
-        headline_with_wear=dict(smes=12.63, sc=11.0, gap=1.63, gap_p5_95=[0.70, 2.62], p_smes_cheaper=0.008, src="ws_headline central method, re-optimised SMES with ws_voltage adders in the objective (live/headline_design.py), wear-model banks re-chosen; 120 wear samples"),
-        previous_headline=dict(smes=12.56, sc=11.0, gap=1.56, gap_p5_95=[0.62, 2.55], src="ws_headline central reopt, voltage adders omitted (studies/economics/evidence/ws_headline.json)"),
+        headline_with_wear=dict(smes=13.56, sc=11.01, gap=2.55, gap_p5_95=[1.60, 3.55], p_smes_cheaper=0.0, src="end-to-end 3.3 kV IGBT-optimised headline (5.29 kV, 57.6 MJ, 11.6 T, 9.8 t FAT-90 steel, 139.4 K hot spot, 4 sections, 41.5 W cold load with 3x25 W N+1 cryocoolers, pack_void, radial_delam, anisotropic Cu eddy loss, ws_voltage adders with ledger markups + O&M), 120 wear samples"),
+        previous_headline=dict(smes=12.63, sc=11.0, gap=1.63, gap_p5_95=[0.70, 2.62], src="pre-audit headline (before pack_void, magnetoresistance, Cu eddy loss, 3.3 kV IGBT, and N+1 cryo fixes)"),
         old_inputs=dict(smes=18.84, sc=17.03, gap=1.81, src="RESULTS.md headline, ws_costs.OLD reproduces the model"),
-        mvdc_isolated_multiple=dict(**{"0.25": 0.25, "0.5": -0.62, "1": -2.35, "2": -5.8}, src="RESULTS.md MVDC bus, gap $M"),
-        site_100MW_nbti=dict(gap=-11.1, src="RESULTS.md single optimiser run; not on this grid")),
+        mvdc_isolated_multiple=dict(**{"0.25": 1.23, "0.5": 0.36, "1": -1.37, "2": -4.82}, src="preliminary rebased ws_dc MVDC sweep (pre-3.3kV-inner-opt, requires unified rerun)"),
+        site_100MW_nbti=dict(gap=-11.1, src="separate grid-connected 0.1 Hz materials-cost study (ws_time.json, mf=1; nbti-100mw.md 10th-unit savings $1.2-3.6M)")),
     provenance=dict(
         commit=commit, src_dirty=dirty, script="talks/spinor/explainer/live/export_grid.py",
         functions=["ws_costs.ledger", "ws_costs.revised(1)", "ws_costs.sm_entry", "ws_costs.sc_entry", "global_sensitivity.one",
@@ -144,7 +148,7 @@ out = dict(
                    "markups, grid $/kW, dump, cryo, electricity, converter life all at ws_costs.revised(1) central. No re-optimisation per point." % (o["s_min"], o["V_V"] / 1e3, o["E_MJ"], o["cond_km_equiv"], sc["life"]),
         exact="Line items are exactly linear in mf, tape, sc_kwh, chop, dcdc at fixed design (max corner error %.2e $M vs ledger())." % maxlin,
         interpolated="discount rate: linear between 0.01 nodes; horizon: integer nodes 10-40 (no interpolation).",
-        not_modelled="supercap wear model (ws_wear): the documented headline with wear (re-optimised SMES, voltage adders) is 12.63 / 11.00 / +1.63; this grid uses model bank life."),
+        not_modelled="supercap wear model (ws_wear): the documented rebased headline with wear (3.3 kV-optimised SMES, 3x25 W N+1 cryo, voltage adders) is 13.56 / 11.01 / +2.55; this grid uses model bank life."),
 )
 (HERE / "grid.json").write_text(json.dumps(out, separators=(",", ":")))
 print(f"reopt SMES: s_min {o['s_min']:.4f} V {o['V_V']/1e3:.2f} kV E {o['E_MJ']:.1f} MJ B {o['B_peak_T']:.2f} T I {o['NI_MA']*1e6/o['turns']:.0f} A tape {o['cond_km_equiv']:.1f} km")
